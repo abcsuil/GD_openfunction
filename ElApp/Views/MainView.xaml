@@ -1,0 +1,58 @@
+﻿<Window x:Class="ElApp.Views.MainView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ElApp"
+        xmlns:prism="http://prismlibrary.com/"
+        prism:ViewModelLocator.AutoWireViewModel="True"
+        TextOptions.TextFormattingMode="Display"
+        TextOptions.TextRenderingMode="ClearType"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
+        WindowStartupLocation="CenterScreen"
+        mc:Ignorable="d"
+        Title="MainView"
+        Height="768"
+        Width="1366"
+        Loaded="Window_Loaded">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="1.5*" />
+            <RowDefinition Height="auto" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="auto" />
+        </Grid.ColumnDefinitions>
+
+        <ContentControl x:Name="HeaderViewContentControl"
+                        Grid.Row="0"
+                        Grid.ColumnSpan="2"
+                        prism:RegionManager.RegionName="HeaderViewRegion" />
+
+        <ContentControl x:Name="DynamicBtnViewRegion"
+                        Grid.Row="1"
+                        Grid.Column="1"
+                        prism:RegionManager.RegionName="DynamicBtnViewRegion" />
+
+        <ContentControl x:Name="StaticBtnViewRegion"
+                        Grid.Row="2"
+                        Grid.Column="1"
+                        Grid.RowSpan="2"
+                        prism:RegionManager.RegionName="StaticBtnViewRegion" />
+
+        <ContentControl x:Name="BtnHostViewRegion"
+                        Grid.Row="3"
+                        Grid.Column="0"
+                        prism:RegionManager.RegionName="BtnHostViewRegion" />
+
+        <ContentControl x:Name="WorkAreaViewContentControl"
+                        Grid.Row="1"
+                        Grid.RowSpan="2"
+                        Grid.Column="0"
+                        prism:RegionManager.RegionName="WorkAreaViewRegion" />
+    </Grid>
+</Window>

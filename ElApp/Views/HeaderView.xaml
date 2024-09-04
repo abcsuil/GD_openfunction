@@ -1,0 +1,61 @@
+﻿<UserControl x:Class="ElApp.Views.HeaderView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:ElApp.Views"
+             xmlns:hc="https://handyorg.github.io/handycontrol"
+             xmlns:prism="http://prismlibrary.com/"
+             prism:ViewModelLocator.AutoWireViewModel="True"
+             mc:Ignorable="d"
+             d:DesignHeight="160"
+             d:DesignWidth="1920">
+    <Grid>
+        <StatusBar>
+            <TextBlock Text="EL"
+                       FontSize="120"
+                       FontWeight="Bold"
+                       Foreground="RoyalBlue"
+                       Margin="50,10,150,10" />
+            <Separator />
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="80" />
+                    <RowDefinition Height="60" />
+                </Grid.RowDefinitions>
+                <Button Content="报警显示"
+                        Width="770"
+                        Height="100"
+                        Style="{StaticResource ButtonDanger}" />
+                <StackPanel Grid.Row="1"
+                            Orientation="Horizontal">
+                    <Button Content="手动运行模式"
+                            Width="250"
+                            Height="80"
+                            Margin="5"
+                            Style="{StaticResource ButtonSuccess}" />
+                    <Button Content="手动运行模式"
+                            Width="250"
+                            Height="80"
+                            Margin="5"
+                            Style="{StaticResource ButtonSuccess}" />
+                    <Button Content="手动运行模式"
+                            Width="250"
+                            Height="80"
+                            Margin="5"
+                            Style="{StaticResource ButtonSuccess}" />
+                </StackPanel>
+            </Grid>
+            <Separator />
+            <TextBlock Text="PLC 1: Online"
+                       FontSize="30"
+                       Foreground="Black"
+                       Margin="50,10,150,10" />
+            <Separator />
+            <hc:Gravatar Id="User1"
+                         Height="120"
+                         Width="120"
+                         Margin="10" />
+        </StatusBar>
+    </Grid>
+</UserControl>
