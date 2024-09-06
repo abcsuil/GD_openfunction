@@ -13,11 +13,13 @@
         <Button Width="100"
                 Height="100"
                 Margin="10,10,10,0"
+                Command="{Binding BackCommand}"
                 Style="{StaticResource ButtonSuccess}"
                 hc:IconElement.Geometry="{StaticResource LeftGeometry}"/>
         <Button Width="100"
                 Height="100"
                 Margin="10,10,10,0"
+                Command="{Binding NextCommand}"
                 Style="{StaticResource ButtonSuccess}"
                 hc:IconElement.Geometry="{StaticResource RightGeometry}"/>
         <Button Width="100"

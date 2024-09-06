@@ -1,11 +1,8 @@
 ﻿using ElApp.Views;
 using ElApp.Views.DynamicBtnView;
 using ElApp.Views.WorkAreaView;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Prism.Mvvm;
+using Prism.Navigation.Regions;
 
 namespace ElApp.ViewModels
 {

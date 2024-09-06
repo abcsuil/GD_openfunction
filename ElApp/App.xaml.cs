@@ -1,10 +1,8 @@
-﻿using ElApp.ViewModels;
-using ElApp.Views;
+﻿using ElApp.Views;
 using ElApp.Views.DynamicBtnView;
 using ElApp.Views.WorkAreaView;
-using System.Configuration;
-using System.Data;
-using System.Printing;
+using Prism.DryIoc;
+using Prism.Ioc;
 using System.Windows;
 
 namespace ElApp
@@ -22,7 +20,7 @@ namespace ElApp
         protected override void RegisterTypes(IContainerRegistry services)
         {
             // Navigation injection
-            services.RegisterForNavigation<WorkAreaAView, WorkAreaAViewModel>();
+            services.RegisterForNavigation<WorkAreaAView>();
             services.RegisterForNavigation<WorkAreaBView>();
 
             services.RegisterForNavigation<DynamicBtnAView>();

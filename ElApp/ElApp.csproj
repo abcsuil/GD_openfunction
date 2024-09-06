@@ -4,7 +4,7 @@
     <OutputType>WinExe</OutputType>
     <TargetFramework>net6.0-windows</TargetFramework>
     <Nullable>enable</Nullable>
-    <ImplicitUsings>enable</ImplicitUsings>
+    <ImplicitUsings>disable</ImplicitUsings>
     <UseWPF>true</UseWPF>
   </PropertyGroup>
 
@@ -14,11 +14,16 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Services\" />
     <Folder Include="Models\" />
     <Folder Include="Extensions\" />
     <Folder Include="Converters\" />
     <Folder Include="Assets\" />
+    <Folder Include="Services\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ElApp.Core\ElApp.Core.csproj" />
+    <ProjectReference Include="..\ElApp.Shared\ElApp.Shared.csproj" />
   </ItemGroup>
 
   <ItemGroup>
