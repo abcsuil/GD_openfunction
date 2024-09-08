@@ -8,54 +8,109 @@
              xmlns:prism="http://prismlibrary.com/"
              prism:ViewModelLocator.AutoWireViewModel="True"
              mc:Ignorable="d"
-             d:DesignHeight="160"
+             d:DesignHeight="150"
              d:DesignWidth="1920">
     <Grid>
-        <StatusBar>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="100*" />
+            <RowDefinition Height="4*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal">
+            <StackPanel.Background>
+                <LinearGradientBrush StartPoint="0,0"
+                                     EndPoint="0,1">
+                    <GradientStop Offset="0"
+                                  Color="#ECECEC" />
+                    <GradientStop Offset="1"
+                                  Color="#9B9B9B" />
+                </LinearGradientBrush>
+            </StackPanel.Background>
+            
             <TextBlock Text="EL"
                        FontSize="120"
                        FontWeight="Bold"
-                       Foreground="RoyalBlue"
-                       Margin="50,10,150,10" />
-            <Separator />
-            <Grid>
+                       Foreground="#0E518D"
+                       Margin="50,0,150,0" />
+
+            <Rectangle VerticalAlignment="Stretch"
+                       Width="1"
+                       Margin="2,15,2,12"
+                       Stroke="#707070">
+                <Rectangle.Effect>
+                    <DropShadowEffect Direction="0"
+                                      ShadowDepth="1"
+                                      Color="White"
+                                      Opacity="0.6" />
+                </Rectangle.Effect>
+            </Rectangle>
+
+            <Grid Margin="10,0,10,0">
                 <Grid.RowDefinitions>
-                    <RowDefinition Height="80" />
-                    <RowDefinition Height="60" />
+                    <RowDefinition Height="6*" />
+                    <RowDefinition Height="4*" />
                 </Grid.RowDefinitions>
                 <Button Content="报警显示"
-                        Width="770"
+                        Width="460"
                         Height="100"
+                        Margin="0,20,0,0"
                         Style="{StaticResource ButtonDanger}" />
                 <StackPanel Grid.Row="1"
                             Orientation="Horizontal">
                     <Button Content="手动运行模式"
-                            Width="250"
-                            Height="80"
-                            Margin="5"
+                            Width="150"
+                            Height="60"
+                            Margin="2"
                             Style="{StaticResource ButtonSuccess}" />
                     <Button Content="手动运行模式"
-                            Width="250"
-                            Height="80"
-                            Margin="5"
+                            Width="150"
+                            Height="60"
+                            Margin="2"
                             Style="{StaticResource ButtonSuccess}" />
                     <Button Content="手动运行模式"
-                            Width="250"
-                            Height="80"
-                            Margin="5"
+                            Width="150"
+                            Height="60"
+                            Margin="2"
                             Style="{StaticResource ButtonSuccess}" />
                 </StackPanel>
             </Grid>
-            <Separator />
+            
+            <Rectangle VerticalAlignment="Stretch"
+                       Width="1"
+                       Margin="2,15,2,12"
+                       Stroke="#707070">
+                <Rectangle.Effect>
+                    <DropShadowEffect Direction="0"
+                                      ShadowDepth="1"
+                                      Color="White"
+                                      Opacity="0.6" />
+                </Rectangle.Effect>
+            </Rectangle>
+            
             <TextBlock Text="PLC 1: Online"
                        FontSize="30"
                        Foreground="Black"
                        Margin="50,10,150,10" />
-            <Separator />
+
+            <Rectangle VerticalAlignment="Stretch"
+                       Width="1"
+                       Margin="2,15,2,12"
+                       Stroke="#707070">
+                <Rectangle.Effect>
+                    <DropShadowEffect Direction="0"
+                                      ShadowDepth="1"
+                                      Color="White"
+                                      Opacity="0.6" />
+                </Rectangle.Effect>
+            </Rectangle>
+            
             <hc:Gravatar Id="User1"
-                         Height="120"
-                         Width="120"
-                         Margin="10" />
-        </StatusBar>
+                         Height="80"
+                         Width="80"
+                         Margin="50,5" />
+        </StackPanel>
+
+        <Border Grid.Row="1"
+                Background="#9D171B" />
     </Grid>
 </UserControl>

@@ -32,7 +32,9 @@ namespace ElApp.ViewModels
 
         private void Next(MessageModel model)
         {
-            if (workAreaRegionJournal.CanGoForward && dynamicBtnRegionJounal.CanGoForward)
+            if (workAreaRegionJournal != null
+                && workAreaRegionJournal.CanGoForward
+                && dynamicBtnRegionJounal.CanGoForward)
             {
                 workAreaRegionJournal.GoForward();
                 dynamicBtnRegionJounal.GoForward();
@@ -41,7 +43,9 @@ namespace ElApp.ViewModels
 
         private void Back(MessageModel model)
         {
-            if (workAreaRegionJournal.CanGoBack && dynamicBtnRegionJounal.CanGoBack)
+            if (workAreaRegionJournal != null
+                && workAreaRegionJournal.CanGoBack
+                && dynamicBtnRegionJounal.CanGoBack)
             {
                 workAreaRegionJournal.GoBack();
                 dynamicBtnRegionJounal.GoBack();

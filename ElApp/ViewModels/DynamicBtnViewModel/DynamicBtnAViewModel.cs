@@ -1,4 +1,5 @@
 ﻿using Prism.Mvvm;
+using Prism.Navigation;
 using Prism.Navigation.Regions;
 
 namespace ElApp.ViewModels

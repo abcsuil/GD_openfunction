@@ -1,30 +1,46 @@
 ﻿<UserControl x:Class="ElApp.Views.StaticBtnView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:local="clr-namespace:ElApp.Views"
              xmlns:hc="https://handyorg.github.io/handycontrol"
              xmlns:prism="http://prismlibrary.com/"
              prism:ViewModelLocator.AutoWireViewModel="True"
-             mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="120">
-    <StackPanel VerticalAlignment="Bottom">
-        <Button Width="100"
+             mc:Ignorable="d"
+             d:DesignHeight="450"
+             d:DesignWidth="120">
+    <DockPanel LastChildFill="False"
+               >
+        <DockPanel.Background>
+            <LinearGradientBrush StartPoint="0,0"
+                                 EndPoint="0,1">
+                <GradientStop Offset="0"
+                              Color="#9B9B9B" />
+                <GradientStop Offset="0.8"
+                              Color="#878787" />
+                <GradientStop Offset="1"
+                              Color="#505050" />
+            </LinearGradientBrush>
+        </DockPanel.Background>
+        <Button DockPanel.Dock="Bottom"
+                Width="100"
                 Height="100"
-                Margin="10,10,10,0"
-                Command="{Binding BackCommand}"
-                Style="{StaticResource ButtonSuccess}"
-                hc:IconElement.Geometry="{StaticResource LeftGeometry}"/>
-        <Button Width="100"
+                Margin="10,10,10,10"
+                Style="{StaticResource ButtonPrimary}" />
+        <Button DockPanel.Dock="Bottom"
+                Width="100"
                 Height="100"
                 Margin="10,10,10,0"
                 Command="{Binding NextCommand}"
                 Style="{StaticResource ButtonSuccess}"
-                hc:IconElement.Geometry="{StaticResource RightGeometry}"/>
-        <Button Width="100"
+                hc:IconElement.Geometry="{StaticResource RightGeometry}" />
+        <Button DockPanel.Dock="Bottom"
+                Width="100"
                 Height="100"
-                Margin="10,10,10,10"
-                Style="{StaticResource ButtonPrimary}"/>
-    </StackPanel>
+                Margin="10,10,10,0"
+                Command="{Binding BackCommand}"
+                Style="{StaticResource ButtonSuccess}"
+                hc:IconElement.Geometry="{StaticResource LeftGeometry}" />
+    </DockPanel>
 </UserControl>

@@ -4,6 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:local="clr-namespace:ElApp.Views"
+             xmlns:hc="https://handyorg.github.io/handycontrol"
              xmlns:prism="http://prismlibrary.com/"
              prism:ViewModelLocator.AutoWireViewModel="True"
              mc:Ignorable="d"
@@ -16,64 +17,89 @@
             <ColumnDefinition Width="2*" />
         </Grid.ColumnDefinitions>
 
-        <StackPanel Grid.Column="0"
-                    Orientation="Horizontal">
-            <Button Height="100"
+        <Grid.Background>
+            <LinearGradientBrush StartPoint="0,0"
+                                 EndPoint="0,1">
+                <GradientStop Offset="0"
+                              Color="#878787" />
+                <GradientStop Offset="1"
+                              Color="#505050" />
+            </LinearGradientBrush>
+        </Grid.Background>
+
+        <DockPanel Grid.Column="0"
+                   Background="Transparent"
+                   LastChildFill="False">
+
+            <Button DockPanel.Dock="Left"
+                    Height="100"
                     Width="100"
                     Margin="10,10,0,10"
                     Command="{Binding OpenACommand}"
-                    Style="{StaticResource ButtonPrimary}" />
-            <Button Height="100"
+                    Style="{StaticResource ButtonPrimary}"
+                    hc:BorderElement.CornerRadius="15" />
+            <Button DockPanel.Dock="Left"
+                    Height="100"
                     Width="100"
                     Margin="10,10,0,10"
                     Command="{Binding OpenBCommand}"
                     Style="{StaticResource ButtonPrimary}" />
-            <Button Height="100"
+            <Button DockPanel.Dock="Left"
+                    Height="100"
                     Width="100"
                     Margin="10,10,0,10"
                     Style="{StaticResource ButtonPrimary}" />
-            <Button Height="100"
+            <Button DockPanel.Dock="Left"
+                    Height="100"
                     Width="100"
                     Margin="10,10,0,10"
                     Style="{StaticResource ButtonPrimary}" />
-            <Button Height="100"
+            <Button DockPanel.Dock="Left"
+                    Height="100"
                     Width="100"
                     Margin="10,10,0,10"
                     Style="{StaticResource ButtonPrimary}" />
-        </StackPanel>
 
-        <StackPanel Grid.Column="1"
-                    Orientation="Horizontal"
-                    HorizontalAlignment="Center">
-            <Button Height="100"
-                    Width="100"
-                    Margin="10,10,0,10"
-                    Style="{StaticResource ButtonPrimary}" />
-            <Button Height="100"
-                    Width="100"
-                    Margin="10,10,0,10"
-                    Style="{StaticResource ButtonPrimary}" />
-            <Button Height="100"
-                    Width="100"
-                    Margin="10,10,0,10"
-                    Style="{StaticResource ButtonPrimary}" />
-        </StackPanel>
+        </DockPanel>
 
-        <StackPanel Grid.Column="2"
-                    Orientation="Horizontal"
-                    HorizontalAlignment="Right">
-            <Button Height="100"
+        <DockPanel Grid.Column="1"
+                   LastChildFill="False"
+                   Background="Transparent">
+            <Button DockPanel.Dock="Left"
+                    Height="100"
                     Width="100"
                     Margin="10,10,0,10"
                     Style="{StaticResource ButtonPrimary}" />
-            <Button Height="100"
+            <Button DockPanel.Dock="Left"
+                    Height="100"
                     Width="100"
                     Margin="10,10,0,10"
                     Style="{StaticResource ButtonPrimary}" />
-            <Button Height="100"
+            <Button DockPanel.Dock="Left"
+                    Height="100"
+                    Width="100"
+                    Margin="10,10,0,10"
+                    Style="{StaticResource ButtonPrimary}" />
+        </DockPanel>
+
+        <DockPanel Grid.Column="2"
+                   Background="Transparent"
+                   LastChildFill="False">
+            <Button DockPanel.Dock="Left"
+                    Height="100"
+                    Width="100"
+                    Margin="10,10,0,10"
+                    Style="{StaticResource ButtonPrimary}" />
+            <Button DockPanel.Dock="Left"
+                    Height="100"
+                    Width="100"
+                    Margin="10,10,0,10"
+                    Style="{StaticResource ButtonPrimary}" />
+            <Button DockPanel.Dock="Left"
+                    Height="100"
                     Width="100"
                     Margin="10,10,10,10"
                     Style="{StaticResource ButtonPrimary}" />
-        </StackPanel>
+        </DockPanel>
     </Grid>
 </UserControl>
