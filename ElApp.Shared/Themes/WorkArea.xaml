@@ -1,0 +1,23 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Style x:Key="WorkArea" TargetType="{x:Type Grid}">
+        <Setter Property="Background">
+            <Setter.Value>
+                <LinearGradientBrush>
+                    <GradientStop Offset="0"
+                                  Color="#C8C8C8" />
+                    <GradientStop Offset="1"
+                                  Color="#9B9B9B" />
+                </LinearGradientBrush>
+            </Setter.Value>
+        </Setter>
+
+        <Setter Property="Effect">
+            <Setter.Value>
+                <DropShadowEffect Color="#585858"
+                                  ShadowDepth="8"
+                                  Opacity="0.1" />
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>
