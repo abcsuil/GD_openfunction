@@ -4,6 +4,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:ElApp"
+        xmlns:hc="https://handyorg.github.io/handycontrol"
         xmlns:prism="http://prismlibrary.com/"
         prism:ViewModelLocator.AutoWireViewModel="True"
         TextOptions.TextFormattingMode="Display"
@@ -53,6 +54,7 @@
                         Grid.Row="1"
                         Grid.RowSpan="2"
                         Grid.Column="0"
-                        prism:RegionManager.RegionName="WorkAreaViewRegion"/>
+                        prism:RegionManager.RegionName="WorkAreaViewRegion">
+        </ContentControl>
     </Grid>
 </Window>

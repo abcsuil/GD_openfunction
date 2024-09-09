@@ -9,6 +9,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="Assets\Logo\EL_Logo.png" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="HandyControl" Version="3.5.1" />
     <PackageReference Include="Prism.DryIoc" Version="9.0.537" />
   </ItemGroup>
@@ -17,13 +21,16 @@
     <Folder Include="Models\" />
     <Folder Include="Extensions\" />
     <Folder Include="Converters\" />
-    <Folder Include="Assets\" />
     <Folder Include="Services\" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\ElApp.Core\ElApp.Core.csproj" />
     <ProjectReference Include="..\ElApp.Shared\ElApp.Shared.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\Logo\EL_Logo.png" />
   </ItemGroup>
 
   <ItemGroup>

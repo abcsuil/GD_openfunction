@@ -26,12 +26,10 @@
                                   Color="#9B9B9B" />
                 </LinearGradientBrush>
             </StackPanel.Background>
-            
-            <TextBlock Text="EL"
-                       FontSize="120"
-                       FontWeight="Bold"
-                       Foreground="#0E518D"
-                       Margin="50,0,150,0" />
+
+            <Image Width="200"
+                   Margin="120,10,80,0"
+                   Source="\Assets\Logo\EL_Logo.png" />
 
             <Rectangle VerticalAlignment="Stretch"
                        Width="1"
@@ -47,34 +45,44 @@
 
             <Grid Margin="10,0,10,0">
                 <Grid.RowDefinitions>
-                    <RowDefinition Height="6*" />
-                    <RowDefinition Height="4*" />
+                    <RowDefinition Height="3*" />
+                    <RowDefinition Height="2*" />
                 </Grid.RowDefinitions>
                 <Button Content="报警显示"
-                        Width="460"
-                        Height="100"
+                        Width="660"
+                        Height="200"
                         Margin="0,20,0,0"
                         Style="{StaticResource ButtonDanger}" />
-                <StackPanel Grid.Row="1"
-                            Orientation="Horizontal">
-                    <Button Content="手动运行模式"
-                            Width="150"
-                            Height="60"
-                            Margin="2"
-                            Style="{StaticResource ButtonSuccess}" />
-                    <Button Content="手动运行模式"
-                            Width="150"
-                            Height="60"
-                            Margin="2"
-                            Style="{StaticResource ButtonSuccess}" />
-                    <Button Content="手动运行模式"
-                            Width="150"
-                            Height="60"
-                            Margin="2"
-                            Style="{StaticResource ButtonSuccess}" />
-                </StackPanel>
+                <DockPanel Grid.Row="1"
+                           HorizontalAlignment="Stretch">
+                    <TextBlock Background="Transparent"
+                               DockPanel.Dock="Left"
+                               VerticalAlignment="Center"
+                               Text="手动运行模式"
+                               FontSize="20"
+                               Padding="20,10" />
+                    <TextBlock Background="Transparent"
+                               DockPanel.Dock="Left"
+                               VerticalAlignment="Center"
+                               Text="电眼状态参照最小值显示"
+                               FontSize="20"
+                               Padding="20,10" />
+                    <TextBlock Background="Transparent"
+                               DockPanel.Dock="Left"
+                               VerticalAlignment="Center"
+                               Text="机器速度显示"
+                               FontSize="20"
+                               Padding="20,10" />
+                    <TextBlock Background="Transparent"
+                               DockPanel.Dock="Left"
+                               VerticalAlignment="Center"
+                               Text="系统时间"
+                               FontSize="20"
+                               Padding="20,10" />
+
+                </DockPanel>
             </Grid>
-            
+
             <Rectangle VerticalAlignment="Stretch"
                        Width="1"
                        Margin="2,15,2,12"
@@ -86,7 +94,7 @@
                                       Opacity="0.6" />
                 </Rectangle.Effect>
             </Rectangle>
-            
+
             <TextBlock Text="PLC 1: Online"
                        FontSize="30"
                        Foreground="Black"
@@ -103,7 +111,11 @@
                                       Opacity="0.6" />
                 </Rectangle.Effect>
             </Rectangle>
-            
+
+            <hc:Gravatar Id="User1"
+                         Height="80"
+                         Width="80"
+                         Margin="50,5" />
             <hc:Gravatar Id="User1"
                          Height="80"
                          Width="80"
