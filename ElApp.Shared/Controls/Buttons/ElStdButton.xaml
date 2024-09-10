@@ -34,7 +34,7 @@
                             </Border.Background>
 
                             <Viewbox Stretch="UniformToFill">
-                                <ContentPresenter Margin="5"
+                                <ContentPresenter Margin="10"
                                                   Content="{TemplateBinding Content}" />
                             </Viewbox>
                         </Border>

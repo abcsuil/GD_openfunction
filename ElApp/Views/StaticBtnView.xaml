@@ -33,7 +33,7 @@
                 Margin="10,10,10,0"
                 Command="{Binding NextCommand}"
                 Style="{StaticResource ElStdButton}">
-            <Image Source="\Assets\Button\Right_Arrow.png" />
+            <Image Source="/Assets/Button/Next_View.png" />
         </Button>
 
         <Button DockPanel.Dock="Bottom"
@@ -42,7 +42,7 @@
                 Margin="10,10,10,0"
                 Command="{Binding BackCommand}"
                 Style="{StaticResource ElStdButton}">
-            <Image Source="\Assets\Button\Left_Arrow.png" />
+            <Image Source="/Assets/Button/Previous_View.png" />
         </Button>
     </DockPanel>
 </UserControl>
