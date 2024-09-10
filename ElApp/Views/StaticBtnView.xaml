@@ -10,8 +10,7 @@
              mc:Ignorable="d"
              d:DesignHeight="450"
              d:DesignWidth="120">
-    <DockPanel LastChildFill="False"
-               >
+    <DockPanel LastChildFill="False">
         <DockPanel.Background>
             <LinearGradientBrush StartPoint="0,0"
                                  EndPoint="0,1">
@@ -27,20 +26,23 @@
                 Width="100"
                 Height="100"
                 Margin="10,10,10,10"
-                Style="{StaticResource ButtonPrimary}" />
+                Style="{StaticResource ElStdButton}" />
         <Button DockPanel.Dock="Bottom"
                 Width="100"
                 Height="100"
                 Margin="10,10,10,0"
                 Command="{Binding NextCommand}"
-                Style="{StaticResource ButtonSuccess}"
-                hc:IconElement.Geometry="{StaticResource RightGeometry}" />
+                Style="{StaticResource ElStdButton}">
+            <Image Source="\Assets\Button\Right_Arrow.png" />
+        </Button>
+
         <Button DockPanel.Dock="Bottom"
                 Width="100"
                 Height="100"
                 Margin="10,10,10,0"
                 Command="{Binding BackCommand}"
-                Style="{StaticResource ButtonSuccess}"
-                hc:IconElement.Geometry="{StaticResource LeftGeometry}" />
+                Style="{StaticResource ElStdButton}">
+            <Image Source="\Assets\Button\Left_Arrow.png" />
+        </Button>
     </DockPanel>
 </UserControl>

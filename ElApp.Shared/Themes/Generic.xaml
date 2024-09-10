@@ -2,6 +2,9 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <ResourceDictionary.MergedDictionaries>
         <ResourceDictionary Source="pack://application:,,,/ElApp.Shared;component/Themes/WorkArea.xaml" />
+        
+        <!--Controls-->
+        <ResourceDictionary Source="pack://application:,,,/ElApp.Shared;component/Controls/Buttons/ElStdButton.xaml" />
     </ResourceDictionary.MergedDictionaries>
     
 </ResourceDictionary>

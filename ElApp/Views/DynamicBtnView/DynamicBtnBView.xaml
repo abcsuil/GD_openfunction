@@ -15,11 +15,11 @@
                 Height="100"
                 Width="100"
                 Margin="10,10,10,0"
-                Style="{StaticResource ButtonPrimary}" />
+                Style="{StaticResource ElStdButton}" />
         <Button DockPanel.Dock="Top"
                 Height="100"
                 Width="100"
                 Margin="10,10,10,0"
-                Style="{StaticResource ButtonPrimary}" />
+                Style="{StaticResource ElStdButton}" />
     </DockPanel>
 </UserControl>

@@ -36,29 +36,29 @@
                     Width="100"
                     Margin="10,10,0,10"
                     Command="{Binding OpenACommand}"
-                    Style="{StaticResource ButtonPrimary}"
+                    Style="{StaticResource ElStdButton}"
                     hc:BorderElement.CornerRadius="15" />
             <Button DockPanel.Dock="Left"
                     Height="100"
                     Width="100"
                     Margin="10,10,0,10"
                     Command="{Binding OpenBCommand}"
-                    Style="{StaticResource ButtonPrimary}" />
+                    Style="{StaticResource ElStdButton}" />
             <Button DockPanel.Dock="Left"
                     Height="100"
                     Width="100"
                     Margin="10,10,0,10"
-                    Style="{StaticResource ButtonPrimary}" />
+                    Style="{StaticResource ElStdButton}" />
             <Button DockPanel.Dock="Left"
                     Height="100"
                     Width="100"
                     Margin="10,10,0,10"
-                    Style="{StaticResource ButtonPrimary}" />
+                    Style="{StaticResource ElStdButton}" />
             <Button DockPanel.Dock="Left"
                     Height="100"
                     Width="100"
                     Margin="10,10,0,10"
-                    Style="{StaticResource ButtonPrimary}" />
+                    Style="{StaticResource ElStdButton}" />
 
         </DockPanel>
 
@@ -69,17 +69,17 @@
                     Height="100"
                     Width="100"
                     Margin="10,10,0,10"
-                    Style="{StaticResource ButtonPrimary}" />
+                    Style="{StaticResource ElStdButton}" />
             <Button DockPanel.Dock="Left"
                     Height="100"
                     Width="100"
                     Margin="10,10,0,10"
-                    Style="{StaticResource ButtonPrimary}" />
+                    Style="{StaticResource ElStdButton}" />
             <Button DockPanel.Dock="Left"
                     Height="100"
                     Width="100"
                     Margin="10,10,0,10"
-                    Style="{StaticResource ButtonPrimary}" />
+                    Style="{StaticResource ElStdButton}" />
         </DockPanel>
 
         <DockPanel Grid.Column="2"
@@ -89,17 +89,17 @@
                     Height="100"
                     Width="100"
                     Margin="10,10,0,10"
-                    Style="{StaticResource ButtonPrimary}" />
+                    Style="{StaticResource ElStdButton}" />
             <Button DockPanel.Dock="Left"
                     Height="100"
                     Width="100"
                     Margin="10,10,0,10"
-                    Style="{StaticResource ButtonPrimary}" />
+                    Style="{StaticResource ElStdButton}" />
             <Button DockPanel.Dock="Left"
                     Height="100"
                     Width="100"
                     Margin="10,10,10,10"
-                    Style="{StaticResource ButtonPrimary}" />
+                    Style="{StaticResource ElStdButton}" />
         </DockPanel>
     </Grid>
 </UserControl>

@@ -9,6 +9,8 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="Assets\Button\Left_Arrow.png" />
+    <None Remove="Assets\Button\Right_Arrow.png" />
     <None Remove="Assets\Logo\EL_Logo.png" />
   </ItemGroup>
 
@@ -30,6 +32,8 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Resource Include="Assets\Button\Left_Arrow.png" />
+    <Resource Include="Assets\Button\Right_Arrow.png" />
     <Resource Include="Assets\Logo\EL_Logo.png" />
   </ItemGroup>
 
