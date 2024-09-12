@@ -27,6 +27,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\ElApp.Alarm\ElApp.Alarm.csproj" />
     <ProjectReference Include="..\ElApp.Core\ElApp.Core.csproj" />
     <ProjectReference Include="..\ElApp.Shared\ElApp.Shared.csproj" />
   </ItemGroup>

@@ -1,0 +1,19 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:lc="clr-namespace:ElApp.Alarm.Converters">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/ElApp.Alarm;component/Themes/AlarmBarColors" />
+    </ResourceDictionary.MergedDictionaries>
+    
+    <!--value converters-->
+    <lc:BorderToClipGeometryConverter x:Key="ClipGeometryConverter" />
+    <lc:ColorAlphaConverter x:Key="ColorAlphaConverter" />
+
+    <Style x:Key="InnerBorderStyle"
+           TargetType="Border">
+        
+    </Style>
+
+
+</ResourceDictionary>
