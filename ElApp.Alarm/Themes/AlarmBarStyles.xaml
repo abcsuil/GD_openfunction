@@ -5,14 +5,65 @@
     <ResourceDictionary.MergedDictionaries>
         <ResourceDictionary Source="/ElApp.Alarm;component/Themes/AlarmBarColors" />
     </ResourceDictionary.MergedDictionaries>
-    
+
     <!--value converters-->
     <lc:BorderToClipGeometryConverter x:Key="ClipGeometryConverter" />
     <lc:ColorAlphaConverter x:Key="ColorAlphaConverter" />
 
     <Style x:Key="InnerBorderStyle"
            TargetType="Border">
-        
+        <Setter Property="BorderBrush"
+                Value="{Binding BorderBrush, RelativeSource={RelativeSource TemplatedParent }}" />
+        <Setter Property="BorderThickness"
+                Value="{Binding BorderThickness, RelativeSource={RelativeSource TemplatedParent}}" />
+        <Setter Property="CornerRadius"
+                Value="{Binding CornerRadius, RelativeSource={RelativeSource TemplatedParent}}" />
+        <Setter Property="Background"
+                Value="{Binding Background, RelativeSource={RelativeSource TemplatedParent}}" />
+    </Style>
+
+    <Style x:Key="OuterBorderStyle"
+           TargetType="Border">
+        <Setter Property="BorderBrush"
+                Value="{Binding OuterBorderBrush, RelativeSource={RelativeSource TemplatedParent}}" />
+        <Setter Property="BorderThickness"
+                Value="{Binding OuterBorderThickness, RelativeSource={RelativeSource TemplatedParent}}" />
+        <Setter Property="CornerRadius"
+                Value="{Binding CornerRadius, ElementName=InnerBorder}" />
+    </Style>
+
+    <Style x:Key="MessageBandStyle"
+           TargetType="TextBlock">
+        <Setter Property="HorizontalAlignment"
+                Value="Stretch" />
+        <Setter Property="VerticalAlignment"
+                Value="Stretch" />
+        <Setter Property="Opacity"
+                Value="0" />
+        <Setter Property="Padding"
+                Value="0,5" />
+        <Setter Property="TextAlignment"
+                Value="Center" />
+        <Setter Property="Background"
+                Value="{Binding ActiveAlarm.Background,RelativeSource={RelativeSource TemplatedParent}}" />
+        <Setter Property="Foreground"
+                Value="{Binding ActiveAlarm.Foreground,RelativeSource={RelativeSource TemplatedParent}}" />
+        <Setter Property="Text"
+                Value="{Binding ActiveAlarm.Message, RelativeSource={RelativeSource TemplatedParent}}" />
+        <Setter Property="Clip">
+            <Setter.Value>
+                <MultiBinding Converter="{StaticResource ClipGeometryConverter}">
+                    <Binding ElementName="InnerBorder"
+                             Path="ActualWidth" />
+                    <Binding ElementName="InnerBorder"
+                             Path="ActualWidth" />
+                    <Binding ElementName="InnerBorder"
+                             Path="CornerRadius" />
+                    <Binding ElementName="InnerBorder"
+                             Path="BorderwThickness" />
+                </MultiBinding>
+            </Setter.Value>
+        </Setter>
     </Style>
 
 
