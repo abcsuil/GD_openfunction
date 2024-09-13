@@ -24,5 +24,14 @@ namespace ElApp.Views
         {
             InitializeComponent();
         }
+
+        private void OnAlarm(object sender, RoutedEventArgs e)
+        {
+            string alarmId = radioError.IsChecked.Value ? "Error"
+                : radioWarning.IsChecked.Value ? "Warning"
+                : "Other";
+
+            alarmBar.Display(alarmId, txtMessage.Text);
+        }
     }
 }

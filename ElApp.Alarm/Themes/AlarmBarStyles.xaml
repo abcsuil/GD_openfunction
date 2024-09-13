@@ -1,19 +1,21 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:lc="clr-namespace:ElApp.Alarm.Converters">
+                    xmlns:local="clr-namespace:ElApp.Alarm"
+                    xmlns:localConverter="clr-namespace:ElApp.Alarm.Converters">
 
     <ResourceDictionary.MergedDictionaries>
-        <ResourceDictionary Source="/ElApp.Alarm;component/Themes/AlarmBarColors" />
+        <ResourceDictionary Source="/ElApp.Alarm;component/Themes/AlarmBarColors.xaml" />
     </ResourceDictionary.MergedDictionaries>
 
-    <!--value converters-->
-    <lc:BorderToClipGeometryConverter x:Key="ClipGeometryConverter" />
-    <lc:ColorAlphaConverter x:Key="ColorAlphaConverter" />
+    <!-- value converters... -->
+    <localConverter:BorderToClipGeometryConverter x:Key="ClipGeometryConverter" />
+    <localConverter:ColorAlphaConverter x:Key="ColorAlphaConverter" />
 
+    
     <Style x:Key="InnerBorderStyle"
            TargetType="Border">
         <Setter Property="BorderBrush"
-                Value="{Binding BorderBrush, RelativeSource={RelativeSource TemplatedParent }}" />
+                Value="{Binding BorderBrush, RelativeSource={RelativeSource TemplatedParent}}" />
         <Setter Property="BorderThickness"
                 Value="{Binding BorderThickness, RelativeSource={RelativeSource TemplatedParent}}" />
         <Setter Property="CornerRadius"
@@ -41,13 +43,13 @@
         <Setter Property="Opacity"
                 Value="0" />
         <Setter Property="Padding"
-                Value="0,5" />
+                Value="0,20" />
         <Setter Property="TextAlignment"
                 Value="Center" />
         <Setter Property="Background"
-                Value="{Binding ActiveAlarm.Background,RelativeSource={RelativeSource TemplatedParent}}" />
+                Value="{Binding ActiveAlarm.Background, RelativeSource={RelativeSource TemplatedParent}}" />
         <Setter Property="Foreground"
-                Value="{Binding ActiveAlarm.Foreground,RelativeSource={RelativeSource TemplatedParent}}" />
+                Value="{Binding ActiveAlarm.Foreground, RelativeSource={RelativeSource TemplatedParent}}" />
         <Setter Property="Text"
                 Value="{Binding ActiveAlarm.Message, RelativeSource={RelativeSource TemplatedParent}}" />
         <Setter Property="Clip">
@@ -56,15 +58,234 @@
                     <Binding ElementName="InnerBorder"
                              Path="ActualWidth" />
                     <Binding ElementName="InnerBorder"
-                             Path="ActualWidth" />
+                             Path="ActualHeight" />
                     <Binding ElementName="InnerBorder"
                              Path="CornerRadius" />
                     <Binding ElementName="InnerBorder"
-                             Path="BorderwThickness" />
+                             Path="BorderThickness" />
                 </MultiBinding>
             </Setter.Value>
         </Setter>
     </Style>
 
 
+    <!-- "Glass" AlarmBar Style -->
+
+    <Style TargetType="{x:Type local:AlarmBar}"
+           x:Key="{ComponentResourceKey {x:Type local:AlarmBar}, Glass }">
+
+        <Setter Property="BorderBrush"
+                Value="{StaticResource brushDefaultAlarmBarGlassInnerBorder}" />
+        <Setter Property="OuterBorderBrush"
+                Value="{StaticResource brushDefaultAlarmBarGlassOuterBorder}" />
+        <Setter Property="OuterBorderThickness"
+                Value="1" />
+
+        <!-- Template for EMBEDDED element (NOT the AlarmBar's ControlTemplate) -->
+
+        <Setter Property="StaticHighlightTemplate">
+            <Setter.Value>
+                <ControlTemplate TargetType="Control">
+                    <Grid>
+
+                        <Grid.RowDefinitions>
+                            <RowDefinition />
+                            <RowDefinition />
+                        </Grid.RowDefinitions>
+
+                        <Border CornerRadius="{Binding CornerRadius, ElementName=InnerBorder}"
+                                Background="{StaticResource brushGlassBarHighlight}" />
+
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+
+    </Style>
+
+
+    <!-- "Etched" AlarmBar Style -->
+
+    <Style TargetType="{x:Type local:AlarmBar}"
+           x:Key="{ComponentResourceKey {x:Type local:AlarmBar}, Etched }">
+
+        <Setter Property="OuterBorderBrush"
+                Value="{StaticResource brushDefaultAlarmBarInsetOuterBorder}" />
+        <Setter Property="OuterBorderThickness"
+                Value="0,0,2,2" />
+        <Setter Property="BorderBrush"
+                Value="{StaticResource brushDefaultAlarmBarInsetInnerBorder}" />
+        <Setter Property="BorderThickness"
+                Value="1,1,0,0" />
+
+    </Style>
+
+
+
+    <!-- "GlowPulse" AlarmBar animation -->
+
+    <Style TargetType="Control"
+           x:Key="{ComponentResourceKey {x:Type local:AlarmBar}, GlowPulse }">
+
+        <Style.Resources>
+            <Storyboard x:Key="AnimationOverlay">
+                <ColorAnimationUsingKeyFrames Storyboard.TargetName="Glow"
+                                              Storyboard.TargetProperty="(GradientStop.Color)">
+                    <LinearColorKeyFrame Value="#CFFF"
+                                         KeyTime="0:0:2" />
+                    <LinearColorKeyFrame Value="#2FFF"
+                                         KeyTime="0:0:3" />
+                    <LinearColorKeyFrame Value="#CFFF"
+                                         KeyTime="0:0:5" />
+                    <LinearColorKeyFrame Value="#2FFF"
+                                         KeyTime="0:0:6" />
+                    <LinearColorKeyFrame Value="#CFFF"
+                                         KeyTime="0:0:8" />
+                    <LinearColorKeyFrame Value="Transparent"
+                                         KeyTime="0:0:9" />
+                </ColorAnimationUsingKeyFrames>
+            </Storyboard>
+        </Style.Resources>
+
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Control">
+
+                    <Border>
+                        <Border.Background>
+                            <RadialGradientBrush Center="0.5,0.5"
+                                                 GradientOrigin="0.5,0.5"
+                                                 RadiusX="0.8"
+                                                 RadiusY="0.8">
+                                <GradientStop x:Name="Glow"
+                                              Color="Transparent"
+                                              Offset="0" />
+                                <GradientStop Color="Transparent"
+                                              Offset="1" />
+                            </RadialGradientBrush>
+                        </Border.Background>
+                    </Border>
+
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+
+    <!-- "GradientBlip" AlarmBar animation -->
+
+    <Style TargetType="Control"
+           x:Key="{ComponentResourceKey {x:Type local:AlarmBar}, GradientBlip }">
+
+        <Style.Resources>
+            <Storyboard x:Key="AnimationOverlay"
+                        FillBehavior="Stop">
+                <DoubleAnimationUsingKeyFrames Storyboard.TargetName="GradientRectangle"
+                                               Storyboard.TargetProperty="Opacity"
+                                               Duration="0:0:8">
+                    <LinearDoubleKeyFrame Value="1"
+                                          KeyTime="0:0:1" />
+                </DoubleAnimationUsingKeyFrames>
+                <DoubleAnimation Storyboard.TargetName="GradientRectangle"
+                                 Storyboard.TargetProperty="Fill.GradientStops[1].Offset"
+                                 From="0"
+                                 To="1"
+                                 Duration="0:0:1"
+                                 RepeatBehavior="0:0:8" />
+            </Storyboard>
+        </Style.Resources>
+
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Control">
+
+                    <Rectangle Name="GradientRectangle"
+                               HorizontalAlignment="Stretch"
+                               VerticalAlignment="Stretch"
+                               Opacity="0">
+                        <Rectangle.Fill>
+                            <LinearGradientBrush>
+                                <GradientStop Color="Transparent"
+                                              Offset="0" />
+                                <GradientStop Color="{Binding ActiveAlarm.Foreground.Color,
+                                        RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:AlarmBar}},
+                                        Converter={StaticResource ColorAlphaConverter}, ConverterParameter=80}"
+                                              Offset=".5" />
+                                <GradientStop Color="Transparent"
+                                              Offset="1" />
+                            </LinearGradientBrush>
+                        </Rectangle.Fill>
+                        <Rectangle.Clip>
+                            <MultiBinding Converter="{StaticResource ClipGeometryConverter}">
+                                <Binding ElementName="InnerBorder"
+                                         Path="ActualWidth" />
+                                <Binding ElementName="InnerBorder"
+                                         Path="ActualHeight" />
+                                <Binding ElementName="InnerBorder"
+                                         Path="CornerRadius" />
+                                <Binding ElementName="InnerBorder"
+                                         Path="BorderThickness" />
+                            </MultiBinding>
+                        </Rectangle.Clip>
+                    </Rectangle>
+
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+
+    <!-- "Blip" AlarmBar animation -->
+
+    <Style TargetType="Control"
+           x:Key="{ComponentResourceKey {x:Type local:AlarmBar}, Blip }">
+
+        <Style.Resources>
+            <Storyboard x:Key="AnimationOverlay"
+                        FillBehavior="Stop">
+                <DoubleAnimationUsingKeyFrames Storyboard.TargetName="PulseEllipse"
+                                               Storyboard.TargetProperty="Opacity"
+                                               Duration="0:0:8">
+                    <LinearDoubleKeyFrame Value="1"
+                                          KeyTime="0:0:1" />
+                </DoubleAnimationUsingKeyFrames>
+                <DoubleAnimation Storyboard.TargetName="PulseEllipse"
+                                 Storyboard.TargetProperty="RenderTransform.(TranslateTransform.X)"
+                                 From="0"
+                                 To="{x:Static SystemParameters.FullPrimaryScreenWidth}"
+                                 Duration="0:0:2"
+                                 RepeatBehavior="0:0:8" />
+            </Storyboard>
+        </Style.Resources>
+
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Control">
+
+                    <Ellipse Name="PulseEllipse"
+                             Width="100"
+                             HorizontalAlignment="Left"
+                             RenderTransformOrigin="0.5,0.5"
+                             Fill="{Binding ActiveAlarm.Foreground, RelativeSource={RelativeSource Mode=FindAncestor,
+                                        AncestorType={x:Type local:AlarmBar}}}"
+                             Opacity="0">
+                        <Ellipse.RenderTransform>
+                            <TranslateTransform />
+                        </Ellipse.RenderTransform>
+                        <Ellipse.OpacityMask>
+                            <RadialGradientBrush>
+                                <GradientStop Color="{Binding ActiveAlarm.Foreground.Color,
+                                        RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:AlarmBar}},
+                                        Converter={StaticResource ColorAlphaConverter}, ConverterParameter=128}"
+                                              Offset="0" />
+                                <GradientStop Color="Transparent"
+                                              Offset="1" />
+                            </RadialGradientBrush>
+                        </Ellipse.OpacityMask>
+                    </Ellipse>
+
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
 </ResourceDictionary>

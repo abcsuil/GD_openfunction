@@ -4,8 +4,23 @@
     <SolidColorBrush x:Key="brushDefaultAlarmBarBorder"
                      Color="Gray" />
 
+    <SolidColorBrush x:Key="brushDefaultAlarmBarGlassOuterBorder"
+                     Color="#88FFFFFF" />
+    <SolidColorBrush x:Key="brushDefaultAlarmBarGlassInnerBorder"
+                     Color="Transparent" />
+
+    <LinearGradientBrush x:Key="brushGlassBarHighlight"
+                         EndPoint="0.5,1"
+                         StartPoint="0.5,0">
+        <GradientStop Color="#88FFFFFF"
+                      Offset="0" />
+        <GradientStop Color="#33FFFFFF"
+                      Offset="1" />
+    </LinearGradientBrush>
+
     <SolidColorBrush x:Key="brushDefaultAlarmBarInsetOuterBorder"
                      Color="#66FFFFFF" />
     <SolidColorBrush x:Key="brushDefaultAlarmBarInsetInnerBorder"
                      Color="#66000000" />
+    
 </ResourceDictionary>

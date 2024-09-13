@@ -5,6 +5,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:local="clr-namespace:ElApp.Views"
              xmlns:hc="https://handyorg.github.io/handycontrol"
+             xmlns:alarm="clr-namespace:ElApp.Alarm;assembly=ElApp.Alarm"
              xmlns:prism="http://prismlibrary.com/"
              prism:ViewModelLocator.AutoWireViewModel="True"
              mc:Ignorable="d"
@@ -48,11 +49,29 @@
                     <RowDefinition Height="3*" />
                     <RowDefinition Height="2*" />
                 </Grid.RowDefinitions>
-                <Button Content="报警显示"
-                        Width="660"
-                        Height="200"
-                        Margin="0,20,0,0"
-                        Style="{StaticResource ButtonDanger}" />
+
+                <alarm:AlarmBar x:Name="alarmBar"
+                                Margin="5,15,5,5"
+                                VerticalAlignment="Top"
+                                CornerRadius="15"
+                                VisualStyle="Glass"
+                                AnimationStyle="GlowPulse"
+                                OuterBorderBrush="WhiteSmoke"
+                                OuterBorderThickness="2"
+                                TextBlock.FontWeight="Bold"
+                                TextBlock.TextAlignment="Center"
+                                TextBlock.FontSize="30">
+                    <alarm:Alarm Id="Error"
+                                 Background="{StaticResource brushErrorCenterLineBackground}"
+                                 Foreground="{StaticResource brushErrorForeground}" />
+                    <alarm:Alarm Id="Warning"
+                                 Background="{StaticResource brushWarningCenterLineBackground}"
+                                 Foreground="{StaticResource brushWarningForeground}" />
+                    <alarm:Alarm Id="Other"
+                                 Background="{StaticResource brushOtherCenterLineBackground}"
+                                 Foreground="{StaticResource brushOtherForegroundDark}" />
+                </alarm:AlarmBar>
+
                 <DockPanel Grid.Row="1"
                            HorizontalAlignment="Stretch">
                     <TextBlock Background="Transparent"
@@ -95,10 +114,56 @@
                 </Rectangle.Effect>
             </Rectangle>
 
-            <TextBlock Text="PLC 1: Online"
-                       FontSize="30"
-                       Foreground="Black"
-                       Margin="50,10,150,10" />
+            <Border Margin="20"
+                    Background="{StaticResource brushControlPanelBackground}"
+                    CornerRadius="8"
+                    BorderBrush="{StaticResource brushControlPanelBorder}"
+                    BorderThickness="1">
+
+                <Grid Margin="14">
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="auto" />
+                        <RowDefinition Height="14" />
+                        <RowDefinition Height="auto" />
+                    </Grid.RowDefinitions>
+
+                    <TextBox Grid.Row="0"
+                             Grid.ColumnSpan="2"
+                             Name="txtMessage"
+                             Text="Message to display..." />
+
+                    <StackPanel Grid.Row="2"
+                                Orientation="Horizontal">
+                        <RadioButton Name="radioError"
+                                     Margin="7,0"
+                                     VerticalAlignment="Center"
+                                     Content="Error"
+                                     IsChecked="True" />
+                        <RadioButton Name="radioWarning"
+                                     Margin="7,0"
+                                     VerticalAlignment="Center"
+                                     Content="Warning" />
+                        <RadioButton Name="radioOther"
+                                     Margin="7,0"
+                                     VerticalAlignment="Center"
+                                     Content="Something Else" />
+                    </StackPanel>
+
+                    <Button Grid.Row="2"
+                            Grid.Column="1"
+                            HorizontalAlignment="Right"
+                            Padding="7,2"
+                            Content="Raise Alarm"
+                            Click="OnAlarm" />
+                </Grid>
+
+            </Border>
 
             <Rectangle VerticalAlignment="Stretch"
                        Width="1"

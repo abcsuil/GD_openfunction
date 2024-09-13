@@ -1,0 +1,182 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <SolidColorBrush x:Key="brushWindowBackground"
+                     Color="LightBlue" />
+    <SolidColorBrush x:Key="brushControlPanelBackground"
+                     Color="LightSteelBlue" />
+    <SolidColorBrush x:Key="brushControlPanelBorder"
+                     Color="Gray" />
+
+
+    <LinearGradientBrush x:Key="brushLightCenterBarBackground">
+        <GradientStop Color="#444682B4"
+                      Offset="0" />
+        <GradientStop Color="#33FFFFFF"
+                      Offset="0.5" />
+        <GradientStop Color="#444682B4"
+                      Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="brushDarkenLeftSideBarBackground"
+                         StartPoint="0,0"
+                         EndPoint="1,1">
+        <GradientStop Color="#661E90FF"
+                      Offset="0" />
+        <GradientStop Color="#00FFFFFF"
+                      Offset="1" />
+    </LinearGradientBrush>
+
+    <SolidColorBrush x:Key="brushErrorSolidBackground"
+                     Color="Crimson" />
+    <SolidColorBrush x:Key="brushErrorBrightBackground"
+                     Color="#FFFF143C" />
+    <SolidColorBrush x:Key="brushErrorForeground"
+                     Color="#FFFFA07A" />
+
+    <SolidColorBrush x:Key="brushWarningSolidBackground"
+                     Color="LightYellow" />
+    <SolidColorBrush x:Key="brushWarningForeground"
+                     Color="#FFC3C624" />
+
+    <SolidColorBrush x:Key="brushOtherSolidBackground"
+                     Color="DodgerBlue" />
+    <SolidColorBrush x:Key="brushOtherForegroundDark"
+                     Color="#FF8F64AF" />
+    <SolidColorBrush x:Key="brushOtherForegroundLight"
+                     Color="#FFBDE0FD" />
+
+
+    <SolidColorBrush x:Key="brushErrorFaintBackground"
+                     Color="#88FF0000" />
+    <SolidColorBrush x:Key="brushWarningFaintBackground"
+                     Color="#88FFFF00" />
+    <SolidColorBrush x:Key="brushOtherFaintBackground"
+                     Color="#881E90FF" />
+
+    <LinearGradientBrush x:Key="brushErrorCenterLineBackground"
+                         StartPoint=".5,0"
+                         EndPoint=".5,1">
+        <GradientStop Color="#FFDC143C"
+                      Offset="0" />
+        <GradientStop Color="#FFFF0000"
+                      Offset="0.3" />
+        <GradientStop Color="#FFFF0000"
+                      Offset="0.7" />
+        <GradientStop Color="#FFDC143C"
+                      Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="brushWarningCenterLineBackground"
+                         StartPoint=".5,0"
+                         EndPoint=".5,1">
+        <GradientStop Color="#88FFFF00"
+                      Offset="0" />
+        <GradientStop Color="#66FFFFE0"
+                      Offset="0.5" />
+        <GradientStop Color="#88FFFF00"
+                      Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="brushOtherCenterLineBackground"
+                         StartPoint=".5,0"
+                         EndPoint=".5,1">
+        <GradientStop Color="#881E90FF"
+                      Offset="0" />
+        <GradientStop Color="#AA87CEFA"
+                      Offset="0.5" />
+        <GradientStop Color="#881E90FF"
+                      Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="brushErrorSweepRightBackground"
+                         StartPoint="0,0.5"
+                         EndPoint="1,0.5">
+        <GradientStop Color="Red"
+                      Offset="0" />
+        <GradientStop Color="Red"
+                      Offset="0.5" />
+        <GradientStop Color="Crimson"
+                      Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="brushWarningSweepRightBackground"
+                         StartPoint="0,0.5"
+                         EndPoint="1,0.5">
+        <GradientStop Color="LightYellow"
+                      Offset="0" />
+        <GradientStop Color="LightYellow"
+                      Offset="0.5" />
+        <GradientStop Color="Yellow"
+                      Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="brushOtherSweepRightBackground"
+                         StartPoint="0,0.5"
+                         EndPoint="1,0.5">
+        <GradientStop Color="LightSkyBlue"
+                      Offset="0" />
+        <GradientStop Color="LightSkyBlue"
+                      Offset="0.5" />
+        <GradientStop Color="DodgerBlue"
+                      Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="brushErrorLightCenterBackground">
+        <GradientStop Color="Red"
+                      Offset="0" />
+        <GradientStop Color="#FFEB8575"
+                      Offset="0.5" />
+        <GradientStop Color="Red"
+                      Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="brushWarningLightCenterBackground">
+        <GradientStop Color="#FFE4E422"
+                      Offset="0" />
+        <GradientStop Color="LightYellow"
+                      Offset="0.5" />
+        <GradientStop Color="#FFDCDC24"
+                      Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="brushOtherLightCenterBackground">
+        <GradientStop Color="#FF48A3FB"
+                      Offset="0" />
+        <GradientStop Color="#050000FF"
+                      Offset="0.44" />
+        <GradientStop Color="#FF48A3FB"
+                      Offset="1" />
+        <GradientStop Color="#050000FF"
+                      Offset="0.645" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="brushErrorDarkenLeftSideBackground"
+                         StartPoint="0,0"
+                         EndPoint="1,1">
+        <GradientStop Color="Crimson"
+                      Offset="0" />
+        <GradientStop Color="#66FF0000"
+                      Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="brushWarningDarkenLeftSideBackground"
+                         StartPoint="0,0"
+                         EndPoint="1,1">
+        <GradientStop Color="#FFEBE510"
+                      Offset="0" />
+        <GradientStop Color="#FFF9F9B8"
+                      Offset="0.845" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="brushOtherDarkenLeftSideBackground"
+                         StartPoint="0,0"
+                         EndPoint="1,1">
+        <GradientStop Color="DodgerBlue"
+                      Offset="0" />
+        <GradientStop Color="#050000FF"
+                      Offset="1" />
+    </LinearGradientBrush>
+
+
+</ResourceDictionary>
