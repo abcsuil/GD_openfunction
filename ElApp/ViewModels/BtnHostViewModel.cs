@@ -1,4 +1,5 @@
-﻿using ElApp.Shared.Events;
+﻿using ElApp.Core;
+using ElApp.Shared.Events;
 using Prism.Commands;
 using Prism.Events;
 using Prism.Mvvm;
@@ -7,7 +8,7 @@ using System;
 
 namespace ElApp.ViewModels
 {
-    public class BtnHostViewModel : BindableBase, INavigationAware
+    public class BtnHostViewModel : NavigationViewModel
     {
         private readonly IRegionManager regionManager;
         private readonly IEventAggregator aggregator;
@@ -88,17 +89,5 @@ namespace ElApp.ViewModels
             });
         }
 
-        public bool IsNavigationTarget(NavigationContext navigationContext)
-        {
-            return true;
-        }
-
-        public void OnNavigatedFrom(NavigationContext navigationContext)
-        {
-        }
-
-        public void OnNavigatedTo(NavigationContext navigationContext)
-        {
-        }
     }
 }

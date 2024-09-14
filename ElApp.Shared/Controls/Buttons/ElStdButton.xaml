@@ -1,5 +1,6 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    
     <Style x:Key="ElStdButton"
            TargetType="{x:Type Button}">
         <Setter Property="Template">
@@ -33,13 +34,17 @@
                                 </LinearGradientBrush>
                             </Border.Background>
 
-                            <Viewbox Stretch="UniformToFill">
-                                <ContentPresenter Margin="10"
-                                                  Content="{TemplateBinding Content}" />
-                            </Viewbox>
+                            <Grid>
+                                <Viewbox Stretch="UniformToFill">
+                                    <ContentPresenter Margin="10"
+                                                      SnapsToDevicePixels="True"
+                                                      Content="{TemplateBinding Content}" />
+                                </Viewbox>
+                            </Grid>
+
                         </Border>
                     </Border>
-
+ 
                     <ControlTemplate.Triggers>
                         <Trigger Property="Button.IsPressed"
                                  Value="True">

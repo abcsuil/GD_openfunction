@@ -1,22 +1,9 @@
-﻿using Prism.Mvvm;
-using Prism.Navigation;
-using Prism.Navigation.Regions;
+﻿using ElApp.Core;
 
 namespace ElApp.ViewModels
 {
-    public class DynamicBtnAViewModel : BindableBase, INavigationAware
+    public class DynamicBtnAViewModel : NavigationViewModel
     {
-        public bool IsNavigationTarget(NavigationContext navigationContext)
-        {
-            return true;
-        }
 
-        public void OnNavigatedFrom(NavigationContext navigationContext)
-        {
-        }
-
-        public void OnNavigatedTo(NavigationContext navigationContext)
-        {
-        }
     }
 }

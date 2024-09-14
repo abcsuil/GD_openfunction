@@ -11,7 +11,9 @@
   <ItemGroup>
     <None Remove="Assets\Button\Next_View.png" />
     <None Remove="Assets\Button\Previous_View.png" />
+    <None Remove="Assets\Language.png" />
     <None Remove="Assets\Logo\EL_Logo.png" />
+    <None Remove="Assets\User.png" />
   </ItemGroup>
 
   <ItemGroup>
@@ -35,7 +37,9 @@
   <ItemGroup>
     <Resource Include="Assets\Button\Next_View.png" />
     <Resource Include="Assets\Button\Previous_View.png" />
+    <Resource Include="Assets\Language.png" />
     <Resource Include="Assets\Logo\EL_Logo.png" />
+    <Resource Include="Assets\User.png" />
   </ItemGroup>
 
   <ItemGroup>

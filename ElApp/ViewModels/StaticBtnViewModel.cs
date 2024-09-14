@@ -1,12 +1,12 @@
-﻿using ElApp.Shared.Events;
+﻿using ElApp.Core;
+using ElApp.Shared.Events;
 using Prism.Commands;
 using Prism.Events;
-using Prism.Mvvm;
 using Prism.Navigation.Regions;
 
 namespace ElApp.ViewModels
 {
-    public class StaticBtnViewModel : BindableBase, INavigationAware
+    public class StaticBtnViewModel : NavigationViewModel
     {
         private readonly IEventAggregator aggregator;
         public DelegateCommand NextCommand { get; private set; }
@@ -42,17 +42,5 @@ namespace ElApp.ViewModels
             aggregator.GetEvent<MessageEvent>().Publish(message);
         }
 
-        public bool IsNavigationTarget(NavigationContext navigationContext)
-        {
-            return true;
-        }
-
-        public void OnNavigatedFrom(NavigationContext navigationContext)
-        {
-        }
-
-        public void OnNavigatedTo(NavigationContext navigationContext)
-        {
-        }
     }
 }

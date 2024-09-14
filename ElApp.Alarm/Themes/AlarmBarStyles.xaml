@@ -43,7 +43,7 @@
         <Setter Property="Opacity"
                 Value="0" />
         <Setter Property="Padding"
-                Value="0,20" />
+                Value="0,15" />
         <Setter Property="TextAlignment"
                 Value="Center" />
         <Setter Property="Background"

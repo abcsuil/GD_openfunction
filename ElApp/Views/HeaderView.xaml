@@ -51,7 +51,8 @@
                 </Grid.RowDefinitions>
 
                 <alarm:AlarmBar x:Name="alarmBar"
-                                Margin="5,15,5,5"
+                                Width="600"
+                                Margin="5,20,5,5"
                                 VerticalAlignment="Top"
                                 CornerRadius="15"
                                 VisualStyle="Glass"
@@ -73,31 +74,69 @@
                 </alarm:AlarmBar>
 
                 <DockPanel Grid.Row="1"
-                           HorizontalAlignment="Stretch">
-                    <TextBlock Background="Transparent"
-                               DockPanel.Dock="Left"
-                               VerticalAlignment="Center"
-                               Text="手动运行模式"
-                               FontSize="20"
-                               Padding="20,10" />
-                    <TextBlock Background="Transparent"
-                               DockPanel.Dock="Left"
-                               VerticalAlignment="Center"
-                               Text="电眼状态参照最小值显示"
-                               FontSize="20"
-                               Padding="20,10" />
-                    <TextBlock Background="Transparent"
-                               DockPanel.Dock="Left"
-                               VerticalAlignment="Center"
-                               Text="机器速度显示"
-                               FontSize="20"
-                               Padding="20,10" />
-                    <TextBlock Background="Transparent"
-                               DockPanel.Dock="Left"
-                               VerticalAlignment="Center"
-                               Text="系统时间"
-                               FontSize="20"
-                               Padding="20,10" />
+                           HorizontalAlignment="Stretch"
+                           VerticalAlignment="Top"
+                           Margin="5,5">
+
+                    <StackPanel Margin="5,2,25,2">
+                        <TextBlock TextWrapping="NoWrap"
+                                   FontSize="15"
+                                   TextTrimming="CharacterEllipsis"
+                                   Text="运行模式"
+                                   HorizontalAlignment="Left" />
+                        <TextBlock TextWrapping="NoWrap"
+                                   FontSize="25"
+                                   FontWeight="Bold"
+                                   TextTrimming="CharacterEllipsis"
+                                   Text="自动"
+                                   Margin="0,6,0,0"
+                                   HorizontalAlignment="Left" />
+                    </StackPanel>
+
+                    <StackPanel Margin="25,2,25,2">
+                        <TextBlock TextWrapping="NoWrap"
+                                   FontSize="15"
+                                   TextTrimming="CharacterEllipsis"
+                                   Text="电眼状态参照最小值显示"
+                                   HorizontalAlignment="Left" />
+                        <TextBlock TextWrapping="NoWrap"
+                                   FontSize="25"
+                                   FontWeight="Bold"
+                                   TextTrimming="CharacterEllipsis"
+                                   Text="Value"
+                                   Margin="0,6,0,0"
+                                   HorizontalAlignment="Left" />
+                    </StackPanel>
+
+                    <StackPanel Margin="25,2,25,2">
+                        <TextBlock TextWrapping="NoWrap"
+                                   FontSize="15"
+                                   TextTrimming="CharacterEllipsis"
+                                   Text="机器速度显示"
+                                   HorizontalAlignment="Left" />
+                        <TextBlock TextWrapping="NoWrap"
+                                   FontSize="25"
+                                   FontWeight="Bold"
+                                   TextTrimming="CharacterEllipsis"
+                                   Text="Value"
+                                   Margin="0,6,0,0"
+                                   HorizontalAlignment="Left" />
+                    </StackPanel>
+
+                    <StackPanel Margin="25,2,25,2">
+                        <TextBlock TextWrapping="NoWrap"
+                                   FontSize="15"
+                                   TextTrimming="CharacterEllipsis"
+                                   Text="时间显示"
+                                   HorizontalAlignment="Left" />
+                        <TextBlock TextWrapping="NoWrap"
+                                   FontSize="25"
+                                   FontWeight="Bold"
+                                   TextTrimming="CharacterEllipsis"
+                                   Text="hh:mm:ss"
+                                   Margin="0,6,0,0"
+                                   HorizontalAlignment="Left" />
+                    </StackPanel>
 
                 </DockPanel>
             </Grid>
@@ -152,7 +191,7 @@
                         <RadioButton Name="radioOther"
                                      Margin="7,0"
                                      VerticalAlignment="Center"
-                                     Content="Something Else" />
+                                     Content="Information" />
                     </StackPanel>
 
                     <Button Grid.Row="2"
@@ -177,14 +216,29 @@
                 </Rectangle.Effect>
             </Rectangle>
 
-            <hc:Gravatar Id="User1"
-                         Height="80"
-                         Width="80"
-                         Margin="50,5" />
-            <hc:Gravatar Id="User1"
-                         Height="80"
-                         Width="80"
-                         Margin="50,5" />
+
+            <StackPanel Orientation="Horizontal"
+                        FlowDirection="RightToLeft"
+                        Width="450">
+
+                <Button Width="80"
+                        Height="80"
+                        Margin="10,0,0,0"
+                        Background="#ECECEC"
+                        hc:BorderElement.CornerRadius="15">
+                    <Image Margin="10"
+                           Source="\Assets\User.png" />
+                </Button>
+
+                <Button Width="80"
+                        Height="80"
+                        Margin="30,0,0,0"
+                        Background="#ECECEC"
+                        hc:BorderElement.CornerRadius="15">
+                    <Image Margin="10"
+                           Source="\Assets\Language.png" />
+                </Button>
+            </StackPanel>
         </StackPanel>
 
         <Border Grid.Row="1"

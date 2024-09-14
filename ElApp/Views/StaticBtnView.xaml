@@ -26,7 +26,8 @@
                 Width="100"
                 Height="100"
                 Margin="10,10,10,10"
-                Style="{StaticResource ElStdButton}" />
+                Style="{StaticResource ElStdButton}">
+        </Button>
         <Button DockPanel.Dock="Bottom"
                 Width="100"
                 Height="100"

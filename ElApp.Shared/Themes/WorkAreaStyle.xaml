@@ -1,6 +1,6 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <Style x:Key="WorkArea" TargetType="{x:Type Grid}">
+    <Style x:Key="WorkAreaStyle" TargetType="{x:Type Grid}">
         <Setter Property="Background">
             <Setter.Value>
                 <LinearGradientBrush>
@@ -19,5 +19,6 @@
                                   Opacity="0.1" />
             </Setter.Value>
         </Setter>
+        
     </Style>
 </ResourceDictionary>

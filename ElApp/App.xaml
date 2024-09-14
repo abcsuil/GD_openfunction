@@ -10,6 +10,9 @@
                 <ResourceDictionary Source="pack://application:,,,/HandyControl;component/Themes/SkinDefault.xaml" />
                 <ResourceDictionary Source="pack://application:,,,/HandyControl;component/Themes/Theme.xaml" />
 
+                <!--Global Font-->
+                
+                
                 <!--Themes-->
                 <ResourceDictionary Source="pack://application:,,,/ElApp.Shared;component/Themes/Generic.xaml" />
 

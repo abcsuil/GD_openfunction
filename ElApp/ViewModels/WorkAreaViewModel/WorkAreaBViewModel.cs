@@ -1,21 +1,9 @@
-﻿using Prism.Mvvm;
-using Prism.Navigation.Regions;
+﻿using ElApp.Core;
 
 namespace ElApp.ViewModels
 {
-    public class WorkAreaBViewModel : BindableBase, INavigationAware
+    public class WorkAreaBViewModel : NavigationViewModel
     {
-        public bool IsNavigationTarget(NavigationContext navigationContext)
-        {
-            return true;
-        }
 
-        public void OnNavigatedFrom(NavigationContext navigationContext)
-        {
-        }
-
-        public void OnNavigatedTo(NavigationContext navigationContext)
-        {
-        }
     }
 }

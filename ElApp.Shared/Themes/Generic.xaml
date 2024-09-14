@@ -1,10 +1,17 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <ResourceDictionary.MergedDictionaries>
-        <ResourceDictionary Source="pack://application:,,,/ElApp.Shared;component/Themes/WorkArea.xaml" />
+        
+        <!--WorkArea-->
+        <ResourceDictionary Source="pack://application:,,,/ElApp.Shared;component/Themes/WorkAreaStyle.xaml" />
+
+        <!--Global Font-->
+        <ResourceDictionary Source="pack://application:,,,/ElApp.Shared;component/Themes/Font.xaml" />
 
         <!--Controls-->
+        <!--Buttons-->
         <ResourceDictionary Source="pack://application:,,,/ElApp.Shared;component/Controls/Buttons/ElStdButton.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/ElApp.Shared;component/Controls/Buttons/ElLedButton.xaml" />
 
         <!--AlarmColors-->
         <ResourceDictionary Source="pack://application:,,,/Elapp.Shared;component/Controls/AlarmColors.xaml" />

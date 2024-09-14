@@ -10,10 +10,19 @@
              mc:Ignorable="d"
              d:DesignHeight="450"
              d:DesignWidth="800">
-    <Grid Style="{StaticResource WorkArea}">
+    <Grid Style="{StaticResource WorkAreaStyle}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
 
-        <TextBlock FontSize="60">
-                    WorkAreaA
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="auto" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <TextBlock Margin="10" FontSize="30">
+               WorkAreaA
         </TextBlock>
     </Grid>
 </UserControl>
