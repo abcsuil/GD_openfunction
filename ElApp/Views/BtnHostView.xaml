@@ -36,8 +36,7 @@
                     Width="100"
                     Margin="10,10,0,10"
                     Command="{Binding OpenACommand}"
-                    Style="{StaticResource ElStdButton}"
-                    hc:BorderElement.CornerRadius="15" />
+                    Style="{StaticResource ElStdButton}" />
             <Button DockPanel.Dock="Left"
                     Height="100"
                     Width="100"
