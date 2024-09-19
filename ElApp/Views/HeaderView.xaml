@@ -9,7 +9,7 @@
              xmlns:prism="http://prismlibrary.com/"
              prism:ViewModelLocator.AutoWireViewModel="True"
              mc:Ignorable="d"
-             d:DesignHeight="150"
+             d:DesignHeight="200"
              d:DesignWidth="1920">
     <Grid>
         <Grid.RowDefinitions>
@@ -177,25 +177,26 @@
                              Name="txtMessage"
                              Text="Message to display..." />
 
-                    <StackPanel Grid.Row="2"
-                                Orientation="Horizontal">
+                    <StackPanel Grid.Row="2">
                         <RadioButton Name="radioError"
-                                     Margin="7,0"
-                                     VerticalAlignment="Center"
+                                     Margin="7,0,7,7"
+                                     HorizontalAlignment="Left"
                                      Content="Error"
                                      IsChecked="True" />
                         <RadioButton Name="radioWarning"
-                                     Margin="7,0"
-                                     VerticalAlignment="Center"
+                                     Margin="7,0,7,7"
+                                     HorizontalAlignment="Left"
                                      Content="Warning" />
                         <RadioButton Name="radioOther"
-                                     Margin="7,0"
-                                     VerticalAlignment="Center"
-                                     Content="Information" />
+                                     Margin="7,0,7,7"
+                                     HorizontalAlignment="Left"
+                                     Content="Info" />
                     </StackPanel>
 
                     <Button Grid.Row="2"
                             Grid.Column="1"
+                            Height="80"
+                            Width="80"
                             HorizontalAlignment="Right"
                             Padding="7,2"
                             Content="Raise Alarm"
@@ -216,30 +217,84 @@
                 </Rectangle.Effect>
             </Rectangle>
 
-
             <StackPanel Orientation="Horizontal"
                         FlowDirection="RightToLeft"
-                        Width="450">
+                        Width="320">
 
-                <Button Width="80"
-                        Height="80"
-                        Margin="10,0,0,0"
-                        Background="#ECECEC"
+                <Button Width="100"
+                        Height="100"
+                        Margin="30,0,0,0"
+                        BorderThickness="0"
+                        Padding="18"
                         hc:BorderElement.CornerRadius="15">
                     <Image Margin="10"
                            Source="\Assets\User.png" />
+                    <Button.Background>
+                        <LinearGradientBrush>
+                            <GradientStop Offset="0"
+                                          Color="#878787" />
+                            <GradientStop Offset="1"
+                                          Color="#585858" />
+                        </LinearGradientBrush>
+                    </Button.Background>
                 </Button>
 
-                <Button Width="80"
-                        Height="80"
+            </StackPanel>
+
+            <Rectangle VerticalAlignment="Stretch"
+                       Width="1"
+                       Margin="2,15,2,12"
+                       Stroke="#707070">
+                <Rectangle.Effect>
+                    <DropShadowEffect Direction="0"
+                                      ShadowDepth="1"
+                                      Color="White"
+                                      Opacity="0.6" />
+                </Rectangle.Effect>
+            </Rectangle>
+
+            <StackPanel Orientation="Horizontal"
+                        FlowDirection="RightToLeft"
+                        Width="300">
+                <Button Width="100"
+                        Height="100"
                         Margin="30,0,0,0"
-                        Background="#ECECEC"
+                        Padding="12"
+                        BorderThickness="0"
+                        hc:BorderElement.CornerRadius="15">
+                    <Image Margin="10"
+                           Source="\Assets\Question.png" />
+                    <Button.Background>
+                        <LinearGradientBrush>
+                            <GradientStop Offset="0"
+                                          Color="#878787" />
+                            <GradientStop Offset="1"
+                                          Color="#585858" />
+                        </LinearGradientBrush>
+                    </Button.Background>
+                </Button>
+
+                <Button Width="100"
+                        Height="100"
+                        Margin="10,0,0,0"
+                        Padding="18"
+                        BorderThickness="0"
                         hc:BorderElement.CornerRadius="15">
                     <Image Margin="10"
                            Source="\Assets\Language.png" />
+                    <Button.Background>
+                        <LinearGradientBrush>
+                            <GradientStop Offset="0"
+                                          Color="#878787" />
+                            <GradientStop Offset="1"
+                                          Color="#585858" />
+                        </LinearGradientBrush>
+                    </Button.Background>
                 </Button>
             </StackPanel>
+            
         </StackPanel>
+
 
         <Border Grid.Row="1"
                 Background="#9D171B" />

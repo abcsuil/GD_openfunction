@@ -8,8 +8,8 @@
              xmlns:prism="http://prismlibrary.com/"
              prism:ViewModelLocator.AutoWireViewModel="True"
              mc:Ignorable="d"
-             d:DesignHeight="450"
-             d:DesignWidth="120">
+             d:DesignHeight="500"
+             d:DesignWidth="140">
     <DockPanel LastChildFill="False">
         <DockPanel.Background>
             <LinearGradientBrush StartPoint="0,0"
@@ -23,14 +23,16 @@
             </LinearGradientBrush>
         </DockPanel.Background>
         <Button DockPanel.Dock="Bottom"
-                Width="100"
-                Height="100"
+                Width="110"
+                Height="110"
                 Margin="10,10,10,10"
                 Style="{StaticResource ElStdButton}">
+            <Image Source="/Assets/Button/Manual.png" />
         </Button>
+        
         <Button DockPanel.Dock="Bottom"
-                Width="100"
-                Height="100"
+                Width="110"
+                Height="110"
                 Margin="10,10,10,0"
                 Command="{Binding NextCommand}"
                 Style="{StaticResource ElStdButton}">
@@ -38,12 +40,20 @@
         </Button>
 
         <Button DockPanel.Dock="Bottom"
-                Width="100"
-                Height="100"
+                Width="110"
+                Height="110"
                 Margin="10,10,10,0"
                 Command="{Binding BackCommand}"
                 Style="{StaticResource ElStdButton}">
             <Image Source="/Assets/Button/Previous_View.png" />
+        </Button>
+
+        <Button DockPanel.Dock="Bottom"
+                Width="110"
+                Height="110"
+                Margin="10,10,10,0"
+                Style="{StaticResource ElStdButton}">
+            <Image Source="/Assets/Button/Ok.png" />
         </Button>
     </DockPanel>
 </UserControl>

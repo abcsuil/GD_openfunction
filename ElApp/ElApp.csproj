@@ -9,10 +9,21 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="Assets\Button\Alarm_Info.png" />
+    <None Remove="Assets\Button\Automatic.png" />
+    <None Remove="Assets\Button\Centering.png" />
+    <None Remove="Assets\Button\El_Trac.png" />
+    <None Remove="Assets\Button\Manual.png" />
+    <None Remove="Assets\Button\Monitor1.png" />
+    <None Remove="Assets\Button\Monitor2.png" />
     <None Remove="Assets\Button\Next_View.png" />
+    <None Remove="Assets\Button\Ok.png" />
+    <None Remove="Assets\Button\Para_Setting.png" />
     <None Remove="Assets\Button\Previous_View.png" />
+    <None Remove="Assets\Button\Service_Function.png" />
     <None Remove="Assets\Language.png" />
     <None Remove="Assets\Logo\EL_Logo.png" />
+    <None Remove="Assets\Question.png" />
     <None Remove="Assets\User.png" />
   </ItemGroup>
 
@@ -35,10 +46,21 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Resource Include="Assets\Button\Alarm_Info.png" />
+    <Resource Include="Assets\Button\Automatic.png" />
+    <Resource Include="Assets\Button\Centering.png" />
+    <Resource Include="Assets\Button\El_Trac.png" />
+    <Resource Include="Assets\Button\Manual.png" />
+    <Resource Include="Assets\Button\Monitor1.png" />
+    <Resource Include="Assets\Button\Monitor2.png" />
     <Resource Include="Assets\Button\Next_View.png" />
+    <Resource Include="Assets\Button\Ok.png" />
+    <Resource Include="Assets\Button\Para_Setting.png" />
     <Resource Include="Assets\Button\Previous_View.png" />
+    <Resource Include="Assets\Button\Service_Function.png" />
     <Resource Include="Assets\Language.png" />
     <Resource Include="Assets\Logo\EL_Logo.png" />
+    <Resource Include="Assets\Question.png" />
     <Resource Include="Assets\User.png" />
   </ItemGroup>
 

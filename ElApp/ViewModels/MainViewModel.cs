@@ -15,7 +15,7 @@ namespace ElApp.ViewModels
             this.regionManager = regionManager;
 
             this.regionManager.RegisterViewWithRegion("HeaderViewRegion", typeof(HeaderView));
-            this.regionManager.RegisterViewWithRegion("WorkAreaViewRegion", typeof(WorkAreaAView));
+            this.regionManager.RegisterViewWithRegion("WorkAreaViewRegion", typeof(ElTracView));
             this.regionManager.RegisterViewWithRegion("DynamicBtnViewRegion",typeof(DynamicBtnAView));
             this.regionManager.RegisterViewWithRegion("StaticBtnViewRegion",typeof(StaticBtnView));
             this.regionManager.RegisterViewWithRegion("BtnHostViewRegion",typeof(BtnHostView));

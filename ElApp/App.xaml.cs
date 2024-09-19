@@ -22,6 +22,7 @@ namespace ElApp
             // Navigation injection
             services.RegisterForNavigation<WorkAreaAView>();
             services.RegisterForNavigation<WorkAreaBView>();
+            services.RegisterForNavigation<ElTracView>();
 
             services.RegisterForNavigation<DynamicBtnAView>();
             services.RegisterForNavigation<DynamicBtnBView>();

@@ -8,13 +8,13 @@
              prism:ViewModelLocator.AutoWireViewModel="True"
              mc:Ignorable="d"
              d:DesignHeight="450"
-             d:DesignWidth="120">
+             d:DesignWidth="140">
     <DockPanel LastChildFill="False"
                Background="#9B9B9B">
         <Button DockPanel.Dock="Top"
-                Height="100"
-                Width="100"
-                Margin="10,10,10,0"
+                Height="110"
+                Width="110"
+                Margin="10"
                 Style="{StaticResource ElStdButton}" />
     </DockPanel>
 </UserControl>

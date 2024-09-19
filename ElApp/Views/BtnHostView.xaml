@@ -8,7 +8,7 @@
              xmlns:prism="http://prismlibrary.com/"
              prism:ViewModelLocator.AutoWireViewModel="True"
              mc:Ignorable="d"
-             d:DesignHeight="120"
+             d:DesignHeight="140"
              d:DesignWidth="1800">
     <Grid>
         <Grid.ColumnDefinitions>
@@ -32,32 +32,39 @@
                    LastChildFill="False">
 
             <Button DockPanel.Dock="Left"
-                    Height="100"
-                    Width="100"
-                    Margin="10,10,0,10"
+                    Height="110"
+                    Width="110"
+                    Margin="20,10,10,10"
                     Command="{Binding OpenACommand}"
-                    Style="{StaticResource ElStdButton}" />
+                    Style="{StaticResource ElStdButton}">
+                <Image Source="\Assets\Button\El_Trac.png" />
+            </Button>
             <Button DockPanel.Dock="Left"
-                    Height="100"
-                    Width="100"
-                    Margin="10,10,0,10"
+                    Height="110"
+                    Width="110"
+                    Margin="10"
                     Command="{Binding OpenBCommand}"
                     Style="{StaticResource ElStdButton}" />
             <Button DockPanel.Dock="Left"
-                    Height="100"
-                    Width="100"
-                    Margin="10,10,0,10"
-                    Style="{StaticResource ElStdButton}" />
+                    Height="110"
+                    Width="110"
+                    Margin="10"
+                    Style="{StaticResource ElStdButton}">
+                <Image Source="\Assets\Button\Para_Setting.png" />
+            </Button>
             <Button DockPanel.Dock="Left"
-                    Height="100"
-                    Width="100"
-                    Margin="10,10,0,10"
-                    Style="{StaticResource ElStdButton}" />
+                    Height="110"
+                    Width="110"
+                    Margin="10"
+                    Style="{StaticResource ElStdButton}">
+                <Image Source="\Assets\Button\Service_Function.png" />
+            </Button>
             <Button DockPanel.Dock="Left"
-                    Height="100"
-                    Width="100"
-                    Margin="10,10,0,10"
+                    Height="110"
+                    Width="110"
+                    Margin="10"
                     Style="{StaticResource ElStdButton}" />
+
 
         </DockPanel>
 
@@ -65,40 +72,39 @@
                    LastChildFill="False"
                    Background="Transparent">
             <Button DockPanel.Dock="Left"
-                    Height="100"
-                    Width="100"
-                    Margin="10,10,0,10"
-                    Style="{StaticResource ElStdButton}" />
+                    Height="110"
+                    Width="110"
+                    Margin="10"
+                    Style="{StaticResource ElStdButton}">
+                <Image Source="\Assets\Button\Monitor1.png" />
+            </Button>
+
             <Button DockPanel.Dock="Left"
-                    Height="100"
-                    Width="100"
-                    Margin="10,10,0,10"
-                    Style="{StaticResource ElStdButton}" />
-            <Button DockPanel.Dock="Left"
-                    Height="100"
-                    Width="100"
-                    Margin="10,10,0,10"
-                    Style="{StaticResource ElStdButton}" />
+                    Height="110"
+                    Width="110"
+                    Margin="10"
+                    Style="{StaticResource ElStdButton}">
+                <Image Source="\Assets\Button\Monitor2.png" />
+            </Button>
+
         </DockPanel>
 
         <DockPanel Grid.Column="2"
                    Background="Transparent"
                    LastChildFill="False">
             <Button DockPanel.Dock="Left"
-                    Height="100"
-                    Width="100"
+                    Height="110"
+                    Width="110"
+                    Margin="10"
+                    Style="{StaticResource ElStdButton}">
+                <Image Source="\Assets\Button\Alarm_Info.png" />
+            </Button>
+            <Button DockPanel.Dock="Left"
+                    Height="110"
+                    Width="110"
                     Margin="10,10,0,10"
                     Style="{StaticResource ElStdButton}" />
-            <Button DockPanel.Dock="Left"
-                    Height="100"
-                    Width="100"
-                    Margin="10,10,0,10"
-                    Style="{StaticResource ElStdButton}" />
-            <Button DockPanel.Dock="Left"
-                    Height="100"
-                    Width="100"
-                    Margin="10,10,10,10"
-                    Style="{StaticResource ElStdButton}" />
+
         </DockPanel>
     </Grid>
 </UserControl>

@@ -7,13 +7,13 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ElApp", "ElApp\ElApp.csproj
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ElApp.UserMgmt", "ElApp.UserMgmt\ElApp.UserMgmt.csproj", "{D6634CB9-D59B-4512-86A9-DB3762AFA2FC}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ElApp.Shared", "ElApp.Shared\ElApp.Shared.csproj", "{6B76E9A2-99AA-47B8-81E7-1C7EB1C13C61}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ElApp.Shared", "ElApp.Shared\ElApp.Shared.csproj", "{6B76E9A2-99AA-47B8-81E7-1C7EB1C13C61}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ElApp.PlcComm", "ElApp.PlcComm\ElApp.PlcComm.csproj", "{11F50BA7-9EAD-4D90-A55E-219DA3B5D821}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ElApp.Core", "ElApp.Core\ElApp.Core.csproj", "{9CB4D8D7-4B5B-4CCD-98E4-A52194EED950}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ElApp.Core", "ElApp.Core\ElApp.Core.csproj", "{9CB4D8D7-4B5B-4CCD-98E4-A52194EED950}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ElApp.Alarm", "ElApp.Alarm\ElApp.Alarm.csproj", "{B54CC544-7EB1-4F57-A49B-6E9166EAD34F}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ElApp.Alarm", "ElApp.Alarm\ElApp.Alarm.csproj", "{B54CC544-7EB1-4F57-A49B-6E9166EAD34F}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ElApp.PlcService", "ElApp.PlcService\ElApp.PlcService.csproj", "{E476605E-B50E-4150-A383-F8B8160A8C83}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -33,10 +33,6 @@ Global
 		{6B76E9A2-99AA-47B8-81E7-1C7EB1C13C61}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{6B76E9A2-99AA-47B8-81E7-1C7EB1C13C61}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{6B76E9A2-99AA-47B8-81E7-1C7EB1C13C61}.Release|Any CPU.Build.0 = Release|Any CPU
-		{11F50BA7-9EAD-4D90-A55E-219DA3B5D821}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{11F50BA7-9EAD-4D90-A55E-219DA3B5D821}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{11F50BA7-9EAD-4D90-A55E-219DA3B5D821}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{11F50BA7-9EAD-4D90-A55E-219DA3B5D821}.Release|Any CPU.Build.0 = Release|Any CPU
 		{9CB4D8D7-4B5B-4CCD-98E4-A52194EED950}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{9CB4D8D7-4B5B-4CCD-98E4-A52194EED950}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{9CB4D8D7-4B5B-4CCD-98E4-A52194EED950}.Release|Any CPU.ActiveCfg = Release|Any CPU
@@ -45,6 +41,10 @@ Global
 		{B54CC544-7EB1-4F57-A49B-6E9166EAD34F}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{B54CC544-7EB1-4F57-A49B-6E9166EAD34F}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{B54CC544-7EB1-4F57-A49B-6E9166EAD34F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E476605E-B50E-4150-A383-F8B8160A8C83}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E476605E-B50E-4150-A383-F8B8160A8C83}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E476605E-B50E-4150-A383-F8B8160A8C83}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E476605E-B50E-4150-A383-F8B8160A8C83}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

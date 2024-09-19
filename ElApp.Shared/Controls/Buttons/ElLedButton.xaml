@@ -41,7 +41,7 @@
                                          Margin="5"
                                          VerticalAlignment="Top"
                                          HorizontalAlignment="Left"
-                                         Fill="Red" />
+                                         Fill="GreenYellow" />
                                 
                                 <Viewbox Stretch="UniformToFill">
 
