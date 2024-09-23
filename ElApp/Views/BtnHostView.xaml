@@ -39,12 +39,14 @@
                     Style="{StaticResource ElStdButton}">
                 <Image Source="\Assets\Button\El_Trac.png" />
             </Button>
+            
             <Button DockPanel.Dock="Left"
                     Height="110"
                     Width="110"
                     Margin="10"
                     Command="{Binding OpenBCommand}"
                     Style="{StaticResource ElStdButton}" />
+            
             <Button DockPanel.Dock="Left"
                     Height="110"
                     Width="110"
@@ -52,6 +54,7 @@
                     Style="{StaticResource ElStdButton}">
                 <Image Source="\Assets\Button\Para_Setting.png" />
             </Button>
+            
             <Button DockPanel.Dock="Left"
                     Height="110"
                     Width="110"
@@ -59,18 +62,19 @@
                     Style="{StaticResource ElStdButton}">
                 <Image Source="\Assets\Button\Service_Function.png" />
             </Button>
+            
             <Button DockPanel.Dock="Left"
                     Height="110"
                     Width="110"
                     Margin="10"
                     Style="{StaticResource ElStdButton}" />
 
-
         </DockPanel>
 
         <DockPanel Grid.Column="1"
                    LastChildFill="False"
                    Background="Transparent">
+            
             <Button DockPanel.Dock="Left"
                     Height="110"
                     Width="110"
@@ -92,6 +96,7 @@
         <DockPanel Grid.Column="2"
                    Background="Transparent"
                    LastChildFill="False">
+            
             <Button DockPanel.Dock="Left"
                     Height="110"
                     Width="110"
@@ -99,6 +104,7 @@
                     Style="{StaticResource ElStdButton}">
                 <Image Source="\Assets\Button\Alarm_Info.png" />
             </Button>
+            
             <Button DockPanel.Dock="Left"
                     Height="110"
                     Width="110"

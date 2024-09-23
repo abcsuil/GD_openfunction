@@ -37,20 +37,20 @@
 
             <UniformGrid Grid.Column="1"
                          Rows="3">
-                <Button Width="100"
-                        Height="100"
+                <Button Width="110"
+                        Height="110"
                         Margin="0,75,0,0"
                         Style="{StaticResource ElLedButton}">
                     <Image Source="\Assets\Button\Manual.png" />
                 </Button>
-                <Button Width="100"
-                        Height="100"
+                <Button Width="110"
+                        Height="110"
                         Margin="0,0,0,0"
                         Style="{StaticResource ElLedButton}">
                     <Image Source="\Assets\Button\Centering.png" />
                 </Button>
-                <Button Width="100"
-                        Height="100"
+                <Button Width="110"
+                        Height="110"
                         Margin="0,0,0,75"
                         Style="{StaticResource ElLedButton}">
                     <Image Source="\Assets\Button\Automatic.png" />

@@ -8,8 +8,9 @@
              xmlns:prism="http://prismlibrary.com/"
              prism:ViewModelLocator.AutoWireViewModel="True"
              mc:Ignorable="d"
-             d:DesignHeight="450"
-             d:DesignWidth="800">
+             d:DesignHeight="750"
+             d:DesignWidth="1790">
+
     <Grid Style="{StaticResource WorkAreaStyle}">
         <Grid.RowDefinitions>
             <RowDefinition Height="auto" />
@@ -21,7 +22,8 @@
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
 
-        <TextBlock Margin="10" FontSize="30">
+        <TextBlock Margin="10"
+                   FontSize="30">
                WorkAreaA
         </TextBlock>
     </Grid>
