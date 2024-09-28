@@ -16,4 +16,8 @@
     <ProjectReference Include="..\ElApp.Shared\ElApp.Shared.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Extensions\" />
+  </ItemGroup>
+
 </Project>

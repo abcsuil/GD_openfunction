@@ -1,30 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using ElApp.Shared.Extensions;
 
 namespace ElApp.PlcService
 {
     public interface IPlcService
     {
-        ConnectionState ConnectionState { get; }
-
-        #region GlueDamViewIO
-        bool Group0CommStatus { get; }
-        bool Group1CommStatus { get; }
-        Single FlutingSideOpSensor { get; }
-        Single FlutingSideDrSensor { get; }
-        Single LinerSideOpSensor { get; }
-        Single LinerSideDrSensor { get; }
-        Single ContactPlateOpPos { get; }
-        Single ContactPlateDrPos { get; }
-        Single FlutingWidth { get; }
-        Single LinerWidth { get; }
-        Single OpSideOffset {  get; }
-        Single DrSideOffset { get; }
-        #endregion
+        ConnectionStates ConnectionState { get; }
 
         TimeSpan ScanTime { get; }
 
@@ -32,6 +12,11 @@ namespace ElApp.PlcService
 
         void Connect();
         void Disconnect();
-
+        Task WriteDrSidePlatePlus();
+        Task WriteDrSidePlateMinus();
+        Task WriteOpSidePlatePlus();
+        Task WriteOpSidePlateMinus();
+        Task WriteDrSideOffset(short speed);
+        Task WriteOpSideOffset(short speed);
     }
 }
