@@ -2,7 +2,7 @@
 
 namespace ElApp.PlcService
 {
-    public interface IPlcService
+    public partial interface IPlcService
     {
         ConnectionStates ConnectionState { get; }
 
@@ -10,13 +10,10 @@ namespace ElApp.PlcService
 
         event EventHandler ValuesRefreshed;
 
-        void Connect();
-        void Disconnect();
-        Task WriteDrSidePlatePlus();
-        Task WriteDrSidePlateMinus();
-        Task WriteOpSidePlatePlus();
-        Task WriteOpSidePlateMinus();
-        Task WriteDrSideOffset(short speed);
-        Task WriteOpSideOffset(short speed);
+        void ConnectAsync();
+
+        void DisconnectAsync();
+
+        
     }
 }

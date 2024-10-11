@@ -1,78 +1,51 @@
-﻿using ElApp.Shared.Extensions;
+﻿using ElApp.PlcService.Extensions;
+using ElApp.Shared.Extensions;
 using S7.Net;
 using System.Data;
+using System.Runtime.CompilerServices;
 using System.Timers;
 using System.Windows;
 
 namespace ElApp.PlcService
 {
-    public class S7PlcService : IPlcService
+    public partial class S7PlcService : IPlcService
     {
-        private readonly Plc plc;
+        private static readonly S7Protocol s7Protocol = S7Protocol.GetInstance();
         private readonly System.Timers.Timer timer;
         private DateTime lastScanTime;
 
         private volatile object locker = new object();
 
+        partial void GlueDamViewRefreshValues(byte[]? ba);
+
 
         public S7PlcService()
         {
-            plc = new Plc(CpuType.S7200Smart, "127.0.0.1", 0, 1);
             timer = new System.Timers.Timer();
             timer.Interval = 100;
             timer.Elapsed += OnTimerElapsed;
         }
-
-
-        #region GlueDamViewIO Properties
-        public bool Group0CommStatus { get; private set; }
-
-        public bool Group1CommStatus { get; private set; }
-
-        public float FlutingSideOpSensor { get; private set; }
-
-        public float FlutingSideDrSensor { get; private set; }
-
-        public float LinerSideOpSensor { get; private set; }
-
-        public float LinerSideDrSensor { get; private set; }
-
-        public float ContactPlateOpPos { get; private set; }
-
-        public float ContactPlateDrPos { get; private set; }
-
-        public float FlutingWidth { get; private set; }
-
-        public float LinerWidth { get; private set; }
-
-        public float OpSideOffset { get; private set; }
-
-        public float DrSideOffset { get; private set; }
-
-        public float GlueGrooveWidth { get; private set; }
-        #endregion
-
 
         public ConnectionStates ConnectionState { get; private set; }
 
         public TimeSpan ScanTime { get; private set; }
 
 
-        public event EventHandler ValuesRefreshed;
+        public event EventHandler? ValuesRefreshed = null;
 
 
-        public void Connect()
+        public async void ConnectAsync()
         {
             try
             {
                 ConnectionState = ConnectionStates.Connecting;
-                plc.Open();
-                if (plc.IsConnected)
+                bool isConnected = await s7Protocol.ConnectToPlcAsync();
+                if (isConnected)
                 {
                     ConnectionState = ConnectionStates.Online;
                     timer.Start();
                 }
-                else if (!plc.IsConnected)
+                else
                 {
                     ConnectionState = ConnectionStates.Offline;
                     MessageBox.Show(DateTime.Now.ToString("HH:mm:ss" + "\t Connection failed!"));
@@ -87,46 +60,17 @@ namespace ElApp.PlcService
             }
         }
 
-        public void Disconnect()
+        public async void DisconnectAsync()
         {
-            if (plc.IsConnected)
+            bool isDisconnected = await s7Protocol.DisconnectFromPlcAsync();
+            if (isDisconnected)
             {
                 timer.Stop();
-                plc.Close();
                 ConnectionState = ConnectionStates.Offline;
                 OnValuesRefreshed();
             }
         }
 
-        public Task WriteDrSideOffset(short speed)
-        {
-            throw new NotImplementedException();
-        }
-
-        public Task WriteDrSidePlateMinus()
-        {
-            throw new NotImplementedException();
-        }
-
-        public Task WriteDrSidePlatePlus()
-        {
-            throw new NotImplementedException();
-        }
-
-        public Task WriteOpSideOffset(short speed)
-        {
-            throw new NotImplementedException();
-        }
-
-        public Task WriteOpSidePlateMinus()
-        {
-            throw new NotImplementedException();
-        }
-
-        public Task WriteOpSidePlatePlus()
-        {
-            throw new NotImplementedException();
-        }
 
         private void OnTimerElapsed(object? sender, ElapsedEventArgs e)
         {
@@ -148,7 +92,10 @@ namespace ElApp.PlcService
         {
             lock (locker)
             {
+                s7Protocol.ReadFromPlc(DataItemsHelper.dataItems);
+                var vArray = DataItemsHelper.dataItems[0].Value as byte[];
 
+                GlueDamViewRefreshValues(vArray);
             }
         }
 
