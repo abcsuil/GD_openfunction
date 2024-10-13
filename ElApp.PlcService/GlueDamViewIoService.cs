@@ -1,7 +1,7 @@
 ﻿using S7.Net.Types;
 using Boolean = S7.Net.Types.Boolean;
 
-namespace ElApp.PlcService.Services
+namespace ElApp.PlcService
 {
     public partial class S7PlcService : IPlcService
     {
@@ -31,7 +31,7 @@ namespace ElApp.PlcService.Services
 
         public float GlueGrooveWidth { get; private set; }
 
-        partial void GlueDamViewRefreshValues(byte[]? ba)
+        partial void GlueDamViewRefreshValues(byte[] ba)
         {
             Group0CommStatus = Boolean.GetValue(ba.Skip(16).Take(1).ToArray()[0], 7);
 

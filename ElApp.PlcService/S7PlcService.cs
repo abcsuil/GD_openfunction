@@ -1,8 +1,5 @@
 ﻿using ElApp.PlcService.Extensions;
 using ElApp.Shared.Extensions;
-using S7.Net;
-using System.Data;
-using System.Runtime.CompilerServices;
 using System.Timers;
 using System.Windows;
 
@@ -16,7 +13,7 @@ namespace ElApp.PlcService
 
         private volatile object locker = new object();
 
-        partial void GlueDamViewRefreshValues(byte[]? ba);
+        partial void GlueDamViewRefreshValues(byte[] ba);
 
 
         public S7PlcService()

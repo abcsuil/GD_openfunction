@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ElApp.PlcService.Services
+namespace ElApp.PlcService
 {
     public partial interface IPlcService
     {
