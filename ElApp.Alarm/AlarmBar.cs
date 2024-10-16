@@ -123,7 +123,7 @@ namespace ElApp.Alarm
 
         // Process client's Alarm display request
 
-        public void Display(string alarmId, string message)
+        public void Display(string alarmId, string message, bool? enable)
         {
             Alarm alarm = Items.Find(item => item.Id == alarmId);
 
@@ -137,26 +137,44 @@ namespace ElApp.Alarm
 
                 ActiveAlarm = alarm;
 
-                RunAnimations();
+                RunAnimations(enable);
             }
         }
 
-        private void RunAnimations()
+        private void RunAnimations(bool? enable)
         {
-            // This animation ALWAYS runs...
-            Storyboard baseAnimation = TryFindResource("AlarmBarFadeInFadeOut") as Storyboard;
+            //// This animation ALWAYS runs...
+            //Storyboard baseAnimation = TryFindResource("AlarmBarFadeInFadeOut") as Storyboard;
 
 
-            // Other animations are optional...
+            //// Other animations are optional...
 
-            if (baseAnimation != null)
+            //if (baseAnimation != null)
+            //{
+            //    Storyboard overlayAnimation = _animationContainer.TryFindResource("AnimationOverlay") as Storyboard;
+
+            //    baseAnimation.Begin(this, Template);
+
+            //    if (overlayAnimation != null)
+            //        overlayAnimation.Begin(_animationContainer, _animationContainer.Template);
+            //}
+            Storyboard? baseAnimation = TryFindResource("AlarmBarFadeInFadeOut") as Storyboard;
+            Storyboard? overlayAnimation = _animationContainer.TryFindResource("AnimationOverlay") as Storyboard;
+
+            if ((bool)enable)
             {
-                Storyboard overlayAnimation = _animationContainer.TryFindResource("AnimationOverlay") as Storyboard;
-
-                baseAnimation.Begin(this, Template);
-
-                if (overlayAnimation != null)
-                    overlayAnimation.Begin(_animationContainer, _animationContainer.Template);
+                baseAnimation?.Begin(this, Template, true);
+                overlayAnimation?.Begin(_animationContainer, _animationContainer.Template, true);
+            }
+            else if (!(bool)enable)
+            {
+                baseAnimation?.Stop(this);
+                overlayAnimation?.Stop(_animationContainer);
+            }
+            else
+            {
+                baseAnimation?.Stop(this);
+                overlayAnimation?.Stop(_animationContainer);
             }
         }
     }

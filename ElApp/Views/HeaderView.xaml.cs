@@ -31,7 +31,7 @@ namespace ElApp.Views
             //    : radioWarning.IsChecked.Value ? "Warning"
             //    : "Other";
 
-            //alarmBar.Display(alarmId, txtMessage.Text);
+            //alarmBar.Display(alarmId, txtMessage.Text, alarmCb.IsChecked);
         }
     }
 }

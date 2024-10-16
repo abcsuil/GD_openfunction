@@ -24,5 +24,6 @@ namespace ElApp.Views.WorkAreaView
         {
             InitializeComponent();
         }
+
     }
 }

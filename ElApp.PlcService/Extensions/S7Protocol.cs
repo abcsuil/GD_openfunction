@@ -44,7 +44,7 @@ namespace ElApp.PlcService.Extensions
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"连接PLC时发生错误：{ex}");
+                //MessageBox.Show($"连接PLC时发生错误：{ex}");
                 return false;
             }
         }
@@ -67,18 +67,21 @@ namespace ElApp.PlcService.Extensions
             }
         }
 
-        public void ReadFromPlc(List<DataItem> dataItems)
+        public bool ReadFromPlc(List<DataItem> dataItems)
         {
             try
             {
                 if (null != plc && plc.IsConnected)
                 {
                     plc.ReadMultipleVars(dataItems);
+                    return true;
                 }
+                return false;
             }
             catch (Exception ex)
             {
                 MessageBox.Show($"读取PLC数据时发生错误：{ex}");
+                return false;
             }
         }
 

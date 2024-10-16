@@ -12,13 +12,13 @@ namespace ElApp.PlcService
 
         public bool Group1CommStatus { get; }
 
-        public float FlutingSideOpSensor { get; }
+        public float FlutingOpSideSensor { get; }
 
-        public float FlutingSideDrSensor { get; }
+        public float FlutingDrSideSensor { get; }
 
-        public float LinerSideOpSensor { get; }
+        public float LinerOpSideSensor { get; }
 
-        public float LinerSideDrSensor { get; }
+        public float LinerDrSideSensor { get; }
 
         public float ContactPlateOpPos { get; }
 
@@ -33,6 +33,10 @@ namespace ElApp.PlcService
         public float DrSideOffset { get; }
 
         public float GlueGrooveWidth { get; }
+
+        public float CpOpSideSensor { get; }
+
+        public float CpDrSideSensor { get; }
 
         Task WriteDrSidePlatePlus();
         Task WriteDrSidePlateMinus();

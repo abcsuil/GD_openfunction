@@ -23,7 +23,9 @@ namespace ElApp.PlcService
             timer.Elapsed += OnTimerElapsed;
         }
 
+
         public ConnectionStates ConnectionState { get; private set; }
+
 
         public TimeSpan ScanTime { get; private set; }
 
@@ -45,7 +47,6 @@ namespace ElApp.PlcService
                 else
                 {
                     ConnectionState = ConnectionStates.Offline;
-                    MessageBox.Show(DateTime.Now.ToString("HH:mm:ss" + "\t Connection failed!"));
                 }
                 OnValuesRefreshed();
             }
@@ -56,6 +57,7 @@ namespace ElApp.PlcService
                 throw;
             }
         }
+
 
         public async void DisconnectAsync()
         {
@@ -85,16 +87,26 @@ namespace ElApp.PlcService
             lastScanTime = DateTime.Now;
         }
 
+
         private void RefreshValues()
         {
             lock (locker)
             {
-                s7Protocol.ReadFromPlc(DataItemsHelper.dataItems);
-                var vArray = DataItemsHelper.dataItems[0].Value as byte[];
+                bool readSuccess = s7Protocol.ReadFromPlc(DataItemsHelper.dataItems);
+                if (readSuccess)
+                {
+                    var vArray = DataItemsHelper.dataItems[0].Value as byte[];
 
-                GlueDamViewRefreshValues(vArray);
+                    GlueDamViewRefreshValues(vArray);
+                }
+                else
+                {
+                    ConnectionState = ConnectionStates.Offline;
+                    OnValuesRefreshed();
+                }
             }
         }
+
 
         private void OnValuesRefreshed()
         {

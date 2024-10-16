@@ -9,13 +9,13 @@ namespace ElApp.PlcService
 
         public bool Group1CommStatus { get; private set; }
 
-        public float FlutingSideOpSensor { get; private set; }
+        public float FlutingOpSideSensor { get; private set; }
 
-        public float FlutingSideDrSensor { get; private set; }
+        public float FlutingDrSideSensor { get; private set; }
 
-        public float LinerSideOpSensor { get; private set; }
+        public float LinerOpSideSensor { get; private set; }
 
-        public float LinerSideDrSensor { get; private set; }
+        public float LinerDrSideSensor { get; private set; }
 
         public float ContactPlateOpPos { get; private set; }
 
@@ -31,33 +31,41 @@ namespace ElApp.PlcService
 
         public float GlueGrooveWidth { get; private set; }
 
+        public float CpOpSideSensor { get; private set; }
+
+        public float CpDrSideSensor { get; private set; }
+
         partial void GlueDamViewRefreshValues(byte[] ba)
         {
             Group0CommStatus = Boolean.GetValue(ba.Skip(16).Take(1).ToArray()[0], 7);
 
             Group1CommStatus = Boolean.GetValue(ba.Skip(17).Take(1).ToArray()[0], 0);
 
-            FlutingSideOpSensor = Real.FromByteArray(ba.Skip(302).Take(4).ToArray());
+            FlutingOpSideSensor = Real.FromByteArray(ba.Skip(302).Take(4).ToArray());
 
-            FlutingSideDrSensor = Real.FromByteArray(ba.Skip(306).Take(4).ToArray());
+            FlutingDrSideSensor = Real.FromByteArray(ba.Skip(306).Take(4).ToArray());
 
-            LinerSideOpSensor = Real.FromByteArray(ba.Skip(310).Take(4).ToArray());
+            LinerOpSideSensor = Real.FromByteArray(ba.Skip(310).Take(4).ToArray());
 
-            LinerSideDrSensor = Real.FromByteArray(ba.Skip(314).Take(4).ToArray());
+            LinerDrSideSensor = Real.FromByteArray(ba.Skip(314).Take(4).ToArray());
 
-            ContactPlateDrPos = Real.FromByteArray(ba.Skip(318).Take(4).ToArray());
+            ContactPlateOpPos = Real.FromByteArray(ba.Skip(318).Take(4).ToArray());
 
-            ContactPlateOpPos = Real.FromByteArray(ba.Skip(322).Take(4).ToArray());
+            ContactPlateDrPos = Real.FromByteArray(ba.Skip(322).Take(4).ToArray());
 
             FlutingWidth = Real.FromByteArray(ba.Skip(388).Take(4).ToArray());
 
             LinerWidth = Real.FromByteArray(ba.Skip(424).Take(4).ToArray());
 
-            DrSideOffset = Real.FromByteArray(ba.Skip(8).Take(4).ToArray());
+            OpSideOffset = Real.FromByteArray(ba.Skip(8).Take(4).ToArray());
 
-            OpSideOffset = Real.FromByteArray(ba.Skip(12).Take(4).ToArray());
+            DrSideOffset = Real.FromByteArray(ba.Skip(12).Take(4).ToArray());
 
             GlueGrooveWidth = Real.FromByteArray(ba.Skip(438).Take(4).ToArray());
+
+            CpOpSideSensor = Real.FromByteArray(ba.Skip(250).Take(4).ToArray());
+
+            CpDrSideSensor = Real.FromByteArray(ba.Skip(254).Take(4).ToArray());
         }
 
         public Task WriteDrSideOffset(short speed)

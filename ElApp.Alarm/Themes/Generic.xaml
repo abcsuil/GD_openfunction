@@ -12,17 +12,18 @@
         <Style.Resources>
             <!-- fade-in, pause, fade-out (background animation) -->
             <Storyboard x:Key="AlarmBarFadeInFadeOut"
-                        FillBehavior="Stop">
+                        FillBehavior="Stop"
+                        RepeatBehavior="Forever">
                 <DoubleAnimationUsingKeyFrames Storyboard.TargetName="MessageBand"
                                                Storyboard.TargetProperty="Opacity">
-                    <LinearDoubleKeyFrame Value="0"
+                    <LinearDoubleKeyFrame Value="1"
                                           KeyTime="0:0:0" />
+                    <LinearDoubleKeyFrame Value="1"
+                                          KeyTime="0:0:1" />
                     <LinearDoubleKeyFrame Value="1"
                                           KeyTime="0:0:2" />
                     <LinearDoubleKeyFrame Value="1"
-                                          KeyTime="0:0:8" />
-                    <LinearDoubleKeyFrame Value="0"
-                                          KeyTime="0:0:9" />
+                                          KeyTime="0:0:3" />
                 </DoubleAnimationUsingKeyFrames>
             </Storyboard>
         </Style.Resources>

@@ -128,7 +128,8 @@
            x:Key="{ComponentResourceKey {x:Type local:AlarmBar}, GlowPulse }">
 
         <Style.Resources>
-            <Storyboard x:Key="AnimationOverlay">
+            <Storyboard x:Key="AnimationOverlay"
+                        RepeatBehavior="Forever">
                 <ColorAnimationUsingKeyFrames Storyboard.TargetName="Glow"
                                               Storyboard.TargetProperty="(GradientStop.Color)">
                     <LinearColorKeyFrame Value="#CFFF"
