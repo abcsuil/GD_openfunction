@@ -178,18 +178,22 @@
 
                     <StackPanel Grid.Row="2">
                         <RadioButton Name="radioError"
-                                     Margin="7,0,7,7"
+                                     Margin="7,0,7,3"
                                      HorizontalAlignment="Left"
                                      Content="Error"
                                      IsChecked="True" />
                         <RadioButton Name="radioWarning"
-                                     Margin="7,0,7,7"
+                                     Margin="7,0,7,3"
                                      HorizontalAlignment="Left"
                                      Content="Warning" />
                         <RadioButton Name="radioOther"
-                                     Margin="7,0,7,7"
+                                     Margin="7,0,7,3"
                                      HorizontalAlignment="Left"
                                      Content="Info" />
+                        <TextBlock Text="{Binding AlarmData.OpSideSensorError}"
+                                   Height="20"
+                                   Width="50"
+                                   Background="White"/>
                     </StackPanel>
 
                     <StackPanel Grid.Row="2"

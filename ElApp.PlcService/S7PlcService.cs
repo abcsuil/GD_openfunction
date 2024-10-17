@@ -7,6 +7,7 @@ namespace ElApp.PlcService
 {
     public partial class S7PlcService : IPlcService
     {
+        // Fields
         private static readonly S7Protocol s7Protocol = S7Protocol.GetInstance();
         private readonly System.Timers.Timer timer;
         private DateTime lastScanTime;
@@ -16,6 +17,16 @@ namespace ElApp.PlcService
         partial void GlueDamViewRefreshValues(byte[] ba);
         partial void AlarmDataRefreshValues(byte[] ba1, byte[] ba2, byte[] ba3, byte[] bas4);
 
+        public event EventHandler? ValuesRefreshed = null;
+
+
+        // Properties
+        public ConnectionStates ConnectionState { get; private set; }
+
+        public TimeSpan ScanTime { get; private set; }
+
+
+        // Ctor
         public S7PlcService()
         {
             timer = new System.Timers.Timer();
@@ -24,15 +35,7 @@ namespace ElApp.PlcService
         }
 
 
-        public ConnectionStates ConnectionState { get; private set; }
-
-
-        public TimeSpan ScanTime { get; private set; }
-
-
-        public event EventHandler? ValuesRefreshed = null;
-
-
+        // Functions
         public async void ConnectAsync()
         {
             try
@@ -58,7 +61,6 @@ namespace ElApp.PlcService
             }
         }
 
-
         public async void DisconnectAsync()
         {
             bool isDisconnected = await s7Protocol.DisconnectFromPlcAsync();
@@ -69,7 +71,6 @@ namespace ElApp.PlcService
                 OnValuesRefreshed();
             }
         }
-
 
         private void OnTimerElapsed(object? sender, ElapsedEventArgs e)
         {
@@ -87,7 +88,6 @@ namespace ElApp.PlcService
             lastScanTime = DateTime.Now;
         }
 
-
         private void RefreshValues()
         {
             lock (locker)
@@ -101,7 +101,7 @@ namespace ElApp.PlcService
                     var iArray3 = DataItemsHelper.dataItems[3].Value as byte[];
 
                     GlueDamViewRefreshValues(vArray0);
-                    AlarmDataRefreshValues(vArray0,vArray1,vArray2,iArray3);
+                    AlarmDataRefreshValues(vArray0, vArray1, vArray2, iArray3);
                 }
                 else
                 {
@@ -110,7 +110,6 @@ namespace ElApp.PlcService
                 }
             }
         }
-
 
         private void OnValuesRefreshed()
         {

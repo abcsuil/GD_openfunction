@@ -95,9 +95,9 @@ namespace ElApp.Services
                         });
 
                         alarmEfWrite?.WriteAlarmEf(it);
-
                         AlarmTriggerOn?.Invoke(this, new AlarmTriggerOnEventArgs(it.Msg));
                     }
+
                 }
                 else
                 {
@@ -108,9 +108,10 @@ namespace ElApp.Services
                         {
                             RealTimeAlarmItems.Remove(it);
                         });
-
-                        AlarmTriggerOff?.Invoke(this, new EventArgs());
                     }
+
+                    if (RealTimeAlarmItems.Count == 0)
+                        AlarmTriggerOff?.Invoke(this, new EventArgs());
                 }
             }
         }
