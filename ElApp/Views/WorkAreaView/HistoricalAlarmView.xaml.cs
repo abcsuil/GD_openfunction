@@ -18,9 +18,9 @@ namespace ElApp.Views.WorkAreaView
     /// <summary>
     /// AlarmHistView.xaml 的交互逻辑
     /// </summary>
-    public partial class AlarmHistView : UserControl
+    public partial class HistoricalAlarmView : UserControl
     {
-        public AlarmHistView()
+        public HistoricalAlarmView()
         {
             InitializeComponent();
         }

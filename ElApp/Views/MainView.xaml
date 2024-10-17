@@ -21,6 +21,7 @@
     <i:Interaction.Triggers>
         <i:EventTrigger EventName="Loaded">
             <i:InvokeCommandAction Command="{Binding Path=ConnectPlcCommand, Mode=OneWay}" />
+            <i:InvokeCommandAction Command="{Binding Path=AlarmConfigCommand, Mode=OneWay}" />
         </i:EventTrigger>
 
         <i:EventTrigger EventName="Closing">

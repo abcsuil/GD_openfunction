@@ -1,4 +1,6 @@
 ﻿using ElApp.PlcService;
+using ElApp.Services;
+using ElApp.Settings;
 using ElApp.Shared.Extensions;
 using ElApp.Views;
 using ElApp.Views.DynamicBtnView;
@@ -15,19 +17,26 @@ namespace ElApp.ViewModels
 {
     public class MainViewModel : BindableBase
     {
+        // Fields
         private readonly IRegionManager regionManager;
         private readonly IPlcService plcService;
+        private readonly AlarmService alarmService;
         private readonly System.Timers.Timer timer;
 
 
+        // Properties
         public DelegateCommand ConnectPlcCommand { get; private set; }
         public DelegateCommand DisConnectPlcCommand { get; private set; }
+        public DelegateCommand AlarmConfigCommand {  get; private set; }
 
 
-        public MainViewModel(IRegionManager regionManager, IPlcService plcService)
+        // Ctor
+        public MainViewModel(IRegionManager regionManager, IPlcService plcService, AlarmService alarmService)
         {
             this.regionManager = regionManager;
             this.plcService = plcService;
+            this.alarmService = alarmService;
+
             this.timer = new System.Timers.Timer();
             this.timer.Interval = 3000;
             this.timer.Elapsed += OnTimerElapsed;
@@ -41,8 +50,12 @@ namespace ElApp.ViewModels
 
             this.ConnectPlcCommand = new DelegateCommand(ConnectPlc);
             this.DisConnectPlcCommand = new DelegateCommand(DisconnectPlc);
+            this.AlarmConfigCommand = new DelegateCommand(ConfigureAlarm);
+
         }
 
+
+        // Functions
         private void OnTimerElapsed(object? sender, ElapsedEventArgs e)
         {
             try
@@ -67,6 +80,13 @@ namespace ElApp.ViewModels
         private void DisconnectPlc()
         {
             this.plcService.DisconnectAsync();
+        }
+
+        private void ConfigureAlarm()
+        {
+            var al = alarmService;
+            al!.AddAlarmItem(AlarmSetting.AlarmItems);
+            al.BeginTaskRun();
         }
     }
 }

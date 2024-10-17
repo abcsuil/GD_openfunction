@@ -10,6 +10,7 @@ namespace ElApp.ViewModels.WorkAreaViewModel
 {
     public class GlueDamViewModel : NavigationViewModel
     {
+        // Fields
         private bool group0CommStatus;
         private bool group1CommStatus;
         private float flutingOpSideSensor;
@@ -29,6 +30,7 @@ namespace ElApp.ViewModels.WorkAreaViewModel
         private readonly IPlcService plcService;
 
 
+        // Properties
         public bool Group0CommStatus
         {
             get { return group0CommStatus; }
@@ -119,6 +121,8 @@ namespace ElApp.ViewModels.WorkAreaViewModel
             set { SetProperty(ref cpDrSideSensor, value); }
         }
 
+
+        // Ctor
         public GlueDamViewModel(IPlcService plcService)
         {
             this.plcService = plcService;
@@ -128,6 +132,8 @@ namespace ElApp.ViewModels.WorkAreaViewModel
 
         }
 
+
+        // Functions
         private void OnPlcServiceValuesRefreshed(object? sender, EventArgs e)
         {
             Group0CommStatus = this.plcService.Group0CommStatus;

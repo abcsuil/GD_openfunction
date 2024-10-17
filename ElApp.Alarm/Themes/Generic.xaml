@@ -1,8 +1,8 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:local="clr-namespace:ElApp.Alarm">
+                    xmlns:local="clr-namespace:ElApp.AlarmBar">
     <ResourceDictionary.MergedDictionaries>
-        <ResourceDictionary Source="/ElApp.Alarm;component/Themes/AlarmBarStyles.xaml" />
+        <ResourceDictionary Source="/ElApp.AlarmBar;component/Themes/AlarmBarStyles.xaml" />
     </ResourceDictionary.MergedDictionaries>
 
     <!-- Base (default) AlarmBar Style -->

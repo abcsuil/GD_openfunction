@@ -18,9 +18,9 @@ namespace ElApp.Views.WorkAreaView
     /// <summary>
     /// AlarmInfoView.xaml 的交互逻辑
     /// </summary>
-    public partial class AlarmRtView : UserControl
+    public partial class RealTimeAlarmView : UserControl
     {
-        public AlarmRtView()
+        public RealTimeAlarmView()
         {
             InitializeComponent();
         }

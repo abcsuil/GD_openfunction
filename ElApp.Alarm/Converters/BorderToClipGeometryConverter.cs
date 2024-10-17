@@ -2,7 +2,7 @@
 using System.Windows.Media;
 using System.Windows;
 
-namespace ElApp.Alarm.Converters
+namespace ElApp.AlarmBar.Converters
 {
     public class BorderToClipGeometryConverter : IMultiValueConverter
     {

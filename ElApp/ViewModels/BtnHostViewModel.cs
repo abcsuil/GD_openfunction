@@ -10,19 +10,26 @@ namespace ElApp.ViewModels
 {
     public class BtnHostViewModel : NavigationViewModel
     {
+        // Fields
         private readonly IRegionManager regionManager;
         private readonly IEventAggregator aggregator;
 
         private IRegionNavigationJournal workAreaRegionJournal = default!;
         private IRegionNavigationJournal dynamicBtnRegionJounal = default!;
 
-        public DelegateCommand OpenACommand { get; set; }
-        public DelegateCommand OpenBCommand { get; set; }
 
+        // Properties
+        public DelegateCommand OpenGlueDamViewCommand { get; set; }
+        public DelegateCommand OpenRealTimeAlarmViewCommand { get; set; }
+        public DelegateCommand OpenHistoricalAlarmViewCommand { get; set; }
+
+
+        // Ctor
         public BtnHostViewModel(IRegionManager regionManager, IEventAggregator aggregator)
         {
-            OpenACommand = new DelegateCommand(OpenA);
-            OpenBCommand = new DelegateCommand(OpenB);
+            OpenGlueDamViewCommand = new DelegateCommand(OpenGlueDamView);
+            OpenRealTimeAlarmViewCommand = new DelegateCommand(OpenRealTimeAlarmView);
+            OpenHistoricalAlarmViewCommand = new DelegateCommand(OpenHistoricalAlarmView);
 
             this.regionManager = regionManager;
             this.aggregator = aggregator;
@@ -31,6 +38,8 @@ namespace ElApp.ViewModels
             this.aggregator.GetEvent<MessageEvent>().Subscribe(Back, arg => arg.Code == 201);
         }
 
+
+        // Functions
         private void Next(MessageModel model)
         {
             if (workAreaRegionJournal != null
@@ -53,9 +62,9 @@ namespace ElApp.ViewModels
             }
         }
 
-        private void OpenA()
+        private void OpenGlueDamView()
         {
-            this.regionManager.RequestNavigate("WorkAreaViewRegion", "WorkAreaAView", callback =>
+            this.regionManager.RequestNavigate("WorkAreaViewRegion", "GlueDamView", callback =>
             {
                 if (callback.Success)
                 {
@@ -71,9 +80,27 @@ namespace ElApp.ViewModels
             });
         }
 
-        private void OpenB()
+        private void OpenRealTimeAlarmView()
         {
-            this.regionManager.RequestNavigate("WorkAreaViewRegion", "WorkAreaBView", callback =>
+            this.regionManager.RequestNavigate("WorkAreaViewRegion", "RealTimeAlarmView", callback =>
+            {
+                if (callback.Success)
+                {
+                    workAreaRegionJournal = callback.Context.NavigationService.Journal;
+                }
+            });
+            this.regionManager.RequestNavigate("DynamicBtnViewRegion", "DynamicBtnBView", callback =>
+            {
+                if (callback.Success)
+                {
+                    dynamicBtnRegionJounal = callback.Context.NavigationService.Journal;
+                }
+            });
+        }
+
+        private void OpenHistoricalAlarmView()
+        {
+            this.regionManager.RequestNavigate("WorkAreaViewRegion", "HistoricalAlarmView", callback =>
             {
                 if (callback.Success)
                 {

@@ -38,33 +38,19 @@ namespace ElApp.PlcService
         partial void GlueDamViewRefreshValues(byte[] ba)
         {
             Group0CommStatus = Boolean.GetValue(ba.Skip(16).Take(1).ToArray()[0], 7);
-
             Group1CommStatus = Boolean.GetValue(ba.Skip(17).Take(1).ToArray()[0], 0);
-
             FlutingOpSideSensor = Real.FromByteArray(ba.Skip(302).Take(4).ToArray());
-
             FlutingDrSideSensor = Real.FromByteArray(ba.Skip(306).Take(4).ToArray());
-
             LinerOpSideSensor = Real.FromByteArray(ba.Skip(310).Take(4).ToArray());
-
             LinerDrSideSensor = Real.FromByteArray(ba.Skip(314).Take(4).ToArray());
-
             ContactPlateOpPos = Real.FromByteArray(ba.Skip(318).Take(4).ToArray());
-
             ContactPlateDrPos = Real.FromByteArray(ba.Skip(322).Take(4).ToArray());
-
             FlutingWidth = Real.FromByteArray(ba.Skip(388).Take(4).ToArray());
-
             LinerWidth = Real.FromByteArray(ba.Skip(424).Take(4).ToArray());
-
             OpSideOffset = Real.FromByteArray(ba.Skip(8).Take(4).ToArray());
-
             DrSideOffset = Real.FromByteArray(ba.Skip(12).Take(4).ToArray());
-
             GlueGrooveWidth = Real.FromByteArray(ba.Skip(438).Take(4).ToArray());
-
             CpOpSideSensor = Real.FromByteArray(ba.Skip(250).Take(4).ToArray());
-
             CpDrSideSensor = Real.FromByteArray(ba.Skip(254).Take(4).ToArray());
         }
 

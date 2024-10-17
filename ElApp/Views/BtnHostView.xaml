@@ -35,7 +35,7 @@
                     Height="110"
                     Width="110"
                     Margin="20,10,10,10"
-                    Command="{Binding OpenACommand}"
+                    Command="{Binding }"
                     Style="{StaticResource ElStdButton}">
                 <Image Source="\Assets\Button\El_Trac.png" />
             </Button>
@@ -44,7 +44,7 @@
                     Height="110"
                     Width="110"
                     Margin="10"
-                    Command="{Binding OpenBCommand}"
+                    Command="{Binding OpenGlueDamViewCommand}"
                     Style="{StaticResource ElStdButton}" />
             
             <Button DockPanel.Dock="Left"
@@ -101,7 +101,8 @@
                     Height="110"
                     Width="110"
                     Margin="10"
-                    Style="{StaticResource ElStdButton}">
+                    Style="{StaticResource ElStdButton}"
+                    Command="{Binding OpenRealTimeAlarmViewCommand}">
                 <Image Source="\Assets\Button\Alarm_Info.png" />
             </Button>
             
@@ -109,7 +110,8 @@
                     Height="110"
                     Width="110"
                     Margin="10,10,0,10"
-                    Style="{StaticResource ElStdButton}" />
+                    Style="{StaticResource ElStdButton}"
+                    Command="{Binding OpenHistoricalAlarmViewCommand}"/>
 
         </DockPanel>
     </Grid>

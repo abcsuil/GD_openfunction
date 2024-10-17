@@ -11,9 +11,9 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ElApp.Shared", "ElApp.Share
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ElApp.Core", "ElApp.Core\ElApp.Core.csproj", "{9CB4D8D7-4B5B-4CCD-98E4-A52194EED950}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ElApp.Alarm", "ElApp.Alarm\ElApp.Alarm.csproj", "{B54CC544-7EB1-4F57-A49B-6E9166EAD34F}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ElApp.AlarmBar", "ElApp.Alarm\ElApp.AlarmBar.csproj", "{B54CC544-7EB1-4F57-A49B-6E9166EAD34F}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ElApp.PlcService", "ElApp.PlcService\ElApp.PlcService.csproj", "{E476605E-B50E-4150-A383-F8B8160A8C83}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ElApp.PlcService", "ElApp.PlcService\ElApp.PlcService.csproj", "{E476605E-B50E-4150-A383-F8B8160A8C83}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

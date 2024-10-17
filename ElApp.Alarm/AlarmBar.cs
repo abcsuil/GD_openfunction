@@ -9,7 +9,7 @@ using System.Windows.Media.Animation;
 using System.Windows.Media;
 using System.Windows;
 
-namespace ElApp.Alarm
+namespace ElApp.AlarmBar
 {
     public enum Appearance { Plain, Glass, Etched };
     public enum Animation { None, GlowPulse, Blip, GradientBlip };
@@ -123,9 +123,9 @@ namespace ElApp.Alarm
 
         // Process client's Alarm display request
 
-        public void Display(string alarmId, string message, bool? enable)
+        public void Display(string alarmType, string message, bool? active)
         {
-            Alarm alarm = Items.Find(item => item.Id == alarmId);
+            Alarm alarm = Items.Find(item => item.Type == alarmType);
 
             if (alarm != null)
             {
@@ -137,11 +137,11 @@ namespace ElApp.Alarm
 
                 ActiveAlarm = alarm;
 
-                RunAnimations(enable);
+                RunAnimations(active);
             }
         }
 
-        private void RunAnimations(bool? enable)
+        private void RunAnimations(bool? active)
         {
             //// This animation ALWAYS runs...
             //Storyboard baseAnimation = TryFindResource("AlarmBarFadeInFadeOut") as Storyboard;
@@ -161,12 +161,12 @@ namespace ElApp.Alarm
             Storyboard? baseAnimation = TryFindResource("AlarmBarFadeInFadeOut") as Storyboard;
             Storyboard? overlayAnimation = _animationContainer.TryFindResource("AnimationOverlay") as Storyboard;
 
-            if ((bool)enable)
+            if ((bool)active)
             {
                 baseAnimation?.Begin(this, Template, true);
                 overlayAnimation?.Begin(_animationContainer, _animationContainer.Template, true);
             }
-            else if (!(bool)enable)
+            else if (!(bool)active)
             {
                 baseAnimation?.Stop(this);
                 overlayAnimation?.Stop(_animationContainer);

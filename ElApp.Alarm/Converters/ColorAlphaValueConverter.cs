@@ -1,7 +1,7 @@
 ﻿using System.Windows.Data;
 using System.Windows.Media;
 
-namespace ElApp.Alarm.Converters
+namespace ElApp.AlarmBar.Converters
 {
     public class ColorAlphaConverter : IValueConverter
     {

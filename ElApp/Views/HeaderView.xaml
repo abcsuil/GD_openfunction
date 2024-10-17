@@ -5,9 +5,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:local="clr-namespace:ElApp.Views"
              xmlns:hc="https://handyorg.github.io/handycontrol"
-             xmlns:alarm="clr-namespace:ElApp.Alarm;assembly=ElApp.Alarm"
-             xmlns:prism="http://prismlibrary.com/"
-             prism:ViewModelLocator.AutoWireViewModel="True"
+             xmlns:albr="clr-namespace:ElApp.AlarmBar;assembly=ElApp.AlarmBar"
              mc:Ignorable="d"
              d:DesignHeight="200"
              d:DesignWidth="1920">
@@ -50,28 +48,28 @@
                     <RowDefinition Height="2*" />
                 </Grid.RowDefinitions>
 
-                <alarm:AlarmBar x:Name="alarmBar"
-                                Width="750"
-                                Margin="5,20,5,5"
-                                VerticalAlignment="Top"
-                                CornerRadius="15"
-                                VisualStyle="Glass"
-                                AnimationStyle="GlowPulse"
-                                OuterBorderBrush="WhiteSmoke"
-                                OuterBorderThickness="2"
-                                TextBlock.FontWeight="Bold"
-                                TextBlock.TextAlignment="Center"
-                                TextBlock.FontSize="30">
-                    <alarm:Alarm Id="Error"
-                                 Background="{StaticResource brushErrorCenterLineBackground}"
-                                 Foreground="{StaticResource brushErrorForeground}" />
-                    <alarm:Alarm Id="Warning"
-                                 Background="{StaticResource brushWarningCenterLineBackground}"
-                                 Foreground="{StaticResource brushWarningForeground}" />
-                    <alarm:Alarm Id="Other"
-                                 Background="{StaticResource brushOtherCenterLineBackground}"
-                                 Foreground="{StaticResource brushOtherForegroundDark}" />
-                </alarm:AlarmBar>
+                <albr:AlarmBar x:Name="alarmBar"
+                                   Width="750"
+                                   Margin="5,20,5,5"
+                                   VerticalAlignment="Top"
+                                   CornerRadius="15"
+                                   VisualStyle="Glass"
+                                   AnimationStyle="GlowPulse"
+                                   OuterBorderBrush="WhiteSmoke"
+                                   OuterBorderThickness="2"
+                                   TextBlock.FontWeight="Bold"
+                                   TextBlock.TextAlignment="Center"
+                                   TextBlock.FontSize="30">
+                    <albr:Alarm Type="Error"
+                                    Background="{StaticResource brushErrorCenterLineBackground}"
+                                    Foreground="{StaticResource brushErrorForeground}" />
+                    <albr:Alarm Type="Warning"
+                                    Background="{StaticResource brushWarningCenterLineBackground}"
+                                    Foreground="{StaticResource brushWarningForeground}" />
+                    <albr:Alarm Type="Other"
+                                    Background="{StaticResource brushOtherCenterLineBackground}"
+                                    Foreground="{StaticResource brushOtherForegroundDark}" />
+                </albr:AlarmBar>
 
                 <UniformGrid Grid.Row="1"
                              Rows="1"
@@ -154,7 +152,7 @@
                 </Rectangle.Effect>
             </Rectangle>
 
-            <!--<Border Margin="20"
+            <Border Margin="20"
                     Background="{StaticResource brushControlPanelBackground}"
                     CornerRadius="8"
                     BorderBrush="{StaticResource brushControlPanelBorder}"
@@ -198,7 +196,7 @@
                                 Grid.Column="1">
                         <Button Grid.Row="2"
                                 Grid.Column="1"
-                                Height="30"
+                                Height="20"
                                 Width="80"
                                 HorizontalAlignment="Right"
                                 Padding="7,2"
@@ -206,9 +204,17 @@
                                 Click="OnAlarm" />
 
                         <CheckBox Name="alarmCb"
-                                  Margin="15"
+                                  Margin="0,3,0,3"
                                   Checked="OnAlarm"
-                                  Unchecked="OnAlarm" />
+                                  Unchecked="OnAlarm"
+                                  Content="报警栏" />
+
+                        <CheckBox Content="报警模拟1"
+                                  Margin="0,0,0,3"
+                                  IsChecked="{Binding AlarmData.AlarmDummy1 }" />
+
+                        <CheckBox Content="报警模拟2"
+                                  IsChecked="{Binding AlarmData.AlarmDummy2 }" />
                     </StackPanel>
 
                 </Grid>
@@ -225,7 +231,7 @@
                                       Color="White"
                                       Opacity="0.6" />
                 </Rectangle.Effect>
-            </Rectangle>-->
+            </Rectangle>
 
             <Grid Width="400">
                 <Grid.ColumnDefinitions>

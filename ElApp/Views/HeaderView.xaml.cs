@@ -1,4 +1,9 @@
-﻿using System;
+﻿using ElApp.PlcService;
+using ElApp.Services;
+using ElApp.Shared.Events;
+using ElApp.ViewModels;
+using Prism.Events;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -20,18 +25,29 @@ namespace ElApp.Views
     /// </summary>
     public partial class HeaderView : UserControl
     {
-        public HeaderView()
+        // Ctor
+        public HeaderView(IPlcService plcService, AlarmService alarmService)
         {
             InitializeComponent();
+
+            HeaderViewModel headerViewModel = new HeaderViewModel(plcService, alarmService, AlarmTrigger);
+            this.DataContext = headerViewModel;
+        }
+
+
+        // Functions
+        private void AlarmTrigger(string arg1, bool arg2)
+        {
+            alarmBar.Display("Error", arg1, arg2);
         }
 
         private void OnAlarm(object sender, RoutedEventArgs e)
         {
-            //string alarmId = radioError.IsChecked.Value ? "Error"
-            //    : radioWarning.IsChecked.Value ? "Warning"
-            //    : "Other";
+            string alarmType = radioError.IsChecked.Value ? "Error"
+                : radioWarning.IsChecked.Value ? "Warning"
+                : "Other";
 
-            //alarmBar.Display(alarmId, txtMessage.Text, alarmCb.IsChecked);
+            alarmBar.Display(alarmType, txtMessage.Text, alarmCb.IsChecked);
         }
     }
 }

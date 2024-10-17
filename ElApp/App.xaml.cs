@@ -1,4 +1,5 @@
 ﻿using ElApp.PlcService;
+using ElApp.Services;
 using ElApp.ViewModels.WorkAreaViewModel;
 using ElApp.Views;
 using ElApp.Views.DynamicBtnView;
@@ -22,6 +23,11 @@ namespace ElApp
 
         protected override void RegisterTypes(IContainerRegistry services)
         {
+            // Alarm
+            services.Register<IAlarmEfWrite, AlarmSqliteEfWrite>();
+            services.Register<IAlarmEfRead, AlarmSqliteEfRead>();
+            services.RegisterSingleton<AlarmService>();
+
             // Plc Service injection
             services.RegisterSingleton<IPlcService, S7PlcService>();
 
@@ -30,16 +36,21 @@ namespace ElApp
             services.RegisterForNavigation<WorkAreaBView>();
             services.RegisterForNavigation<ElTracView>();
             services.RegisterForNavigation<GlueDamView>();
+            services.RegisterForNavigation<RealTimeAlarmView>();
+            services.RegisterForNavigation<HistoricalAlarmView>();
 
             services.RegisterForNavigation<DynamicBtnAView>();
             services.RegisterForNavigation<DynamicBtnBView>();
-
         }
 
         protected override void ConfigureViewModelLocator()
         {
             base.ConfigureViewModelLocator();
-            ViewModelLocationProvider.Register<GlueDamView,GlueDamViewModel>();
+
+            // WorkArea
+            ViewModelLocationProvider.Register<GlueDamView, GlueDamViewModel>();
+            ViewModelLocationProvider.Register<RealTimeAlarmView, RealTimeAlarmViewModel>();
+            ViewModelLocationProvider.Register<HistoricalAlarmView, HistoricalAlarmViewModel>();
         }
     }
 

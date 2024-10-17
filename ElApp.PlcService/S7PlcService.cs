@@ -14,7 +14,7 @@ namespace ElApp.PlcService
         private volatile object locker = new object();
 
         partial void GlueDamViewRefreshValues(byte[] ba);
-
+        partial void AlarmDataRefreshValues(byte[] ba1, byte[] ba2, byte[] ba3, byte[] bas4);
 
         public S7PlcService()
         {
@@ -95,9 +95,13 @@ namespace ElApp.PlcService
                 bool readSuccess = s7Protocol.ReadFromPlc(DataItemsHelper.dataItems);
                 if (readSuccess)
                 {
-                    var vArray = DataItemsHelper.dataItems[0].Value as byte[];
+                    var vArray0 = DataItemsHelper.dataItems[0].Value as byte[];
+                    var vArray1 = DataItemsHelper.dataItems[1].Value as byte[];
+                    var vArray2 = DataItemsHelper.dataItems[2].Value as byte[];
+                    var iArray3 = DataItemsHelper.dataItems[3].Value as byte[];
 
-                    GlueDamViewRefreshValues(vArray);
+                    GlueDamViewRefreshValues(vArray0);
+                    AlarmDataRefreshValues(vArray0,vArray1,vArray2,iArray3);
                 }
                 else
                 {
