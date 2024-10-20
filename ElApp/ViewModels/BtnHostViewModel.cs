@@ -1,4 +1,5 @@
 ﻿using ElApp.Core;
+using ElApp.Services.UserMgt;
 using ElApp.Shared.Events;
 using Prism.Commands;
 using Prism.Events;
@@ -11,31 +12,119 @@ namespace ElApp.ViewModels
     public class BtnHostViewModel : NavigationViewModel
     {
         // Fields
+        private bool isVisElTracView;
+        private bool isVisGlueDamView;
+        private bool isVisParamSettingView;
+        private bool isVisServiceFuncView;
+        private bool isVisUserMgtView;
+
+        private bool isVisGlueDamMonView;
+
+        private bool isVisRealTimeAlarmView;
+        private bool isVisHistoricalAlarmView;
+
         private readonly IRegionManager regionManager;
-        private readonly IEventAggregator aggregator;
+        private readonly IEventAggregator eventAggregator;
 
         private IRegionNavigationJournal workAreaRegionJournal = default!;
         private IRegionNavigationJournal dynamicBtnRegionJounal = default!;
 
 
         // Properties
-        public DelegateCommand OpenGlueDamViewCommand { get; set; }
-        public DelegateCommand OpenRealTimeAlarmViewCommand { get; set; }
-        public DelegateCommand OpenHistoricalAlarmViewCommand { get; set; }
+        public bool IsVisElTracView
+        {
+            get { return isVisElTracView; }
+            set { SetProperty(ref isVisElTracView, value); }
+        }
+
+        public bool IsVisGlueDamView
+        {
+            get { return isVisGlueDamView; }
+            set { SetProperty(ref isVisGlueDamView, value); }
+        }
+
+        public bool IsVisParamSettingView
+        {
+            get { return isVisParamSettingView; }
+            set { SetProperty(ref isVisParamSettingView, value); }
+        }
+
+        public bool IsVisServiceFuncView
+        {
+            get { return isVisServiceFuncView; }
+            set { SetProperty(ref isVisServiceFuncView, value); }
+        }
+
+        public bool IsVisUserMgtView
+        {
+            get { return isVisUserMgtView; }
+            set { SetProperty(ref isVisUserMgtView, value); }
+        }
+
+        public bool IsVisGlueDamMonView
+        {
+            get { return isVisGlueDamMonView; }
+            set { SetProperty(ref isVisGlueDamMonView, value); }
+        }
+
+        public bool IsVisRealTimeAlarmView
+        {
+            get { return isVisRealTimeAlarmView; }
+            set { SetProperty(ref isVisRealTimeAlarmView, value); }
+        }
+
+        public bool IsVisHistoricalAlarmView
+        {
+            get { return isVisHistoricalAlarmView; }
+            set { SetProperty(ref isVisHistoricalAlarmView, value); }
+        }
+
+        public DelegateCommand OpenElTracViewCommand { get; private set; }
+
+        public DelegateCommand OpenGlueDamViewCommand { get; private set; }
+
+        public DelegateCommand OpenParamSettingViewCommand { get; private set; }
+
+        public DelegateCommand OpenServiceFuncViewCommand { get; private set; }
+
+        public DelegateCommand OpenUserMgtViewCommand { get; private set; }
+
+        public DelegateCommand OpenGlueDamMonViewCommand { get; private set; }
+
+        public DelegateCommand OpenRealTimeAlarmViewCommand { get; private set; }
+
+        public DelegateCommand OpenHistoricalAlarmViewCommand { get; private set; }
+
 
 
         // Ctor
-        public BtnHostViewModel(IRegionManager regionManager, IEventAggregator aggregator)
+        public BtnHostViewModel(IRegionManager regionManager, IEventAggregator eventAggregator)
         {
+            this.regionManager = regionManager;
+            this.eventAggregator = eventAggregator;
+
+            this.eventAggregator.GetEvent<MessageEvent>().Subscribe(Next, arg => arg.Code == 200);
+            this.eventAggregator.GetEvent<MessageEvent>().Subscribe(Back, arg => arg.Code == 201);
+            this.eventAggregator.GetEvent<LoginMsgEvent>().Subscribe(LoginEvent, arg => arg.Code == 300);
+
+            OpenElTracViewCommand = new DelegateCommand(OpenElTracView);
             OpenGlueDamViewCommand = new DelegateCommand(OpenGlueDamView);
+            OpenParamSettingViewCommand = new DelegateCommand(OpenParamSettingView);
+            OpenServiceFuncViewCommand = new DelegateCommand(OpenServiceFuncView);
+            OpenUserMgtViewCommand = new DelegateCommand(OpenUserMgtViewView);
+            OpenGlueDamMonViewCommand = new DelegateCommand(OpenGlueDamMonView);
             OpenRealTimeAlarmViewCommand = new DelegateCommand(OpenRealTimeAlarmView);
             OpenHistoricalAlarmViewCommand = new DelegateCommand(OpenHistoricalAlarmView);
 
-            this.regionManager = regionManager;
-            this.aggregator = aggregator;
 
-            this.aggregator.GetEvent<MessageEvent>().Subscribe(Next, arg => arg.Code == 200);
-            this.aggregator.GetEvent<MessageEvent>().Subscribe(Back, arg => arg.Code == 201);
+            IsVisElTracView = true;
+            IsVisGlueDamView = true;
+            IsVisParamSettingView = false;
+            IsVisServiceFuncView = false;
+            IsVisUserMgtView = false;
+            IsVisGlueDamMonView = true;
+            IsVisRealTimeAlarmView = true;
+            IsVisHistoricalAlarmView = false;
         }
 
 
@@ -62,9 +151,99 @@ namespace ElApp.ViewModels
             }
         }
 
+        private void OpenElTracView()
+        {
+            this.regionManager.RequestNavigate("WorkAreaViewRegion", "ElTracView", callback =>
+            {
+                if (callback.Success)
+                {
+                    workAreaRegionJournal = callback.Context.NavigationService.Journal;
+                }
+            });
+            this.regionManager.RequestNavigate("DynamicBtnViewRegion", "DynamicBtnAView", callback =>
+            {
+                if (callback.Success)
+                {
+                    dynamicBtnRegionJounal = callback.Context.NavigationService.Journal;
+                }
+            });
+        }
+
         private void OpenGlueDamView()
         {
             this.regionManager.RequestNavigate("WorkAreaViewRegion", "GlueDamView", callback =>
+            {
+                if (callback.Success)
+                {
+                    workAreaRegionJournal = callback.Context.NavigationService.Journal;
+                }
+            });
+            this.regionManager.RequestNavigate("DynamicBtnViewRegion", "DynamicBtnAView", callback =>
+            {
+                if (callback.Success)
+                {
+                    dynamicBtnRegionJounal = callback.Context.NavigationService.Journal;
+                }
+            });
+        }
+
+        private void OpenParamSettingView()
+        {
+            this.regionManager.RequestNavigate("WorkAreaViewRegion", "ParamSettingView", callback =>
+            {
+                if (callback.Success)
+                {
+                    workAreaRegionJournal = callback.Context.NavigationService.Journal;
+                }
+            });
+            this.regionManager.RequestNavigate("DynamicBtnViewRegion", "DynamicBtnAView", callback =>
+            {
+                if (callback.Success)
+                {
+                    dynamicBtnRegionJounal = callback.Context.NavigationService.Journal;
+                }
+            });
+        }
+
+        private void OpenServiceFuncView()
+        {
+            this.regionManager.RequestNavigate("WorkAreaViewRegion", "ServiceFuncView", callback =>
+            {
+                if (callback.Success)
+                {
+                    workAreaRegionJournal = callback.Context.NavigationService.Journal;
+                }
+            });
+            this.regionManager.RequestNavigate("DynamicBtnViewRegion", "DynamicBtnAView", callback =>
+            {
+                if (callback.Success)
+                {
+                    dynamicBtnRegionJounal = callback.Context.NavigationService.Journal;
+                }
+            });
+        }
+
+        private void OpenUserMgtViewView()
+        {
+            this.regionManager.RequestNavigate("WorkAreaViewRegion", "UserMgtView", callback =>
+            {
+                if (callback.Success)
+                {
+                    workAreaRegionJournal = callback.Context.NavigationService.Journal;
+                }
+            });
+            this.regionManager.RequestNavigate("DynamicBtnViewRegion", "DynamicBtnBView", callback =>
+            {
+                if (callback.Success)
+                {
+                    dynamicBtnRegionJounal = callback.Context.NavigationService.Journal;
+                }
+            });
+        }
+
+        private void OpenGlueDamMonView()
+        {
+            this.regionManager.RequestNavigate("WorkAreaViewRegion", "GlueDamMonView", callback =>
             {
                 if (callback.Success)
                 {
@@ -116,5 +295,54 @@ namespace ElApp.ViewModels
             });
         }
 
+        private void LoginEvent(LoginMsgModel model)
+        {
+            switch (model.Role)
+            {
+                case (int)Role.Administrator:
+                    IsVisElTracView = true;
+                    IsVisGlueDamView = true;
+                    IsVisParamSettingView = true;
+                    IsVisServiceFuncView = true;
+                    IsVisUserMgtView = true;
+                    IsVisGlueDamMonView = true;
+                    IsVisRealTimeAlarmView = true;
+                    IsVisHistoricalAlarmView = true;
+                    break;
+
+                case (int)Role.Technician:
+                    IsVisElTracView = true;
+                    IsVisGlueDamView = true;
+                    IsVisParamSettingView = true;
+                    IsVisServiceFuncView = false;
+                    IsVisUserMgtView = false;
+                    IsVisGlueDamMonView = true;
+                    IsVisRealTimeAlarmView = true;
+                    IsVisHistoricalAlarmView = true;
+                    break;
+
+                case (int)Role.Operator:
+                    IsVisElTracView = true;
+                    IsVisGlueDamView = true;
+                    IsVisParamSettingView = false;
+                    IsVisServiceFuncView = false;
+                    IsVisUserMgtView = false;
+                    IsVisGlueDamMonView = true;
+                    IsVisRealTimeAlarmView = true;
+                    IsVisHistoricalAlarmView = false;
+                    break;
+
+                default:
+                    IsVisElTracView = true;
+                    IsVisGlueDamView = true;
+                    IsVisParamSettingView = false;
+                    IsVisServiceFuncView = false;
+                    IsVisUserMgtView = false;
+                    IsVisGlueDamMonView = true;
+                    IsVisRealTimeAlarmView = true;
+                    IsVisHistoricalAlarmView = false;
+                    break;
+            }
+        }
     }
 }

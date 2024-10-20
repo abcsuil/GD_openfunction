@@ -1,7 +1,8 @@
 ﻿using ElApp.PlcService;
-using ElApp.Services;
+using ElApp.Services.Alarm;
 using ElApp.Shared.Events;
 using ElApp.ViewModels;
+using Prism.Dialogs;
 using Prism.Events;
 using System;
 using System.Collections.Generic;
@@ -26,11 +27,11 @@ namespace ElApp.Views
     public partial class HeaderView : UserControl
     {
         // Ctor
-        public HeaderView(IPlcService plcService, AlarmService alarmService)
+        public HeaderView(IPlcService plcService, AlarmService alarmService, IDialogService dialogService, IEventAggregator eventAggregator)
         {
             InitializeComponent();
 
-            HeaderViewModel headerViewModel = new HeaderViewModel(plcService, alarmService, AlarmTrigger);
+            HeaderViewModel headerViewModel = new HeaderViewModel(plcService, alarmService, AlarmTrigger, dialogService, eventAggregator);
             this.DataContext = headerViewModel;
         }
 

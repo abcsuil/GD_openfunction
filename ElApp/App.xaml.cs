@@ -1,5 +1,8 @@
 ﻿using ElApp.PlcService;
-using ElApp.Services;
+using ElApp.Services.Alarm;
+using ElApp.Services.MsgBox;
+using ElApp.Services.UserMgt;
+using ElApp.ViewModels;
 using ElApp.ViewModels.WorkAreaViewModel;
 using ElApp.Views;
 using ElApp.Views.DynamicBtnView;
@@ -23,10 +26,20 @@ namespace ElApp
 
         protected override void RegisterTypes(IContainerRegistry services)
         {
-            // Alarm
-            services.Register<IAlarmEfWrite, AlarmSqliteEfWrite>();
-            services.Register<IAlarmEfRead, AlarmSqliteEfRead>();
+            // MessageBox Injection
+            services.Register<IMessageBox, Services.MsgBox.MessageBox>();
+
+            // AlarmService Injection
+            services.Register<IAlarmDbWrite, AlarmSQLiteDbWrite>();
+            services.Register<IAlarmDbRead, AlarmSQLiteDbRead>();
             services.RegisterSingleton<AlarmService>();
+
+            // UserMgtSevice Injection
+            services.Register<IUserDB, UserSQLiteDB>();
+            services.RegisterSingleton<UserMgt>();
+
+            services.RegisterSingleton<LoginService>();
+            services.Register<UserMgtService>();
 
             // Plc Service injection
             services.RegisterSingleton<IPlcService, S7PlcService>();
@@ -34,13 +47,21 @@ namespace ElApp
             // Navigation injection
             services.RegisterForNavigation<WorkAreaAView>();
             services.RegisterForNavigation<WorkAreaBView>();
+
             services.RegisterForNavigation<ElTracView>();
             services.RegisterForNavigation<GlueDamView>();
+            services.RegisterForNavigation<ParamSettingView>();
+            services.RegisterForNavigation<ServiceFuncView>();
+            services.RegisterForNavigation<GlueDamMonView>();
             services.RegisterForNavigation<RealTimeAlarmView>();
             services.RegisterForNavigation<HistoricalAlarmView>();
+            services.RegisterForNavigation<UserMgtView>();
 
             services.RegisterForNavigation<DynamicBtnAView>();
             services.RegisterForNavigation<DynamicBtnBView>();
+
+            // Dialog injection
+            services.RegisterDialog<LoginView, LoginViewModel>("Login");
         }
 
         protected override void ConfigureViewModelLocator()
@@ -48,7 +69,12 @@ namespace ElApp
             base.ConfigureViewModelLocator();
 
             // WorkArea
+            ViewModelLocationProvider.Register<ElTracView, ElTracViewModel>();
             ViewModelLocationProvider.Register<GlueDamView, GlueDamViewModel>();
+            ViewModelLocationProvider.Register<ParamSettingView, ParamSettingViewModel>();
+            ViewModelLocationProvider.Register<ServiceFuncView, ServiceFuncViewModel>();
+            ViewModelLocationProvider.Register<UserMgtView, UserMgtViewModel>();
+            ViewModelLocationProvider.Register<GlueDamMonView, GlueDamMonViewModel>();
             ViewModelLocationProvider.Register<RealTimeAlarmView, RealTimeAlarmViewModel>();
             ViewModelLocationProvider.Register<HistoricalAlarmView, HistoricalAlarmViewModel>();
         }

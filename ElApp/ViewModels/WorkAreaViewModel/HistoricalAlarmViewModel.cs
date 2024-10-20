@@ -1,6 +1,6 @@
 ﻿using ElApp.Core;
-using ElApp.Extensions;
-using ElApp.Services;
+using ElApp.Extensions.Alarm;
+using ElApp.Services.Alarm;
 using Prism.Commands;
 using System;
 using System.Collections.Generic;
@@ -17,7 +17,7 @@ namespace ElApp.ViewModels.WorkAreaViewModel
         private DateTime? startDate = DateTime.Now.Date;
         private DateTime? endDate = DateTime.Now.Date;
 
-        private IAlarmEfRead alarmEfRead;
+        private IAlarmDbRead alarmEfRead;
 
 
         // Properties
@@ -43,7 +43,7 @@ namespace ElApp.ViewModels.WorkAreaViewModel
 
 
         // Ctor
-        public HistoricalAlarmViewModel(IAlarmEfRead alarmEfRead)
+        public HistoricalAlarmViewModel(IAlarmDbRead alarmEfRead)
         {
             this.alarmEfRead = alarmEfRead;
             SearchCommand = new DelegateCommand(Search);
@@ -53,7 +53,7 @@ namespace ElApp.ViewModels.WorkAreaViewModel
         {
             await Task.Run(() =>
             {
-                AlarmItems = alarmEfRead.ReadAlarmEf(StartDate!.Value.Date.ToString("yyyy/MM/dd"), EndDate!.Value.Date.ToString("yyyy/MM/dd"));
+                AlarmItems = alarmEfRead.ReadAlarmDb(StartDate!.Value.Date.ToString("yyyy/MM/dd"), EndDate!.Value.Date.ToString("yyyy/MM/dd"));
             });
         }
     }

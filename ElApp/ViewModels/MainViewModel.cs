@@ -1,5 +1,5 @@
 ﻿using ElApp.PlcService;
-using ElApp.Services;
+using ElApp.Services.Alarm;
 using ElApp.Settings;
 using ElApp.Shared.Extensions;
 using ElApp.Views;

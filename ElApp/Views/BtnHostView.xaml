@@ -7,9 +7,15 @@
              xmlns:hc="https://handyorg.github.io/handycontrol"
              xmlns:prism="http://prismlibrary.com/"
              prism:ViewModelLocator.AutoWireViewModel="True"
+             xmlns:converter="clr-namespace:ElApp.Converters"
              mc:Ignorable="d"
              d:DesignHeight="140"
              d:DesignWidth="1800">
+
+    <UserControl.Resources>
+        <converter:VisibilityConverter x:Key="VisibilityConverter" />
+    </UserControl.Resources>
+
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="3*" />
@@ -35,50 +41,62 @@
                     Height="110"
                     Width="110"
                     Margin="20,10,10,10"
-                    Command="{Binding }"
+                    Command="{Binding OpenElTracViewCommand}"
+                    Visibility="{Binding IsVisElTracView, Converter={StaticResource VisibilityConverter}}"
                     Style="{StaticResource ElStdButton}">
                 <Image Source="\Assets\Button\El_Trac.png" />
             </Button>
-            
+
             <Button DockPanel.Dock="Left"
                     Height="110"
                     Width="110"
                     Margin="10"
                     Command="{Binding OpenGlueDamViewCommand}"
+                    Visibility="{Binding IsVisGlueDamView, Converter={StaticResource VisibilityConverter}}"
                     Style="{StaticResource ElStdButton}" />
-            
+
             <Button DockPanel.Dock="Left"
                     Height="110"
                     Width="110"
                     Margin="10"
+                    Command="{Binding OpenParamSettingViewCommand}"
+                    Visibility="{Binding IsVisParamSettingView, Converter={StaticResource VisibilityConverter}}"
                     Style="{StaticResource ElStdButton}">
                 <Image Source="\Assets\Button\Para_Setting.png" />
             </Button>
-            
+
             <Button DockPanel.Dock="Left"
                     Height="110"
                     Width="110"
                     Margin="10"
+                    Command="{Binding OpenServiceFuncViewCommand}"
+                    Visibility="{Binding IsVisServiceFuncView, Converter={StaticResource VisibilityConverter}}"
                     Style="{StaticResource ElStdButton}">
                 <Image Source="\Assets\Button\Service_Function.png" />
             </Button>
-            
+
             <Button DockPanel.Dock="Left"
                     Height="110"
                     Width="110"
                     Margin="10"
-                    Style="{StaticResource ElStdButton}" />
+                    Command="{Binding OpenUserMgtViewCommand}"
+                    Visibility="{Binding IsVisUserMgtView, Converter={StaticResource VisibilityConverter}}"
+                    Style="{StaticResource ElStdButton}">
+
+            </Button>
 
         </DockPanel>
 
         <DockPanel Grid.Column="1"
                    LastChildFill="False"
                    Background="Transparent">
-            
+
             <Button DockPanel.Dock="Left"
                     Height="110"
                     Width="110"
                     Margin="10"
+                    Command="{Binding OpenGlueDamMonViewCommand}"
+                    Visibility="{Binding IsVisGlueDamMonView, Converter={StaticResource VisibilityConverter}}"
                     Style="{StaticResource ElStdButton}">
                 <Image Source="\Assets\Button\Monitor1.png" />
             </Button>
@@ -96,22 +114,27 @@
         <DockPanel Grid.Column="2"
                    Background="Transparent"
                    LastChildFill="False">
-            
+
             <Button DockPanel.Dock="Left"
                     Height="110"
                     Width="110"
                     Margin="10"
-                    Style="{StaticResource ElStdButton}"
-                    Command="{Binding OpenRealTimeAlarmViewCommand}">
+                    Command="{Binding OpenRealTimeAlarmViewCommand}"
+                    Visibility="{Binding IsVisRealTimeAlarmView, Converter={
+                StaticResource VisibilityConverter}}"
+                    Style="{StaticResource ElStdButton}">
                 <Image Source="\Assets\Button\Alarm_Info.png" />
             </Button>
-            
+
             <Button DockPanel.Dock="Left"
                     Height="110"
                     Width="110"
                     Margin="10,10,0,10"
-                    Style="{StaticResource ElStdButton}"
-                    Command="{Binding OpenHistoricalAlarmViewCommand}"/>
+                    Command="{Binding OpenHistoricalAlarmViewCommand}"
+                    Visibility="{Binding IsVisHistoricalAlarmView, Converter={StaticResource VisibilityConverter}}"
+                    Style="{StaticResource ElStdButton}">
+
+            </Button>
 
         </DockPanel>
     </Grid>

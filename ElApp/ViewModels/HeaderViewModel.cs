@@ -1,8 +1,12 @@
 ﻿using ElApp.Core;
+using ElApp.Extensions.UserMgt;
 using ElApp.PlcService;
-using ElApp.Services;
+using ElApp.Services.Alarm;
+using ElApp.Services.UserMgt;
 using ElApp.Shared.Events;
 using ElApp.Shared.Extensions;
+using Prism.Commands;
+using Prism.Dialogs;
 using Prism.Events;
 using Prism.Mvvm;
 using System;
@@ -141,16 +145,17 @@ namespace ElApp.ViewModels
         private DispatcherTimer timer;
         private ConnectionStates plcConnectionState;
         private int plcScanTime;
+        private string? userInfo;
 
         private readonly IPlcService plcService;
         private readonly AlarmService alarmService;
+        private readonly IDialogService dialogService;
+        private readonly IEventAggregator eventAggregator;
 
         Action<string, bool> action;
         private Dispatcher dispatcher = Application.Current.Dispatcher;
 
         // Properties
-        public static AlarmData AlarmData { get; set; } = new AlarmData();
-
         public string? CurrentDate
         {
             get { return currentDate; }
@@ -183,9 +188,20 @@ namespace ElApp.ViewModels
             set { SetProperty(ref plcScanTime, value); }
         }
 
+        public string? UserInfo
+        {
+            get { return userInfo; }
+            set { SetProperty(ref userInfo, value); }
+        }
+
+        public static AlarmData AlarmData { get; set; } = new AlarmData();
+
+        public DelegateCommand LoginCommand { get; private set; }
+
 
         // Ctor
-        public HeaderViewModel(IPlcService plcservice, AlarmService alarmService, Action<string, bool> alarmTrig)
+        public HeaderViewModel(IPlcService plcservice, AlarmService alarmService, Action<string, bool> alarmTrig,
+            IDialogService dialogService, IEventAggregator eventAggregator)
         {
             timer = new DispatcherTimer();
             timer.Interval = TimeSpan.FromSeconds(1);
@@ -200,6 +216,12 @@ namespace ElApp.ViewModels
             this.alarmService = alarmService;
             this.alarmService.AlarmTriggerOn += AlmOnTrigger;
             this.alarmService.AlarmTriggerOff += AlmOffTrigger;
+
+            this.dialogService = dialogService;
+            this.eventAggregator = eventAggregator;
+            this.eventAggregator.GetEvent<LoginMsgEvent>().Subscribe(LoginEvent, arg => arg.Code == 300);
+
+            LoginCommand = new DelegateCommand(Login);
         }
 
 
@@ -246,5 +268,18 @@ namespace ElApp.ViewModels
             dispatcher.BeginInvoke(action, "", false);
         }
 
+        private void Login()
+        {
+            this.dialogService.ShowDialog("Login", callback =>
+            {
+                if (ButtonResult.OK == callback.Result) { }
+                else { }
+            });
+        }
+
+        private void LoginEvent(LoginMsgModel model)
+        {
+            UserInfo = model.Name + "-" + ((Role)model.Role).ToChineseText();
+        }
     }
 }

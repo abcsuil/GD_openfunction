@@ -49,26 +49,26 @@
                 </Grid.RowDefinitions>
 
                 <albr:AlarmBar x:Name="alarmBar"
-                                   Width="750"
-                                   Margin="5,20,5,5"
-                                   VerticalAlignment="Top"
-                                   CornerRadius="15"
-                                   VisualStyle="Glass"
-                                   AnimationStyle="GlowPulse"
-                                   OuterBorderBrush="WhiteSmoke"
-                                   OuterBorderThickness="2"
-                                   TextBlock.FontWeight="Bold"
-                                   TextBlock.TextAlignment="Center"
-                                   TextBlock.FontSize="30">
+                               Width="750"
+                               Margin="5,20,5,5"
+                               VerticalAlignment="Top"
+                               CornerRadius="15"
+                               VisualStyle="Glass"
+                               AnimationStyle="GlowPulse"
+                               OuterBorderBrush="WhiteSmoke"
+                               OuterBorderThickness="2"
+                               TextBlock.FontWeight="Bold"
+                               TextBlock.TextAlignment="Center"
+                               TextBlock.FontSize="30">
                     <albr:Alarm Type="Error"
-                                    Background="{StaticResource brushErrorCenterLineBackground}"
-                                    Foreground="{StaticResource brushErrorForeground}" />
+                                Background="{StaticResource brushErrorCenterLineBackground}"
+                                Foreground="{StaticResource brushErrorForeground}" />
                     <albr:Alarm Type="Warning"
-                                    Background="{StaticResource brushWarningCenterLineBackground}"
-                                    Foreground="{StaticResource brushWarningForeground}" />
+                                Background="{StaticResource brushWarningCenterLineBackground}"
+                                Foreground="{StaticResource brushWarningForeground}" />
                     <albr:Alarm Type="Other"
-                                    Background="{StaticResource brushOtherCenterLineBackground}"
-                                    Foreground="{StaticResource brushOtherForegroundDark}" />
+                                Background="{StaticResource brushOtherCenterLineBackground}"
+                                Foreground="{StaticResource brushOtherForegroundDark}" />
                 </albr:AlarmBar>
 
                 <UniformGrid Grid.Row="1"
@@ -193,7 +193,7 @@
                         <TextBlock Text="{Binding AlarmData.OpSideSensorError}"
                                    Height="20"
                                    Width="50"
-                                   Background="White"/>
+                                   Background="White" />
                     </StackPanel>
 
                     <StackPanel Grid.Row="2"
@@ -249,9 +249,10 @@
                         Margin="0,0,30,0"
                         BorderThickness="0"
                         Padding="18"
-                        hc:BorderElement.CornerRadius="15">
+                        hc:BorderElement.CornerRadius="15"
+                        Command="{Binding LoginCommand}">
                     <Image Margin="10"
-                           Source="\Assets\User.png" />
+                           Source="\Assets\Header\User.png" />
                     <Button.Background>
                         <LinearGradientBrush>
                             <GradientStop Offset="0"
@@ -264,8 +265,15 @@
 
                 <StackPanel FlowDirection="LeftToRight"
                             HorizontalAlignment="Right"
-                            VerticalAlignment="Center"
-                            Margin="0,40,0,0">
+                            VerticalAlignment="Center">
+                    <TextBlock Width="180"
+                               TextWrapping="NoWrap"
+                               FontSize="25"
+                               FontWeight="Bold"
+                               TextTrimming="CharacterEllipsis"
+                               HorizontalAlignment="Left"
+                               Margin="0,6"
+                               Text="{Binding UserInfo, StringFormat={}{0}}" />
                     <TextBlock Width="180"
                                TextWrapping="NoWrap"
                                FontSize="25"
@@ -305,7 +313,7 @@
                         BorderThickness="0"
                         hc:BorderElement.CornerRadius="15">
                     <Image Margin="10"
-                           Source="\Assets\Question.png" />
+                           Source="\Assets\Header\Question.png" />
                     <Button.Background>
                         <LinearGradientBrush>
                             <GradientStop Offset="0"
@@ -323,7 +331,7 @@
                         BorderThickness="0"
                         hc:BorderElement.CornerRadius="15">
                     <Image Margin="10"
-                           Source="\Assets\Language.png" />
+                           Source="\Assets\Header\Language.png" />
                     <Button.Background>
                         <LinearGradientBrush>
                             <GradientStop Offset="0"

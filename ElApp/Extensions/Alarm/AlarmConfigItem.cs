@@ -4,28 +4,24 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ElApp.Extensions
+namespace ElApp.Extensions.Alarm
 {
-    public class AlarmTextItem
+    public class AlarmConfigItem
     {
         // Properties
+        public Func<bool> Condition { get; set; } = default!;
+
         public string Number { get; set; } = default!;
-
-        public string Date { get; set; } = default!;
-
-        public string Time { get; set; } = default!;
 
         public string AlarmObject { get; set; } = default!;
 
         public string Msg { get; set; } = default!;
 
-
         // Ctor
-        public AlarmTextItem(string number, string date, string time, string alarmObject, string msg)
+        public AlarmConfigItem(Func<bool> condition, string number, string alarmObject, string msg)
         {
+            Condition = condition;
             Number = number;
-            Date = date;
-            Time = time;
             AlarmObject = alarmObject;
             Msg = msg;
         }

@@ -1,12 +1,12 @@
-﻿using ElApp.Extensions;
+﻿using ElApp.Extensions.Alarm;
 using System.Collections.Generic;
 using System.Data.SQLite;
 
-namespace ElApp.Services
+namespace ElApp.Services.Alarm
 {
-    public class AlarmSqliteEfRead : IAlarmEfRead
+    public class AlarmSQLiteDbRead : IAlarmDbRead
     {
-        //public List<AlarmTextItem> ReadAlarmEf(string startDate, string endDate)
+        //public List<AlarmTextItem> ReadAlarmDb(string startDate, string endDate)
         //{
         //    var items = new List<AlarmTextItem>();
 
@@ -27,7 +27,7 @@ namespace ElApp.Services
         #region Sql
         private string connString = "Data Source=ElApp.db";
 
-        public List<AlarmTextItem> ReadAlarmEf(string startDate, string endDate)
+        public List<AlarmTextItem> ReadAlarmDb(string startDate, string endDate)
         {
             var items = new List<AlarmTextItem>();
 

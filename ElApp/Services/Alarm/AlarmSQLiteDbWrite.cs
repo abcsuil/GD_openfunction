@@ -1,11 +1,11 @@
-﻿using ElApp.Extensions;
+﻿using ElApp.Extensions.Alarm;
 using System.Data.SQLite;
 
-namespace ElApp.Services
+namespace ElApp.Services.Alarm
 {
-    public class AlarmSqliteEfWrite : IAlarmEfWrite
+    public class AlarmSQLiteDbWrite : IAlarmDbWrite
     {
-        //public async void WriteAlarmEf(AlarmTextItem item)
+        //public async void WriteAlarmDb(AlarmTextItem item)
         //{
         //    var myDbContext = new ElAppContext();
         //    var newEntry = new Alarm()
@@ -23,7 +23,7 @@ namespace ElApp.Services
 
         private string connString = "Data Source=ElApp.db";
 
-        public void WriteAlarmEf(AlarmTextItem item)
+        public void WriteAlarmDb(AlarmTextItem item)
         {
             using (var sql = new SQLiteConnection(connString))
             {

@@ -22,6 +22,8 @@
     <None Remove="Assets\Button\Previous_View.png" />
     <None Remove="Assets\Button\Service_Function.png" />
     <None Remove="Assets\Language.png" />
+    <None Remove="Assets\Login\Password.png" />
+    <None Remove="Assets\Login\User.png" />
     <None Remove="Assets\Logo\EL_Logo.png" />
     <None Remove="Assets\Question.png" />
     <None Remove="Assets\User.png" />
@@ -41,7 +43,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Converters\" />
     <Folder Include="Models\" />
   </ItemGroup>
 
@@ -65,10 +66,12 @@
     <Resource Include="Assets\Button\Para_Setting.png" />
     <Resource Include="Assets\Button\Previous_View.png" />
     <Resource Include="Assets\Button\Service_Function.png" />
-    <Resource Include="Assets\Language.png" />
+    <Resource Include="Assets\Header\Language.png" />
+    <Resource Include="Assets\Login\Password.png" />
+    <Resource Include="Assets\Login\User.png" />
     <Resource Include="Assets\Logo\EL_Logo.png" />
-    <Resource Include="Assets\Question.png" />
-    <Resource Include="Assets\User.png" />
+    <Resource Include="Assets\Header\Question.png" />
+    <Resource Include="Assets\Header\User.png" />
   </ItemGroup>
 
   <ItemGroup>
