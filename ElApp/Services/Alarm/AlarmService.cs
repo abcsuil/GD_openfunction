@@ -121,7 +121,6 @@ namespace ElApp.Services.Alarm
                         });
 
                         trgNextAlarmFlag = true;
-                        //AlarmTriggerSglOff.Invoke(this, new EventArgs());
                     }
 
                     if (RealTimeAlarmItems.Count == 0)

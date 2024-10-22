@@ -1,10 +1,12 @@
 ﻿using ElApp.Core;
 using ElApp.PlcService;
+using Prism.Commands;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows;
 
 namespace ElApp.ViewModels.WorkAreaViewModel
 {
@@ -121,6 +123,15 @@ namespace ElApp.ViewModels.WorkAreaViewModel
             set { SetProperty(ref cpDrSideSensor, value); }
         }
 
+        public DelegateCommand PressChangedOnCommand { get; private set; }
+        public DelegateCommand PressChangedOffCommand { get; private set; }
+
+        private string tb;
+        public string TB
+        {
+            get { return tb; }
+            set { SetProperty(ref tb, value); }
+        }
 
         // Ctor
         public GlueDamViewModel(IPlcService plcService)
@@ -130,8 +141,19 @@ namespace ElApp.ViewModels.WorkAreaViewModel
             this.plcService.ValuesRefreshed += OnPlcServiceValuesRefreshed;
             OnPlcServiceValuesRefreshed(null, EventArgs.Empty);
 
+            PressChangedOnCommand = new DelegateCommand(DrPlatePlusOn);
+            PressChangedOffCommand = new DelegateCommand(DrPlatePlusOff);
         }
 
+        private void DrPlatePlusOn()
+        {
+            TB = "123456";
+        }
+
+        private void DrPlatePlusOff()
+        {
+            TB = "654321";
+        }
 
         // Functions
         private void OnPlcServiceValuesRefreshed(object? sender, EventArgs e)
@@ -152,5 +174,6 @@ namespace ElApp.ViewModels.WorkAreaViewModel
             CpOpSideSensor = this.plcService.CpOpSideSensor;
             CpDrSideSensor = this.plcService.CpDrSideSensor;
         }
+
     }
 }

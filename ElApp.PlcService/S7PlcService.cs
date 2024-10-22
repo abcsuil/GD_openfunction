@@ -106,7 +106,7 @@ namespace ElApp.PlcService
                 else
                 {
                     ConnectionState = ConnectionStates.Offline;
-                    OnValuesRefreshed();
+                    //OnValuesRefreshed();
                 }
             }
         }
