@@ -38,11 +38,11 @@ namespace ElApp.PlcService
 
         public float CpDrSideSensor { get; }
 
-        Task WriteDrSidePlatePlus();
-        Task WriteDrSidePlateMinus();
-        Task WriteOpSidePlatePlus();
-        Task WriteOpSidePlateMinus();
-        Task WriteDrSideOffset(short speed);
-        Task WriteOpSideOffset(short speed);
+        Task WriteDrSidePlatePlus(bool value);
+        Task WriteDrSidePlateMinus(bool value);
+        Task WriteOpSidePlatePlus(bool value);
+        Task WriteOpSidePlateMinus(bool value);
+        Task WriteDrSideOffset(float value);
+        Task WriteOpSideOffset(float value);
     }
 }

@@ -6,6 +6,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
     <UseWPF>true</UseWPF>
+    <UseWindowsForms>True</UseWindowsForms>
   </PropertyGroup>
 
   <ItemGroup>
@@ -43,10 +44,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Models\" />
-  </ItemGroup>
-
-  <ItemGroup>
     <ProjectReference Include="..\ElApp.Alarm\ElApp.AlarmBar.csproj" />
     <ProjectReference Include="..\ElApp.Core\ElApp.Core.csproj" />
     <ProjectReference Include="..\ElApp.PlcService\ElApp.PlcService.csproj" />
@@ -78,6 +75,10 @@
     <Compile Update="Views\DynamicBtnView\DynamicBtnBView.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Models\" />
   </ItemGroup>
 
 </Project>

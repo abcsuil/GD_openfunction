@@ -1,6 +1,7 @@
 ﻿using ElApp.Core;
 using ElApp.PlcService;
 using Prism.Commands;
+using Prism.Events;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -128,9 +129,11 @@ namespace ElApp.ViewModels.WorkAreaViewModel
             set { SetProperty(ref cpDrSideSensor, value); }
         }
 
-        public DelegateCommand DrPlatePlusOnOnCommand { get; private set; }
-        public DelegateCommand DrPlatePlusOffCommand { get; private set; }
-
+        public DelegateCommand DrSidePlatePlusOnCommand { get; private set; }
+        public DelegateCommand DrSidePlatePlusOffCommand { get; private set; }
+        public DelegateCommand DrSidePlateMinusOnCommand { get; private set; }
+        public DelegateCommand DrSidePlateMinusOffCommand { get; private set; }
+        public DelegateCommand<object> DrSideOffsetEnterCommand { get; private set; }
 
         // only for test
         public DelegateCommand<object> ChangeTbCommand { get; private set; }
@@ -144,6 +147,7 @@ namespace ElApp.ViewModels.WorkAreaViewModel
 
         System.Timers.Timer tf;
 
+
         // Ctor
         public GlueDamViewModel(IPlcService plcService)
         {
@@ -152,18 +156,24 @@ namespace ElApp.ViewModels.WorkAreaViewModel
             this.plcService.ValuesRefreshed += OnPlcServiceValuesRefreshed;
             OnPlcServiceValuesRefreshed(null, EventArgs.Empty);
 
-            DrPlatePlusOnOnCommand = new DelegateCommand(DrPlatePlusOn);
-            DrPlatePlusOffCommand = new DelegateCommand(DrPlatePlusOff);
-            ChangeTbCommand = new DelegateCommand<object>(ChangeTb);
-
+            DrSidePlatePlusOnCommand = new DelegateCommand(DrSidePlatePlusOn);
+            DrSidePlatePlusOffCommand = new DelegateCommand(DrSidePlatePlusOff);
+            DrSidePlateMinusOnCommand = new DelegateCommand(DrSidePlateMinusOn);
+            DrSidePlateMinusOffCommand = new DelegateCommand(DrSidePlateMinusOff);
+            DrSideOffsetEnterCommand = new DelegateCommand<object>(DrSideOffsetEnter);
 
             // only for test
+            ChangeTbCommand = new DelegateCommand<object>(ChangeTb);
+
             tf = new System.Timers.Timer();
             tf.Interval = 2000;
             tf.Elapsed += OnTimerElapsed;
             tf.Start();
         }
-         
+
+
+        // Functions
+        // only for test
         private void OnTimerElapsed(object? sender, ElapsedEventArgs e)
         {
             try
@@ -171,7 +181,7 @@ namespace ElApp.ViewModels.WorkAreaViewModel
                 tf.Stop();
 
                 string? s = TB;
-                StringBuilder sb =new StringBuilder();
+                StringBuilder sb = new StringBuilder();
                 foreach (char c in s)
                 {
                     if ((Convert.ToInt32(c) >= 48) && (Convert.ToInt32(c) <= 57))
@@ -179,7 +189,7 @@ namespace ElApp.ViewModels.WorkAreaViewModel
                         sb.Append(c);
                     }
                 }
-                
+
                 int n = 0;
                 if (int.TryParse(sb.ToString(), out n))
                 {
@@ -196,19 +206,10 @@ namespace ElApp.ViewModels.WorkAreaViewModel
 
         private void ChangeTb(object obj)
         {
-            var tbx = obj as TextBox;
-            TB = tbx.Text + "mm";
+            //var tbx = obj as TextBox;
+            //this.plcService.WriteDrSideOffset(float.Parse(tbx.Text));
         }
 
-        private void DrPlatePlusOn()
-        {
-            TB = "12";
-        }
-
-        private void DrPlatePlusOff()
-        {
-            TB = "65";
-        }
 
         // Functions
         private void OnPlcServiceValuesRefreshed(object? sender, EventArgs e)
@@ -228,6 +229,44 @@ namespace ElApp.ViewModels.WorkAreaViewModel
             GlueGrooveWidth = this.plcService.GlueGrooveWidth;
             CpOpSideSensor = this.plcService.CpOpSideSensor;
             CpDrSideSensor = this.plcService.CpDrSideSensor;
+        }
+
+        private void DrSidePlatePlusOn()
+        {
+            this.plcService.WriteDrSidePlatePlus(true);
+        }
+
+        private void DrSidePlatePlusOff()
+        {
+            this.plcService.WriteDrSidePlatePlus(false);
+        }
+
+        private void DrSidePlateMinusOn()
+        {
+            this.plcService.WriteDrSidePlateMinus(true);
+        }
+
+        private void DrSidePlateMinusOff()
+        {
+            this.plcService.WriteDrSidePlateMinus(false);
+        }
+
+        private void DrSideOffsetEnter(object obj)
+        {
+            var tbx = obj as TextBox;
+            this.plcService.WriteDrSideOffset(float.Parse(tbx.Text));
+        }
+
+        public void DrSideOffsetMinusOne(object sender, RoutedEventArgs e)
+        {
+            var btn = sender as Button;
+            this.plcService.WriteDrSideOffset(DrSideOffset - 1);
+        }
+
+        public void DrSideOffsetPlusOne(object sender, RoutedEventArgs e)
+        {
+            var btn = sender as Button;
+            this.plcService.WriteDrSideOffset(DrSideOffset + 1);
         }
 
     }

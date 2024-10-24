@@ -85,6 +85,27 @@ namespace ElApp.PlcService.Extensions
             }
         }
 
+        public bool WriteToPLC(DataType dataType, int db, int startByteAdr, object value, int bit)
+        {
+            try
+            {
+                if (null != plc && plc.IsConnected)
+                {
+                    lock (locker)
+                    {
+                        plc.Write(dataType, db, startByteAdr, value, bit);
+                        return true;
+                    }
+                }
+                return false;
+            }
+            catch(Exception ex)
+            {
+                MessageBox.Show($"写入PLC数据时发生错误：{ex}");
+                return false;
+            }
+        }
+
         private static CpuType ParseCpuType(string cpuType)
         {
             return cpuType switch

@@ -3,6 +3,8 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:wfc="clr-namespace:System.Windows.Forms;assembly=System.Windows.Forms"
+             xmlns:hc="https://handyorg.github.io/handycontrol"
              xmlns:local="clr-namespace:ElApp.Views.WorkAreaView"
              mc:Ignorable="d"
              d:DesignHeight="750"
@@ -29,5 +31,45 @@
                    FontWeight="Bold">
                Glue Dam Monitoring
         </TextBlock>
+
+        <Grid Grid.Row="2"
+              Grid.Column="1"
+              Grid.ColumnSpan="2">
+            <Viewbox Name="viewBox1"
+                     Stretch="Uniform"
+                     Grid.Column="0"
+                     Width="800"
+                     Height="450"
+                     UseLayoutRounding="True">
+                <WindowsFormsHost Name="pictureHost1"
+                                  Margin="0">
+                    <wfc:PictureBox x:Name="RealPlayWnd1"
+                                    BorderStyle="Fixed3D"
+                                    Dock="None" />
+                </WindowsFormsHost>
+                <Viewbox.RenderTransform>
+                    <TranslateTransform X="-420"
+                                        Y="0" />
+                </Viewbox.RenderTransform>
+            </Viewbox>
+
+            <Viewbox Name="viewBox2"
+                     Stretch="Uniform"
+                     Grid.Column="1"
+                     Width="800"
+                     Height="450"
+                     UseLayoutRounding="True">
+                <WindowsFormsHost Name="pictureHost2"
+                                  Margin="0">
+                    <wfc:PictureBox x:Name="RealPlayWnd2"
+                                    BorderStyle="Fixed3D"
+                                    Dock="None" />
+                </WindowsFormsHost>
+                <Viewbox.RenderTransform>
+                    <TranslateTransform X="420"
+                                        Y="0" />
+                </Viewbox.RenderTransform>
+            </Viewbox>
+        </Grid>
     </Grid>
 </UserControl>

@@ -79,5 +79,4 @@ namespace ElApp
             ViewModelLocationProvider.Register<HistoricalAlarmView, HistoricalAlarmViewModel>();
         }
     }
-
 }

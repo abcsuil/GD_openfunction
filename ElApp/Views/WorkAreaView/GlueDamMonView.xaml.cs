@@ -1,17 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
+﻿using ElApp.Extensions.NVR;
+using System;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
+using System.Windows.Forms;
 using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
+using MessageBox = System.Windows.MessageBox;
+using UserControl = System.Windows.Controls.UserControl;
 
 namespace ElApp.Views.WorkAreaView
 {
@@ -20,9 +15,154 @@ namespace ElApp.Views.WorkAreaView
     /// </summary>
     public partial class GlueDamMonView : UserControl
     {
+        // Fields
+        private uint iLastErr = 0;
+        private Int32 lUserID = -1;
+        private Int32 lRealHandle1 = -1;
+        private Int32 lRealHandle2 = -1;
+        private string? str;
+        PictureBox pictureBox1;
+        PictureBox pictureBox2;
+
+        public CHCNetSDK.NET_DVR_USER_LOGIN_INFO struLogInfo;
+        CHCNetSDK.LOGINRESULTCALLBACK LoginCallBack = null;
+        public CHCNetSDK.NET_DVR_DEVICEINFO_V40 DeviceInfo;
+
+
+        // Ctor
         public GlueDamMonView()
         {
             InitializeComponent();
+            CHCNetSDK.NET_DVR_Init();
+
+            pictureBox1 = pictureHost1.Child as PictureBox;
+            pictureBox1.MouseDoubleClick += PictureBox1_MouseDoubleClick;
+            pictureBox2 = pictureHost2.Child as PictureBox;
+            pictureBox2.MouseDoubleClick += PictureBox2_MouseDoubleClick;
+
+            LoadNVR();
+        }
+
+
+        private void PictureBox1_MouseDoubleClick(object? sender, MouseEventArgs e)
+        {
+            viewBox1.Width = 1200;
+            viewBox1.Height = 675;
+            viewBox1.RenderTransform = new TranslateTransform(0, 0);
+            viewBox2.Visibility = Visibility.Collapsed;
+            pictureBox1.MouseDoubleClick -= PictureBox1_MouseDoubleClick;
+            pictureBox1.MouseDoubleClick += PictureBox1_MouseDoubleClick2;
+        }
+
+        private void PictureBox1_MouseDoubleClick2(object? sender, MouseEventArgs e)
+        {
+            viewBox1.Width = 800;
+            viewBox1.Height = 450;
+            viewBox1.RenderTransform = new TranslateTransform(-420, 0);
+            viewBox2.Visibility = Visibility.Visible;
+            pictureBox1.MouseDoubleClick -= PictureBox1_MouseDoubleClick2;
+            pictureBox1.MouseDoubleClick += PictureBox1_MouseDoubleClick;
+        }
+
+        private void PictureBox2_MouseDoubleClick(object? sender, MouseEventArgs e)
+        {
+            viewBox2.Width = 1200;
+            viewBox2.Height = 675;
+            viewBox2.RenderTransform = new TranslateTransform(0, 0);
+            viewBox1.Visibility = Visibility.Collapsed;
+            pictureBox2.MouseDoubleClick -= PictureBox2_MouseDoubleClick;
+            pictureBox2.MouseDoubleClick += PictureBox2_MouseDoubleClick2;
+        }
+
+        private void PictureBox2_MouseDoubleClick2(object? sender, MouseEventArgs e)
+        {
+            viewBox2.Width = 800;
+            viewBox2.Height = 450;
+            viewBox2.RenderTransform = new TranslateTransform(420, 0);
+            viewBox1.Visibility = Visibility.Visible;
+            pictureBox2.MouseDoubleClick -= PictureBox2_MouseDoubleClick2;
+            pictureBox2.MouseDoubleClick += PictureBox2_MouseDoubleClick;
+        }
+
+
+        // Funcitons
+        private async void LoadNVR()
+        {
+            CHCNetSDK.NET_DVR_PREVIEWINFO lpPreviewInfo1 = new CHCNetSDK.NET_DVR_PREVIEWINFO();
+            lpPreviewInfo1.hPlayWnd = RealPlayWnd1.Handle;//预览窗口
+            lpPreviewInfo1.lChannel = Int16.Parse("33");//预te览的设备通道
+            lpPreviewInfo1.dwStreamType = 0;//码流类型：0-主码流，1-子码流，2-码流3，3-码流4，以此类推
+            lpPreviewInfo1.dwLinkMode = 0;//连接方式：0- TCP方式，1- UDP方式，2- 多播方式，3- RTP方式，4-RTP/RTSP，5-RSTP/HTTP 
+            lpPreviewInfo1.bBlocked = true; //0- 非阻塞取流，1- 阻塞取流
+            lpPreviewInfo1.dwDisplayBufNum = 1; //播放库播放缓冲区最大缓冲帧数
+            lpPreviewInfo1.byProtoType = 0;
+            lpPreviewInfo1.byPreviewMode = 0;
+
+            CHCNetSDK.NET_DVR_PREVIEWINFO lpPreviewInfo2 = new CHCNetSDK.NET_DVR_PREVIEWINFO();
+            lpPreviewInfo2.hPlayWnd = RealPlayWnd2.Handle;//预览窗口
+            lpPreviewInfo2.lChannel = Int16.Parse("34");//预te览的设备通道
+            lpPreviewInfo2.dwStreamType = 0;//码流类型：0-主码流，1-子码流，2-码流3，3-码流4，以此类推
+            lpPreviewInfo2.dwLinkMode = 0;//连接方式：0- TCP方式，1- UDP方式，2- 多播方式，3- RTP方式，4-RTP/RTSP，5-RSTP/HTTP 
+            lpPreviewInfo2.bBlocked = true; //0- 非阻塞取流，1- 阻塞取流
+            lpPreviewInfo2.dwDisplayBufNum = 1; //播放库播放缓冲区最大缓冲帧数
+            lpPreviewInfo2.byProtoType = 0;
+            lpPreviewInfo2.byPreviewMode = 0;
+
+            await Task.Run(() =>
+            {
+                if (lUserID < 0)
+                {
+                    struLogInfo = new CHCNetSDK.NET_DVR_USER_LOGIN_INFO();
+
+                    // IP
+                    byte[] byIP = System.Text.Encoding.Default.GetBytes("192.168.1.200");
+                    struLogInfo.sDeviceAddress = new byte[129];
+                    byIP.CopyTo(struLogInfo.sDeviceAddress, 0);
+
+                    // User Name
+                    byte[] byUserName = System.Text.Encoding.Default.GetBytes("admin");
+                    struLogInfo.sUserName = new byte[64];
+                    byUserName.CopyTo(struLogInfo.sUserName, 0);
+
+                    // Password
+                    byte[] byPassword = System.Text.Encoding.Default.GetBytes("El243500");
+                    struLogInfo.sPassword = new byte[64];
+                    byPassword.CopyTo(struLogInfo.sPassword, 0);
+
+                    // Port Number
+                    struLogInfo.wPort = ushort.Parse("8000");
+
+                    struLogInfo.bUseAsynLogin = false; //是否异步登录：0- 否，1- 是 
+
+                    DeviceInfo = new CHCNetSDK.NET_DVR_DEVICEINFO_V40();
+
+                    // Login the device
+                    lUserID = CHCNetSDK.NET_DVR_Login_V40(ref struLogInfo, ref DeviceInfo);
+                }
+
+                if (lUserID < 0)
+                {
+                    iLastErr = CHCNetSDK.NET_DVR_GetLastError();
+                    str = "NET_DVR_Login_V40 failed, error code= " + iLastErr; //登录失败，输出错误号
+                    MessageBox.Show(str);
+                    return;
+                }
+                else
+                {
+                    if (lRealHandle1 < 0)
+                    {
+                        IntPtr pUser = new IntPtr();//用户数据
+                        lRealHandle1 = CHCNetSDK.NET_DVR_RealPlay_V40(lUserID, ref lpPreviewInfo1, null/*RealData*/, pUser);
+                    }
+
+                    if (lRealHandle2 < 0)
+                    {
+                        IntPtr pUser = new IntPtr();//用户数据
+                        lRealHandle2 = CHCNetSDK.NET_DVR_RealPlay_V40(lUserID, ref lpPreviewInfo2, null/*RealData*/, pUser);
+                    }
+                }
+
+            });
         }
     }
 }

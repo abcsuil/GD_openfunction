@@ -1,4 +1,5 @@
-﻿using ElApp.ViewModels.WorkAreaViewModel;
+﻿using ElApp.Converters;
+using ElApp.ViewModels.WorkAreaViewModel;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -40,25 +41,9 @@ namespace ElApp.Views.WorkAreaView
             {
                 Mode = BindingMode.OneWayToSource,
                 UpdateSourceTrigger = UpdateSourceTrigger.Explicit,
-                FallbackValue = tb.Text
+                FallbackValue = tb.Text,
+                Converter = new Converters.InputNullConverter()
             });
-        }
-
-        private void TextBox_LostFocus(object sender, RoutedEventArgs e)
-        {
-            //TextBox? tb = sender as TextBox;
-            //if (tb == null) return;
-            //BindingExpression expression = tb.GetBindingExpression(TextBox.TextProperty);
-            //if (expression == null) return;
-            //// send current value to source
-            //expression.UpdateSource();
-            //// enable updates from source
-            //BindingOperations.ClearBinding(tb, TextBlock.TextProperty);
-            //tb.SetBinding(TextBox.TextProperty, new Binding(expression.ParentBinding.Path.Path)
-            //{
-            //    Mode = BindingMode.TwoWay,
-            //    UpdateSourceTrigger = UpdateSourceTrigger.LostFocus
-            //});
         }
 
         private void TextBox_KeyUp(object sender, KeyEventArgs e)
@@ -76,7 +61,8 @@ namespace ElApp.Views.WorkAreaView
                 tb.SetBinding(TextBox.TextProperty, new Binding(expression.ParentBinding.Path.Path)
                 {
                     Mode = BindingMode.TwoWay,
-                    UpdateSourceTrigger = UpdateSourceTrigger.LostFocus
+                    UpdateSourceTrigger = UpdateSourceTrigger.LostFocus,
+                    Converter = new Converters.InputNullConverter()
                 });
 
                 Keyboard.ClearFocus();

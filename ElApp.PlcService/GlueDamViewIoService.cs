@@ -1,10 +1,13 @@
-﻿using S7.Net.Types;
+﻿using DryIoc.FastExpressionCompiler.LightExpression;
+using S7.Net;
+using S7.Net.Types;
 using Boolean = S7.Net.Types.Boolean;
 
 namespace ElApp.PlcService
 {
     public partial class S7PlcService : IPlcService
     {
+        // Properties
         public bool Group0CommStatus { get; private set; }
 
         public bool Group1CommStatus { get; private set; }
@@ -35,6 +38,8 @@ namespace ElApp.PlcService
 
         public float CpDrSideSensor { get; private set; }
 
+
+        // Functions
         partial void GlueDamViewRefreshValues(byte[] ba)
         {
             Group0CommStatus = Boolean.GetValue(ba.Skip(16).Take(1).ToArray()[0], 7);
@@ -47,41 +52,59 @@ namespace ElApp.PlcService
             ContactPlateDrPos = Real.FromByteArray(ba.Skip(322).Take(4).ToArray());
             FlutingWidth = Real.FromByteArray(ba.Skip(388).Take(4).ToArray());
             LinerWidth = Real.FromByteArray(ba.Skip(424).Take(4).ToArray());
-            OpSideOffset = Real.FromByteArray(ba.Skip(8).Take(4).ToArray());
-            DrSideOffset = Real.FromByteArray(ba.Skip(12).Take(4).ToArray());
+            OpSideOffset = Real.FromByteArray(ba.Skip(12).Take(4).ToArray());
+            DrSideOffset = Real.FromByteArray(ba.Skip(8).Take(4).ToArray());
             GlueGrooveWidth = Real.FromByteArray(ba.Skip(438).Take(4).ToArray());
             CpOpSideSensor = Real.FromByteArray(ba.Skip(250).Take(4).ToArray());
             CpDrSideSensor = Real.FromByteArray(ba.Skip(254).Take(4).ToArray());
         }
 
-        public Task WriteDrSideOffset(short speed)
+        public Task WriteDrSidePlatePlus(bool value)
         {
-            throw new NotImplementedException();
+            return Task.Run(() =>
+            {
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 429, value, 0);
+            });
         }
 
-        public Task WriteDrSidePlateMinus()
+        public Task WriteDrSidePlateMinus(bool value)
         {
-            throw new NotImplementedException();
+            return Task.Run(() =>
+            {
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 429, value, 1);
+            });
         }
 
-        public Task WriteDrSidePlatePlus()
+        public Task WriteOpSidePlatePlus(bool value)
         {
-            throw new NotImplementedException();
+            return Task.Run(() =>
+            {
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 429, value, 2);
+            });
         }
 
-        public Task WriteOpSideOffset(short speed)
+        public Task WriteOpSidePlateMinus(bool value)
         {
-            throw new NotImplementedException();
+            return Task.Run(() =>
+            {
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 429, value, 3);
+            });
         }
 
-        public Task WriteOpSidePlateMinus()
+        public Task WriteDrSideOffset(float value)
         {
-            throw new NotImplementedException();
+            return Task.Run(() =>
+            {
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 8, value, -1);
+            });
         }
 
-        public Task WriteOpSidePlatePlus()
+        public Task WriteOpSideOffset(float value)
         {
-            throw new NotImplementedException();
+            return Task.Run(() =>
+            {
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 12, value, -1);
+            });
         }
     }
 }

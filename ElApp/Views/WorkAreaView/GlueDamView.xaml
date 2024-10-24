@@ -15,6 +15,7 @@
 
     <UserControl.Resources>
         <converter:BooleanToBrushRGConverter x:Key="BooleanToBrushRGConverter" />
+        <converter:InputNullConverter x:Key="InputNullConverter" />
     </UserControl.Resources>
 
     <Grid Style="{StaticResource WorkAreaStyle}">
@@ -36,7 +37,7 @@
                    Margin="10"
                    FontSize="30"
                    FontWeight="Bold"
-                   Text="{Binding TB}" />
+                   Text="Glue Dam" />
 
         <Grid Grid.Row="2"
               Grid.Column="1"
@@ -212,8 +213,8 @@
                                           HorizontalAlignment="Center"
                                           VerticalAlignment="Center"
                                           Margin="80,0,30,0"
-                                          PressChangedOnCommand="{Binding DrPlatePlusOnOnCommand}"
-                                          PressChangedOffCommand="{Binding DrPlatePlusOffCommand}"
+                                          PressChangedOnCommand="{Binding DrSidePlatePlusOnCommand}"
+                                          PressChangedOffCommand="{Binding DrSidePlatePlusOffCommand}"
                                           ExecuteOnPressAndRelease="True" />
                     <StackPanel>
                         <Border Grid.Column="1"
@@ -239,12 +240,14 @@
                                    HorizontalAlignment="Center"
                                    Text="挡胶板驱动侧位置" />
                     </StackPanel>
-                    <Button Width="110"
-                            Height="110"
-                            HorizontalAlignment="Center"
-                            VerticalAlignment="Center"
-                            Margin="30,0,80,0"
-                            Style="{StaticResource ElStdButton}" />
+                    <tfpb:ElStdPushButton Width="110"
+                                          Height="110"
+                                          HorizontalAlignment="Center"
+                                          VerticalAlignment="Center"
+                                          Margin="30,0,80,0"
+                                          PressChangedOnCommand="{Binding DrSidePlateMinusOnCommand}"
+                                          PressChangedOffCommand="{Binding DrSidePlateMinusOffCommand}"
+                                          ExecuteOnPressAndRelease="True" />
                 </UniformGrid>
 
                 <StackPanel Grid.Column="1">
@@ -331,7 +334,14 @@
                             HorizontalAlignment="Center"
                             VerticalAlignment="Center"
                             Margin="80,0,30,0"
-                            Style="{StaticResource ElStdButton}" />
+                            Style="{StaticResource ElStdButton}">
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="Click">
+                                <i:CallMethodAction TargetObject="{Binding}"
+                                                    MethodName="DrSideOffsetMinusOne" />
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
+                    </Button>
                     <StackPanel>
                         <Border x:Name="bdr"
                                 Focusable="True"
@@ -352,17 +362,15 @@
                                          HorizontalAlignment="Center"
                                          VerticalAlignment="Center"
                                          GotFocus="TextBox_OnGotFocus"
-                                         LostFocus="TextBox_LostFocus"
                                          KeyUp="TextBox_KeyUp"
                                          Background="Transparent"
                                          TextAlignment="Center"
-                                         Text="{Binding TB}">
+                                         Text="{Binding DrSideOffset, Converter={StaticResource InputNullConverter}}">
                                     <TextBox.InputBindings>
-                                        <KeyBinding Command="{Binding ChangeTbCommand}"
+                                        <KeyBinding Command="{Binding DrSideOffsetEnterCommand}"
                                                     CommandParameter="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=TextBox}}"
                                                     Key="Enter" />
                                     </TextBox.InputBindings>
-
                                 </TextBox>
                             </Grid>
 
@@ -379,7 +387,14 @@
                             HorizontalAlignment="Center"
                             VerticalAlignment="Center"
                             Margin="30,0,80,0"
-                            Style="{StaticResource ElStdButton}" />
+                            Style="{StaticResource ElStdButton}">
+                        <i:Interaction.Triggers>
+                            <i:EventTrigger EventName="Click">
+                                <i:CallMethodAction TargetObject="{Binding}"
+                                                    MethodName="DrSideOffsetPlusOne" />
+                            </i:EventTrigger>
+                        </i:Interaction.Triggers>
+                    </Button>
                 </UniformGrid>
 
                 <UniformGrid Grid.Column="2"

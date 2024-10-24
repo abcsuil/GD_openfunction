@@ -41,11 +41,13 @@ namespace ElApp.Services.Alarm
 
         public ObservableCollection<AlarmTextItem> RealTimeAlarmItems { get; } = new ObservableCollection<AlarmTextItem>();
 
+
         // Ctor
         public AlarmService(IAlarmDbWrite efWrite)
         {
             alarmDbWrite = efWrite;
         }
+
 
         // Functions
         public void AddAlarmItem(Func<bool> condition, string number, string alarmType, string msg)
