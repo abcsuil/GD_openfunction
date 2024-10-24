@@ -35,8 +35,8 @@
         <TextBlock Grid.Column="1"
                    Margin="10"
                    FontSize="30"
-                   FontWeight="Bold" 
-                   Text="{Binding TB}"/>
+                   FontWeight="Bold"
+                   Text="{Binding TB}" />
 
         <Grid Grid.Row="2"
               Grid.Column="1"
@@ -212,8 +212,8 @@
                                           HorizontalAlignment="Center"
                                           VerticalAlignment="Center"
                                           Margin="80,0,30,0"
-                                          PressChangedOnCommand="{Binding PressChangedOnCommand}"
-                                          PressChangedOffCommand="{Binding PressChangedOffCommand}"
+                                          PressChangedOnCommand="{Binding DrPlatePlusOnOnCommand}"
+                                          PressChangedOffCommand="{Binding DrPlatePlusOffCommand}"
                                           ExecuteOnPressAndRelease="True" />
                     <StackPanel>
                         <Border Grid.Column="1"
@@ -262,6 +262,7 @@
                                    Margin="0,0,60,0"
                                    Text="{Binding GlueGrooveWidth, StringFormat={}{0:F0}mm}"
                                    d:Text="12mm" />
+
                     </Border>
                     <TextBlock TextWrapping="NoWrap"
                                FontSize="25"
@@ -332,7 +333,9 @@
                             Margin="80,0,30,0"
                             Style="{StaticResource ElStdButton}" />
                     <StackPanel>
-                        <Border Grid.Column="1"
+                        <Border x:Name="bdr"
+                                Focusable="True"
+                                Grid.Column="1"
                                 BorderThickness="1"
                                 BorderBrush="Black"
                                 CornerRadius="3"
@@ -340,12 +343,29 @@
                                 Width="200"
                                 Height="60"
                                 Margin="0,30,0,10">
-                            <TextBox FontSize="23"
-                                     FontWeight="Bold"
-                                     HorizontalAlignment="Right"
-                                     VerticalAlignment="Center"
-                                     Text="{Binding OpSideOffset, StringFormat={}{0:F0}mm}"
-                                     Margin="0,0,55,0" />
+                            <Grid>
+                                <TextBox Width="200"
+                                         Height="60"
+                                         FontSize="23"
+                                         FontWeight="Bold"
+                                         BorderThickness="0"
+                                         HorizontalAlignment="Center"
+                                         VerticalAlignment="Center"
+                                         GotFocus="TextBox_OnGotFocus"
+                                         LostFocus="TextBox_LostFocus"
+                                         KeyUp="TextBox_KeyUp"
+                                         Background="Transparent"
+                                         TextAlignment="Center"
+                                         Text="{Binding TB}">
+                                    <TextBox.InputBindings>
+                                        <KeyBinding Command="{Binding ChangeTbCommand}"
+                                                    CommandParameter="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=TextBox}}"
+                                                    Key="Enter" />
+                                    </TextBox.InputBindings>
+
+                                </TextBox>
+                            </Grid>
+
                         </Border>
                         <TextBlock TextWrapping="NoWrap"
                                    FontSize="25"

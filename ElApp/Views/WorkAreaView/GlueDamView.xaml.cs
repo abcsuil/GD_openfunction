@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ElApp.ViewModels.WorkAreaViewModel;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -25,5 +26,62 @@ namespace ElApp.Views.WorkAreaView
             InitializeComponent();
         }
 
+        private void TextBox_OnGotFocus(object sender, RoutedEventArgs e)
+        {
+            TextBox? tb = sender as TextBox;
+            tb.Clear();
+
+            if (tb == null) return;
+            BindingExpression expression = tb.GetBindingExpression(TextBox.TextProperty);
+            if (expression == null) return;
+            // disable updates from source
+            BindingOperations.ClearBinding(tb, TextBlock.TextProperty);
+            tb.SetBinding(TextBox.TextProperty, new Binding(expression.ParentBinding.Path.Path)
+            {
+                Mode = BindingMode.OneWayToSource,
+                UpdateSourceTrigger = UpdateSourceTrigger.Explicit,
+                FallbackValue = tb.Text
+            });
+        }
+
+        private void TextBox_LostFocus(object sender, RoutedEventArgs e)
+        {
+            //TextBox? tb = sender as TextBox;
+            //if (tb == null) return;
+            //BindingExpression expression = tb.GetBindingExpression(TextBox.TextProperty);
+            //if (expression == null) return;
+            //// send current value to source
+            //expression.UpdateSource();
+            //// enable updates from source
+            //BindingOperations.ClearBinding(tb, TextBlock.TextProperty);
+            //tb.SetBinding(TextBox.TextProperty, new Binding(expression.ParentBinding.Path.Path)
+            //{
+            //    Mode = BindingMode.TwoWay,
+            //    UpdateSourceTrigger = UpdateSourceTrigger.LostFocus
+            //});
+        }
+
+        private void TextBox_KeyUp(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.Enter)
+            {
+                TextBox? tb = sender as TextBox;
+                if (tb == null) return;
+                BindingExpression expression = tb.GetBindingExpression(TextBox.TextProperty);
+                if (expression == null) return;
+                // send current value to source
+                //expression.UpdateSource();
+                // enable updates from source
+                BindingOperations.ClearBinding(tb, TextBlock.TextProperty);
+                tb.SetBinding(TextBox.TextProperty, new Binding(expression.ParentBinding.Path.Path)
+                {
+                    Mode = BindingMode.TwoWay,
+                    UpdateSourceTrigger = UpdateSourceTrigger.LostFocus
+                });
+
+                Keyboard.ClearFocus();
+                Keyboard.Focus(bdr);
+            }
+        }
     }
 }

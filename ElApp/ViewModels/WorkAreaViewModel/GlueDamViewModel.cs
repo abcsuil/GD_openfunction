@@ -4,9 +4,14 @@ using Prism.Commands;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.InteropServices.ObjectiveC;
 using System.Text;
 using System.Threading.Tasks;
+using System.Timers;
 using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
+using System.Windows.Threading;
 
 namespace ElApp.ViewModels.WorkAreaViewModel
 {
@@ -123,15 +128,21 @@ namespace ElApp.ViewModels.WorkAreaViewModel
             set { SetProperty(ref cpDrSideSensor, value); }
         }
 
-        public DelegateCommand PressChangedOnCommand { get; private set; }
-        public DelegateCommand PressChangedOffCommand { get; private set; }
+        public DelegateCommand DrPlatePlusOnOnCommand { get; private set; }
+        public DelegateCommand DrPlatePlusOffCommand { get; private set; }
 
-        private string tb;
+
+        // only for test
+        public DelegateCommand<object> ChangeTbCommand { get; private set; }
+
+        private string tb = "0";
         public string TB
         {
             get { return tb; }
             set { SetProperty(ref tb, value); }
         }
+
+        System.Timers.Timer tf;
 
         // Ctor
         public GlueDamViewModel(IPlcService plcService)
@@ -141,18 +152,62 @@ namespace ElApp.ViewModels.WorkAreaViewModel
             this.plcService.ValuesRefreshed += OnPlcServiceValuesRefreshed;
             OnPlcServiceValuesRefreshed(null, EventArgs.Empty);
 
-            PressChangedOnCommand = new DelegateCommand(DrPlatePlusOn);
-            PressChangedOffCommand = new DelegateCommand(DrPlatePlusOff);
+            DrPlatePlusOnOnCommand = new DelegateCommand(DrPlatePlusOn);
+            DrPlatePlusOffCommand = new DelegateCommand(DrPlatePlusOff);
+            ChangeTbCommand = new DelegateCommand<object>(ChangeTb);
+
+
+            // only for test
+            tf = new System.Timers.Timer();
+            tf.Interval = 2000;
+            tf.Elapsed += OnTimerElapsed;
+            tf.Start();
+        }
+         
+        private void OnTimerElapsed(object? sender, ElapsedEventArgs e)
+        {
+            try
+            {
+                tf.Stop();
+
+                string? s = TB;
+                StringBuilder sb =new StringBuilder();
+                foreach (char c in s)
+                {
+                    if ((Convert.ToInt32(c) >= 48) && (Convert.ToInt32(c) <= 57))
+                    {
+                        sb.Append(c);
+                    }
+                }
+                
+                int n = 0;
+                if (int.TryParse(sb.ToString(), out n))
+                {
+                    int number = Convert.ToInt32(sb.ToString());
+                    number += 1;
+                    TB = number.ToString() + "mm";
+                }
+            }
+            finally
+            {
+                tf.Start();
+            }
+        }
+
+        private void ChangeTb(object obj)
+        {
+            var tbx = obj as TextBox;
+            TB = tbx.Text + "mm";
         }
 
         private void DrPlatePlusOn()
         {
-            TB = "123456";
+            TB = "12";
         }
 
         private void DrPlatePlusOff()
         {
-            TB = "654321";
+            TB = "65";
         }
 
         // Functions
