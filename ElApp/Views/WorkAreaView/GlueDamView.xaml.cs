@@ -2,6 +2,7 @@
 using ElApp.ViewModels.WorkAreaViewModel;
 using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -22,9 +23,32 @@ namespace ElApp.Views.WorkAreaView
     /// </summary>
     public partial class GlueDamView : UserControl
     {
+        // Ctor
         public GlueDamView()
         {
             InitializeComponent();
+
+            RemoveButtonStylus();
+        }
+
+
+        // Functions
+        private void RemoveButtonStylus()
+        {
+            Button[] buttons = new Button[]
+            {
+                DrSidePlatePlusBtn,
+                DrSidePlateMinusBtn,
+                DrSideOffsetPlusOneBtn,
+                DrSideOffsetMinusOneBtn,
+            };
+            foreach (var item in buttons)
+            {
+                Stylus.SetIsFlicksEnabled(item, false);
+                Stylus.SetIsPressAndHoldEnabled(item, false);
+                Stylus.SetIsTapFeedbackEnabled(item, false);
+                Stylus.SetIsTouchFeedbackEnabled(item, false);
+            }
         }
 
         private void TextBox_OnGotFocus(object sender, RoutedEventArgs e)
@@ -42,7 +66,7 @@ namespace ElApp.Views.WorkAreaView
                 Mode = BindingMode.OneWayToSource,
                 UpdateSourceTrigger = UpdateSourceTrigger.Explicit,
                 FallbackValue = tb.Text,
-                Converter = new Converters.InputNullConverter()
+                Converter = new Converters.InputNullConverter(),
             });
         }
 
@@ -62,11 +86,11 @@ namespace ElApp.Views.WorkAreaView
                 {
                     Mode = BindingMode.TwoWay,
                     UpdateSourceTrigger = UpdateSourceTrigger.LostFocus,
-                    Converter = new Converters.InputNullConverter()
+                    Converter = new Converters.InputNullConverter(),
                 });
 
                 Keyboard.ClearFocus();
-                Keyboard.Focus(bdr);
+                Keyboard.Focus((IInputElement)tb.Parent);
             }
         }
     }

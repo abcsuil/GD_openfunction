@@ -1,0 +1,341 @@
+﻿<UserControl x:Class="ElApp.Views.WorkAreaView.SensorSettingView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:ElApp.Views.WorkAreaView"
+             mc:Ignorable="d"
+             d:DesignHeight="750"
+             d:DesignWidth="1790">
+    <Grid TextElement.FontSize="25"
+          TextElement.FontWeight="Bold"
+          Style="{StaticResource WorkAreaStyle}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition />
+            <RowDefinition Height="50" />
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="50" />
+            <ColumnDefinition Width="auto" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="50" />
+        </Grid.ColumnDefinitions>
+
+        <TextBlock Grid.Column="1"
+                   Margin="10"
+                   FontSize="30"
+                   FontWeight="Bold">
+            Sensors Setting
+        </TextBlock>
+
+        <Grid Grid.Column="1"
+              Grid.Row="2"
+              Grid.ColumnSpan="2"
+              Margin="30,20,30,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="5*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="5*" />
+            </Grid.ColumnDefinitions>
+
+            <UniformGrid Rows="9"
+                         Margin="10,10,80,10">
+                <Grid Margin="50,5,0,5">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition />
+                        <ColumnDefinition />
+                    </Grid.ColumnDefinitions>
+                    <TextBox Width="250" />
+                    <TextBlock Grid.Column="1"
+                               Text=" 量      程 "
+                               FontSize="25"
+                               HorizontalAlignment="Left"
+                               VerticalAlignment="Center"
+                               Margin="50,0,0,0" />
+                </Grid>
+
+                <Border Grid.Column="0"
+                        Width="500"
+                        Height="60"
+                        BorderBrush="Black"
+                        BorderThickness="1"
+                        CornerRadius="15"
+                        VerticalAlignment="Center"
+                        HorizontalAlignment="Left"
+                        UseLayoutRounding="True"
+                        Background="#96B5D0"
+                        Margin="75,3,0,3">
+                    <StackPanel Orientation="Horizontal">
+                        <Label Height="25"
+                               FontSize="25"
+                               FontWeight="Bold"
+                               Padding="0"
+                               VerticalContentAlignment="Center"
+                               Margin="30,0,60,0"
+                               BorderThickness="0"
+                               Background="Transparent"
+                               VerticalAlignment="Center"
+                               Content="驱动侧挡胶板传感器值" />
+                        <TextBlock FontSize="25"
+                                   FontWeight="Bold"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"
+                                   Text="{Binding CpDrSideSensor, StringFormat={}{0:F0}mm}"
+                                   d:Text="1234mm" />
+                    </StackPanel>
+                </Border>
+
+                <Grid Margin="50,5,0,5">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition />
+                        <ColumnDefinition />
+                    </Grid.ColumnDefinitions>
+                    <TextBox Width="250" />
+                    <TextBlock Grid.Column="1"
+                               Text="系统偏移"
+                               FontSize="25"
+                               HorizontalAlignment="Left"
+                               VerticalAlignment="Center"
+                               Margin="50,0,0,0" />
+                </Grid>
+
+                <Grid Margin="50,5,0,5">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition />
+                        <ColumnDefinition />
+                    </Grid.ColumnDefinitions>
+                    <TextBox Width="250" />
+                    <TextBlock Grid.Column="1"
+                               Text="标准宽度"
+                               FontSize="25"
+                               HorizontalAlignment="Left"
+                               VerticalAlignment="Center"
+                               Margin="50,0,0,0" />
+                </Grid>
+
+                <Grid Margin="50,5,0,5">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition />
+                        <ColumnDefinition />
+                    </Grid.ColumnDefinitions>
+                    <TextBox Width="250" />
+                    <TextBlock Grid.Column="1"
+                               Text="速  度  1"
+                               FontSize="25"
+                               HorizontalAlignment="Left"
+                               VerticalAlignment="Center"
+                               Margin="50,0,0,0" />
+                </Grid>
+
+                <Grid Margin="50,5,0,5">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition />
+                        <ColumnDefinition />
+                    </Grid.ColumnDefinitions>
+                    <TextBox Width="250" />
+                    <TextBlock Grid.Column="1"
+                               Text="速  度  2"
+                               FontSize="25"
+                               HorizontalAlignment="Left"
+                               VerticalAlignment="Center"
+                               Margin="50,0,0,0" />
+                </Grid>
+
+                <Grid Margin="50,5,0,5">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition />
+                        <ColumnDefinition />
+                    </Grid.ColumnDefinitions>
+                    <TextBox Width="250" />
+                    <TextBlock Grid.Column="1"
+                               Text="变速区间"
+                               FontSize="25"
+                               HorizontalAlignment="Left"
+                               VerticalAlignment="Center"
+                               Margin="50,0,0,0" />
+                </Grid>
+
+                <Grid Margin="50,5,0,5">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition />
+                        <ColumnDefinition />
+                    </Grid.ColumnDefinitions>
+                    <TextBox Width="250" />
+                    <TextBlock Grid.Column="1"
+                               Text="中性区间"
+                               FontSize="25"
+                               HorizontalAlignment="Left"
+                               VerticalAlignment="Center"
+                               Margin="50,0,0,0" />
+                </Grid>
+
+                <Grid Margin="50,5,0,5">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition />
+                        <ColumnDefinition />
+                    </Grid.ColumnDefinitions>
+                    <TextBox Width="250" />
+                    <TextBlock Grid.Column="1"
+                               Text="操作位置"
+                               FontSize="25"
+                               HorizontalAlignment="Left"
+                               VerticalAlignment="Center"
+                               Margin="50,0,0,0" />
+                </Grid>
+
+            </UniformGrid>
+
+            <UniformGrid Grid.Column="2"
+                         Rows="9"
+                         Margin="10,10,80,10">
+                <Grid Margin="0,5">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition />
+                        <ColumnDefinition />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text=" 量      程 "
+                               FontSize="25"
+                               HorizontalAlignment="Left"
+                               VerticalAlignment="Center"
+                               Margin="200,0,0,0" />
+                    <TextBox Grid.Column="1"
+                             Width="250" />
+
+                </Grid>
+
+                <Border Grid.Column="0"
+                        Width="500"
+                        Height="60"
+                        BorderBrush="Black"
+                        BorderThickness="1"
+                        CornerRadius="15"
+                        VerticalAlignment="Center"
+                        HorizontalAlignment="Left"
+                        UseLayoutRounding="True"
+                        Background="#96B5D0"
+                        Margin="115,3,0,3">
+                    <StackPanel Orientation="Horizontal">
+                        <Label Height="25"
+                               FontSize="25"
+                               FontWeight="Bold"
+                               Padding="0"
+                               VerticalContentAlignment="Center"
+                               Margin="30,0,60,0"
+                               BorderThickness="0"
+                               Background="Transparent"
+                               VerticalAlignment="Center"
+                               Content="操作侧挡胶板传感器值" />
+                        <TextBlock FontSize="25"
+                                   FontWeight="Bold"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"
+                                   Text="{Binding CpDrSideSensor, StringFormat={}{0:F0}mm}"
+                                   d:Text="1234mm" />
+                    </StackPanel>
+                </Border>
+
+                <Grid Margin="0,5">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition />
+                        <ColumnDefinition />
+                    </Grid.ColumnDefinitions>
+                    <TextBox Grid.Column="1"
+                             Width="250" />
+                    <TextBlock Text="系统偏移"
+                               FontSize="25"
+                               HorizontalAlignment="Left"
+                               VerticalAlignment="Center"
+                               Margin="200,0,0,0" />
+                </Grid>
+
+                <Grid Margin="0,5">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition />
+                        <ColumnDefinition />
+                    </Grid.ColumnDefinitions>
+                    <TextBox Grid.Column="1"
+                             Width="250" />
+                    <TextBlock Text="标准宽度"
+                               FontSize="25"
+                               HorizontalAlignment="Left"
+                               VerticalAlignment="Center"
+                               Margin="200,0,0,0" />
+                </Grid>
+
+                <Grid Margin="0,5">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition />
+                        <ColumnDefinition />
+                    </Grid.ColumnDefinitions>
+                    <TextBox Grid.Column="1"
+                             Width="250" />
+                    <TextBlock Text="速  度  1"
+                               FontSize="25"
+                               HorizontalAlignment="Left"
+                               VerticalAlignment="Center"
+                               Margin="200,0,0,0" />
+                </Grid>
+
+                <Grid Margin="0,5">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition />
+                        <ColumnDefinition />
+                    </Grid.ColumnDefinitions>
+                    <TextBox Grid.Column="1"
+                             Width="250" />
+                    <TextBlock Text="速  度  2"
+                               FontSize="25"
+                               HorizontalAlignment="Left"
+                               VerticalAlignment="Center"
+                               Margin="200,0,0,0" />
+                </Grid>
+
+                <Grid Margin="0,5">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition />
+                        <ColumnDefinition />
+                    </Grid.ColumnDefinitions>
+                    <TextBox Grid.Column="1"
+                             Width="250" />
+                    <TextBlock Text="变速区间"
+                               FontSize="25"
+                               HorizontalAlignment="Left"
+                               VerticalAlignment="Center"
+                               Margin="200,0,0,0" />
+                </Grid>
+
+                <Grid Margin="0,5">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition />
+                        <ColumnDefinition />
+                    </Grid.ColumnDefinitions>
+                    <TextBox Grid.Column="1"
+                             Width="250" />
+                    <TextBlock Text="中性区间"
+                               FontSize="25"
+                               HorizontalAlignment="Left"
+                               VerticalAlignment="Center"
+                               Margin="200,0,0,0" />
+                </Grid>
+
+                <Grid Margin="0,5">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition />
+                        <ColumnDefinition />
+                    </Grid.ColumnDefinitions>
+                    <TextBox Grid.Column="1"
+                             Width="250" />
+                    <TextBlock Text="操作位置"
+                               FontSize="25"
+                               HorizontalAlignment="Left"
+                               VerticalAlignment="Center"
+                               Margin="200,0,0,0" />
+                </Grid>
+
+            </UniformGrid>
+        </Grid>
+    </Grid>
+</UserControl>

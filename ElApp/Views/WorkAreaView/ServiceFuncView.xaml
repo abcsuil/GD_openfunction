@@ -3,10 +3,14 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:converter="clr-namespace:ElApp.Converters"
              xmlns:local="clr-namespace:ElApp.Views.WorkAreaView"
              mc:Ignorable="d"
              d:DesignHeight="750"
              d:DesignWidth="1790">
+    <UserControl.Resources>
+        <converter:BooleanToBrushGGConverter x:Key="BooleanToBrushGGConverter" />
+    </UserControl.Resources>
 
     <Grid TextElement.FontSize="25"
           TextElement.FontWeight="Bold"
@@ -34,7 +38,8 @@
 
         <Grid Grid.Row="2"
               Grid.Column="1"
-              Grid.ColumnSpan="2">
+              Grid.ColumnSpan="2"
+              Margin="30,20,30,0">
             <Grid.RowDefinitions>
                 <RowDefinition Height="8*" />
                 <RowDefinition Height="*" />
@@ -52,11 +57,15 @@
                          Margin="0,0,20,0">
                 <Grid>
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition />
-                        <ColumnDefinition />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="4*" />
                     </Grid.ColumnDefinitions>
 
-                    <Ellipse />
+                    <Ellipse Width="45"
+                             Height="45"
+                             d:Fill="LimeGreen"
+                             Stroke="Black"
+                             Fill="{Binding DI00, Converter={StaticResource BooleanToBrushGGConverter}}" />
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
                                Text="DI0.0-操作侧外移按钮EL" />
@@ -64,86 +73,114 @@
 
                 <Grid>
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition />
-                        <ColumnDefinition />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="4*" />
                     </Grid.ColumnDefinitions>
 
-                    <Ellipse />
+                    <Ellipse Width="45"
+                             Height="45"
+                             d:Fill="LimeGreen"
+                             Stroke="Black"
+                             Fill="{Binding DI01, Converter={StaticResource BooleanToBrushGGConverter}}" />
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
-                               Text="DI0.0-操作侧外移按钮EL" />
+                               Text="DI0.1-操作侧内移按钮EL" />
                 </Grid>
 
                 <Grid>
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition />
+                        <ColumnDefinition Width="77.5" />
                         <ColumnDefinition />
                     </Grid.ColumnDefinitions>
 
-                    <Ellipse />
+                    <Ellipse Width="45"
+                             Height="45"
+                             d:Fill="LimeGreen"
+                             Stroke="Black"
+                             Fill="{Binding DI02, Converter={StaticResource BooleanToBrushGGConverter}}" />
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
-                               Text="DI0.0-操作侧外移按钮EL" />
+                               Text="DI0.2-驱动侧内移按钮EL" />
                 </Grid>
 
                 <Grid>
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition />
-                        <ColumnDefinition />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="4*" />
                     </Grid.ColumnDefinitions>
 
-                    <Ellipse />
+                    <Ellipse Width="45"
+                             Height="45"
+                             d:Fill="LimeGreen"
+                             Stroke="Black"
+                             Fill="{Binding DI03, Converter={StaticResource BooleanToBrushGGConverter}}" />
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
-                               Text="DI0.0-操作侧外移按钮EL" />
+                               Text="DI0.3-驱动侧外移按钮EL" />
                 </Grid>
 
                 <Grid>
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition />
-                        <ColumnDefinition />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="4*" />
                     </Grid.ColumnDefinitions>
 
-                    <Ellipse />
+                    <Ellipse Width="45"
+                             Height="45"
+                             d:Fill="LimeGreen"
+                             Stroke="Black"
+                             Fill="{Binding DI04, Converter={StaticResource BooleanToBrushGGConverter}}" />
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
-                               Text="DI0.0-操作侧外移按钮EL" />
+                               Text="DI0.4-32外移信号（备用）" />
                 </Grid>
 
                 <Grid>
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition />
-                        <ColumnDefinition />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="4*" />
                     </Grid.ColumnDefinitions>
 
-                    <Ellipse />
+                    <Ellipse Width="45"
+                             Height="45"
+                             d:Fill="LimeGreen"
+                             Stroke="Black"
+                             Fill="{Binding DI05, Converter={StaticResource BooleanToBrushGGConverter}}" />
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
-                               Text="DI0.0-操作侧外移按钮EL" />
+                               Text="DI0.5-32内移信号（备用）" />
                 </Grid>
 
                 <Grid>
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition />
-                        <ColumnDefinition />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="4*" />
                     </Grid.ColumnDefinitions>
 
-                    <Ellipse />
+                    <Ellipse Width="45"
+                             Height="45"
+                             d:Fill="LimeGreen"
+                             Stroke="Black"
+                             Fill="{Binding DI06, Converter={StaticResource BooleanToBrushGGConverter}}" />
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
-                               Text="DI0.0-操作侧外移按钮EL" />
+                               Text="DI0.6-31内移信号（备用）" />
                 </Grid>
 
                 <Grid>
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition />
-                        <ColumnDefinition />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="4*" />
                     </Grid.ColumnDefinitions>
 
-                    <Ellipse />
+                    <Ellipse Width="45"
+                             Height="45"
+                             d:Fill="LimeGreen"
+                             Stroke="Black"
+                             Fill="{Binding DI06, Converter={StaticResource BooleanToBrushGGConverter}}" />
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
-                               Text="DI0.0-操作侧外移按钮EL" />
+                               Text="DI0.7-31外移信号（备用）" />
                 </Grid>
             </UniformGrid>
 
@@ -152,98 +189,128 @@
                          Margin="0,0,20,0">
                 <Grid>
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition />
-                        <ColumnDefinition />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="4*" />
                     </Grid.ColumnDefinitions>
 
-                    <Ellipse />
+                    <Ellipse Width="45"
+                             Height="45"
+                             d:Fill="LimeGreen"
+                             Stroke="Black"
+                             Fill="{Binding DI10, Converter={StaticResource BooleanToBrushGGConverter}}" />
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
-                               Text="DI0.0-操作侧外移按钮EL" />
+                               Text="DI1.0-操作侧增加反馈-备用" />
                 </Grid>
 
                 <Grid>
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition />
-                        <ColumnDefinition />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="4*" />
                     </Grid.ColumnDefinitions>
 
-                    <Ellipse />
+                    <Ellipse Width="45"
+                             Height="45"
+                             d:Fill="LimeGreen"
+                             Stroke="Black"
+                             Fill="{Binding DI11, Converter={StaticResource BooleanToBrushGGConverter}}" />
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
-                               Text="DI0.0-操作侧外移按钮EL" />
+                               Text="DI1.1-操作侧减小反馈-备用" />
                 </Grid>
 
                 <Grid>
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition />
-                        <ColumnDefinition />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="4*" />
                     </Grid.ColumnDefinitions>
 
-                    <Ellipse />
+                    <Ellipse Width="45"
+                             Height="45"
+                             d:Fill="LimeGreen"
+                             Stroke="Black"
+                             Fill="{Binding DI12, Converter={StaticResource BooleanToBrushGGConverter}}" />
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
-                               Text="DI0.0-操作侧外移按钮EL" />
+                               Text="DI1.2-驱动侧减小反馈-备用" />
                 </Grid>
 
                 <Grid>
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition />
-                        <ColumnDefinition />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="4*" />
                     </Grid.ColumnDefinitions>
 
-                    <Ellipse />
+                    <Ellipse Width="45"
+                             Height="45"
+                             d:Fill="LimeGreen"
+                             Stroke="Black"
+                             Fill="{Binding DI13, Converter={StaticResource BooleanToBrushGGConverter}}" />
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
-                               Text="DI0.0-操作侧外移按钮EL" />
+                               Text="DI1.3-驱动侧增加反馈-备用" />
                 </Grid>
 
                 <Grid>
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition />
-                        <ColumnDefinition />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="4*" />
                     </Grid.ColumnDefinitions>
 
-                    <Ellipse />
+                    <Ellipse Width="45"
+                             Height="45"
+                             d:Fill="LimeGreen"
+                             Stroke="Black"
+                             Fill="{Binding DI14, Converter={StaticResource BooleanToBrushGGConverter}}" />
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
-                               Text="DI0.0-操作侧外移按钮EL" />
+                               Text="DI1.4-使能开关" />
                 </Grid>
 
                 <Grid>
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition />
-                        <ColumnDefinition />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="4*" />
                     </Grid.ColumnDefinitions>
 
-                    <Ellipse />
+                    <Ellipse Width="45"
+                             Height="45"
+                             d:Fill="LimeGreen"
+                             Stroke="Black"
+                             Fill="{Binding DI15, Converter={StaticResource BooleanToBrushGGConverter}}" />
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
-                               Text="DI0.0-操作侧外移按钮EL" />
+                               Text="DI1.5-自动开关" />
                 </Grid>
 
                 <Grid>
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition />
-                        <ColumnDefinition />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="4*" />
                     </Grid.ColumnDefinitions>
 
-                    <Ellipse />
+                    <Ellipse Width="45"
+                             Height="45"
+                             d:Fill="LimeGreen"
+                             Stroke="Black" />
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
-                               Text="DI0.0-操作侧外移按钮EL" />
+                               Text="DQb.6-备用" />
                 </Grid>
 
                 <Grid>
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition />
-                        <ColumnDefinition />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="4*" />
                     </Grid.ColumnDefinitions>
 
-                    <Ellipse />
+                    <Ellipse Width="45"
+                             Height="45"
+                             d:Fill="LimeGreen"
+                             Stroke="Black" />
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
-                               Text="DI0.0-操作侧外移按钮EL" />
+                               Text="DQb.7-备用" />
                 </Grid>
             </UniformGrid>
 
@@ -252,98 +319,130 @@
                          Margin="0,0,20,0">
                 <Grid>
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition />
-                        <ColumnDefinition />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="4*" />
                     </Grid.ColumnDefinitions>
 
-                    <Ellipse />
+                    <Ellipse Width="45"
+                             Height="45"
+                             d:Fill="LimeGreen"
+                             Stroke="Black"
+                             Fill="{Binding DQ00, Converter={StaticResource BooleanToBrushGGConverter}}" />
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
-                               Text="DI0.0-操作侧外移按钮EL" />
+                               Text="DQ0.0-备用" />
                 </Grid>
 
                 <Grid>
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition />
-                        <ColumnDefinition />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="4*" />
                     </Grid.ColumnDefinitions>
 
-                    <Ellipse />
+                    <Ellipse Width="45"
+                             Height="45"
+                             d:Fill="LimeGreen"
+                             Stroke="Black"
+                             Fill="{Binding DQ01, Converter={StaticResource BooleanToBrushGGConverter}}" />
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
-                               Text="DI0.0-操作侧外移按钮EL" />
+                               Text="DQ0.1-备用" />
                 </Grid>
 
                 <Grid>
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition />
-                        <ColumnDefinition />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="4*" />
                     </Grid.ColumnDefinitions>
 
-                    <Ellipse />
+                    <Ellipse Width="45"
+                             Height="45"
+                             d:Fill="LimeGreen"
+                             Stroke="Black"
+                             Fill="{Binding DQ02, Converter={StaticResource BooleanToBrushGGConverter}}" />
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
-                               Text="DI0.0-操作侧外移按钮EL" />
+                               Text="DQ0.2-备用" />
                 </Grid>
 
                 <Grid>
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition />
-                        <ColumnDefinition />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="4*" />
                     </Grid.ColumnDefinitions>
 
-                    <Ellipse />
+                    <Ellipse Width="45"
+                             Height="45"
+                             d:Fill="LimeGreen"
+                             Stroke="Black"
+                             Fill="{Binding DQ03, Converter={StaticResource BooleanToBrushGGConverter}}" />
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
-                               Text="DI0.0-操作侧外移按钮EL" />
+                               Text="DQ0.3-操作侧加" />
                 </Grid>
 
                 <Grid>
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition />
-                        <ColumnDefinition />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="4*" />
                     </Grid.ColumnDefinitions>
 
-                    <Ellipse />
+                    <Ellipse Width="45"
+                             Height="45"
+                             d:Fill="LimeGreen"
+                             Stroke="Black"
+                             Fill="{Binding DQ04, Converter={StaticResource BooleanToBrushGGConverter}}" />
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
-                               Text="DI0.0-操作侧外移按钮EL" />
+                               Text="DQ0.4-操作侧减" />
                 </Grid>
 
                 <Grid>
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition />
-                        <ColumnDefinition />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="4*" />
                     </Grid.ColumnDefinitions>
 
-                    <Ellipse />
+                    <Ellipse Width="45"
+                             Height="45"
+                             d:Fill="LimeGreen"
+                             Stroke="Black"
+                             Fill="{Binding DQ05, Converter={StaticResource BooleanToBrushGGConverter}}" />
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
-                               Text="DI0.0-操作侧外移按钮EL" />
+                               Text="DQ0.5-驱动侧减" />
                 </Grid>
 
                 <Grid>
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition />
-                        <ColumnDefinition />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="4*" />
                     </Grid.ColumnDefinitions>
 
-                    <Ellipse />
+                    <Ellipse Width="45"
+                             Height="45"
+                             d:Fill="LimeGreen"
+                             Stroke="Black"
+                             Fill="{Binding DQ06, Converter={StaticResource BooleanToBrushGGConverter}}" />
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
-                               Text="DI0.0-操作侧外移按钮EL" />
+                               Text="DQ0.6-驱动侧加" />
                 </Grid>
 
                 <Grid>
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition />
-                        <ColumnDefinition />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="4*" />
                     </Grid.ColumnDefinitions>
 
-                    <Ellipse />
+                    <Ellipse Width="45"
+                             Height="45"
+                             d:Fill="LimeGreen"
+                             Stroke="Black"
+                             Fill="{Binding DQ07, Converter={StaticResource BooleanToBrushGGConverter}}" />
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
-                               Text="DI0.0-操作侧外移按钮EL" />
+                               Text="DQ0.7-备用" />
                 </Grid>
             </UniformGrid>
 
@@ -352,100 +451,188 @@
                          Margin="0,0,20,0">
                 <Grid>
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition />
-                        <ColumnDefinition />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="4*" />
                     </Grid.ColumnDefinitions>
 
-                    <Ellipse />
+                    <Ellipse Width="45"
+                             Height="45"
+                             d:Fill="LimeGreen"
+                             Stroke="Black"
+                             Fill="{Binding DQ10, Converter={StaticResource BooleanToBrushGGConverter}}" />
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
-                               Text="DI0.0-操作侧外移按钮EL" />
+                               Text="DQ1.0-使能中" />
                 </Grid>
 
                 <Grid>
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition />
-                        <ColumnDefinition />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="4*" />
                     </Grid.ColumnDefinitions>
 
-                    <Ellipse />
+                    <Ellipse Width="45"
+                             Height="45"
+                             d:Fill="LimeGreen"
+                             Stroke="Black"
+                             Fill="{Binding DQ11, Converter={StaticResource BooleanToBrushGGConverter}}" />
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
-                               Text="DI0.0-操作侧外移按钮EL" />
+                               Text="DQ1.1-自动模式中" />
                 </Grid>
 
                 <Grid>
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition />
-                        <ColumnDefinition />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="4*" />
                     </Grid.ColumnDefinitions>
 
-                    <Ellipse />
+                    <Ellipse Width="45"
+                             Height="45"
+                             d:Fill="LimeGreen"
+                             Stroke="Black"
+                             Fill="{Binding DQ12, Converter={StaticResource BooleanToBrushGGConverter}}" />
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
-                               Text="DI0.0-操作侧外移按钮EL" />
+                               Text="DQ1.2-备用" />
                 </Grid>
 
                 <Grid>
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition />
-                        <ColumnDefinition />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="4*" />
                     </Grid.ColumnDefinitions>
 
-                    <Ellipse />
+                    <Ellipse Width="45"
+                             Height="45"
+                             d:Fill="LimeGreen"
+                             Stroke="Black"
+                             Fill="{Binding DQ13, Converter={StaticResource BooleanToBrushGGConverter}}" />
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
-                               Text="DI0.0-操作侧外移按钮EL" />
+                               Text="DQ1.3-备用" />
                 </Grid>
 
                 <Grid>
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition />
-                        <ColumnDefinition />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="4*" />
                     </Grid.ColumnDefinitions>
 
-                    <Ellipse />
+                    <Ellipse Width="45"
+                             Height="45"
+                             d:Fill="LimeGreen"
+                             Stroke="Black"
+                             Fill="{Binding OneTimeCalib, Converter={StaticResource BooleanToBrushGGConverter}}" />
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
-                               Text="DI0.0-操作侧外移按钮EL" />
+                               Text="一键校准中" />
                 </Grid>
 
                 <Grid>
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition />
-                        <ColumnDefinition />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="4*" />
                     </Grid.ColumnDefinitions>
 
-                    <Ellipse />
+                    <Ellipse Width="45"
+                             Height="45" />
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
-                               Text="DI0.0-操作侧外移按钮EL" />
+                               Text="" />
                 </Grid>
 
                 <Grid>
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition />
-                        <ColumnDefinition />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="4*" />
                     </Grid.ColumnDefinitions>
 
-                    <Ellipse />
+                    <Ellipse Width="45"
+                             Height="45" />
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
-                               Text="DI0.0-操作侧外移按钮EL" />
+                               Text="" />
                 </Grid>
 
                 <Grid>
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition />
-                        <ColumnDefinition />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="4*" />
                     </Grid.ColumnDefinitions>
 
-                    <Ellipse />
+                    <Ellipse Width="45"
+                             Height="45" />
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
-                               Text="DI0.0-操作侧外移按钮EL" />
+                               Text="" />
                 </Grid>
             </UniformGrid>
+
+            <Border Grid.Row="1"
+                    Grid.ColumnSpan="2"
+                    Width="540"
+                    Height="60"
+                    BorderBrush="Black"
+                    BorderThickness="1"
+                    CornerRadius="15"
+                    VerticalAlignment="Center"
+                    HorizontalAlignment="Right"
+                    UseLayoutRounding="True"
+                    Background="#96B5D0"
+                    Margin="0,0,100,0">
+                <StackPanel Orientation="Horizontal">
+                    <Label Height="25"
+                           FontSize="25"
+                           FontWeight="Bold"
+                           Padding="0"
+                           VerticalContentAlignment="Center"
+                           Margin="30,0,50,0"
+                           BorderThickness="0"
+                           Background="Transparent"
+                           VerticalAlignment="Center"
+                           Content="AIW16-驱动侧传感器模拟量" />
+                    <TextBlock FontSize="25"
+                               FontWeight="Bold"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               Text="{Binding AIW16, StringFormat={}{0}}"
+                               d:Text="1234" />
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Row="1"
+                    Grid.Column="2"
+                    Grid.ColumnSpan="2"
+                    Width="540"
+                    Height="60"
+                    BorderBrush="Black"
+                    BorderThickness="1"
+                    CornerRadius="15"
+                    VerticalAlignment="Center"
+                    HorizontalAlignment="Left"
+                    UseLayoutRounding="True"
+                    Background="#96B5D0"
+                    Margin="100,0,0,0">
+                <StackPanel Orientation="Horizontal">
+                    <Label Height="25"
+                           FontSize="25"
+                           FontWeight="Bold"
+                           Padding="0"
+                           VerticalContentAlignment="Center"
+                           Margin="30,0,50,0"
+                           BorderThickness="0"
+                           Background="Transparent"
+                           VerticalAlignment="Center"
+                           Content="AIW18-操作侧传感器模拟量" />
+                    <TextBlock FontSize="25"
+                               FontWeight="Bold"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               Text="{Binding AIW18, StringFormat={}{0}}"
+                               d:Text="1234" />
+                </StackPanel>
+            </Border>
         </Grid>
     </Grid>
 </UserControl>

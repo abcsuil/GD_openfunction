@@ -1,18 +1,11 @@
 ﻿using ElApp.Core;
 using ElApp.PlcService;
 using Prism.Commands;
-using Prism.Events;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Runtime.InteropServices.ObjectiveC;
 using System.Text;
-using System.Threading.Tasks;
 using System.Timers;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Input;
-using System.Windows.Threading;
 
 namespace ElApp.ViewModels.WorkAreaViewModel
 {

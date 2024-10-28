@@ -12,7 +12,7 @@ namespace ElApp.Converters
     {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
-            return value + "mm";
+            return Math.Round((float)value).ToString() + "mm";
         }
 
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)

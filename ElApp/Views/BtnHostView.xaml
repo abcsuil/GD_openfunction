@@ -37,7 +37,8 @@
                    Background="Transparent"
                    LastChildFill="False">
 
-            <Button DockPanel.Dock="Left"
+            <Button Name="OpenElTracViewBtn"
+                    DockPanel.Dock="Left"
                     Height="110"
                     Width="110"
                     Margin="20,10,10,10"
@@ -47,7 +48,8 @@
                 <Image Source="\Assets\Button\El_Trac.png" />
             </Button>
 
-            <Button DockPanel.Dock="Left"
+            <Button Name="OpenGlueDamViewBtn"
+                    DockPanel.Dock="Left"
                     Height="110"
                     Width="110"
                     Margin="10"
@@ -55,7 +57,8 @@
                     Visibility="{Binding IsVisGlueDamView, Converter={StaticResource VisibilityConverter}}"
                     Style="{StaticResource ElStdButton}" />
 
-            <Button DockPanel.Dock="Left"
+            <Button Name="OpenParamSettingViewBtn"
+                    DockPanel.Dock="Left"
                     Height="110"
                     Width="110"
                     Margin="10"
@@ -65,7 +68,8 @@
                 <Image Source="\Assets\Button\Para_Setting.png" />
             </Button>
 
-            <Button DockPanel.Dock="Left"
+            <Button Name="OpenServiceFuncViewBtn"
+                    DockPanel.Dock="Left"
                     Height="110"
                     Width="110"
                     Margin="10"
@@ -75,7 +79,8 @@
                 <Image Source="\Assets\Button\Service_Function.png" />
             </Button>
 
-            <Button DockPanel.Dock="Left"
+            <Button Name="OpenUserMgtViewBtn"
+                    DockPanel.Dock="Left"
                     Height="110"
                     Width="110"
                     Margin="10"
@@ -91,7 +96,8 @@
                    LastChildFill="False"
                    Background="Transparent">
 
-            <Button DockPanel.Dock="Left"
+            <Button Name="OpenGlueDamMonViewBtn"
+                    DockPanel.Dock="Left"
                     Height="110"
                     Width="110"
                     Margin="10"
@@ -115,7 +121,8 @@
                    Background="Transparent"
                    LastChildFill="False">
 
-            <Button DockPanel.Dock="Left"
+            <Button Name="OpenRealTimeAlarmViewBtn"
+                    DockPanel.Dock="Left"
                     Height="110"
                     Width="110"
                     Margin="10"
@@ -126,7 +133,8 @@
                 <Image Source="\Assets\Button\Alarm_Info.png" />
             </Button>
 
-            <Button DockPanel.Dock="Left"
+            <Button Name="OpenHistoricalAlarmViewBtn"
+                    DockPanel.Dock="Left"
                     Height="110"
                     Width="110"
                     Margin="10,10,0,10"

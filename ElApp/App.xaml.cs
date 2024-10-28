@@ -68,7 +68,7 @@ namespace ElApp
         {
             base.ConfigureViewModelLocator();
 
-            // WorkArea
+            // WorkArea in non-default folder has to be inject here manully
             ViewModelLocationProvider.Register<ElTracView, ElTracViewModel>();
             ViewModelLocationProvider.Register<GlueDamView, GlueDamViewModel>();
             ViewModelLocationProvider.Register<ParamSettingView, ParamSettingViewModel>();

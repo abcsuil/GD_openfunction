@@ -18,7 +18,9 @@
         <converter:InputNullConverter x:Key="InputNullConverter" />
     </UserControl.Resources>
 
-    <Grid Style="{StaticResource WorkAreaStyle}">
+    <Grid TextElement.FontSize="25"
+          TextElement.FontWeight="Bold"
+          Style="{StaticResource WorkAreaStyle}">
         <Grid.RowDefinitions>
             <RowDefinition Height="auto" />
             <RowDefinition Height="20" />
@@ -49,7 +51,6 @@
                 <RowDefinition Height="1.3*" />
                 <RowDefinition Height="1*" />
             </Grid.RowDefinitions>
-
 
             <Grid Grid.Row="0">
                 <Grid.ColumnDefinitions>
@@ -208,7 +209,8 @@
 
                 <UniformGrid Grid.Column="0"
                              Columns="3">
-                    <tfpb:ElStdPushButton Width="110"
+                    <tfpb:ElStdPushButton Name="DrSidePlatePlusBtn"
+                                          Width="110"
                                           Height="110"
                                           HorizontalAlignment="Center"
                                           VerticalAlignment="Center"
@@ -240,7 +242,8 @@
                                    HorizontalAlignment="Center"
                                    Text="挡胶板驱动侧位置" />
                     </StackPanel>
-                    <tfpb:ElStdPushButton Width="110"
+                    <tfpb:ElStdPushButton Name="DrSidePlateMinusBtn"
+                                          Width="110"
                                           Height="110"
                                           HorizontalAlignment="Center"
                                           VerticalAlignment="Center"
@@ -277,7 +280,8 @@
 
                 <UniformGrid Grid.Column="2"
                              Columns="3">
-                    <Button Width="110"
+                    <Button Name="OpSidePlatePlusBtn"
+                            Width="110"
                             Height="110"
                             HorizontalAlignment="Center"
                             VerticalAlignment="Center"
@@ -329,7 +333,8 @@
 
                 <UniformGrid Grid.Column="0"
                              Columns="3">
-                    <Button Width="110"
+                    <Button Name="DrSideOffsetPlusOneBtn"
+                            Width="110"
                             Height="110"
                             HorizontalAlignment="Center"
                             VerticalAlignment="Center"
@@ -338,7 +343,7 @@
                         <i:Interaction.Triggers>
                             <i:EventTrigger EventName="Click">
                                 <i:CallMethodAction TargetObject="{Binding}"
-                                                    MethodName="DrSideOffsetMinusOne" />
+                                                    MethodName="DrSideOffsetPlusOne" />
                             </i:EventTrigger>
                         </i:Interaction.Triggers>
                     </Button>
@@ -353,26 +358,26 @@
                                 Width="200"
                                 Height="60"
                                 Margin="0,30,0,10">
-                            <Grid>
-                                <TextBox Width="200"
-                                         Height="60"
-                                         FontSize="23"
-                                         FontWeight="Bold"
-                                         BorderThickness="0"
-                                         HorizontalAlignment="Center"
-                                         VerticalAlignment="Center"
-                                         GotFocus="TextBox_OnGotFocus"
-                                         KeyUp="TextBox_KeyUp"
-                                         Background="Transparent"
-                                         TextAlignment="Center"
-                                         Text="{Binding DrSideOffset, Converter={StaticResource InputNullConverter}}">
-                                    <TextBox.InputBindings>
-                                        <KeyBinding Command="{Binding DrSideOffsetEnterCommand}"
-                                                    CommandParameter="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=TextBox}}"
-                                                    Key="Enter" />
-                                    </TextBox.InputBindings>
-                                </TextBox>
-                            </Grid>
+
+                            <TextBox Width="200"
+                                     Height="60"
+                                     FontSize="23"
+                                     FontWeight="Bold"
+                                     BorderThickness="0"
+                                     HorizontalAlignment="Center"
+                                     VerticalAlignment="Center"
+                                     GotFocus="TextBox_OnGotFocus"
+                                     KeyUp="TextBox_KeyUp"
+                                     Background="Transparent"
+                                     TextAlignment="Center"
+                                     Text="{Binding DrSideOffset, Converter={StaticResource InputNullConverter}}">
+                                <TextBox.InputBindings>
+                                    <KeyBinding Command="{Binding DrSideOffsetEnterCommand}"
+                                                CommandParameter="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=TextBox}}"
+                                                Key="Enter" />
+                                </TextBox.InputBindings>
+                            </TextBox>
+
 
                         </Border>
                         <TextBlock TextWrapping="NoWrap"
@@ -382,7 +387,8 @@
                                    HorizontalAlignment="Center"
                                    Text="驱动侧偏移" />
                     </StackPanel>
-                    <Button Width="110"
+                    <Button Name="DrSideOffsetMinusOneBtn"
+                            Width="110"
                             Height="110"
                             HorizontalAlignment="Center"
                             VerticalAlignment="Center"
@@ -391,7 +397,7 @@
                         <i:Interaction.Triggers>
                             <i:EventTrigger EventName="Click">
                                 <i:CallMethodAction TargetObject="{Binding}"
-                                                    MethodName="DrSideOffsetPlusOne" />
+                                                    MethodName="DrSideOffsetMinusOne" />
                             </i:EventTrigger>
                         </i:Interaction.Triggers>
                     </Button>

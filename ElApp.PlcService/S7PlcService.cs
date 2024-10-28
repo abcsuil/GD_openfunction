@@ -1,7 +1,9 @@
 ﻿using ElApp.PlcService.Extensions;
 using ElApp.Shared.Extensions;
+using S7.Net.Types;
+using System.ComponentModel.DataAnnotations;
 using System.Timers;
-using System.Windows;
+using Boolean = S7.Net.Types.Boolean;
 
 namespace ElApp.PlcService
 {
@@ -10,12 +12,21 @@ namespace ElApp.PlcService
         // Fields
         private static readonly S7Protocol s7Protocol = S7Protocol.GetInstance();
         private readonly System.Timers.Timer timer;
-        private DateTime lastScanTime;
+        private System.DateTime lastScanTime;
 
         private volatile object locker = new object();
 
+        partial void AlarmDataRefreshValues(byte[] ba1, byte[] ba2, byte[] ba3, byte[] ba4);
+
         partial void GlueDamViewRefreshValues(byte[] ba);
-        partial void AlarmDataRefreshValues(byte[] ba1, byte[] ba2, byte[] ba3, byte[] bas4);
+
+        partial void ServiceFuncViewRefreshValues(byte[] ba1, byte[] ba2, byte[] ba3, byte[] ba4);
+
+        partial void ParamSettingViewRefreshValues(byte[] ba1, byte[] ba2, byte[] ba3, byte[] ba4);
+
+        partial void SensorSettingViewRefreshValues(byte[] ba);
+
+        partial void GlueDamSimulationViewIoService(byte[] ba);
 
         public event EventHandler? ValuesRefreshed = null;
 
@@ -77,7 +88,7 @@ namespace ElApp.PlcService
             try
             {
                 timer.Stop();
-                ScanTime = DateTime.Now - lastScanTime;
+                ScanTime = System.DateTime.Now - lastScanTime;
                 RefreshValues();
                 OnValuesRefreshed();
             }
@@ -85,7 +96,7 @@ namespace ElApp.PlcService
             {
                 timer.Start();
             }
-            lastScanTime = DateTime.Now;
+            lastScanTime = System.DateTime.Now;
         }
 
         private void RefreshValues()
@@ -95,13 +106,22 @@ namespace ElApp.PlcService
                 bool readSuccess = s7Protocol.ReadFromPlc(DataItemsHelper.dataItems);
                 if (readSuccess)
                 {
-                    var vArray0 = DataItemsHelper.dataItems[0].Value as byte[];
-                    var vArray1 = DataItemsHelper.dataItems[1].Value as byte[];
-                    var vArray2 = DataItemsHelper.dataItems[2].Value as byte[];
-                    var iArray3 = DataItemsHelper.dataItems[3].Value as byte[];
+                    var VB0_VB719 = DataItemsHelper.dataItems[0].Value as byte[];
+                    var VB2200_2219 = DataItemsHelper.dataItems[1].Value as byte[];
+                    var VB2250_2251 = DataItemsHelper.dataItems[2].Value as byte[];
+                    var VB2304_2307 = DataItemsHelper.dataItems[3].Value as byte[];
+                    var VB2403_2404 = DataItemsHelper.dataItems[4].Value as byte[];
+                    var IB0_IB2 = DataItemsHelper.dataItems[5].Value as byte[];
+                    var QB0_QB1 = DataItemsHelper.dataItems[6].Value as byte[];
 
-                    GlueDamViewRefreshValues(vArray0);
-                    AlarmDataRefreshValues(vArray0, vArray1, vArray2, iArray3);
+                    GlueDamViewRefreshValues(VB0_VB719);
+                    AlarmDataRefreshValues(VB0_VB719, VB2200_2219, VB2403_2404, IB0_IB2);
+                    ServiceFuncViewRefreshValues(IB0_IB2, QB0_QB1, VB2200_2219, VB0_VB719);
+                    ParamSettingViewRefreshValues(VB0_VB719, VB2200_2219, VB2250_2251, VB2304_2307);
+                    SensorSettingViewRefreshValues(VB0_VB719);
+                    GlueDamSimulationViewIoService(VB0_VB719);
+
+
                 }
                 else
                 {

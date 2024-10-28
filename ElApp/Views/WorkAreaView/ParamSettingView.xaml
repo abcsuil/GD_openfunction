@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:sliderBtn="clr-namespace:ElApp.Shared.Controls.Buttons;assembly=ElApp.Shared"
              xmlns:local="clr-namespace:ElApp.Views.WorkAreaView"
              mc:Ignorable="d"
              d:DesignHeight="750"
@@ -29,16 +30,17 @@
                    Margin="10"
                    FontSize="30"
                    FontWeight="Bold">
-               Parameters Setting
+            Parameters Setting
         </TextBlock>
 
         <Grid Grid.Column="1"
               Grid.Row="2"
-              Grid.ColumnSpan="2">
+              Grid.ColumnSpan="2"
+              Margin="30,20,30,0">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="4*"/>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="4*"/>
+                <ColumnDefinition Width="5*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="5*" />
             </Grid.ColumnDefinitions>
 
             <UniformGrid Grid.Column="0"
@@ -51,9 +53,15 @@
                     </Grid.ColumnDefinitions>
                     <TextBlock Text="机械限位屏蔽"
                                FontSize="25"
-                               HorizontalAlignment="Center"
-                               VerticalAlignment="Center" />
-                    <TextBox Grid.Column="1" />
+                               HorizontalAlignment="Left"
+                               VerticalAlignment="Center"
+                               Margin="50,0,0,0" />
+                    <sliderBtn:ElSliderButton Grid.Column="1"
+                                              OnLabel="On"
+                                              OffLabel="Off"
+                                              Width="250"
+                                              FontSize="25"
+                                              Style="{StaticResource ElSliderButtonRect}" />
                 </Grid>
 
                 <Grid Margin="0,5">
@@ -61,11 +69,17 @@
                         <ColumnDefinition />
                         <ColumnDefinition />
                     </Grid.ColumnDefinitions>
-                    <TextBlock Text="机械限位屏蔽"
+                    <TextBlock Text="程序软限位屏蔽"
                                FontSize="25"
-                               HorizontalAlignment="Center"
-                               VerticalAlignment="Center" />
-                    <TextBox Grid.Column="1" />
+                               HorizontalAlignment="Left"
+                               VerticalAlignment="Center"
+                               Margin="50,0,0,0" />
+                    <sliderBtn:ElSliderButton Grid.Column="1"
+                                              OnLabel="On"
+                                              OffLabel="Off"
+                                              Width="250"
+                                              FontSize="25"
+                                              Style="{StaticResource ElSliderButtonRect}" />
                 </Grid>
 
                 <Grid Margin="0,5">
@@ -73,11 +87,17 @@
                         <ColumnDefinition />
                         <ColumnDefinition />
                     </Grid.ColumnDefinitions>
-                    <TextBlock Text="机械限位屏蔽"
+                    <TextBlock Text="断纸检测启用"
                                FontSize="25"
-                               HorizontalAlignment="Center"
-                               VerticalAlignment="Center" />
-                    <TextBox Grid.Column="1" />
+                               HorizontalAlignment="Left"
+                               VerticalAlignment="Center"
+                               Margin="50,0,0,0" />
+                    <sliderBtn:ElSliderButton Grid.Column="1"
+                                              OnLabel="On"
+                                              OffLabel="Off"
+                                              Width="250"
+                                              FontSize="25"
+                                              Style="{StaticResource ElSliderButtonRect}" />
                 </Grid>
 
                 <Grid Margin="0,5">
@@ -85,11 +105,13 @@
                         <ColumnDefinition />
                         <ColumnDefinition />
                     </Grid.ColumnDefinitions>
-                    <TextBlock Text="机械限位屏蔽"
+                    <TextBlock Text="操作侧外限位"
                                FontSize="25"
-                               HorizontalAlignment="Center"
-                               VerticalAlignment="Center" />
-                    <TextBox Grid.Column="1" />
+                               HorizontalAlignment="Left"
+                               VerticalAlignment="Center"
+                               Margin="50,0,0,0" />
+                    <TextBox Grid.Column="1" 
+                             Width="250"/>
                 </Grid>
 
                 <Grid Margin="0,5">
@@ -97,11 +119,13 @@
                         <ColumnDefinition />
                         <ColumnDefinition />
                     </Grid.ColumnDefinitions>
-                    <TextBlock Text="机械限位屏蔽"
+                    <TextBlock Text="操作侧内限位"
                                FontSize="25"
-                               HorizontalAlignment="Center"
-                               VerticalAlignment="Center" />
-                    <TextBox Grid.Column="1" />
+                               HorizontalAlignment="Left"
+                               VerticalAlignment="Center"
+                               Margin="50,0,0,0" />
+                    <TextBox Grid.Column="1"
+                             Width="250" />
                 </Grid>
 
                 <Grid Margin="0,5">
@@ -109,11 +133,13 @@
                         <ColumnDefinition />
                         <ColumnDefinition />
                     </Grid.ColumnDefinitions>
-                    <TextBlock Text="机械限位屏蔽"
+                    <TextBlock Text="驱动侧外限位"
                                FontSize="25"
-                               HorizontalAlignment="Center"
-                               VerticalAlignment="Center" />
-                    <TextBox Grid.Column="1" />
+                               HorizontalAlignment="Left"
+                               VerticalAlignment="Center"
+                               Margin="50,0,0,0" />
+                    <TextBox Grid.Column="1"
+                             Width="250" />
                 </Grid>
 
                 <Grid Margin="0,5">
@@ -121,11 +147,13 @@
                         <ColumnDefinition />
                         <ColumnDefinition />
                     </Grid.ColumnDefinitions>
-                    <TextBlock Text="机械限位屏蔽"
+                    <TextBlock Text="驱动侧内限位"
                                FontSize="25"
-                               HorizontalAlignment="Center"
-                               VerticalAlignment="Center" />
-                    <TextBox Grid.Column="1" />
+                               HorizontalAlignment="Left"
+                               VerticalAlignment="Center"
+                               Margin="50,0,0,0" />
+                    <TextBox Grid.Column="1"
+                             Width="250"/>
                 </Grid>
 
                 <Grid Margin="0,5">
@@ -133,11 +161,13 @@
                         <ColumnDefinition />
                         <ColumnDefinition />
                     </Grid.ColumnDefinitions>
-                    <TextBlock Text="机械限位屏蔽"
+                    <TextBlock Text=""
                                FontSize="25"
-                               HorizontalAlignment="Center"
-                               VerticalAlignment="Center" />
-                    <TextBox Grid.Column="1" />
+                               HorizontalAlignment="Left"
+                               VerticalAlignment="Center"
+                               Margin="50,0,0,0" />
+                    <TextBox Grid.Column="1"
+                             Visibility="Hidden" />
                 </Grid>
 
                 <Grid Margin="0,5">
@@ -145,11 +175,13 @@
                         <ColumnDefinition />
                         <ColumnDefinition />
                     </Grid.ColumnDefinitions>
-                    <TextBlock Text="机械限位屏蔽"
+                    <TextBlock Text="瓦纸动作延迟"
                                FontSize="25"
-                               HorizontalAlignment="Center"
-                               VerticalAlignment="Center" />
-                    <TextBox Grid.Column="1" />
+                               HorizontalAlignment="Left"
+                               VerticalAlignment="Center"
+                               Margin="50,0,0,0" />
+                    <TextBox Grid.Column="1"
+                             Width="250"/>
                 </Grid>
 
                 <Grid Margin="0,5">
@@ -157,11 +189,13 @@
                         <ColumnDefinition />
                         <ColumnDefinition />
                     </Grid.ColumnDefinitions>
-                    <TextBlock Text="机械限位屏蔽"
+                    <TextBlock Text="里纸动作延迟"
                                FontSize="25"
-                               HorizontalAlignment="Center"
-                               VerticalAlignment="Center" />
-                    <TextBox Grid.Column="1" />
+                               HorizontalAlignment="Left"
+                               VerticalAlignment="Center"
+                               Margin="50,0,0,0" />
+                    <TextBox Grid.Column="1"
+                             Width="250" />
                 </Grid>
 
                 <Grid Margin="0,5">
@@ -169,27 +203,37 @@
                         <ColumnDefinition />
                         <ColumnDefinition />
                     </Grid.ColumnDefinitions>
-                    <TextBlock Text="机械限位屏蔽"
+                    <TextBlock Text="瓦纸里纸断纸宽度"
                                FontSize="25"
-                               HorizontalAlignment="Center"
-                               VerticalAlignment="Center" />
-                    <TextBox Grid.Column="1" />
+                               HorizontalAlignment="Left"
+                               VerticalAlignment="Center"
+                               Margin="50,0,0,0" />
+                    <TextBox Grid.Column="1"
+                             Width="250" />
                 </Grid>
             </UniformGrid>
 
             <UniformGrid Grid.Column="2"
                          Rows="11"
                          Margin="10,10,80,10">
-                <Grid Margin="0,5">
+                <Grid>
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition />
-                        <ColumnDefinition />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
-                    <TextBlock Text="机械限位屏蔽"
-                               FontSize="25"
-                               HorizontalAlignment="Center"
-                               VerticalAlignment="Center" />
-                    <TextBox Grid.Column="1" />
+                    <Grid>
+                        <TextBlock Text="瓦纸宽度-里纸宽度&lt;=该值，
+则对瓦纸，否则对里纸"
+                                   FontSize="23"
+                                   HorizontalAlignment="Left"
+                                   VerticalAlignment="Center"
+                                   TextWrapping="Wrap"
+                                   Margin="0,0,5,0" />
+                    </Grid>
+
+                    <TextBox Grid.Column="1"
+                             Margin="0,5"
+                             Width="250" />
                 </Grid>
 
                 <Grid Margin="0,5">
@@ -197,11 +241,12 @@
                         <ColumnDefinition />
                         <ColumnDefinition />
                     </Grid.ColumnDefinitions>
-                    <TextBlock Text="机械限位屏蔽"
+                    <TextBlock Text="采样次数"
                                FontSize="25"
-                               HorizontalAlignment="Center"
+                               HorizontalAlignment="Left"
                                VerticalAlignment="Center" />
-                    <TextBox Grid.Column="1" />
+                    <TextBox Grid.Column="1"
+                             Width="250" />
                 </Grid>
 
                 <Grid Margin="0,5">
@@ -209,11 +254,12 @@
                         <ColumnDefinition />
                         <ColumnDefinition />
                     </Grid.ColumnDefinitions>
-                    <TextBlock Text="机械限位屏蔽"
+                    <TextBlock Text="采样时间"
                                FontSize="25"
-                               HorizontalAlignment="Center"
+                               HorizontalAlignment="Left"
                                VerticalAlignment="Center" />
-                    <TextBox Grid.Column="1" />
+                    <TextBox Grid.Column="1"
+                             Width="250" />
                 </Grid>
 
                 <Grid Margin="0,5">
@@ -221,11 +267,12 @@
                         <ColumnDefinition />
                         <ColumnDefinition />
                     </Grid.ColumnDefinitions>
-                    <TextBlock Text="机械限位屏蔽"
+                    <TextBlock Text=""
                                FontSize="25"
                                HorizontalAlignment="Center"
                                VerticalAlignment="Center" />
-                    <TextBox Grid.Column="1" />
+                    <TextBox Grid.Column="1"
+                             Visibility="Hidden" />
                 </Grid>
 
                 <Grid Margin="0,5">
@@ -233,11 +280,12 @@
                         <ColumnDefinition />
                         <ColumnDefinition />
                     </Grid.ColumnDefinitions>
-                    <TextBlock Text="机械限位屏蔽"
+                    <TextBlock Text=""
                                FontSize="25"
-                               HorizontalAlignment="Center"
+                               HorizontalAlignment="Left"
                                VerticalAlignment="Center" />
-                    <TextBox Grid.Column="1" />
+                    <TextBox Grid.Column="1"
+                             Visibility="Hidden" />
                 </Grid>
 
                 <Grid Margin="0,5">
@@ -245,11 +293,12 @@
                         <ColumnDefinition />
                         <ColumnDefinition />
                     </Grid.ColumnDefinitions>
-                    <TextBlock Text="机械限位屏蔽"
+                    <TextBlock Text=""
                                FontSize="25"
                                HorizontalAlignment="Center"
                                VerticalAlignment="Center" />
-                    <TextBox Grid.Column="1" />
+                    <TextBox Grid.Column="1"
+                             Visibility="Hidden" />
                 </Grid>
 
                 <Grid Margin="0,5">
@@ -257,11 +306,12 @@
                         <ColumnDefinition />
                         <ColumnDefinition />
                     </Grid.ColumnDefinitions>
-                    <TextBlock Text="机械限位屏蔽"
+                    <TextBlock Text=""
                                FontSize="25"
                                HorizontalAlignment="Center"
                                VerticalAlignment="Center" />
-                    <TextBox Grid.Column="1" />
+                    <TextBox Grid.Column="1"
+                             Visibility="Hidden" />
                 </Grid>
 
                 <Grid Margin="0,5">
@@ -269,11 +319,12 @@
                         <ColumnDefinition />
                         <ColumnDefinition />
                     </Grid.ColumnDefinitions>
-                    <TextBlock Text="机械限位屏蔽"
+                    <TextBlock Text=""
                                FontSize="25"
                                HorizontalAlignment="Center"
                                VerticalAlignment="Center" />
-                    <TextBox Grid.Column="1" />
+                    <TextBox Grid.Column="1"
+                             Visibility="Hidden" />
                 </Grid>
 
                 <Grid Margin="0,5">
@@ -281,11 +332,12 @@
                         <ColumnDefinition />
                         <ColumnDefinition />
                     </Grid.ColumnDefinitions>
-                    <TextBlock Text="机械限位屏蔽"
+                    <TextBlock Text=""
                                FontSize="25"
                                HorizontalAlignment="Center"
                                VerticalAlignment="Center" />
-                    <TextBox Grid.Column="1" />
+                    <TextBox Grid.Column="1"
+                             Visibility="Hidden" />
                 </Grid>
 
                 <Grid Margin="0,5">
@@ -293,11 +345,12 @@
                         <ColumnDefinition />
                         <ColumnDefinition />
                     </Grid.ColumnDefinitions>
-                    <TextBlock Text="机械限位屏蔽"
+                    <TextBlock Text=""
                                FontSize="25"
                                HorizontalAlignment="Center"
                                VerticalAlignment="Center" />
-                    <TextBox Grid.Column="1" />
+                    <TextBox Grid.Column="1"
+                             Visibility="Hidden" />
                 </Grid>
 
                 <Grid Margin="0,5">
@@ -305,11 +358,12 @@
                         <ColumnDefinition />
                         <ColumnDefinition />
                     </Grid.ColumnDefinitions>
-                    <TextBlock Text="机械限位屏蔽"
+                    <TextBlock Text=""
                                FontSize="25"
                                HorizontalAlignment="Center"
                                VerticalAlignment="Center" />
-                    <TextBox Grid.Column="1" />
+                    <TextBox Grid.Column="1"
+                             Visibility="Hidden" />
                 </Grid>
             </UniformGrid>
         </Grid>

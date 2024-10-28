@@ -22,7 +22,7 @@ namespace ElApp.PlcService.Extensions
                 DataType = DataType.DataBlock,
                 VarType = VarType.Byte,
                 DB = 1,
-                Count = 3,
+                Count = 20,
                 StartByteAdr = 2200,
                 Value = new object()
             },
@@ -32,7 +32,27 @@ namespace ElApp.PlcService.Extensions
                 DataType = DataType.DataBlock,
                 VarType = VarType.Byte,
                 DB = 1,
-                Count = 3,
+                Count = 2,
+                StartByteAdr = 2250,
+                Value = new object()
+            },
+
+            new DataItem()
+            {
+                DataType = DataType.DataBlock,
+                VarType = VarType.Byte,
+                DB = 1,
+                Count = 4,
+                StartByteAdr = 2304,
+                Value = new object()
+            },
+
+            new DataItem()
+            {
+                DataType = DataType.DataBlock,
+                VarType = VarType.Byte,
+                DB = 1,
+                Count = 2,
                 StartByteAdr = 2403,
                 Value = new object()
             },
@@ -42,6 +62,15 @@ namespace ElApp.PlcService.Extensions
                 DataType = DataType.Input,
                 VarType = VarType.Byte,
                 Count = 3,
+                StartByteAdr = 0,
+                Value = new object()
+            },
+
+            new DataItem()
+            {
+                DataType = DataType.Output,
+                VarType = VarType.Byte,
+                Count = 2,
                 StartByteAdr = 0,
                 Value = new object()
             },

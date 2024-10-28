@@ -21,8 +21,8 @@ namespace ElApp.Views.WorkAreaView
         private Int32 lRealHandle1 = -1;
         private Int32 lRealHandle2 = -1;
         private string? str;
-        PictureBox pictureBox1;
-        PictureBox pictureBox2;
+        private PictureBox pictureBox1;
+        private PictureBox pictureBox2;
 
         public CHCNetSDK.NET_DVR_USER_LOGIN_INFO struLogInfo;
         CHCNetSDK.LOGINRESULTCALLBACK LoginCallBack = null;
@@ -86,10 +86,10 @@ namespace ElApp.Views.WorkAreaView
 
 
         // Funcitons
-        private async void LoadNVR()
+        private void LoadNVR()
         {
             CHCNetSDK.NET_DVR_PREVIEWINFO lpPreviewInfo1 = new CHCNetSDK.NET_DVR_PREVIEWINFO();
-            lpPreviewInfo1.hPlayWnd = RealPlayWnd1.Handle;//预览窗口
+            lpPreviewInfo1.hPlayWnd = realPlayWnd1.Handle;//预览窗口
             lpPreviewInfo1.lChannel = Int16.Parse("33");//预te览的设备通道
             lpPreviewInfo1.dwStreamType = 0;//码流类型：0-主码流，1-子码流，2-码流3，3-码流4，以此类推
             lpPreviewInfo1.dwLinkMode = 0;//连接方式：0- TCP方式，1- UDP方式，2- 多播方式，3- RTP方式，4-RTP/RTSP，5-RSTP/HTTP 
@@ -99,7 +99,7 @@ namespace ElApp.Views.WorkAreaView
             lpPreviewInfo1.byPreviewMode = 0;
 
             CHCNetSDK.NET_DVR_PREVIEWINFO lpPreviewInfo2 = new CHCNetSDK.NET_DVR_PREVIEWINFO();
-            lpPreviewInfo2.hPlayWnd = RealPlayWnd2.Handle;//预览窗口
+            lpPreviewInfo2.hPlayWnd = realPlayWnd2.Handle;//预览窗口
             lpPreviewInfo2.lChannel = Int16.Parse("34");//预te览的设备通道
             lpPreviewInfo2.dwStreamType = 0;//码流类型：0-主码流，1-子码流，2-码流3，3-码流4，以此类推
             lpPreviewInfo2.dwLinkMode = 0;//连接方式：0- TCP方式，1- UDP方式，2- 多播方式，3- RTP方式，4-RTP/RTSP，5-RSTP/HTTP 
@@ -108,9 +108,9 @@ namespace ElApp.Views.WorkAreaView
             lpPreviewInfo2.byProtoType = 0;
             lpPreviewInfo2.byPreviewMode = 0;
 
-            await Task.Run(() =>
+            if (lUserID < 0)
             {
-                if (lUserID < 0)
+                Task.Run(() =>
                 {
                     struLogInfo = new CHCNetSDK.NET_DVR_USER_LOGIN_INFO();
 
@@ -138,31 +138,30 @@ namespace ElApp.Views.WorkAreaView
 
                     // Login the device
                     lUserID = CHCNetSDK.NET_DVR_Login_V40(ref struLogInfo, ref DeviceInfo);
-                }
 
-                if (lUserID < 0)
-                {
-                    iLastErr = CHCNetSDK.NET_DVR_GetLastError();
-                    str = "NET_DVR_Login_V40 failed, error code= " + iLastErr; //登录失败，输出错误号
-                    MessageBox.Show(str);
-                    return;
-                }
-                else
-                {
-                    if (lRealHandle1 < 0)
+                    if (lUserID < 0)
                     {
-                        IntPtr pUser = new IntPtr();//用户数据
-                        lRealHandle1 = CHCNetSDK.NET_DVR_RealPlay_V40(lUserID, ref lpPreviewInfo1, null/*RealData*/, pUser);
+                        iLastErr = CHCNetSDK.NET_DVR_GetLastError();
+                        str = "NET_DVR_Login_V40 failed, error code= " + iLastErr; //登录失败，输出错误号
+                        MessageBox.Show(str);
+                        return;
                     }
-
-                    if (lRealHandle2 < 0)
+                    else
                     {
-                        IntPtr pUser = new IntPtr();//用户数据
-                        lRealHandle2 = CHCNetSDK.NET_DVR_RealPlay_V40(lUserID, ref lpPreviewInfo2, null/*RealData*/, pUser);
-                    }
-                }
+                        if (lRealHandle1 < 0)
+                        {
+                            IntPtr pUser = new IntPtr();//用户数据
+                            lRealHandle1 = CHCNetSDK.NET_DVR_RealPlay_V40(lUserID, ref lpPreviewInfo1, null/*RealData*/, pUser);
+                        }
 
-            });
+                        if (lRealHandle2 < 0)
+                        {
+                            IntPtr pUser = new IntPtr();//用户数据
+                            lRealHandle2 = CHCNetSDK.NET_DVR_RealPlay_V40(lUserID, ref lpPreviewInfo2, null/*RealData*/, pUser);
+                        }
+                    }
+                });
+            }
         }
     }
 }
