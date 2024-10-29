@@ -127,6 +127,11 @@ namespace ElApp.ViewModels.WorkAreaViewModel
         public DelegateCommand DrSidePlateMinusOnCommand { get; private set; }
         public DelegateCommand DrSidePlateMinusOffCommand { get; private set; }
         public DelegateCommand<object> DrSideOffsetEnterCommand { get; private set; }
+        public DelegateCommand OpSidePlatePlusOnCommand { get; private set; }
+        public DelegateCommand OpSidePlatePlusOffCommand { get; private set; }
+        public DelegateCommand OpSidePlateMinusOnCommand { get; private set; }
+        public DelegateCommand OpSidePlateMinusOffCommand { get; private set; }
+        public DelegateCommand<object> OpSideOffsetEnterCommand { get; private set; }
 
         // only for test
         public DelegateCommand<object> ChangeTbCommand { get; private set; }
@@ -154,6 +159,12 @@ namespace ElApp.ViewModels.WorkAreaViewModel
             DrSidePlateMinusOnCommand = new DelegateCommand(DrSidePlateMinusOn);
             DrSidePlateMinusOffCommand = new DelegateCommand(DrSidePlateMinusOff);
             DrSideOffsetEnterCommand = new DelegateCommand<object>(DrSideOffsetEnter);
+
+            OpSidePlatePlusOnCommand = new DelegateCommand(OpSidePlatePlusOn);
+            OpSidePlatePlusOffCommand = new DelegateCommand(OpSidePlatePlusOff);
+            OpSidePlateMinusOnCommand = new DelegateCommand(OpSidePlateMinusOn);
+            OpSidePlateMinusOffCommand = new DelegateCommand(OpSidePlateMinusOff);
+            OpSideOffsetEnterCommand = new DelegateCommand<object>(OpSideOffsetEnter);
 
             // only for test
             ChangeTbCommand = new DelegateCommand<object>(ChangeTb);
@@ -262,5 +273,42 @@ namespace ElApp.ViewModels.WorkAreaViewModel
             this.plcService.WriteDrSideOffset(DrSideOffset + 1);
         }
 
+        private void OpSidePlatePlusOn()
+        {
+            this.plcService.WriteOpSidePlatePlus(true);
+        }
+
+        private void OpSidePlatePlusOff()
+        {
+            this.plcService.WriteOpSidePlatePlus(false);
+        }
+
+        private void OpSidePlateMinusOn()
+        {
+            this.plcService.WriteOpSidePlateMinus(true);
+        }
+
+        private void OpSidePlateMinusOff()
+        {
+            this.plcService.WriteOpSidePlateMinus(false);
+        }
+
+        private void OpSideOffsetEnter(object obj)
+        {
+            var tbx = obj as TextBox;
+            this.plcService.WriteOpSideOffset(float.Parse(tbx.Text));
+        }
+
+        public void OpSideOffsetMinusOne(object sender, RoutedEventArgs e)
+        {
+            var btn = sender as Button;
+            this.plcService.WriteOpSideOffset(OpSideOffset - 1);
+        }
+
+        public void OpSideOffsetPlusOne(object sender, RoutedEventArgs e)
+        {
+            var btn = sender as Button;
+            this.plcService.WriteOpSideOffset(OpSideOffset + 1);
+        }
     }
 }

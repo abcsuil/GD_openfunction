@@ -11,8 +11,14 @@ namespace ElApp.PlcService
     {
         public ushort OpSidePlatePosSim { get; }
 
-        public ushort DrSidePlateNegSim { get; }
+        public ushort DrSidePlatePosSim { get; }
 
         public bool PlateFuncSimulation { get; }
+
+        Task WriteOpSidePlatePosSim(ushort value);
+
+        Task WriteDrSidePlatePosSim(ushort value);
+
+        Task WritePlateFuncSimulation(bool value);
     }
 }

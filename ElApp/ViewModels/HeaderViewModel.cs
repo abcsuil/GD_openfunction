@@ -19,6 +19,7 @@ namespace ElApp.ViewModels
     public class AlarmData : BindableBase
     {
         #region AlarmData Fields
+        private bool plcCommInterrupted;
         private bool group0CommStatus;
         private bool group1CommStatus;
         private bool opSideSensorError;
@@ -39,6 +40,12 @@ namespace ElApp.ViewModels
 
 
         #region AlarmData Properties
+        public bool PlcCommInterrupted
+        {
+            get { return plcCommInterrupted; }
+            set { SetProperty(ref plcCommInterrupted, value); }
+        }
+
         public bool Group0CommStatus
         {
             get { return group0CommStatus; }
@@ -155,6 +162,7 @@ namespace ElApp.ViewModels
         Action<string, bool> action;
         private Dispatcher dispatcher = Application.Current.Dispatcher;
 
+
         // Properties
         public string? CurrentDate
         {
@@ -231,6 +239,7 @@ namespace ElApp.ViewModels
             PlcConnectionState = this.plcService.ConnectionState;
             PlcScanTime = (int)this.plcService.ScanTime.TotalMilliseconds;
 
+            AlarmData.PlcCommInterrupted = (0 == plcConnectionState) ? true : false;
             AlarmData.Group0CommStatus = this.plcService.Group0CommStatus;
             AlarmData.Group1CommStatus = this.plcService.Group1CommStatus;
             AlarmData.OpSideSensorError = this.plcService.OpSideSensorError;

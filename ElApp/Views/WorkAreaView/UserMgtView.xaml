@@ -157,7 +157,8 @@
                 <Border Grid.Column="1"
                         Width="450"
                         Margin="2,0,0,0">
-                    <GroupBox Header="账户修改">
+                    <GroupBox Header="账户修改"
+                              Margin="10,0">
                         <StackPanel Margin="10,0,10,0">
                             <TextBlock Text="{Binding ModifyUserName}"
                                        FontSize="25"

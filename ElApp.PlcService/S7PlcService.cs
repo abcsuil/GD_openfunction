@@ -121,7 +121,6 @@ namespace ElApp.PlcService
                     SensorSettingViewRefreshValues(VB0_VB719);
                     GlueDamSimulationViewIoService(VB0_VB719);
 
-
                 }
                 else
                 {

@@ -34,5 +34,31 @@ namespace ElApp.PlcService
         public ushort SamplingFreq { get; }
 
         public ushort SamplingTime { get; }
+
+        Task WriteMechLimitBlock(bool value);
+
+        Task WriteSoftLimitBlock(bool value);
+
+        Task WriteBreakDetectEnable(bool value);
+
+        Task WriteSoftLimitExt31(float value);
+
+        Task WriteSoftLimitInt31(float value);
+
+        Task WriteSoftLimitExt32(float value);
+
+        Task WriteSoftLimitInt32(float value);
+
+        Task WriteFlutingActDelay(ushort value);
+
+        Task WriteLinerActDelay(ushort value);
+
+        Task WriteFlutLinerBreakWidth(float value);
+
+        Task WriteObjectWidthFilterValue(float value);
+
+        Task WriteSamplingFreq(ushort value);
+
+        Task WriteSamplingTime(ushort value);
     }
 }

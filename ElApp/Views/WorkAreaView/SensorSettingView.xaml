@@ -48,7 +48,11 @@
                         <ColumnDefinition />
                         <ColumnDefinition />
                     </Grid.ColumnDefinitions>
-                    <TextBox Width="250" />
+                    <TextBox Width="250" 
+                             HorizontalContentAlignment="Center"
+                             VerticalContentAlignment="Center"
+                             d:Text="12.1mm"
+                             Text="{Binding Range32, StringFormat={}{0:F1}mm}"/>
                     <TextBlock Grid.Column="1"
                                Text=" 量      程 "
                                FontSize="25"
@@ -93,7 +97,11 @@
                         <ColumnDefinition />
                         <ColumnDefinition />
                     </Grid.ColumnDefinitions>
-                    <TextBox Width="250" />
+                    <TextBox Width="250"
+                             HorizontalContentAlignment="Center"
+                             VerticalContentAlignment="Center"
+                             d:Text="12.1mm"
+                             Text="{Binding SystemOffset31, StringFormat={}{0:F1}mm}" />
                     <TextBlock Grid.Column="1"
                                Text="系统偏移"
                                FontSize="25"
@@ -107,7 +115,11 @@
                         <ColumnDefinition />
                         <ColumnDefinition />
                     </Grid.ColumnDefinitions>
-                    <TextBox Width="250" />
+                    <TextBox Width="250"
+                             HorizontalContentAlignment="Center"
+                             VerticalContentAlignment="Center"
+                             d:Text="12.1mm"
+                             Text="{Binding FixedLength31, StringFormat={}{0:F1}mm}" />
                     <TextBlock Grid.Column="1"
                                Text="标准宽度"
                                FontSize="25"
@@ -149,13 +161,18 @@
                         <ColumnDefinition />
                         <ColumnDefinition />
                     </Grid.ColumnDefinitions>
-                    <TextBox Width="250" />
+                    <TextBox Width="250"
+                             HorizontalContentAlignment="Center"
+                             VerticalContentAlignment="Center"
+                             d:Text="12mm"
+                             Text="{Binding SlowInterval31, StringFormat={}{0:F0}mm}" />
                     <TextBlock Grid.Column="1"
                                Text="变速区间"
                                FontSize="25"
                                HorizontalAlignment="Left"
                                VerticalAlignment="Center"
-                               Margin="50,0,0,0" />
+                               Margin="50,0,0,0" 
+                               />
                 </Grid>
 
                 <Grid Margin="50,5,0,5">
@@ -163,7 +180,11 @@
                         <ColumnDefinition />
                         <ColumnDefinition />
                     </Grid.ColumnDefinitions>
-                    <TextBox Width="250" />
+                    <TextBox Width="250"
+                             HorizontalContentAlignment="Center"
+                             VerticalContentAlignment="Center"
+                             d:Text="12.1mm"
+                             Text="{Binding NeuInter31, StringFormat={}{0:F1}mm}" />
                     <TextBlock Grid.Column="1"
                                Text="中性区间"
                                FontSize="25"
@@ -202,7 +223,11 @@
                                VerticalAlignment="Center"
                                Margin="200,0,0,0" />
                     <TextBox Grid.Column="1"
-                             Width="250" />
+                             Width="250"
+                             HorizontalContentAlignment="Center"
+                             VerticalContentAlignment="Center"
+                             d:Text="12.1mm"
+                             Text="{Binding Range31, StringFormat={}{0:F1}mm}" />
 
                 </Grid>
 
@@ -232,7 +257,7 @@
                                    FontWeight="Bold"
                                    HorizontalAlignment="Center"
                                    VerticalAlignment="Center"
-                                   Text="{Binding CpDrSideSensor, StringFormat={}{0:F0}mm}"
+                                   Text="{Binding CpOpSideSensor, StringFormat={}{0:F0}mm}"
                                    d:Text="1234mm" />
                     </StackPanel>
                 </Border>
@@ -243,7 +268,11 @@
                         <ColumnDefinition />
                     </Grid.ColumnDefinitions>
                     <TextBox Grid.Column="1"
-                             Width="250" />
+                             Width="250"
+                             HorizontalContentAlignment="Center"
+                             VerticalContentAlignment="Center"
+                             d:Text="12.1mm"
+                             Text="{Binding SystemOffset32, StringFormat={}{0:F1}mm}" />
                     <TextBlock Text="系统偏移"
                                FontSize="25"
                                HorizontalAlignment="Left"
@@ -257,7 +286,11 @@
                         <ColumnDefinition />
                     </Grid.ColumnDefinitions>
                     <TextBox Grid.Column="1"
-                             Width="250" />
+                             Width="250"
+                             HorizontalContentAlignment="Center"
+                             VerticalContentAlignment="Center"
+                             d:Text="12.1mm"
+                             Text="{Binding FixedLength32, StringFormat={}{0:F1}mm}" />
                     <TextBlock Text="标准宽度"
                                FontSize="25"
                                HorizontalAlignment="Left"
@@ -299,7 +332,11 @@
                         <ColumnDefinition />
                     </Grid.ColumnDefinitions>
                     <TextBox Grid.Column="1"
-                             Width="250" />
+                             Width="250"
+                             HorizontalContentAlignment="Center"
+                             VerticalContentAlignment="Center"
+                             d:Text="12mm"
+                             Text="{Binding SlowInterval32, StringFormat={}{0:F0}mm}" />
                     <TextBlock Text="变速区间"
                                FontSize="25"
                                HorizontalAlignment="Left"
@@ -313,7 +350,11 @@
                         <ColumnDefinition />
                     </Grid.ColumnDefinitions>
                     <TextBox Grid.Column="1"
-                             Width="250" />
+                             Width="250"
+                             HorizontalContentAlignment="Center"
+                             VerticalContentAlignment="Center"
+                             d:Text="12.1mm"
+                             Text="{Binding NeuInter32, StringFormat={}{0:F1}mm}" />
                     <TextBlock Text="中性区间"
                                FontSize="25"
                                HorizontalAlignment="Left"

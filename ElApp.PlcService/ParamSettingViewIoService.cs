@@ -1,4 +1,5 @@
-﻿using S7.Net.Types;
+﻿using S7.Net;
+using S7.Net.Types;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -53,6 +54,110 @@ namespace ElApp.PlcService
             ObjectWidthFilterValue = Real.FromByteArray(VB0_VB719.Skip(524).Take(4).ToArray());
             SamplingFreq = Word.FromByteArray(VB0_VB719.Skip(650).Take(2).ToArray());
             SamplingTime = Word.FromByteArray(VB0_VB719.Skip(652).Take(2).ToArray());
+        }
+
+        public Task WriteMechLimitBlock(bool value)
+        {
+            return Task.Run(() =>
+            {
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 16, value, 4);
+            });
+        }
+
+        public Task WriteSoftLimitBlock(bool value)
+        {
+            return Task.Run(() =>
+            {
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 17, value, 5);
+            });
+        }
+
+        public Task WriteBreakDetectEnable(bool value)
+        {
+            return Task.Run(() =>
+            {
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 2250, value, 0);
+            });
+        }
+
+        public Task WriteSoftLimitExt31(float value)
+        {
+            return Task.Run(() =>
+            {
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 500, value, -1);
+            });
+        }
+
+        public Task WriteSoftLimitInt31(float value)
+        {
+            return Task.Run(() =>
+            {
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 504, value, -1);
+            });
+        }
+
+        public Task WriteSoftLimitExt32(float value)
+        {
+            return Task.Run(() =>
+            {
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 508, value, -1);
+            });
+        }
+
+        public Task WriteSoftLimitInt32(float value)
+        {
+            return Task.Run(() =>
+            {
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 512, value, -1);
+            });
+        }
+
+        public Task WriteFlutingActDelay(ushort value)
+        {
+            return Task.Run(() =>
+            {
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 2212, value, -1);
+            });
+        }
+
+        public Task WriteLinerActDelay(ushort value)
+        {
+            return Task.Run(() =>
+            {
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 2214, value, -1);
+            });
+        }
+
+        public Task WriteFlutLinerBreakWidth(float value)
+        {
+            return Task.Run(() =>
+            {
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 2304, value, -1);
+            });
+        }
+
+        public Task WriteObjectWidthFilterValue(float value)
+        {
+            return Task.Run(() =>
+            {
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 524, value, -1);
+            });
+        }
+
+        public Task WriteSamplingFreq(ushort value)
+        {
+            return Task.Run(() =>
+            {
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 650, value, -1);
+            });
+        }
+
+        public Task WriteSamplingTime(ushort value)
+        {
+            return Task.Run(() =>
+            {
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 652, value, -1);
+            });
         }
     }
 }

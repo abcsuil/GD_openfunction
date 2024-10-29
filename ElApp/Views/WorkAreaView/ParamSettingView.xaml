@@ -61,7 +61,8 @@
                                               OffLabel="Off"
                                               Width="250"
                                               FontSize="25"
-                                              Style="{StaticResource ElSliderButtonRect}" />
+                                              Style="{StaticResource ElSliderButtonRect}"
+                                              IsChecked="{Binding MechLimitBlock}" />
                 </Grid>
 
                 <Grid Margin="0,5">
@@ -79,7 +80,9 @@
                                               OffLabel="Off"
                                               Width="250"
                                               FontSize="25"
-                                              Style="{StaticResource ElSliderButtonRect}" />
+                                              Style="{StaticResource ElSliderButtonRect}"
+                                              IsChecked="{Binding SoftLimitBlock}"
+                                              Content="`" />
                 </Grid>
 
                 <Grid Margin="0,5">
@@ -97,7 +100,8 @@
                                               OffLabel="Off"
                                               Width="250"
                                               FontSize="25"
-                                              Style="{StaticResource ElSliderButtonRect}" />
+                                              Style="{StaticResource ElSliderButtonRect}"
+                                              IsChecked="{Binding BreakDetectEnable}" />
                 </Grid>
 
                 <Grid Margin="0,5">
@@ -110,8 +114,11 @@
                                HorizontalAlignment="Left"
                                VerticalAlignment="Center"
                                Margin="50,0,0,0" />
-                    <TextBox Grid.Column="1" 
-                             Width="250"/>
+                    <TextBox Grid.Column="1"
+                             Width="250"
+                             HorizontalContentAlignment="Center"
+                             VerticalContentAlignment="Center"
+                             Text="{Binding SoftLimitExt31, StringFormat={}{0:F1}mm}" />
                 </Grid>
 
                 <Grid Margin="0,5">
@@ -125,7 +132,10 @@
                                VerticalAlignment="Center"
                                Margin="50,0,0,0" />
                     <TextBox Grid.Column="1"
-                             Width="250" />
+                             Width="250"
+                             HorizontalContentAlignment="Center"
+                             VerticalContentAlignment="Center"
+                             Text="{Binding SoftLimitInt31, StringFormat={}{0:F1}mm}" />
                 </Grid>
 
                 <Grid Margin="0,5">
@@ -139,7 +149,10 @@
                                VerticalAlignment="Center"
                                Margin="50,0,0,0" />
                     <TextBox Grid.Column="1"
-                             Width="250" />
+                             Width="250"
+                             HorizontalContentAlignment="Center"
+                             VerticalContentAlignment="Center"
+                             Text="{Binding SoftLimitExt32, StringFormat={}{0:F1}mm}" />
                 </Grid>
 
                 <Grid Margin="0,5">
@@ -153,7 +166,10 @@
                                VerticalAlignment="Center"
                                Margin="50,0,0,0" />
                     <TextBox Grid.Column="1"
-                             Width="250"/>
+                             Width="250"
+                             HorizontalContentAlignment="Center"
+                             VerticalContentAlignment="Center"
+                             Text="{Binding SoftLimitInt32, StringFormat={}{0:F1}mm}" />
                 </Grid>
 
                 <Grid Margin="0,5">
@@ -181,7 +197,10 @@
                                VerticalAlignment="Center"
                                Margin="50,0,0,0" />
                     <TextBox Grid.Column="1"
-                             Width="250"/>
+                             Width="250"
+                             HorizontalContentAlignment="Center"
+                             VerticalContentAlignment="Center"
+                             Text="{Binding FlutingActDelay, StringFormat={}{0:F1}mm}" />
                 </Grid>
 
                 <Grid Margin="0,5">
@@ -195,7 +214,10 @@
                                VerticalAlignment="Center"
                                Margin="50,0,0,0" />
                     <TextBox Grid.Column="1"
-                             Width="250" />
+                             Width="250"
+                             HorizontalContentAlignment="Center"
+                             VerticalContentAlignment="Center"
+                             Text="{Binding LinerActDelay, StringFormat={}{0:F1}mm}" />
                 </Grid>
 
                 <Grid Margin="0,5">
@@ -209,7 +231,10 @@
                                VerticalAlignment="Center"
                                Margin="50,0,0,0" />
                     <TextBox Grid.Column="1"
-                             Width="250" />
+                             Width="250"
+                             HorizontalContentAlignment="Center"
+                             VerticalContentAlignment="Center"
+                             Text="{Binding FlutLinerBreakWidth, StringFormat={}{0:F0}mm}" />
                 </Grid>
             </UniformGrid>
 
@@ -233,7 +258,10 @@
 
                     <TextBox Grid.Column="1"
                              Margin="0,5"
-                             Width="250" />
+                             Width="250"
+                             HorizontalContentAlignment="Center"
+                             VerticalContentAlignment="Center"
+                             Text="{Binding ObjectWidthFilterValue, StringFormat={}{0:F1}mm}" />
                 </Grid>
 
                 <Grid Margin="0,5">
@@ -246,7 +274,10 @@
                                HorizontalAlignment="Left"
                                VerticalAlignment="Center" />
                     <TextBox Grid.Column="1"
-                             Width="250" />
+                             Width="250"
+                             HorizontalContentAlignment="Center"
+                             VerticalContentAlignment="Center"
+                             Text="{Binding SamplingFreq, StringFormat={}{0:F0}mm}" />
                 </Grid>
 
                 <Grid Margin="0,5">
@@ -259,7 +290,10 @@
                                HorizontalAlignment="Left"
                                VerticalAlignment="Center" />
                     <TextBox Grid.Column="1"
-                             Width="250" />
+                             Width="250"
+                             HorizontalContentAlignment="Center"
+                             VerticalContentAlignment="Center"
+                             Text="{Binding SamplingTime, StringFormat={}{0:F0}mm}" />
                 </Grid>
 
                 <Grid Margin="0,5">

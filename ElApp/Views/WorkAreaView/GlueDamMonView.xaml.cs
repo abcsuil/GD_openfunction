@@ -1,4 +1,5 @@
 ﻿using ElApp.Extensions.NVR;
+using ElApp.Services.MsgBox;
 using System;
 using System.Threading.Tasks;
 using System.Windows;
@@ -16,6 +17,8 @@ namespace ElApp.Views.WorkAreaView
     public partial class GlueDamMonView : UserControl
     {
         // Fields
+        public IMessageBox messageBox;
+
         private uint iLastErr = 0;
         private Int32 lUserID = -1;
         private Int32 lRealHandle1 = -1;
@@ -30,9 +33,13 @@ namespace ElApp.Views.WorkAreaView
 
 
         // Ctor
-        public GlueDamMonView()
+        public GlueDamMonView(IMessageBox messageBox)
         {
             InitializeComponent();
+
+            this.messageBox = messageBox;
+
+            // NVR initialization
             CHCNetSDK.NET_DVR_Init();
 
             pictureBox1 = pictureHost1.Child as PictureBox;
@@ -143,7 +150,7 @@ namespace ElApp.Views.WorkAreaView
                     {
                         iLastErr = CHCNetSDK.NET_DVR_GetLastError();
                         str = "NET_DVR_Login_V40 failed, error code= " + iLastErr; //登录失败，输出错误号
-                        MessageBox.Show(str);
+                        this.messageBox.Error($"登录NVR失败，请检查NVR连接");
                         return;
                     }
                     else

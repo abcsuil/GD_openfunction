@@ -3,6 +3,7 @@ using ElApp.Services.Alarm;
 using ElApp.Services.MsgBox;
 using ElApp.Services.UserMgt;
 using ElApp.ViewModels;
+using ElApp.ViewModels.DynamicBtnViewModel;
 using ElApp.ViewModels.WorkAreaViewModel;
 using ElApp.Views;
 using ElApp.Views.DynamicBtnView;
@@ -51,6 +52,8 @@ namespace ElApp
             services.RegisterForNavigation<ElTracView>();
             services.RegisterForNavigation<GlueDamView>();
             services.RegisterForNavigation<ParamSettingView>();
+            services.RegisterForNavigation<SensorSettingView>();
+            services.RegisterForNavigation<GlueDamSimView>();
             services.RegisterForNavigation<ServiceFuncView>();
             services.RegisterForNavigation<GlueDamMonView>();
             services.RegisterForNavigation<RealTimeAlarmView>();
@@ -59,6 +62,7 @@ namespace ElApp
 
             services.RegisterForNavigation<DynamicBtnAView>();
             services.RegisterForNavigation<DynamicBtnBView>();
+            services.RegisterForNavigation<DynBtnParamSettingView>();
 
             // Dialog injection
             services.RegisterDialog<LoginView, LoginViewModel>("Login");
@@ -72,11 +76,18 @@ namespace ElApp
             ViewModelLocationProvider.Register<ElTracView, ElTracViewModel>();
             ViewModelLocationProvider.Register<GlueDamView, GlueDamViewModel>();
             ViewModelLocationProvider.Register<ParamSettingView, ParamSettingViewModel>();
+            ViewModelLocationProvider.Register<SensorSettingView, SensorSettingViewModel>();
+            ViewModelLocationProvider.Register<GlueDamSimView, GlueDamSimViewModel>();
             ViewModelLocationProvider.Register<ServiceFuncView, ServiceFuncViewModel>();
             ViewModelLocationProvider.Register<UserMgtView, UserMgtViewModel>();
             ViewModelLocationProvider.Register<GlueDamMonView, GlueDamMonViewModel>();
             ViewModelLocationProvider.Register<RealTimeAlarmView, RealTimeAlarmViewModel>();
             ViewModelLocationProvider.Register<HistoricalAlarmView, HistoricalAlarmViewModel>();
+
+            // Dynamic Btn Area in non-default folder has to be inject here manually
+            ViewModelLocationProvider.Register<DynamicBtnAView, DynamicBtnAViewModel>();
+            ViewModelLocationProvider.Register<DynamicBtnBView, DynamicBtnBViewModel>();
+            ViewModelLocationProvider.Register<DynBtnParamSettingView, DynBtnParamSettingViewModel>();
         }
     }
 }

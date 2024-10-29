@@ -1,13 +1,17 @@
 ﻿using ElApp.Core;
+using ElApp.PlcService;
+using Prism.Mvvm;
+using Prism.Navigation.Regions;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
 namespace ElApp.ViewModels.WorkAreaViewModel
 {
-    public class ParamSettingViewModel : NavigationViewModel
+    public class ParamSettingViewModel : BindableBase, INavigationAware
     {
         // Fields
         private bool mechLimitBlock;
@@ -17,12 +21,14 @@ namespace ElApp.ViewModels.WorkAreaViewModel
         private float softLimitInt31;
         private float softLimitExt32;
         private float softLimitInt32;
-        private float flutingActDelay;
-        private float linerActDelay;
+        private ushort flutingActDelay;
+        private ushort linerActDelay;
         private float flutLinerBreakWidth;
         private float objectWidthFilterValue;
-        private float samplingFreq;
-        private float samplingTime;
+        private ushort samplingFreq;
+        private ushort samplingTime;
+
+        private readonly IPlcService plcService;
 
 
         // Properties
@@ -68,13 +74,13 @@ namespace ElApp.ViewModels.WorkAreaViewModel
             set { SetProperty(ref softLimitInt32, value); }
         }
 
-        public float FlutingActDelay
+        public ushort FlutingActDelay
         {
             get { return flutingActDelay; }
             set { SetProperty(ref flutingActDelay, value); }
         }
 
-        public float LinerActDelay
+        public ushort LinerActDelay
         {
             get { return linerActDelay; }
             set { SetProperty(ref linerActDelay, value); }
@@ -92,16 +98,75 @@ namespace ElApp.ViewModels.WorkAreaViewModel
             set { SetProperty(ref objectWidthFilterValue, value); }
         }
 
-        public float SamplingFreq
+        public ushort SamplingFreq
         {
             get { return samplingFreq; }
             set { SetProperty(ref samplingFreq, value); }
         }
 
-        public float SamplingTime
+        public ushort SamplingTime
         {
             get { return samplingTime; }
             set { SetProperty(ref samplingTime, value); }
+        }
+
+
+        // Ctor
+        public ParamSettingViewModel(IPlcService plcService)
+        {
+            this.plcService = plcService;
+
+            this.PropertyChanged += OnPropertyChanged;
+
+        }
+
+        private async void OnPropertyChanged(object? sender, PropertyChangedEventArgs e)
+        {
+            if (nameof(MechLimitBlock) == e.PropertyName)
+            {
+                await this.plcService.WriteMechLimitBlock(MechLimitBlock);
+            }
+            else if (nameof(SoftLimitBlock) == e.PropertyName)
+            {
+                await this.plcService.WriteSoftLimitBlock(SoftLimitBlock);
+            }
+            else if (nameof(BreakDetectEnable) == e.PropertyName)
+            {
+                await this.plcService.WriteBreakDetectEnable(BreakDetectEnable);
+            }
+            else if (nameof(SamplingTime) == e.PropertyName)
+            {
+                await this.plcService.WriteSamplingTime(SamplingTime);
+            }
+        }
+
+
+        // Functions
+        public void OnNavigatedTo(NavigationContext navigationContext)
+        {
+            MechLimitBlock = this.plcService.MechLimitBlock;
+            SoftLimitBlock = this.plcService.SoftLimitBlock;
+            BreakDetectEnable = this.plcService.BreakDetectEnable;
+            SoftLimitExt31 = this.plcService.SoftLimitExt31;
+            SoftLimitInt31 = this.plcService.SoftLimitInt31;
+            SoftLimitExt32 = this.plcService.SoftLimitExt32;
+            SoftLimitInt32 = this.plcService.SoftLimitInt32;
+            FlutingActDelay = this.plcService.FlutingActDelay;
+            LinerActDelay = this.plcService.LinerActDelay;
+            FlutLinerBreakWidth = this.plcService.FlutLinerBreakWidth;
+            ObjectWidthFilterValue = this.plcService.ObjectWidthFilterValue;
+            SamplingFreq = this.plcService.SamplingFreq;
+            SamplingTime = this.plcService.SamplingTime;
+        }
+
+        public bool IsNavigationTarget(NavigationContext navigationContext)
+        {
+            return true;
+        }
+
+        public void OnNavigatedFrom(NavigationContext navigationContext)
+        {
+
         }
     }
 }

@@ -196,7 +196,7 @@ namespace ElApp.ViewModels
                     workAreaRegionJournal = callback.Context.NavigationService.Journal;
                 }
             });
-            this.regionManager.RequestNavigate("DynamicBtnViewRegion", "DynamicBtnAView", callback =>
+            this.regionManager.RequestNavigate("DynamicBtnViewRegion", "DynBtnParamSettingView", callback =>
             {
                 if (callback.Success)
                 {

@@ -13,7 +13,5 @@ namespace ElApp.PlcService
         void ConnectAsync();
 
         void DisconnectAsync();
-
-        
     }
 }

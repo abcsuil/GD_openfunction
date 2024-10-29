@@ -1,0 +1,38 @@
+﻿<UserControl x:Class="ElApp.Views.DynamicBtnView.DynBtnParamSettingView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+             xmlns:local="clr-namespace:ElApp.Views.DynamicBtnView"
+             mc:Ignorable="d"
+             d:DesignHeight="450"
+             d:DesignWidth="140">
+    <DockPanel LastChildFill="False"
+               Background="#9B9B9B">
+        <Button DockPanel.Dock="Top"
+                Height="110"
+                Width="110"
+                Margin="10,10,10,0"
+                Style="{StaticResource ElStdButton}">
+            <i:Interaction.Triggers>
+                <i:EventTrigger EventName="Click">
+                    <i:CallMethodAction TargetObject="{Binding}"
+                                        MethodName="OpenSensorSettingView" />
+                </i:EventTrigger>
+            </i:Interaction.Triggers>
+        </Button>
+        <Button DockPanel.Dock="Top"
+                Height="110"
+                Width="110"
+                Margin="10"
+                Style="{StaticResource ElStdButton}">
+            <i:Interaction.Triggers>
+                <i:EventTrigger EventName="Click">
+                    <i:CallMethodAction TargetObject="{Binding}"
+                                        MethodName="OpenGlueDamSimView" />
+                </i:EventTrigger>
+            </i:Interaction.Triggers>
+        </Button>
+    </DockPanel>
+</UserControl>

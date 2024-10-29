@@ -1,4 +1,5 @@
-﻿using S7.Net.Types;
+﻿using S7.Net;
+using S7.Net.Types;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,7 +14,7 @@ namespace ElApp.PlcService
         // Properties
         public ushort OpSidePlatePosSim { get; private set; }
 
-        public ushort DrSidePlateNegSim { get; private set; }
+        public ushort DrSidePlatePosSim { get; private set; }
 
         public bool PlateFuncSimulation { get; private set; }
 
@@ -22,8 +23,32 @@ namespace ElApp.PlcService
         partial void GlueDamSimulationViewIoService(byte[] VB0_VB719)
         {
             OpSidePlatePosSim = Word.FromByteArray(VB0_VB719.Skip(640).Take(2).ToArray());
-            DrSidePlateNegSim = Word.FromByteArray(VB0_VB719.Skip(642).Take(2).ToArray());
+            DrSidePlatePosSim = Word.FromByteArray(VB0_VB719.Skip(642).Take(2).ToArray());
             PlateFuncSimulation = Boolean.GetValue(VB0_VB719.Skip(17).Take(1).ToArray()[0], 4);
+        }
+
+        public Task WriteOpSidePlatePosSim(ushort value)
+        {
+            return Task.Run(() =>
+            {
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 640, value, -1);
+            });
+        }
+
+        public Task WriteDrSidePlatePosSim(ushort value)
+        {
+            return Task.Run(() =>
+            {
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 642, value, -1);
+            });
+        }
+
+        public Task WritePlateFuncSimulation(bool value)
+        {
+            return Task.Run(() =>
+            {
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 17, value, 4);
+            });
         }
     }
 }

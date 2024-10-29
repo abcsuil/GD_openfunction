@@ -39,7 +39,14 @@ namespace ElApp.Views
         // Functions
         private void AlarmTrigger(string arg1, bool arg2)
         {
-            alarmBar.Display("Error", arg1, arg2);
+            if (!arg2)
+            {
+                alarmBar.Display("Other", "生产状态", true);
+            }
+            else
+            {
+                alarmBar.Display("Error", arg1, arg2);
+            }
         }
 
         private void OnAlarm(object sender, RoutedEventArgs e)
