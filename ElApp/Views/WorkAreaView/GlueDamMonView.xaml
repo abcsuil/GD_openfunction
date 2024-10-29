@@ -5,6 +5,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:wfc="clr-namespace:System.Windows.Forms;assembly=System.Windows.Forms"
              xmlns:hc="https://handyorg.github.io/handycontrol"
+             xmlns:tfpb="clr-namespace:ElApp.Shared.Controls.Buttons;assembly=ElApp.Shared"
              xmlns:local="clr-namespace:ElApp.Views.WorkAreaView"
              mc:Ignorable="d"
              d:DesignHeight="750"
@@ -35,11 +36,12 @@
         <Grid Grid.Row="2"
               Grid.Column="1"
               Grid.ColumnSpan="2">
+
             <Viewbox Name="viewBox1"
                      Stretch="Uniform"
                      Grid.Column="0"
                      Width="800"
-                     Height="450"
+                     Height="50"
                      UseLayoutRounding="True">
                 <WindowsFormsHost Name="pictureHost1"
                                   Margin="0">
@@ -47,9 +49,10 @@
                                     BorderStyle="Fixed3D"
                                     Dock="None" />
                 </WindowsFormsHost>
+                
                 <Viewbox.RenderTransform>
                     <TranslateTransform X="-420"
-                                        Y="0" />
+                                        Y="-50" />
                 </Viewbox.RenderTransform>
             </Viewbox>
 
@@ -65,11 +68,29 @@
                                     BorderStyle="Fixed3D"
                                     Dock="None" />
                 </WindowsFormsHost>
+                
                 <Viewbox.RenderTransform>
                     <TranslateTransform X="420"
-                                        Y="0" />
+                                        Y="-50" />
                 </Viewbox.RenderTransform>
             </Viewbox>
+
+            <tfpb:ElStdPushButton Width="110"
+                                  Height="110"
+                                  HorizontalAlignment="Left"
+                                  VerticalAlignment="Center"
+                                  Margin="100,0,80,0"
+                                  PressChangedOnCommand="{Binding DrSidePlateMinusOnCommand}"
+                                  PressChangedOffCommand="{Binding DrSidePlateMinusOffCommand}"
+                                  ExecuteOnPressAndRelease="True">
+                <!--<Button.RenderTransform>
+                    <TranslateTransform X="0"
+                                        Y="250" />
+                </Button.RenderTransform>-->
+            </tfpb:ElStdPushButton>
+
+
+
         </Grid>
     </Grid>
 </UserControl>

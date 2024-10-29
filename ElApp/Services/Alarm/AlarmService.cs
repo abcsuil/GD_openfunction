@@ -38,6 +38,7 @@ namespace ElApp.Services.Alarm
 
         private bool firstTimeFlag = false;
         private bool trgNextAlarmFlag = false;
+        bool anyAlmOn = false;
 
         public ObservableCollection<AlarmTextItem> RealTimeAlarmItems { get; } = new ObservableCollection<AlarmTextItem>();
 
@@ -85,7 +86,6 @@ namespace ElApp.Services.Alarm
 
         private void AlarmProcess()
         {
-
             foreach (var item in alarmItems)
             {
                 if (item.Condition.Invoke())
@@ -101,6 +101,7 @@ namespace ElApp.Services.Alarm
 
                         alarmDbWrite?.WriteAlarmDb(it);
                         AlarmTriggerOn?.Invoke(this, new AlarmTriggerOnEventArgs(it.Msg));
+                        anyAlmOn = true;
                     }
                     else
                     {
@@ -125,8 +126,12 @@ namespace ElApp.Services.Alarm
                         trgNextAlarmFlag = true;
                     }
 
-                    if (RealTimeAlarmItems.Count == 0)
+                    if (0 == RealTimeAlarmItems.Count && anyAlmOn)
+                    {
                         AlarmTriggerOff?.Invoke(this, new EventArgs());
+                        anyAlmOn = false;
+                    }
+                        
                 }
             }
         }

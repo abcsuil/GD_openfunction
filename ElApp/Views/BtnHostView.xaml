@@ -18,9 +18,10 @@
 
     <Grid>
         <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="5*" />
+            <ColumnDefinition Width="2*" />
+            <ColumnDefinition Width="2*" />
             <ColumnDefinition Width="3*" />
-            <ColumnDefinition Width="2*" />
-            <ColumnDefinition Width="2*" />
         </Grid.ColumnDefinitions>
 
         <Grid.Background>
@@ -141,9 +142,32 @@
                     Command="{Binding OpenHistoricalAlarmViewCommand}"
                     Visibility="{Binding IsVisHistoricalAlarmView, Converter={StaticResource VisibilityConverter}}"
                     Style="{StaticResource ElStdButton}">
+            </Button>
+        </DockPanel>
 
+        <DockPanel Grid.Column="3"
+                   Background="Transparent"
+                   LastChildFill="False">
+            <Button Width="110"
+                    Height="110"
+                    Margin="10,10,0,10"
+                    Style="{StaticResource ElLedButton}">
+                <Image Source="\Assets\Button\Manual.png" />
             </Button>
 
+            <Button Width="110"
+                    Height="110"
+                    Margin="10,10,0,10"
+                    Style="{StaticResource ElLedButton}">
+                <Image Source="\Assets\Button\Centering.png" />
+            </Button>
+
+            <Button Width="110"
+                    Height="110"
+                    Margin="10,10,0,10"
+                    Style="{StaticResource ElLedButton}">
+                <Image Source="\Assets\Button\Automatic.png" />
+            </Button>
         </DockPanel>
     </Grid>
 </UserControl>

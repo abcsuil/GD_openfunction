@@ -41,8 +41,10 @@
 
     <SolidColorBrush x:Key="brushOtherSolidBackground"
                      Color="DodgerBlue" />
+    <!--<SolidColorBrush x:Key="brushOtherForegroundDark"
+                     Color="#FF8F64AF" />-->
     <SolidColorBrush x:Key="brushOtherForegroundDark"
-                     Color="#FF8F64AF" />
+                     Color="#589502" />
     <SolidColorBrush x:Key="brushOtherForegroundLight"
                      Color="#FFBDE0FD" />
 
@@ -81,11 +83,17 @@
     <LinearGradientBrush x:Key="brushOtherCenterLineBackground"
                          StartPoint=".5,0"
                          EndPoint=".5,1">
-        <GradientStop Color="#881E90FF"
+        <!--<GradientStop Color="#881E90FF"
                       Offset="0" />
         <GradientStop Color="#AA87CEFA"
                       Offset="0.5" />
         <GradientStop Color="#881E90FF"
+                      Offset="1" />-->
+        <GradientStop Color="#7bd400"
+                      Offset="0" />
+        <GradientStop Color="#a8e706"
+                      Offset="0.5" />
+        <GradientStop Color="#7bd400"
                       Offset="1" />
     </LinearGradientBrush>
 

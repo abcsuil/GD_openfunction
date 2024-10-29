@@ -41,7 +41,7 @@ namespace ElApp.Views
         {
             if (!arg2)
             {
-                alarmBar.Display("Other", "生产状态", true);
+                alarmBar.Display("Other", "生 产 状 态", true);
             }
             else
             {

@@ -16,7 +16,7 @@ namespace ElApp.Converters
             bool? state = value as bool?;
             if (null == state) return Brushes.Gray;
 
-            if (true == state) return Brushes.LimeGreen;
+            if (true == state) return new SolidColorBrush((Color)ColorConverter.ConvertFromString("#a8e706"));
 
             return Brushes.Gray;
         }
