@@ -49,13 +49,13 @@ namespace ElApp.Views
             }
         }
 
-        private void OnAlarm(object sender, RoutedEventArgs e)
-        {
-            string alarmType = radioError.IsChecked.Value ? "Error"
-                : radioWarning.IsChecked.Value ? "Warning"
-                : "Other";
+        //private void OnAlarm(object sender, RoutedEventArgs e)
+        //{
+        //    string alarmType = radioError.IsChecked.Value ? "Error"
+        //        : radioWarning.IsChecked.Value ? "Warning"
+        //        : "Other";
 
-            alarmBar.Display(alarmType, txtMessage.Text, alarmCb.IsChecked);
-        }
+        //    alarmBar.Display(alarmType, txtMessage.Text, alarmCb.IsChecked);
+        //}
     }
 }

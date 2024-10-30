@@ -5,8 +5,10 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:local="clr-namespace:ElApp.Views"
              xmlns:hc="https://handyorg.github.io/handycontrol"
+             xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
              xmlns:prism="http://prismlibrary.com/"
              prism:ViewModelLocator.AutoWireViewModel="True"
+             xmlns:ledtgbtn="clr-namespace:ElApp.Shared.Controls.Buttons;assembly=ElApp.Shared"
              mc:Ignorable="d"
              d:DesignHeight="500"
              d:DesignWidth="140">
@@ -22,31 +24,59 @@
                               Color="#505050" />
             </LinearGradientBrush>
         </DockPanel.Background>
-        <Button DockPanel.Dock="Bottom"
-                Width="110"
-                Height="110"
-                Margin="10,10,10,10"
-                Style="{StaticResource ElStdButton}">
-            <Image Source="/Assets/Button/Manual.png" />
-        </Button>
-        
-        <Button DockPanel.Dock="Bottom"
-                Width="110"
-                Height="110"
-                Margin="10,10,10,0"
-                Command="{Binding NextCommand}"
-                Style="{StaticResource ElStdButton}">
-            <Image Source="/Assets/Button/Next_View.png" />
-        </Button>
 
-        <Button DockPanel.Dock="Bottom"
-                Width="110"
-                Height="110"
-                Margin="10,10,10,0"
-                Command="{Binding BackCommand}"
-                Style="{StaticResource ElStdButton}">
+        <ToggleButton DockPanel.Dock="Bottom"
+                      Width="110"
+                      Height="110"
+                      Margin="10,10,10,10"
+                      Style="{StaticResource ElToggleButton}"
+                      IsChecked="{Binding Test}">
+            <Image>
+                <Image.Style>
+                    <Style TargetType="Image">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding Path=IsChecked, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=ToggleButton}}"
+                                         Value="True">
+                                <Setter Property="Source"
+                                        Value="/Assets/Button/Automatic.png" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding Path=IsChecked, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=ToggleButton}}"
+                                         Value="False">
+                                <Setter Property="Source"
+                                        Value="/Assets/Button/Manual.png" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Image.Style>
+            </Image>
+            <i:Interaction.Triggers>
+                <i:EventTrigger EventName="Checked">
+                    <i:CallMethodAction TargetObject="{Binding}"
+                                        MethodName="Automatic" />
+                </i:EventTrigger>
+
+                <i:EventTrigger EventName="Unchecked">
+                    <i:CallMethodAction TargetObject="{Binding}"
+                                        MethodName="Manual" />
+                </i:EventTrigger>
+            </i:Interaction.Triggers>
+        </ToggleButton>
+
+        <ledtgbtn:ElLedToggleButton DockPanel.Dock="Bottom"
+                                    Width="110"
+                                    Height="110"
+                                    Margin="10,10,10,0"
+                                    Led="True">
+            <Image Source="/Assets/Button/Next_View.png" />
+        </ledtgbtn:ElLedToggleButton>
+
+        <ledtgbtn:ElLedToggleButton DockPanel.Dock="Bottom"
+                                    Width="110"
+                                    Height="110"
+                                    Margin="10,10,10,0"
+                                    Led="False">
             <Image Source="/Assets/Button/Previous_View.png" />
-        </Button>
+        </ledtgbtn:ElLedToggleButton>
 
         <Button DockPanel.Dock="Bottom"
                 Width="110"

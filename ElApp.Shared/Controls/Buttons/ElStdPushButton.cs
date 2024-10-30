@@ -1,10 +1,14 @@
-﻿using System.Windows;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows;
 
 namespace ElApp.Shared.Controls.Buttons
 {
-
     public delegate void PressedChangedEventHandler(object sender, bool isPressed);
 
     public partial class ElStdPushButton : Button
@@ -54,13 +58,6 @@ namespace ElApp.Shared.Controls.Buttons
             DependencyProperty.Register("PressChangedOffCommandParameter", typeof(object), typeof(ElStdPushButton), new PropertyMetadata(default(object)));
         public static readonly DependencyProperty ExecuteOnPressAndReleaseProperty =
             DependencyProperty.Register("ExecuteOnPressAndRelease", typeof(bool), typeof(ElStdPushButton), new PropertyMetadata(default(bool)));
-
-
-        // Ctor
-        public ElStdPushButton()
-        {
-            InitializeComponent();
-        }
 
 
         // Functions

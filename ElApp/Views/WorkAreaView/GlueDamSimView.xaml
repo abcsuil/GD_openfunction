@@ -61,6 +61,7 @@
                                           HorizontalAlignment="Right"
                                           VerticalAlignment="Center"
                                           Margin="80,0,100,0"
+                                          Style="{StaticResource ElStdButton}"
                                           PressChangedOnCommand="{Binding DrSidePlatePlusOnCommand}"
                                           PressChangedOffCommand="{Binding DrSidePlatePlusOffCommand}"
                                           ExecuteOnPressAndRelease="True" />
@@ -73,6 +74,7 @@
                                           HorizontalAlignment="Left"
                                           VerticalAlignment="Center"
                                           Margin="100,0,80,0"
+                                          Style="{StaticResource ElStdButton}"
                                           PressChangedOnCommand="{Binding DrSidePlateMinusOnCommand}"
                                           PressChangedOffCommand="{Binding DrSidePlateMinusOffCommand}"
                                           ExecuteOnPressAndRelease="True" />
@@ -117,6 +119,7 @@
                                           HorizontalAlignment="Right"
                                           VerticalAlignment="Center"
                                           Margin="80,0,100,0"
+                                          Style="{StaticResource ElStdButton}"
                                           PressChangedOnCommand="{Binding DrSidePlatePlusOnCommand}"
                                           PressChangedOffCommand="{Binding DrSidePlatePlusOffCommand}"
                                           ExecuteOnPressAndRelease="True" />
@@ -128,6 +131,7 @@
                                           HorizontalAlignment="Left"
                                           VerticalAlignment="Center"
                                           Margin="100,0,80,0"
+                                          Style="{StaticResource ElStdButton}"
                                           PressChangedOnCommand="{Binding DrSidePlateMinusOnCommand}"
                                           PressChangedOffCommand="{Binding DrSidePlateMinusOffCommand}"
                                           ExecuteOnPressAndRelease="True" />

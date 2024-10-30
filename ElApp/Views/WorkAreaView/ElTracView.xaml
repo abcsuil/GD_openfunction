@@ -6,6 +6,7 @@
              xmlns:hc="https://handyorg.github.io/handycontrol"
              xmlns:ruler="clr-namespace:ElApp.Shared.Controls;assembly=ElApp.Shared"
              xmlns:local="clr-namespace:ElApp.Views.WorkAreaView"
+             xmlns:ledBtn="clr-namespace:ElApp.Shared.Controls.Buttons;assembly=ElApp.Shared"
              mc:Ignorable="d"
              d:DesignHeight="750"
              d:DesignWidth="1790">
@@ -47,24 +48,24 @@
 
             <UniformGrid Grid.Column="1"
                          Rows="3">
-                <Button Width="110"
-                        Height="110"
-                        Margin="0,75,0,0"
-                        Style="{StaticResource ElLedButton}">
+                <ledBtn:ElLedButton Width="110"
+                                    Height="110"
+                                    Margin="0,75,0,0"
+                                    Led="False">
                     <Image Source="\Assets\Button\Manual.png" />
-                </Button>
-                <Button Width="110"
-                        Height="110"
-                        Margin="0,0,0,0"
-                        Style="{StaticResource ElLedButton}">
+                </ledBtn:ElLedButton>
+                <ledBtn:ElLedButton Width="110"
+                                    Height="110"
+                                    Margin="0,0,0,0"
+                                    Led="False">
                     <Image Source="\Assets\Button\Centering.png" />
-                </Button>
-                <Button Width="110"
-                        Height="110"
-                        Margin="0,0,0,75"
-                        Style="{StaticResource ElLedButton}">
+                </ledBtn:ElLedButton>
+                <ledBtn:ElLedButton Width="110"
+                                    Height="110"
+                                    Margin="0,0,0,75"
+                                    Led="True">
                     <Image Source="\Assets\Button\Automatic.png" />
-                </Button>
+                </ledBtn:ElLedButton>
             </UniformGrid>
 
             <Border Grid.Column="3"

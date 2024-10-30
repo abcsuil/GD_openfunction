@@ -36,60 +36,136 @@
         <Grid Grid.Row="2"
               Grid.Column="1"
               Grid.ColumnSpan="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="10*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
 
-            <Viewbox Name="viewBox1"
-                     Stretch="Uniform"
-                     Grid.Column="0"
-                     Width="800"
-                     Height="50"
-                     UseLayoutRounding="True">
-                <WindowsFormsHost Name="pictureHost1"
-                                  Margin="0">
-                    <wfc:PictureBox x:Name="realPlayWnd1"
-                                    BorderStyle="Fixed3D"
-                                    Dock="None" />
-                </WindowsFormsHost>
-                
-                <Viewbox.RenderTransform>
-                    <TranslateTransform X="-420"
-                                        Y="-50" />
-                </Viewbox.RenderTransform>
-            </Viewbox>
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="4*" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
 
-            <Viewbox Name="viewBox2"
-                     Stretch="Uniform"
-                     Grid.Column="1"
-                     Width="800"
-                     Height="450"
-                     UseLayoutRounding="True">
-                <WindowsFormsHost Name="pictureHost2"
-                                  Margin="0">
-                    <wfc:PictureBox x:Name="realPlayWnd2"
-                                    BorderStyle="Fixed3D"
-                                    Dock="None" />
-                </WindowsFormsHost>
-                
-                <Viewbox.RenderTransform>
-                    <TranslateTransform X="420"
-                                        Y="-50" />
-                </Viewbox.RenderTransform>
-            </Viewbox>
+                <Viewbox Grid.Column="1"
+                         Name="viewBox1"
+                         Stretch="Uniform"
+                         Width="800"
+                         Height="450"
+                         VerticalAlignment="Bottom"
+                         UseLayoutRounding="True">
+                    <WindowsFormsHost Name="pictureHost1"
+                                      Margin="0"
+                                      ChildChanged="pictureHost1_ChildChanged">
+                        <wfc:PictureBox x:Name="realPlayWnd1"
+                                        BorderStyle="Fixed3D"
+                                        Dock="None" />
+                    </WindowsFormsHost>
 
-            <tfpb:ElStdPushButton Width="110"
+                    <Viewbox.RenderTransform>
+                        <TranslateTransform X="-420"
+                                            Y="-10" />
+                    </Viewbox.RenderTransform>
+                </Viewbox>
+
+                <Viewbox Grid.Column="1"
+                         Name="viewBox2"
+                         Stretch="Uniform"
+                         Width="800"
+                         Height="450"
+                         VerticalAlignment="Bottom"
+                         UseLayoutRounding="True">
+                    <WindowsFormsHost Name="pictureHost2"
+                                      Margin="0">
+                        <wfc:PictureBox x:Name="realPlayWnd2"
+                                        BorderStyle="Fixed3D"
+                                        Dock="None" />
+                    </WindowsFormsHost>
+
+                    <Viewbox.RenderTransform>
+                        <TranslateTransform X="420"
+                                            Y="-10" />
+                    </Viewbox.RenderTransform>
+                </Viewbox>
+
+                <UniformGrid Grid.Row="1"
+                             Columns="4">
+                    <tfpb:ElStdPushButton Name="b11"
+                                          Width="110"
+                                          Height="110"
+                                          HorizontalAlignment="Left"
+                                          VerticalAlignment="Center"
+                                          Style="{StaticResource ElStdButton}"
+                                          PressChangedOnCommand="{Binding DrSidePlateMinusOnCommand}"
+                                          PressChangedOffCommand="{Binding DrSidePlateMinusOffCommand}"
+                                          ExecuteOnPressAndRelease="True"
+                                          Margin="20,0">
+                    </tfpb:ElStdPushButton>
+
+                    <tfpb:ElStdPushButton Name="b12"
+                                          Width="110"
+                                          Height="110"
+                                          HorizontalAlignment="Center"
+                                          VerticalAlignment="Center"
+                                          Style="{StaticResource ElStdButton}"
+                                          PressChangedOnCommand="{Binding DrSidePlateMinusOnCommand}"
+                                          PressChangedOffCommand="{Binding DrSidePlateMinusOffCommand}"
+                                          ExecuteOnPressAndRelease="True"
+                                          Margin="20,0">
+                    </tfpb:ElStdPushButton>
+
+                    <tfpb:ElStdPushButton Name="b21"
+                                          Width="110"
+                                          Height="110"
+                                          HorizontalAlignment="Center"
+                                          VerticalAlignment="Center"
+                                          Style="{StaticResource ElStdButton}"
+                                          PressChangedOnCommand="{Binding DrSidePlateMinusOnCommand}"
+                                          PressChangedOffCommand="{Binding DrSidePlateMinusOffCommand}"
+                                          ExecuteOnPressAndRelease="True"
+                                          Margin="20,0">
+                    </tfpb:ElStdPushButton>
+
+                    <tfpb:ElStdPushButton Name="b22"
+                                          Width="110"
+                                          Height="110"
+                                          HorizontalAlignment="Right"
+                                          VerticalAlignment="Center"
+                                          Style="{StaticResource ElStdButton}"
+                                          PressChangedOnCommand="{Binding DrSidePlateMinusOnCommand}"
+                                          PressChangedOffCommand="{Binding DrSidePlateMinusOffCommand}"
+                                          ExecuteOnPressAndRelease="True"
+                                          Margin="20,0">
+                    </tfpb:ElStdPushButton>
+                </UniformGrid>
+            </Grid>
+
+            <tfpb:ElStdPushButton Name="left"
+                                  Grid.Column="0"
+                                  Width="110"
                                   Height="110"
-                                  HorizontalAlignment="Left"
+                                  HorizontalAlignment="Center"
                                   VerticalAlignment="Center"
-                                  Margin="100,0,80,0"
+                                  Visibility="Collapsed"
+                                  Style="{StaticResource ElStdButton}"
                                   PressChangedOnCommand="{Binding DrSidePlateMinusOnCommand}"
                                   PressChangedOffCommand="{Binding DrSidePlateMinusOffCommand}"
                                   ExecuteOnPressAndRelease="True">
-                <!--<Button.RenderTransform>
-                    <TranslateTransform X="0"
-                                        Y="250" />
-                </Button.RenderTransform>-->
             </tfpb:ElStdPushButton>
 
-
+            <tfpb:ElStdPushButton Name="right"
+                                  Grid.Column="2"
+                                  Width="110"
+                                  Height="110"
+                                  HorizontalAlignment="Center"
+                                  VerticalAlignment="Center"
+                                  Visibility="Collapsed"
+                                  Style="{StaticResource ElStdButton}"
+                                  PressChangedOnCommand="{Binding DrSidePlateMinusOnCommand}"
+                                  PressChangedOffCommand="{Binding DrSidePlateMinusOffCommand}"
+                                  ExecuteOnPressAndRelease="True">
+            </tfpb:ElStdPushButton>
 
         </Grid>
     </Grid>

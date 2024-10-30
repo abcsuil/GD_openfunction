@@ -51,44 +51,73 @@ namespace ElApp.Views.WorkAreaView
         }
 
 
+        // Functions
         private void PictureBox1_MouseDoubleClick(object? sender, MouseEventArgs e)
         {
-            viewBox1.Width = 1200;
-            viewBox1.Height = 675;
-            viewBox1.RenderTransform = new TranslateTransform(0, 0);
+            viewBox1.Width = 1280;
+            viewBox1.Height = 720;
+            viewBox1.RenderTransform = new TranslateTransform(0, 130);
             viewBox2.Visibility = Visibility.Collapsed;
             pictureBox1.MouseDoubleClick -= PictureBox1_MouseDoubleClick;
             pictureBox1.MouseDoubleClick += PictureBox1_MouseDoubleClick2;
+
+            b11.Visibility = Visibility.Collapsed;
+            b11.Visibility = Visibility.Collapsed;
+            b11.Visibility = Visibility.Collapsed;
+            b11.Visibility = Visibility.Collapsed;
+            left.Visibility = Visibility.Visible;
+            right.Visibility = Visibility.Visible;
         }
 
         private void PictureBox1_MouseDoubleClick2(object? sender, MouseEventArgs e)
         {
             viewBox1.Width = 800;
             viewBox1.Height = 450;
-            viewBox1.RenderTransform = new TranslateTransform(-420, 0);
+            viewBox1.RenderTransform = new TranslateTransform(-420, -10);
             viewBox2.Visibility = Visibility.Visible;
             pictureBox1.MouseDoubleClick -= PictureBox1_MouseDoubleClick2;
             pictureBox1.MouseDoubleClick += PictureBox1_MouseDoubleClick;
+
+            b11.Visibility = Visibility.Visible;
+            b11.Visibility = Visibility.Visible;
+            b11.Visibility = Visibility.Visible;
+            b11.Visibility = Visibility.Visible;
+            left.Visibility = Visibility.Collapsed;
+            right.Visibility = Visibility.Collapsed;
         }
 
         private void PictureBox2_MouseDoubleClick(object? sender, MouseEventArgs e)
         {
-            viewBox2.Width = 1200;
-            viewBox2.Height = 675;
-            viewBox2.RenderTransform = new TranslateTransform(0, 0);
+            viewBox2.Width = 1280;
+            viewBox2.Height = 720;
+            viewBox2.RenderTransform = new TranslateTransform(0, 130);
             viewBox1.Visibility = Visibility.Collapsed;
             pictureBox2.MouseDoubleClick -= PictureBox2_MouseDoubleClick;
             pictureBox2.MouseDoubleClick += PictureBox2_MouseDoubleClick2;
+
+            b11.Visibility = Visibility.Collapsed;
+            b11.Visibility = Visibility.Collapsed;
+            b11.Visibility = Visibility.Collapsed;
+            b11.Visibility = Visibility.Collapsed;
+            left.Visibility = Visibility.Visible;
+            right.Visibility = Visibility.Visible;
         }
 
         private void PictureBox2_MouseDoubleClick2(object? sender, MouseEventArgs e)
         {
             viewBox2.Width = 800;
             viewBox2.Height = 450;
-            viewBox2.RenderTransform = new TranslateTransform(420, 0);
+            viewBox2.RenderTransform = new TranslateTransform(420, -10);
             viewBox1.Visibility = Visibility.Visible;
             pictureBox2.MouseDoubleClick -= PictureBox2_MouseDoubleClick2;
             pictureBox2.MouseDoubleClick += PictureBox2_MouseDoubleClick;
+
+            b11.Visibility = Visibility.Visible;
+            b11.Visibility = Visibility.Visible;
+            b11.Visibility = Visibility.Visible;
+            b11.Visibility = Visibility.Visible;
+            left.Visibility = Visibility.Collapsed;
+            right.Visibility = Visibility.Collapsed;
         }
 
 
@@ -169,6 +198,11 @@ namespace ElApp.Views.WorkAreaView
                     }
                 });
             }
+        }
+
+        private void pictureHost1_ChildChanged(object sender, System.Windows.Forms.Integration.ChildChangedEventArgs e)
+        {
+
         }
     }
 }

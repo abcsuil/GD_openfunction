@@ -8,6 +8,7 @@
              xmlns:prism="http://prismlibrary.com/"
              prism:ViewModelLocator.AutoWireViewModel="True"
              xmlns:converter="clr-namespace:ElApp.Converters"
+             xmlns:ledbtn="clr-namespace:ElApp.Shared.Controls.Buttons;assembly=ElApp.Shared"
              mc:Ignorable="d"
              d:DesignHeight="140"
              d:DesignWidth="1800">
@@ -148,26 +149,24 @@
         <DockPanel Grid.Column="3"
                    Background="Transparent"
                    LastChildFill="False">
-            <Button Width="110"
-                    Height="110"
-                    Margin="10,10,0,10"
-                    Style="{StaticResource ElLedButton}">
+            <ledbtn:ElLedButton Width="110"
+                                Height="110"
+                                Margin="10,10,0,10">
                 <Image Source="\Assets\Button\Manual.png" />
-            </Button>
+            </ledbtn:ElLedButton>
 
-            <Button Width="110"
-                    Height="110"
-                    Margin="10,10,0,10"
-                    Style="{StaticResource ElLedButton}">
+            <ledbtn:ElLedButton Width="110"
+                                Height="110"
+                                Margin="10,10,0,10">
                 <Image Source="\Assets\Button\Centering.png" />
-            </Button>
+            </ledbtn:ElLedButton>
 
-            <Button Width="110"
-                    Height="110"
-                    Margin="10,10,0,10"
-                    Style="{StaticResource ElLedButton}">
+            <ledbtn:ElLedButton Width="110"
+                                Height="110"
+                                Margin="10,10,0,10"
+                                Led="True">
                 <Image Source="\Assets\Button\Automatic.png" />
-            </Button>
+            </ledbtn:ElLedButton>
         </DockPanel>
     </Grid>
 </UserControl>

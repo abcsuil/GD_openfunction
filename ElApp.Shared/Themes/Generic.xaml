@@ -7,12 +7,15 @@
 
         <!--Global Font-->
         <ResourceDictionary Source="pack://application:,,,/ElApp.Shared;component/Themes/Font.xaml" />
-
+        
+        
         <!--Control Style-->
         <!--Buttons Style-->
         <ResourceDictionary Source="pack://application:,,,/ElApp.Shared;component/Themes/Buttons/ElStdButton.xaml" />
         <ResourceDictionary Source="pack://application:,,,/ElApp.Shared;component/Themes/Buttons/ElLedButton.xaml" />
         <ResourceDictionary Source="pack://application:,,,/ElApp.Shared;component/Themes/Buttons/ElSliderButtonRect.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/ElApp.Shared;component/Themes/Buttons/ElToggleButton.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/ElApp.Shared;component/Themes/Buttons/ElLedToggleButton.xaml" />
 
         <!--AlarmColors Style-->
         <ResourceDictionary Source="pack://application:,,,/Elapp.Shared;component/Themes/AlarmColors.xaml" />

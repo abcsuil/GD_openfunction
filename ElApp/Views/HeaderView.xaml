@@ -140,7 +140,7 @@
                 </UniformGrid>
             </Grid>
 
-            <Rectangle VerticalAlignment="Stretch"
+            <!--<Rectangle VerticalAlignment="Stretch"
                        Width="1"
                        Margin="2,15,2,12"
                        Stroke="#707070">
@@ -150,9 +150,9 @@
                                       Color="White"
                                       Opacity="0.6" />
                 </Rectangle.Effect>
-            </Rectangle>
+            </Rectangle>-->
 
-            <Border Margin="20"
+            <!--<Border Margin="20"
                     Background="{StaticResource brushControlPanelBackground}"
                     CornerRadius="8"
                     BorderBrush="{StaticResource brushControlPanelBorder}"
@@ -223,7 +223,7 @@
 
                 </Grid>
 
-            </Border>
+            </Border>-->
 
             <Rectangle VerticalAlignment="Stretch"
                        Width="1"
