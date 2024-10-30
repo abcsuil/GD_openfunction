@@ -3,6 +3,8 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:hc="https://handyorg.github.io/handycontrol"
+             xmlns:ruler="clr-namespace:ElApp.Shared.Controls;assembly=ElApp.Shared"
              xmlns:local="clr-namespace:ElApp.Views.WorkAreaView"
              mc:Ignorable="d"
              d:DesignHeight="750"
@@ -35,10 +37,11 @@
               Grid.ColumnSpan="2"
               Margin="10">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="1.5*" />
                 <ColumnDefinition Width="auto" />
                 <ColumnDefinition Width="auto" />
-                <ColumnDefinition Width="10*" />
+                <ColumnDefinition Width="8*" />
+                <ColumnDefinition Width="auto" />
                 <ColumnDefinition Width="1*" />
             </Grid.ColumnDefinitions>
 
@@ -64,7 +67,87 @@
                 </Button>
             </UniformGrid>
 
+            <Border Grid.Column="3"
+                    BorderBrush="Gray"
+                    BorderThickness="1"
+                    Height="400"
+                    Width="800"
+                    CornerRadius="3"
+                    Background="#c7d6eb"
+                    HorizontalAlignment="Left"
+                    Margin="150,0,0,0">
+                <Grid HorizontalAlignment="Stretch"
+                      Margin="15"
+                      Background="#aebdd2">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="2*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
 
+                    <Border Grid.Column="1"
+                            BorderBrush="Black"
+                            BorderThickness="1"
+                            Margin="40,0">
+                        <Grid>
+                            <Grid.Background>
+                                <LinearGradientBrush StartPoint="0,0"
+                                                     EndPoint="1,0">
+                                    <GradientStop Offset="0"
+                                                  Color="#9B9B9B" />
+                                    <GradientStop Offset="1"
+                                                  Color="#ECECEC" />
+                                </LinearGradientBrush>
+                            </Grid.Background>
+
+                            <Path Stroke="Red"
+                                  StrokeThickness="1"
+                                  Fill="Red"
+                                  Data="{Binding ElementName=PART_Ruler, Path=CurrentGeometry, Mode=TwoWay}" />
+                            <ruler:ElTracRuler x:Name="PART_Ruler"
+                                               Margin="10,10,25,10"
+                                               Interval="10"
+                                               StartValue="0"
+                                               EndValue="100"
+                                               CurrentValue="{Binding ElementName=PART_Slider, Path=Value, Mode=TwoWay}" />
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <UniformGrid Grid.Column="4"
+                         Rows="2">
+                <Button Width="110"
+                        Height="110"
+                        Margin="0,75,0,0"
+                        Click="Increase"
+                        Style="{StaticResource ElStdButton}">
+                    <Image Source="\Assets\Button\Manual.png" />
+                </Button>
+                <Button Width="110"
+                        Height="110"
+                        Margin="0,75,0,0"
+                        Click="Decrease"
+                        VerticalAlignment="Top"
+                        Style="{StaticResource ElStdButton}">
+                    <Image Source="\Assets\Button\Manual.png" />
+                </Button>
+            </UniformGrid>
+
+            <Slider Grid.Column="5"
+                    x:Name="PART_Slider"
+                    IsSnapToTickEnabled="True"
+                    Minimum="0"
+                    Maximum="100"
+                    Height="400"
+                    Visibility="Collapsed"
+                    HorizontalAlignment="Center"
+                    hc:TipElement.Placement="Left"
+                    hc:TipElement.StringFormat="#00"
+                    Value="40"
+                    TickPlacement="Both"
+                    Orientation="Vertical" />
         </Grid>
     </Grid>
 </UserControl>
