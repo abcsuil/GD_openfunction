@@ -51,10 +51,11 @@
                 <Viewbox Grid.Column="1"
                          Name="viewBox1"
                          Stretch="Uniform"
-                         Width="800"
-                         Height="450"
+                         Width="848"
+                         Height="477"
                          VerticalAlignment="Bottom"
-                         UseLayoutRounding="True">
+                         UseLayoutRounding="True"
+                         Margin="0,0,0,10">
                     <WindowsFormsHost Name="pictureHost1"
                                       Margin="0"
                                       ChildChanged="pictureHost1_ChildChanged">
@@ -64,7 +65,7 @@
                     </WindowsFormsHost>
 
                     <Viewbox.RenderTransform>
-                        <TranslateTransform X="-420"
+                        <TranslateTransform X="-440"
                                             Y="-10" />
                     </Viewbox.RenderTransform>
                 </Viewbox>
@@ -72,10 +73,11 @@
                 <Viewbox Grid.Column="1"
                          Name="viewBox2"
                          Stretch="Uniform"
-                         Width="800"
-                         Height="450"
+                         Width="848"
+                         Height="477"
                          VerticalAlignment="Bottom"
-                         UseLayoutRounding="True">
+                         UseLayoutRounding="True"
+                         Margin="0,0,0,10">
                     <WindowsFormsHost Name="pictureHost2"
                                       Margin="0">
                         <wfc:PictureBox x:Name="realPlayWnd2"
@@ -84,7 +86,7 @@
                     </WindowsFormsHost>
 
                     <Viewbox.RenderTransform>
-                        <TranslateTransform X="420"
+                        <TranslateTransform X="440"
                                             Y="-10" />
                     </Viewbox.RenderTransform>
                 </Viewbox>
@@ -106,25 +108,25 @@
                     <tfpb:ElStdPushButton Name="b12"
                                           Width="110"
                                           Height="110"
-                                          HorizontalAlignment="Center"
+                                          HorizontalAlignment="Left"
                                           VerticalAlignment="Center"
                                           Style="{StaticResource ElStdButton}"
                                           PressChangedOnCommand="{Binding DrSidePlateMinusOnCommand}"
                                           PressChangedOffCommand="{Binding DrSidePlateMinusOffCommand}"
                                           ExecuteOnPressAndRelease="True"
-                                          Margin="20,0">
+                                          Margin="50,0">
                     </tfpb:ElStdPushButton>
 
                     <tfpb:ElStdPushButton Name="b21"
                                           Width="110"
                                           Height="110"
-                                          HorizontalAlignment="Center"
+                                          HorizontalAlignment="Right"
                                           VerticalAlignment="Center"
                                           Style="{StaticResource ElStdButton}"
                                           PressChangedOnCommand="{Binding DrSidePlateMinusOnCommand}"
                                           PressChangedOffCommand="{Binding DrSidePlateMinusOffCommand}"
                                           ExecuteOnPressAndRelease="True"
-                                          Margin="20,0">
+                                          Margin="50,0">
                     </tfpb:ElStdPushButton>
 
                     <tfpb:ElStdPushButton Name="b22"

@@ -54,8 +54,8 @@ namespace ElApp.Views.WorkAreaView
         // Functions
         private void PictureBox1_MouseDoubleClick(object? sender, MouseEventArgs e)
         {
-            viewBox1.Width = 1280;
-            viewBox1.Height = 720;
+            viewBox1.Width = 1312;
+            viewBox1.Height = 738;
             viewBox1.RenderTransform = new TranslateTransform(0, 130);
             viewBox2.Visibility = Visibility.Collapsed;
             pictureBox1.MouseDoubleClick -= PictureBox1_MouseDoubleClick;
@@ -71,9 +71,9 @@ namespace ElApp.Views.WorkAreaView
 
         private void PictureBox1_MouseDoubleClick2(object? sender, MouseEventArgs e)
         {
-            viewBox1.Width = 800;
-            viewBox1.Height = 450;
-            viewBox1.RenderTransform = new TranslateTransform(-420, -10);
+            viewBox1.Width = 848;
+            viewBox1.Height = 477;
+            viewBox1.RenderTransform = new TranslateTransform(-440, -10);
             viewBox2.Visibility = Visibility.Visible;
             pictureBox1.MouseDoubleClick -= PictureBox1_MouseDoubleClick2;
             pictureBox1.MouseDoubleClick += PictureBox1_MouseDoubleClick;
@@ -88,8 +88,8 @@ namespace ElApp.Views.WorkAreaView
 
         private void PictureBox2_MouseDoubleClick(object? sender, MouseEventArgs e)
         {
-            viewBox2.Width = 1280;
-            viewBox2.Height = 720;
+            viewBox2.Width = 1312;
+            viewBox2.Height = 738;
             viewBox2.RenderTransform = new TranslateTransform(0, 130);
             viewBox1.Visibility = Visibility.Collapsed;
             pictureBox2.MouseDoubleClick -= PictureBox2_MouseDoubleClick;
@@ -105,9 +105,9 @@ namespace ElApp.Views.WorkAreaView
 
         private void PictureBox2_MouseDoubleClick2(object? sender, MouseEventArgs e)
         {
-            viewBox2.Width = 800;
-            viewBox2.Height = 450;
-            viewBox2.RenderTransform = new TranslateTransform(420, -10);
+            viewBox2.Width = 848;
+            viewBox2.Height = 477;
+            viewBox2.RenderTransform = new TranslateTransform(440, -10);
             viewBox1.Visibility = Visibility.Visible;
             pictureBox2.MouseDoubleClick -= PictureBox2_MouseDoubleClick2;
             pictureBox2.MouseDoubleClick += PictureBox2_MouseDoubleClick;

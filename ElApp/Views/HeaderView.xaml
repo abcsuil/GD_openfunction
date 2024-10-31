@@ -96,7 +96,7 @@
                         <TextBlock TextWrapping="NoWrap"
                                    FontSize="15"
                                    TextTrimming="CharacterEllipsis"
-                                   Text="电眼状态参照最小值显示"
+                                   Text="档胶板跟随目标"
                                    HorizontalAlignment="Left" />
                         <TextBlock TextWrapping="NoWrap"
                                    FontSize="25"
