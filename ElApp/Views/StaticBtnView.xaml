@@ -66,8 +66,26 @@
                                     Width="110"
                                     Height="110"
                                     Margin="10,10,10,0"
-                                    Led="True">
-            <Image Source="/Assets/Button/Next_View.png" />
+                                    Led="True"
+                                    >
+            <Image>
+                <Image.Style>
+                    <Style TargetType="Image">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding Path=IsChecked, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=ToggleButton}}"
+                                         Value="True">
+                                <Setter Property="Source"
+                                        Value="/Assets/Button/Flw_Liner_On.png" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding Path=IsChecked, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=ToggleButton}}"
+                                         Value="False">
+                                <Setter Property="Source"
+                                        Value="/Assets/Button/Flw_Liner_Off.png" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Image.Style>
+            </Image>
         </ledtgbtn:ElLedToggleButton>
 
         <ledtgbtn:ElLedToggleButton DockPanel.Dock="Bottom"
@@ -75,7 +93,24 @@
                                     Height="110"
                                     Margin="10,10,10,0"
                                     Led="False">
-            <Image Source="/Assets/Button/Previous_View.png" />
+            <Image>
+                <Image.Style>
+                    <Style TargetType="Image">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding Path=IsChecked, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=ToggleButton}}"
+                                         Value="True">
+                                <Setter Property="Source"
+                                        Value="/Assets/Button/Flw_Fluting_On.png" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding Path=IsChecked, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=ToggleButton}}"
+                                         Value="False">
+                                <Setter Property="Source"
+                                        Value="/Assets/Button/Flw_Fluting_Off.png" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Image.Style>
+            </Image>
         </ledtgbtn:ElLedToggleButton>
 
         <Button DockPanel.Dock="Bottom"

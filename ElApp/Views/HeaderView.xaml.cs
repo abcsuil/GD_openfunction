@@ -1,23 +1,12 @@
 ﻿using ElApp.PlcService;
 using ElApp.Services.Alarm;
+using ElApp.Services.MsgBox;
 using ElApp.Shared.Events;
 using ElApp.ViewModels;
 using Prism.Dialogs;
 using Prism.Events;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace ElApp.Views
 {
@@ -26,13 +15,21 @@ namespace ElApp.Views
     /// </summary>
     public partial class HeaderView : UserControl
     {
+        // Fields
+        private IEventAggregator eventAggregator;
+
+
         // Ctor
-        public HeaderView(IPlcService plcService, AlarmService alarmService, IDialogService dialogService, IEventAggregator eventAggregator)
+        public HeaderView(IPlcService plcService, AlarmService alarmService, IDialogService dialogService, IEventAggregator eventAggregator, IMessageBox messageBox)
         {
             InitializeComponent();
 
-            HeaderViewModel headerViewModel = new HeaderViewModel(plcService, alarmService, AlarmTrigger, dialogService, eventAggregator);
+            HeaderViewModel headerViewModel = new HeaderViewModel(plcService, alarmService, AlarmTrigger, dialogService, eventAggregator, messageBox);
             this.DataContext = headerViewModel;
+
+            this.eventAggregator = eventAggregator;
+            this.eventAggregator.GetEvent<ToggleMsgEvent>().Subscribe(SpeedVisOn, arg => arg.Code == 100);
+            this.eventAggregator.GetEvent<ToggleMsgEvent>().Subscribe(SpeedVisOff, arg => arg.Code == 101);
         }
 
 
@@ -57,5 +54,16 @@ namespace ElApp.Views
 
         //    alarmBar.Display(alarmType, txtMessage.Text, alarmCb.IsChecked);
         //}
+        private void SpeedVisOff(ToggleMsgModel model)
+        {
+            txbSpeedTxt.Visibility = Visibility.Visible;
+            txbSpeedValue.Visibility = Visibility.Visible;
+        }
+
+        private void SpeedVisOn(ToggleMsgModel model)
+        {
+            txbSpeedTxt.Visibility = Visibility.Collapsed;
+            txbSpeedValue.Visibility = Visibility.Collapsed;
+        }
     }
 }

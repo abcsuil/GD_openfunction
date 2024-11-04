@@ -64,7 +64,7 @@ namespace ElApp.PlcService
 
         public bool DQ13 { get; }
 
-        public bool OneTimeCalib { get; }
+        public bool OneClickCalib { get; }
 
         public ushort AIW16 { get; }
 

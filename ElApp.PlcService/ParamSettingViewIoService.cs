@@ -37,6 +37,10 @@ namespace ElApp.PlcService
 
         public ushort SamplingTime { get; private set; }
 
+        public bool FlutingRvsDirection { get; private set; }
+
+        public bool LinerRvsDirection { get; private set; }
+
 
         // Functions
         partial void ParamSettingViewRefreshValues(byte[] VB0_VB719, byte[] VB2200_2219, byte[] VB2250_2251, byte[] VB2304_2307)
@@ -54,6 +58,8 @@ namespace ElApp.PlcService
             ObjectWidthFilterValue = Real.FromByteArray(VB0_VB719.Skip(524).Take(4).ToArray());
             SamplingFreq = Word.FromByteArray(VB0_VB719.Skip(650).Take(2).ToArray());
             SamplingTime = Word.FromByteArray(VB0_VB719.Skip(652).Take(2).ToArray());
+            FlutingRvsDirection = Boolean.GetValue(VB2200_2219.Skip(1).Take(1).ToArray()[0], 1);
+            LinerRvsDirection = Boolean.GetValue(VB2200_2219.Skip(1).Take(1).ToArray()[0], 2);
         }
 
         public Task WriteMechLimitBlock(bool value)
@@ -157,6 +163,22 @@ namespace ElApp.PlcService
             return Task.Run(() =>
             {
                 s7Protocol.WriteToPLC(DataType.DataBlock, 1, 652, value, -1);
+            });
+        }
+
+        public Task WriteFlutingRvsDirection(bool value)
+        {
+            return Task.Run(() =>
+            {
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 2201, value, 1);
+            });
+        }
+
+        public Task WriteLinerRvsDirection(bool value)
+        {
+            return Task.Run(() =>
+            {
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 2201, value, 2);
             });
         }
     }

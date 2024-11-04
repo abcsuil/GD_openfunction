@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Controls;
+﻿using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows;
 
@@ -15,6 +10,17 @@ namespace ElApp.Shared.Controls.Buttons
     {
         // Fields
         public event PressedChangedEventHandler PressedChanged;
+
+        public static readonly DependencyProperty PressChangedOnCommandProperty =
+            DependencyProperty.Register("PressChangedOnCommand", typeof(ICommand), typeof(ElStdPushButton), new PropertyMetadata(default(ICommand)));
+        public static readonly DependencyProperty PressChangedOnCommandOnParameterProperty =
+            DependencyProperty.Register("PressChangedOnCommandParameter", typeof(object), typeof(ElStdPushButton), new PropertyMetadata(default(object)));
+        public static readonly DependencyProperty PressChangedOffCommandProperty =
+            DependencyProperty.Register("PressChangedOffCommand", typeof(ICommand), typeof(ElStdPushButton), new PropertyMetadata(default(ICommand)));
+        public static readonly DependencyProperty PressChangedOffCommandParameterProperty =
+            DependencyProperty.Register("PressChangedOffCommandParameter", typeof(object), typeof(ElStdPushButton), new PropertyMetadata(default(object)));
+        public static readonly DependencyProperty ExecuteOnPressAndReleaseProperty =
+            DependencyProperty.Register("ExecuteOnPressAndRelease", typeof(bool), typeof(ElStdPushButton), new PropertyMetadata(default(bool)));
 
 
         // Properties
@@ -47,17 +53,6 @@ namespace ElApp.Shared.Controls.Buttons
             get { return (bool)GetValue(ExecuteOnPressAndReleaseProperty); }
             set { SetValue(ExecuteOnPressAndReleaseProperty, value); }
         }
-
-        public static readonly DependencyProperty PressChangedOnCommandProperty =
-            DependencyProperty.Register("PressChangedOnCommand", typeof(ICommand), typeof(ElStdPushButton), new PropertyMetadata(default(ICommand)));
-        public static readonly DependencyProperty PressChangedOnCommandOnParameterProperty =
-            DependencyProperty.Register("PressChangedOnCommandParameter", typeof(object), typeof(ElStdPushButton), new PropertyMetadata(default(object)));
-        public static readonly DependencyProperty PressChangedOffCommandProperty =
-            DependencyProperty.Register("PressChangedOffCommand", typeof(ICommand), typeof(ElStdPushButton), new PropertyMetadata(default(ICommand)));
-        public static readonly DependencyProperty PressChangedOffCommandParameterProperty =
-            DependencyProperty.Register("PressChangedOffCommandParameter", typeof(object), typeof(ElStdPushButton), new PropertyMetadata(default(object)));
-        public static readonly DependencyProperty ExecuteOnPressAndReleaseProperty =
-            DependencyProperty.Register("ExecuteOnPressAndRelease", typeof(bool), typeof(ElStdPushButton), new PropertyMetadata(default(bool)));
 
 
         // Functions

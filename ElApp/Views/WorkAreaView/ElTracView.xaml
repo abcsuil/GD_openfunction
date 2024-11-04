@@ -48,24 +48,24 @@
 
             <UniformGrid Grid.Column="1"
                          Rows="3">
-                <ledBtn:ElLedButton Width="110"
-                                    Height="110"
-                                    Margin="0,75,0,0"
-                                    Led="False">
+                <ledBtn:ElLedPushButton Width="110"
+                                        Height="110"
+                                        Margin="0,75,0,0"
+                                        Led="{Binding BtnLedLinerDrAuto}">
                     <Image Source="\Assets\Button\Manual.png" />
-                </ledBtn:ElLedButton>
-                <ledBtn:ElLedButton Width="110"
-                                    Height="110"
-                                    Margin="0,0,0,0"
-                                    Led="False">
+                </ledBtn:ElLedPushButton>
+                <ledBtn:ElLedPushButton Width="110"
+                                        Height="110"
+                                        Margin="0,0,0,0"
+                                        Led="{Binding BtnLedLinerDrCtrg}">
                     <Image Source="\Assets\Button\Centering.png" />
-                </ledBtn:ElLedButton>
-                <ledBtn:ElLedButton Width="110"
-                                    Height="110"
-                                    Margin="0,0,0,75"
-                                    Led="True">
+                </ledBtn:ElLedPushButton>
+                <ledBtn:ElLedPushButton Width="110"
+                                        Height="110"
+                                        Margin="0,0,0,75"
+                                        Led="{Binding BtnLedLinerDrMan}">
                     <Image Source="\Assets\Button\Automatic.png" />
-                </ledBtn:ElLedButton>
+                </ledBtn:ElLedPushButton>
             </UniformGrid>
 
             <Border Grid.Column="3"

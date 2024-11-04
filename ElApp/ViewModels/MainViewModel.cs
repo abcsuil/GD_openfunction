@@ -44,7 +44,7 @@ namespace ElApp.ViewModels
 
             this.regionManager.RegisterViewWithRegion("HeaderViewRegion", typeof(HeaderView));
             this.regionManager.RegisterViewWithRegion("WorkAreaViewRegion", typeof(GlueDamView));
-            this.regionManager.RegisterViewWithRegion("DynamicBtnViewRegion",typeof(DynamicBtnAView));
+            this.regionManager.RegisterViewWithRegion("DynamicBtnViewRegion",typeof(DynBtnGlueDamView));
             this.regionManager.RegisterViewWithRegion("StaticBtnViewRegion",typeof(StaticBtnView));
             this.regionManager.RegisterViewWithRegion("BtnHostViewRegion",typeof(BtnHostView));
 

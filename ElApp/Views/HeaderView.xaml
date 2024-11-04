@@ -6,9 +6,15 @@
              xmlns:local="clr-namespace:ElApp.Views"
              xmlns:hc="https://handyorg.github.io/handycontrol"
              xmlns:albr="clr-namespace:ElApp.AlarmBar;assembly=ElApp.AlarmBar"
+             xmlns:cal="clr-namespace:CalcBinding;assembly=CalcBinding"
+             xmlns:converter="clr-namespace:ElApp.Converters"
              mc:Ignorable="d"
              d:DesignHeight="200"
              d:DesignWidth="1920">
+    <UserControl.Resources>
+        <converter:FollowFlutingLinerConverter x:Key="FollowFlutingLinerConverter" />
+    </UserControl.Resources>
+    
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="100*" />
@@ -102,22 +108,29 @@
                                    FontSize="25"
                                    FontWeight="Bold"
                                    TextTrimming="CharacterEllipsis"
-                                   Text="Value"
+                                   d:Text="瓦纸"
+                                   Text="{cal:Binding 'PlateFollowFluting > PlateFollowLiner ? &quot;瓦纸&quot; : PlateFollowFluting != PlateFollowLiner ? &quot;里纸&quot; : &quot;错误&quot; '}"
                                    Margin="0,6,0,0"
                                    HorizontalAlignment="Left" />
                     </StackPanel>
 
                     <StackPanel Margin="25,2,25,2">
-                        <TextBlock TextWrapping="NoWrap"
+                        <TextBlock Name="txbSpeedTxt"
+                                   TextWrapping="NoWrap"
                                    FontSize="15"
                                    TextTrimming="CharacterEllipsis"
                                    Text="机器速度显示"
+                                   d:Visibility="Visible"
+                                   Visibility="Collapsed"
                                    HorizontalAlignment="Left" />
-                        <TextBlock TextWrapping="NoWrap"
+                        <TextBlock Name="txbSpeedValue"
+                                   TextWrapping="NoWrap"
                                    FontSize="25"
                                    FontWeight="Bold"
                                    TextTrimming="CharacterEllipsis"
                                    Text="Value"
+                                   d:Visibility="Visible"
+                                   Visibility="Collapsed"
                                    Margin="0,6,0,0"
                                    HorizontalAlignment="Left" />
                     </StackPanel>
@@ -126,12 +139,14 @@
                         <TextBlock TextWrapping="NoWrap"
                                    FontSize="15"
                                    TextTrimming="CharacterEllipsis"
+                                   d:Text="2024/11/1"
                                    Text="{Binding CurrentDate}"
                                    HorizontalAlignment="Left" />
                         <TextBlock TextWrapping="NoWrap"
                                    FontSize="25"
                                    FontWeight="Bold"
                                    TextTrimming="CharacterEllipsis"
+                                   d:Text="11:30:00"
                                    Text="{Binding CurrentTime}"
                                    Margin="0,6,0,0"
                                    HorizontalAlignment="Left" />

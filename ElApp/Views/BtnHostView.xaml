@@ -109,14 +109,6 @@
                 <Image Source="\Assets\Button\Monitor1.png" />
             </Button>
 
-            <Button DockPanel.Dock="Left"
-                    Height="110"
-                    Width="110"
-                    Margin="10"
-                    Style="{StaticResource ElStdButton}">
-                <Image Source="\Assets\Button\Monitor2.png" />
-            </Button>
-
         </DockPanel>
 
         <DockPanel Grid.Column="2"
@@ -149,24 +141,26 @@
         <DockPanel Grid.Column="3"
                    Background="Transparent"
                    LastChildFill="False">
-            <ledbtn:ElLedButton Width="110"
-                                Height="110"
-                                Margin="10,10,0,10">
+            <ledbtn:ElLedPushButton Width="110"
+                                    Height="110"
+                                    Margin="10,10,0,10"
+                                    Led="{Binding BtnLedLinerDrAuto}">
                 <Image Source="\Assets\Button\Manual.png" />
-            </ledbtn:ElLedButton>
+            </ledbtn:ElLedPushButton>
 
-            <ledbtn:ElLedButton Width="110"
-                                Height="110"
-                                Margin="10,10,0,10">
+            <ledbtn:ElLedPushButton Width="110"
+                                    Height="110"
+                                    Margin="10,10,0,10"
+                                    Led="{Binding BtnLedLinerDrCtrg}">
                 <Image Source="\Assets\Button\Centering.png" />
-            </ledbtn:ElLedButton>
+            </ledbtn:ElLedPushButton>
 
-            <ledbtn:ElLedButton Width="110"
-                                Height="110"
-                                Margin="10,10,0,10"
-                                Led="True">
+            <ledbtn:ElLedPushButton Width="110"
+                                    Height="110"
+                                    Margin="10,10,0,10"
+                                    Led="{Binding BtnLedLinerDrMan}">
                 <Image Source="\Assets\Button\Automatic.png" />
-            </ledbtn:ElLedButton>
+            </ledbtn:ElLedPushButton>
         </DockPanel>
     </Grid>
 </UserControl>

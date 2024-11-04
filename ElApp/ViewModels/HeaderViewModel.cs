@@ -1,7 +1,9 @@
-﻿using ElApp.Core;
+﻿using DryIoc.Messages;
+using ElApp.Core;
 using ElApp.Extensions.UserMgt;
 using ElApp.PlcService;
 using ElApp.Services.Alarm;
+using ElApp.Services.MsgBox;
 using ElApp.Services.UserMgt;
 using ElApp.Shared.Events;
 using ElApp.Shared.Extensions;
@@ -10,6 +12,7 @@ using Prism.Dialogs;
 using Prism.Events;
 using Prism.Mvvm;
 using System;
+using System.ComponentModel;
 using System.Windows;
 using System.Windows.Media.Converters;
 using System.Windows.Threading;
@@ -158,9 +161,14 @@ namespace ElApp.ViewModels
         private readonly AlarmService alarmService;
         private readonly IDialogService dialogService;
         private readonly IEventAggregator eventAggregator;
+        private readonly IMessageBox messageBox;
 
         Action<string, bool> action;
         private Dispatcher dispatcher = Application.Current.Dispatcher;
+
+        private int plateFollowFluting;
+        private int plateFollowLiner;
+        private ushort customPopup;
 
 
         // Properties
@@ -202,6 +210,24 @@ namespace ElApp.ViewModels
             set { SetProperty(ref userInfo, value); }
         }
 
+        public int PlateFollowFluting
+        {
+            get { return plateFollowFluting; }
+            set { SetProperty(ref plateFollowFluting, value); }
+        }
+
+        public int PlateFollowLiner
+        {
+            get { return plateFollowLiner; }
+            set { SetProperty(ref plateFollowLiner, value); }
+        }
+
+        public ushort CustomPopup
+        {
+            get { return customPopup; }
+            set { SetProperty(ref customPopup, value); }
+        }
+
         public static AlarmData AlarmData { get; set; } = new AlarmData();
 
         public DelegateCommand LoginCommand { get; private set; }
@@ -209,7 +235,7 @@ namespace ElApp.ViewModels
 
         // Ctor
         public HeaderViewModel(IPlcService plcservice, AlarmService alarmService, Action<string, bool> alarmTrig,
-            IDialogService dialogService, IEventAggregator eventAggregator)
+            IDialogService dialogService, IEventAggregator eventAggregator, IMessageBox messageBox)
         {
             timer = new DispatcherTimer();
             timer.Interval = TimeSpan.FromSeconds(1);
@@ -220,6 +246,8 @@ namespace ElApp.ViewModels
             this.plcService.ValuesRefreshed += OnPlcServiceValuesRefreshed;
             OnPlcServiceValuesRefreshed(null, EventArgs.Empty);
 
+            this.PropertyChanged += OnPropertyChanged;
+
             this.action = alarmTrig;
             this.alarmService = alarmService;
             this.alarmService.AlarmTriggerOn += AlmOnTrigger;
@@ -229,11 +257,32 @@ namespace ElApp.ViewModels
             this.eventAggregator = eventAggregator;
             this.eventAggregator.GetEvent<LoginMsgEvent>().Subscribe(LoginEvent, arg => arg.Code == 300);
 
+            this.messageBox = messageBox;
+
             LoginCommand = new DelegateCommand(Login);
         }
 
 
         // Functions
+        private void OnPropertyChanged(object? sender, PropertyChangedEventArgs e)
+        {
+            if (nameof(CustomPopup) == e.PropertyName)
+            {
+                switch (CustomPopup)
+                {
+                    case 1:
+                        this.messageBox.Info($"用户自定义弹窗1");
+                        break;
+                    case 2:
+                        this.messageBox.Error($"用户自定义弹窗2");
+                        break;
+                    case 3:
+                        this.messageBox.Fatal($"用户自定义弹窗3");
+                        break;
+                }
+            }
+        }
+
         private void OnPlcServiceValuesRefreshed(object? sender, EventArgs e)
         {
             PlcConnectionState = this.plcService.ConnectionState;
@@ -254,6 +303,11 @@ namespace ElApp.ViewModels
             AlarmData.DrSideMinLimit = this.plcService.DrSideMinLimit;
             AlarmData.FlutingBreak = this.plcService.FlutingBreak;
             AlarmData.LinerBreak = this.plcService.LinerBreak;
+
+            PlateFollowFluting = Convert.ToInt32(this.plcService.PlateFollowFluting);
+            PlateFollowLiner = Convert.ToInt32(this.plcService.PlateFollowLiner);
+
+            CustomPopup = this.plcService.CustomPopup;
         }
 
         private void TimeTick(object? sender, EventArgs e)

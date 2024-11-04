@@ -28,7 +28,7 @@ namespace ElApp.PlcService
 
         public bool LinerBreak { get; private set; }
 
-        partial void AlarmDataRefreshValues(byte[] VB0_VB719, byte[] VB2200_2201, byte[] VB2403_2404, byte[] IB0_IB2)
+        partial void AlarmDataRefreshValues(byte[] VB0_VB719, byte[] VB2200_2219, byte[] VB2403_2404, byte[] IB0_IB2)
         {
             OpSideSensorError = Boolean.GetValue(VB0_VB719.Skip(17).Take(1).ToArray()[0], 2);
             DrSideSensorError = Boolean.GetValue(VB0_VB719.Skip(17).Take(1).ToArray()[0], 1);
@@ -36,10 +36,10 @@ namespace ElApp.PlcService
             DrSideExMechLimit = Boolean.GetValue(IB0_IB2.Skip(2).Take(1).ToArray()[0], 1);
             OpSideInMechLimit = Boolean.GetValue(IB0_IB2.Skip(2).Take(1).ToArray()[0], 2);
             DrSideInMechLimit = Boolean.GetValue(IB0_IB2.Skip(2).Take(1).ToArray()[0], 0);
-            OpSideMaxLimit = Boolean.GetValue(VB2200_2201.Skip(0).Take(1).ToArray()[0], 0);
-            OpSideMinLimit = Boolean.GetValue(VB2200_2201.Skip(0).Take(1).ToArray()[0], 1);
-            DrSideMaxLimit = Boolean.GetValue(VB2200_2201.Skip(0).Take(1).ToArray()[0], 2);
-            DrSideMinLimit = Boolean.GetValue(VB2200_2201.Skip(0).Take(1).ToArray()[0], 3);
+            OpSideMaxLimit = Boolean.GetValue(VB2200_2219.Skip(0).Take(1).ToArray()[0], 0);
+            OpSideMinLimit = Boolean.GetValue(VB2200_2219.Skip(0).Take(1).ToArray()[0], 1);
+            DrSideMaxLimit = Boolean.GetValue(VB2200_2219.Skip(0).Take(1).ToArray()[0], 2);
+            DrSideMinLimit = Boolean.GetValue(VB2200_2219.Skip(0).Take(1).ToArray()[0], 3);
             FlutingBreak = Boolean.GetValue(VB2403_2404.Skip(0).Take(1).ToArray()[0], 0);
             LinerBreak = Boolean.GetValue(VB2403_2404.Skip(0).Take(1).ToArray()[0], 1);
         }

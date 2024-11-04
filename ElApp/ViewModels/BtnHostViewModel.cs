@@ -1,4 +1,5 @@
 ﻿using ElApp.Core;
+using ElApp.PlcService;
 using ElApp.Services.UserMgt;
 using ElApp.Shared.Events;
 using Prism.Commands;
@@ -17,13 +18,15 @@ namespace ElApp.ViewModels
         private bool isVisParamSettingView;
         private bool isVisServiceFuncView;
         private bool isVisUserMgtView;
-
         private bool isVisGlueDamMonView;
-
         private bool isVisRealTimeAlarmView;
         private bool isVisHistoricalAlarmView;
+        private bool btnLedLinerDrAuto;
+        private bool btnLedLinerDrCtrg;
+        private bool btnLedLinerDrMan;
 
         private readonly IRegionManager regionManager;
+        private readonly IPlcService plcService;
         private readonly IEventAggregator eventAggregator;
 
         private IRegionNavigationJournal workAreaRegionJournal = default!;
@@ -79,6 +82,24 @@ namespace ElApp.ViewModels
             set { SetProperty(ref isVisHistoricalAlarmView, value); }
         }
 
+        public bool BtnLedLinerDrAuto
+        {
+            get { return btnLedLinerDrAuto; }
+            set { SetProperty(ref btnLedLinerDrAuto, value); }
+        }
+
+        public bool BtnLedLinerDrCtrg
+        {
+            get { return btnLedLinerDrCtrg; }
+            set { SetProperty(ref btnLedLinerDrCtrg, value); }
+        }
+
+        public bool BtnLedLinerDrMan
+        {
+            get { return btnLedLinerDrMan; }
+            set { SetProperty(ref btnLedLinerDrMan, value); }
+        }
+
         public DelegateCommand OpenElTracViewCommand { get; private set; }
 
         public DelegateCommand OpenGlueDamViewCommand { get; private set; }
@@ -98,9 +119,14 @@ namespace ElApp.ViewModels
 
 
         // Ctor
-        public BtnHostViewModel(IRegionManager regionManager, IEventAggregator eventAggregator)
+        public BtnHostViewModel(IRegionManager regionManager, IPlcService plcService, IEventAggregator eventAggregator)
         {
             this.regionManager = regionManager;
+
+            this.plcService = plcService;
+            this.plcService.ValuesRefreshed += OnPlcServiceValuesRefreshed;
+            OnPlcServiceValuesRefreshed(null, EventArgs.Empty);
+
             this.eventAggregator = eventAggregator;
 
             this.eventAggregator.GetEvent<MessageEvent>().Subscribe(Next, arg => arg.Code == 200);
@@ -125,6 +151,13 @@ namespace ElApp.ViewModels
             IsVisGlueDamMonView = true;
             IsVisRealTimeAlarmView = true;
             IsVisHistoricalAlarmView = false;
+        }
+
+        private void OnPlcServiceValuesRefreshed(object? sender, EventArgs e)
+        {
+            BtnLedLinerDrAuto = this.plcService.BtnLedLinerDrAuto;
+            BtnLedLinerDrCtrg = this.plcService.BtnLedLinerDrCtrg;
+            BtnLedLinerDrMan = this.plcService.BtnLedLinerDrMan;
         }
 
 
@@ -178,7 +211,7 @@ namespace ElApp.ViewModels
                     workAreaRegionJournal = callback.Context.NavigationService.Journal;
                 }
             });
-            this.regionManager.RequestNavigate("DynamicBtnViewRegion", "DynamicBtnAView", callback =>
+            this.regionManager.RequestNavigate("DynamicBtnViewRegion", "DynBtnGlueDamView", callback =>
             {
                 if (callback.Success)
                 {

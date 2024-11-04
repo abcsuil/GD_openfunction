@@ -1,5 +1,6 @@
 ﻿using ElApp.Core;
 using ElApp.PlcService;
+using Prism.Events;
 using Prism.Mvvm;
 using Prism.Navigation.Regions;
 using System;
@@ -8,6 +9,7 @@ using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Media.Converters;
 
 namespace ElApp.ViewModels.WorkAreaViewModel
 {
@@ -27,6 +29,8 @@ namespace ElApp.ViewModels.WorkAreaViewModel
         private float objectWidthFilterValue;
         private ushort samplingFreq;
         private ushort samplingTime;
+        private bool flutingRvsDirection;
+        private bool linerRvsDirection;
 
         private readonly IPlcService plcService;
 
@@ -110,6 +114,20 @@ namespace ElApp.ViewModels.WorkAreaViewModel
             set { SetProperty(ref samplingTime, value); }
         }
 
+        public bool FlutingRvsDirection
+        {
+            get { return flutingRvsDirection; }
+            set { SetProperty(ref flutingRvsDirection, value); }
+        }
+
+        public bool LinerRvsDirection
+        {
+            get { return linerRvsDirection; }
+            set { SetProperty(ref linerRvsDirection, value); }
+        }
+
+        private bool speedVis;
+
 
         // Ctor
         public ParamSettingViewModel(IPlcService plcService)
@@ -138,6 +156,14 @@ namespace ElApp.ViewModels.WorkAreaViewModel
             {
                 await this.plcService.WriteSamplingTime(SamplingTime);
             }
+            else if (nameof(FlutingRvsDirection) == e.PropertyName)
+            {
+                await this.plcService.WriteFlutingRvsDirection(FlutingRvsDirection);
+            }
+            else if (nameof(LinerRvsDirection) == e.PropertyName)
+            {
+                await this.plcService.WriteLinerRvsDirection(LinerRvsDirection);
+            }
         }
 
 
@@ -157,6 +183,8 @@ namespace ElApp.ViewModels.WorkAreaViewModel
             ObjectWidthFilterValue = this.plcService.ObjectWidthFilterValue;
             SamplingFreq = this.plcService.SamplingFreq;
             SamplingTime = this.plcService.SamplingTime;
+            FlutingRvsDirection = this.plcService.FlutingRvsDirection;
+            LinerRvsDirection = this.plcService.LinerRvsDirection;
         }
 
         public bool IsNavigationTarget(NavigationContext navigationContext)

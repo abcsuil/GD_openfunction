@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Security.Cryptography.X509Certificates;
+using System.Security.RightsManagement;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -35,6 +36,10 @@ namespace ElApp.PlcService
 
         public ushort SamplingTime { get; }
 
+        public bool FlutingRvsDirection { get; }
+
+        public bool LinerRvsDirection { get; }
+
         Task WriteMechLimitBlock(bool value);
 
         Task WriteSoftLimitBlock(bool value);
@@ -60,5 +65,9 @@ namespace ElApp.PlcService
         Task WriteSamplingFreq(ushort value);
 
         Task WriteSamplingTime(ushort value);
+
+        Task WriteFlutingRvsDirection(bool value);
+
+        Task WriteLinerRvsDirection(bool value);
     }
 }

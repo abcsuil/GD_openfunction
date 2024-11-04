@@ -1,4 +1,6 @@
-﻿using System;
+﻿using ElApp.Shared.Events;
+using Prism.Events;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -20,9 +22,34 @@ namespace ElApp.Views.WorkAreaView
     /// </summary>
     public partial class ParamSettingView : UserControl
     {
-        public ParamSettingView()
+        // Fields
+        private IEventAggregator eventAggregator;
+
+
+        // Ctor
+        public ParamSettingView(IEventAggregator eventAggregator)
         {
             InitializeComponent();
+
+            this.eventAggregator = eventAggregator;
+        }
+
+        private void SpeedVisOff(object sender, RoutedEventArgs e)
+        {
+            ToggleMsgModel message = new ToggleMsgModel()
+            {
+                Code = 100,
+            };
+            this.eventAggregator.GetEvent<ToggleMsgEvent>().Publish(message);
+        }
+
+        private void SpeedVisOn(object sender, RoutedEventArgs e)
+        {
+            ToggleMsgModel message = new ToggleMsgModel()
+            {
+                Code = 101,
+            };
+            this.eventAggregator.GetEvent<ToggleMsgEvent>().Publish(message);
         }
     }
 }

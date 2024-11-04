@@ -20,7 +20,7 @@ namespace ElApp.PlcService
 
 
         // Functions
-        partial void GlueDamSimulationViewIoService(byte[] VB0_VB719)
+        partial void GlueDamSimulationViewRefreshValues(byte[] VB0_VB719)
         {
             OpSidePlatePosSim = Word.FromByteArray(VB0_VB719.Skip(640).Take(2).ToArray());
             DrSidePlatePosSim = Word.FromByteArray(VB0_VB719.Skip(642).Take(2).ToArray());

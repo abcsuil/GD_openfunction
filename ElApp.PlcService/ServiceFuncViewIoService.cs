@@ -62,7 +62,7 @@ namespace ElApp.PlcService
 
         public bool DQ13 { get; private set; }
 
-        public bool OneTimeCalib { get; private set; }
+        public bool OneClickCalib { get; private set; }
 
         public ushort AIW16 { get; private set; }
 
@@ -70,7 +70,7 @@ namespace ElApp.PlcService
 
 
         // Functions
-        partial void ServiceFuncViewRefreshValues(byte[] IB0_IB2, byte[] QB0_QB1, byte[] VB2200_2201, byte[] AIW16_AIW18)
+        partial void ServiceFuncViewRefreshValues(byte[] IB0_IB2, byte[] QB0_QB1, byte[] VB2200_2219, byte[] VB0_VB719)
         {
             DI00 = Boolean.GetValue(IB0_IB2.Skip(0).Take(1).ToArray()[0], 0);
             DI01 = Boolean.GetValue(IB0_IB2.Skip(0).Take(1).ToArray()[0], 1);
@@ -100,10 +100,10 @@ namespace ElApp.PlcService
             DQ12 = Boolean.GetValue(QB0_QB1.Skip(1).Take(1).ToArray()[0], 2);
             DQ13 = Boolean.GetValue(QB0_QB1.Skip(1).Take(1).ToArray()[0], 3);
 
-            OneTimeCalib = Boolean.GetValue(VB2200_2201.Skip(1).Take(1).ToArray()[0], 0);
+            OneClickCalib = Boolean.GetValue(VB0_VB719.Skip(16).Take(1).ToArray()[0], 6);
 
-            AIW16 = Word.FromByteArray(AIW16_AIW18.Skip(0).Take(2).ToArray());
-            AIW18 = Word.FromByteArray(AIW16_AIW18.Skip(2).Take(2).ToArray());
+            AIW16 = Word.FromByteArray(VB0_VB719.Skip(0).Take(2).ToArray());
+            AIW18 = Word.FromByteArray(VB0_VB719.Skip(2).Take(2).ToArray());
         }
     }
 }

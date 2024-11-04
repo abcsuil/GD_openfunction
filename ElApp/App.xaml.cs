@@ -63,6 +63,7 @@ namespace ElApp
             services.RegisterForNavigation<DynamicBtnAView>();
             services.RegisterForNavigation<DynamicBtnBView>();
             services.RegisterForNavigation<DynBtnParamSettingView>();
+            services.RegisterForNavigation<DynBtnGlueDamView>();
 
             // Dialog injection
             services.RegisterDialog<LoginView, LoginViewModel>("Login");
@@ -88,6 +89,7 @@ namespace ElApp
             ViewModelLocationProvider.Register<DynamicBtnAView, DynamicBtnAViewModel>();
             ViewModelLocationProvider.Register<DynamicBtnBView, DynamicBtnBViewModel>();
             ViewModelLocationProvider.Register<DynBtnParamSettingView, DynBtnParamSettingViewModel>();
+            ViewModelLocationProvider.Register<DynBtnGlueDamView, DynBtnGlueDamViewModel>();
         }
     }
 }

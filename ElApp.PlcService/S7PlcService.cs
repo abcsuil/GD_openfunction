@@ -16,17 +16,21 @@ namespace ElApp.PlcService
 
         private volatile object locker = new object();
 
-        partial void AlarmDataRefreshValues(byte[] ba1, byte[] ba2, byte[] ba3, byte[] ba4);
+        partial void AlarmDataRefreshValues(byte[] VB0_VB719, byte[] VB2200_2219, byte[] VB2403_2404, byte[] IB0_IB2);
 
-        partial void GlueDamViewRefreshValues(byte[] ba);
+        partial void GlueDamViewRefreshValues(byte[] VB0_VB719);
 
-        partial void ServiceFuncViewRefreshValues(byte[] ba1, byte[] ba2, byte[] ba3, byte[] ba4);
+        partial void ServiceFuncViewRefreshValues(byte[] IB0_IB2, byte[] QB0_QB1, byte[] VB2200_2219, byte[] VB0_VB719);
 
-        partial void ParamSettingViewRefreshValues(byte[] ba1, byte[] ba2, byte[] ba3, byte[] ba4);
+        partial void ParamSettingViewRefreshValues(byte[] VB0_VB719, byte[] VB2200_2219, byte[] VB2250_2251, byte[] VB2304_2307);
 
-        partial void SensorSettingViewRefreshValues(byte[] ba);
+        partial void SensorSettingViewRefreshValues(byte[] VB0_VB719);
 
-        partial void GlueDamSimulationViewIoService(byte[] ba);
+        partial void GlueDamSimulationViewRefreshValues(byte[] VB0_VB719);
+
+        partial void HeaderViewRefreshValues(byte[] VB0_VB719);
+
+        partial void ElTracViewRefreshValues(byte[] VB0_VB719);
 
         public event EventHandler? ValuesRefreshed = null;
 
@@ -119,7 +123,9 @@ namespace ElApp.PlcService
                     ServiceFuncViewRefreshValues(IB0_IB2, QB0_QB1, VB2200_2219, VB0_VB719);
                     ParamSettingViewRefreshValues(VB0_VB719, VB2200_2219, VB2250_2251, VB2304_2307);
                     SensorSettingViewRefreshValues(VB0_VB719);
-                    GlueDamSimulationViewIoService(VB0_VB719);
+                    GlueDamSimulationViewRefreshValues(VB0_VB719);
+                    HeaderViewRefreshValues(VB0_VB719);
+                    ElTracViewRefreshValues(VB0_VB719);
                 }
                 else
                 {
