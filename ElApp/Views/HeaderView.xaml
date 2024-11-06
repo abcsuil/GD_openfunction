@@ -8,13 +8,14 @@
              xmlns:albr="clr-namespace:ElApp.AlarmBar;assembly=ElApp.AlarmBar"
              xmlns:cal="clr-namespace:CalcBinding;assembly=CalcBinding"
              xmlns:converter="clr-namespace:ElApp.Converters"
+             xmlns:res="clr-namespace:ElApp.Resources"
              mc:Ignorable="d"
              d:DesignHeight="200"
              d:DesignWidth="1920">
     <UserControl.Resources>
         <converter:FollowFlutingLinerConverter x:Key="FollowFlutingLinerConverter" />
     </UserControl.Resources>
-    
+
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="100*" />
@@ -87,7 +88,8 @@
                         <TextBlock TextWrapping="NoWrap"
                                    FontSize="15"
                                    TextTrimming="CharacterEllipsis"
-                                   Text="运行模式"
+                                   d:Text="运行模式"
+                                   Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=OpMode}"
                                    HorizontalAlignment="Left" />
                         <TextBlock TextWrapping="NoWrap"
                                    FontSize="25"
@@ -102,14 +104,14 @@
                         <TextBlock TextWrapping="NoWrap"
                                    FontSize="15"
                                    TextTrimming="CharacterEllipsis"
-                                   Text="档胶板跟随目标"
+                                   Text="挡胶板跟随目标"
                                    HorizontalAlignment="Left" />
                         <TextBlock TextWrapping="NoWrap"
                                    FontSize="25"
                                    FontWeight="Bold"
                                    TextTrimming="CharacterEllipsis"
                                    d:Text="瓦纸"
-                                   Text="{cal:Binding 'PlateFollowFluting > PlateFollowLiner ? &quot;瓦纸&quot; : PlateFollowFluting != PlateFollowLiner ? &quot;里纸&quot; : &quot;错误&quot; '}"
+                                   Text="{cal:Binding 'PlateFollowFluting > PlateFollowLiner ? FlutingTxt : PlateFollowFluting != PlateFollowLiner ? LinerTxt : ErrorTxt'}"
                                    Margin="0,6,0,0"
                                    HorizontalAlignment="Left" />
                     </StackPanel>
@@ -344,7 +346,8 @@
                         Margin="10,0,0,0"
                         Padding="18"
                         BorderThickness="0"
-                        hc:BorderElement.CornerRadius="15">
+                        hc:BorderElement.CornerRadius="15"
+                        Command="{Binding LanguageCommand}">
                     <Image Margin="10"
                            Source="\Assets\Header\Language.png" />
                     <Button.Background>

@@ -39,7 +39,7 @@
                    Margin="10"
                    FontSize="30"
                    FontWeight="Bold"
-                   Text="{Binding Group0CommStatus}" />
+                   Text="Glue Dam" />
 
         <Grid Grid.Row="2"
               Grid.Column="1"

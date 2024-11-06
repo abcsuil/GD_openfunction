@@ -1,15 +1,7 @@
 ﻿using ElApp.Services.UserMgt;
-using ElApp.Views;
 using Prism.Commands;
 using Prism.Dialogs;
 using Prism.Mvvm;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Controls;
 
 namespace ElApp.ViewModels
 {

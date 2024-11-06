@@ -10,6 +10,21 @@
              mc:Ignorable="d"
              Height="500"
              Width="500">
+    <prism:Dialog.WindowStyle>
+        <Style TargetType="Window">
+            <Setter Property="prism:Dialog.WindowStartupLocation"
+                    Value="CenterScreen" />
+            <Setter Property="ShowInTaskbar"
+                    Value="False" />
+            <Setter Property="SizeToContent"
+                    Value="WidthAndHeight" />
+            <Setter Property="WindowStyle"
+                    Value="None" />
+            <Setter Property="AllowsTransparency"
+                    Value="False" />
+        </Style>
+    </prism:Dialog.WindowStyle>
+
     <Grid TextElement.FontSize="25"
           TextElement.FontWeight="Normal"
           Style="{StaticResource WorkAreaStyle}">
@@ -114,7 +129,6 @@
                                     IsSafeEnabled="False" />
                 </Grid>
             </Border>
-
         </StackPanel>
 
         <StackPanel Grid.Row="2"
@@ -157,7 +171,5 @@
                 </Button.Background>
             </Button>
         </StackPanel>
-
-
     </Grid>
 </UserControl>

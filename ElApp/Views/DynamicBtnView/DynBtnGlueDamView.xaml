@@ -18,6 +18,7 @@
                                Led="{Binding OneClickCalib}"
                                PressChangedOnCommand="{Binding}"
                                PressChangedOffCommand="{Binding}">
+            <Image Source="\Assets\Button\One_Click_Calib.png" />
         </elbtn:ElLedPushButton>
 
     </DockPanel>

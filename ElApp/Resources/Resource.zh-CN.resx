@@ -1,0 +1,385 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="OpMode" xml:space="preserve">
+    <value>运行模式</value>
+  </data>
+  <data name="Info_Production" xml:space="preserve">
+    <value>生 产 状 态</value>
+  </data>
+  <data name="PlateFlwObject" xml:space="preserve">
+    <value>挡胶板跟随目标</value>
+  </data>
+  <data name="MachSpeed" xml:space="preserve">
+    <value>机器速度显示</value>
+  </data>
+  <data name="CpDrSideSensor" xml:space="preserve">
+    <value>驱动侧挡胶板传感器值</value>
+  </data>
+  <data name="CpOpSideSensor" xml:space="preserve">
+    <value>操作侧挡胶板传感器值</value>
+  </data>
+  <data name="FlutingDrSideSensor" xml:space="preserve">
+    <value>瓦纸驱动侧</value>
+  </data>
+  <data name="FlutingOpSideSensor" xml:space="preserve">
+    <value>瓦纸操作侧</value>
+  </data>
+  <data name="FlutingWidth" xml:space="preserve">
+    <value>瓦纸宽度</value>
+  </data>
+  <data name="FlutingDifference" xml:space="preserve">
+    <value>瓦纸左右差值</value>
+  </data>
+  <data name="LinerDrSideSensor" xml:space="preserve">
+    <value>里纸驱动侧</value>
+  </data>
+  <data name="LinerOpSideSensor" xml:space="preserve">
+    <value>里纸操作侧</value>
+  </data>
+  <data name="LinerWidth" xml:space="preserve">
+    <value>里纸宽度</value>
+  </data>
+  <data name="LinerDifference" xml:space="preserve">
+    <value>里纸左右差值</value>
+  </data>
+  <data name="ContactPlateDrPos" xml:space="preserve">
+    <value>挡胶板驱动侧位置</value>
+  </data>
+  <data name="DrSideOffset" xml:space="preserve">
+    <value>驱动侧偏移</value>
+  </data>
+  <data name="ContactPlateOpPos" xml:space="preserve">
+    <value>挡胶板操作侧位置</value>
+  </data>
+  <data name="OpSideOffset" xml:space="preserve">
+    <value>操作侧偏移</value>
+  </data>
+  <data name="GlueGrooveWidth" xml:space="preserve">
+    <value>隔糊总宽</value>
+  </data>
+  <data name="MechLimitBlock" xml:space="preserve">
+    <value>机械限位屏蔽</value>
+  </data>
+  <data name="SoftLimitBlock" xml:space="preserve">
+    <value>程序软限位屏蔽</value>
+  </data>
+  <data name="BreakDetectEnable" xml:space="preserve">
+    <value>断纸检测启用</value>
+  </data>
+  <data name="SoftLimitExt31" xml:space="preserve">
+    <value>操作侧外限位</value>
+  </data>
+  <data name="SoftLimitInt31" xml:space="preserve">
+    <value>操作侧内限位</value>
+  </data>
+  <data name="SoftLimitExt32" xml:space="preserve">
+    <value>驱动侧外限位</value>
+  </data>
+  <data name="SoftLimitInt32" xml:space="preserve">
+    <value>驱动侧内限位</value>
+  </data>
+  <data name="FlutingActDelay" xml:space="preserve">
+    <value>瓦纸动作延迟</value>
+  </data>
+  <data name="LinerActDelay" xml:space="preserve">
+    <value>里纸动作延迟</value>
+  </data>
+  <data name="FlutLinerBreakWidth" xml:space="preserve">
+    <value>瓦纸里纸断纸宽度</value>
+  </data>
+  <data name="ObjectWidthFilterValue" xml:space="preserve">
+    <value>瓦纸宽度-里纸宽度&amp;lt;=该值，
+则对瓦纸，否则对里纸</value>
+  </data>
+  <data name="SamplingFreq" xml:space="preserve">
+    <value>采样次数</value>
+  </data>
+  <data name="SamplingTime" xml:space="preserve">
+    <value>采样时间</value>
+  </data>
+  <data name="HeaderSpdSwitch" xml:space="preserve">
+    <value>标题栏速度显示</value>
+  </data>
+  <data name="FlutingRvsDirection" xml:space="preserve">
+    <value>瓦纸方向反向</value>
+  </data>
+  <data name="LinerRvsDirection" xml:space="preserve">
+    <value>里纸方向反向</value>
+  </data>
+  <data name="Range32" xml:space="preserve">
+    <value>量程</value>
+  </data>
+  <data name="Range31" xml:space="preserve">
+    <value>量程</value>
+  </data>
+  <data name="SystemOffset31" xml:space="preserve">
+    <value>系统偏移</value>
+  </data>
+  <data name="SystemOffset32" xml:space="preserve">
+    <value>系统偏移</value>
+  </data>
+  <data name="FixedLength31" xml:space="preserve">
+    <value>标准宽度</value>
+  </data>
+  <data name="FixedLength32" xml:space="preserve">
+    <value>标准宽度</value>
+  </data>
+  <data name="Speed311" xml:space="preserve">
+    <value>速度1</value>
+  </data>
+  <data name="Speed312" xml:space="preserve">
+    <value>速度2</value>
+  </data>
+  <data name="Speed321" xml:space="preserve">
+    <value>速度1</value>
+  </data>
+  <data name="Speed322" xml:space="preserve">
+    <value>速度2</value>
+  </data>
+  <data name="SlowInterval31" xml:space="preserve">
+    <value>变速区间</value>
+  </data>
+  <data name="NeuInter31" xml:space="preserve">
+    <value>中性区间</value>
+  </data>
+  <data name="SlowInterval32" xml:space="preserve">
+    <value>变速区间</value>
+  </data>
+  <data name="NeuInter32" xml:space="preserve">
+    <value>中性区间</value>
+  </data>
+  <data name="OpPos31" xml:space="preserve">
+    <value>操作位置</value>
+  </data>
+  <data name="OpPos32" xml:space="preserve">
+    <value>操作位置</value>
+  </data>
+  <data name="FlutingLeftSensor" xml:space="preserve">
+    <value>瓦纸左电眼</value>
+  </data>
+  <data name="LinerLeftSensor" xml:space="preserve">
+    <value>里纸左电眼</value>
+  </data>
+  <data name="CpDrSide" xml:space="preserve">
+    <value>驱动侧档胶板</value>
+  </data>
+  <data name="FlutingRightSensor" xml:space="preserve">
+    <value>瓦纸右电眼</value>
+  </data>
+  <data name="LinerRightSensor" xml:space="preserve">
+    <value>里纸右电眼</value>
+  </data>
+  <data name="PlateFuncSimulation" xml:space="preserve">
+    <value>模拟胶板功能</value>
+  </data>
+  <data name="DI00" xml:space="preserve">
+    <value>DI0.0-操作侧外移按钮EL</value>
+  </data>
+  <data name="DI01" xml:space="preserve">
+    <value>DI0.1-操作侧内移按钮EL</value>
+  </data>
+  <data name="DI02" xml:space="preserve">
+    <value>DI0.2-驱动侧内移按钮EL</value>
+  </data>
+  <data name="DI03" xml:space="preserve">
+    <value>DI0.3-驱动侧外移按钮EL</value>
+  </data>
+  <data name="DI04" xml:space="preserve">
+    <value>DI0.4-32外移信号（备用）</value>
+  </data>
+  <data name="DI05" xml:space="preserve">
+    <value>DI0.5-32内移信号（备用）</value>
+  </data>
+  <data name="DI06" xml:space="preserve">
+    <value>DI0.6-31内移信号（备用）</value>
+  </data>
+  <data name="DI07" xml:space="preserve">
+    <value>DI0.7-31外移信号（备用）</value>
+  </data>
+  <data name="DI10" xml:space="preserve">
+    <value>DI1.0-操作侧增加反馈-备用</value>
+  </data>
+  <data name="DI11" xml:space="preserve">
+    <value>DI1.1-操作侧减小反馈-备用</value>
+  </data>
+  <data name="DI12" xml:space="preserve">
+    <value>DI1.2-驱动侧减小反馈-备用</value>
+  </data>
+  <data name="DI13" xml:space="preserve">
+    <value>DI1.3-驱动侧增加反馈-备用</value>
+  </data>
+  <data name="DI14" xml:space="preserve">
+    <value>DI1.4-使能开关</value>
+  </data>
+  <data name="DI15" xml:space="preserve">
+    <value>DI1.5-自动开关</value>
+  </data>
+  <data name="DQb6" xml:space="preserve">
+    <value>DQb.6-备用</value>
+  </data>
+  <data name="DQb7" xml:space="preserve">
+    <value>DQb.7-备用</value>
+  </data>
+  <data name="DQ00" xml:space="preserve">
+    <value>DQ0.0-备用</value>
+  </data>
+  <data name="DQ01" xml:space="preserve">
+    <value>DQ0.1-备用</value>
+  </data>
+  <data name="DQ02" xml:space="preserve">
+    <value>DQ0.2-备用</value>
+  </data>
+  <data name="DQ03" xml:space="preserve">
+    <value>DQ0.3-操作侧加</value>
+  </data>
+  <data name="DQ04" xml:space="preserve">
+    <value>DQ0.4-操作侧减</value>
+  </data>
+  <data name="DQ05" xml:space="preserve">
+    <value>DQ0.5-驱动侧减</value>
+  </data>
+  <data name="DQ06" xml:space="preserve">
+    <value>DQ0.6-驱动侧加</value>
+  </data>
+  <data name="DQ07" xml:space="preserve">
+    <value>DQ0.7-备用</value>
+  </data>
+  <data name="DQ10" xml:space="preserve">
+    <value>DQ1.0-使能中</value>
+  </data>
+  <data name="DQ11" xml:space="preserve">
+    <value>DQ1.1-自动模式中</value>
+  </data>
+  <data name="DQ12" xml:space="preserve">
+    <value>DQ1.2-备用</value>
+  </data>
+  <data name="DQ13" xml:space="preserve">
+    <value>DQ1.3-备用</value>
+  </data>
+  <data name="OneClickCalib" xml:space="preserve">
+    <value>一键校准中</value>
+  </data>
+  <data name="AIW16" xml:space="preserve">
+    <value>AIW16-驱动侧传感器模拟量</value>
+  </data>
+  <data name="AIW18" xml:space="preserve">
+    <value>AIW18-操作侧传感器模拟量</value>
+  </data>
+</root>

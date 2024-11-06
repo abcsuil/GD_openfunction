@@ -10,10 +10,16 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Content Remove="C:\Users\Admin\.nuget\packages\qs.wpf.toolkit.globalizationsourcegenerator\1.0.3\contentFiles\any\netstandard2.0\Readme.md" />
+  </ItemGroup>
+
+  <ItemGroup>
     <None Remove="Assets\Button\Alarm_Info.png" />
     <None Remove="Assets\Button\Automatic.png" />
     <None Remove="Assets\Button\Centering.png" />
+    <None Remove="Assets\Button\Chinese.png" />
     <None Remove="Assets\Button\El_Trac.png" />
+    <None Remove="Assets\Button\English.png" />
     <None Remove="Assets\Button\Flw_Fluting_Off.png" />
     <None Remove="Assets\Button\Flw_Fluting_On.png" />
     <None Remove="Assets\Button\Flw_Liner_Off.png" />
@@ -45,6 +51,7 @@
     </PackageReference>
     <PackageReference Include="Microsoft.Xaml.Behaviors.Wpf" Version="1.1.135" />
     <PackageReference Include="Prism.DryIoc" Version="9.0.537" />
+    <PackageReference Include="QS.WPF.Toolkit.GlobalizationSourceGenerator" Version="1.0.3" />
     <PackageReference Include="System.Data.SQLite" Version="1.0.119" />
   </ItemGroup>
 
@@ -59,7 +66,9 @@
     <Resource Include="Assets\Button\Alarm_Info.png" />
     <Resource Include="Assets\Button\Automatic.png" />
     <Resource Include="Assets\Button\Centering.png" />
+    <Resource Include="Assets\Button\Chinese.png" />
     <Resource Include="Assets\Button\El_Trac.png" />
+    <Resource Include="Assets\Button\English.png" />
     <Resource Include="Assets\Button\Flw_Fluting_Off.png" />
     <Resource Include="Assets\Button\Flw_Fluting_On.png" />
     <Resource Include="Assets\Button\Flw_Liner_Off.png" />
@@ -82,6 +91,11 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Compile Update="Resources\Resource.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resource.resx</DependentUpon>
+    </Compile>
     <Compile Update="Views\DynamicBtnView\DynamicBtnBView.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
@@ -89,6 +103,13 @@
 
   <ItemGroup>
     <Folder Include="Models\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Update="Resources\Resource.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resource.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
   </ItemGroup>
 
 </Project>

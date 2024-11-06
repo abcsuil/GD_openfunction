@@ -1,6 +1,4 @@
-﻿using DryIoc.Messages;
-using ElApp.Core;
-using ElApp.Extensions.UserMgt;
+﻿using ElApp.Core;
 using ElApp.PlcService;
 using ElApp.Services.Alarm;
 using ElApp.Services.MsgBox;
@@ -14,7 +12,6 @@ using Prism.Mvvm;
 using System;
 using System.ComponentModel;
 using System.Windows;
-using System.Windows.Media.Converters;
 using System.Windows.Threading;
 
 namespace ElApp.ViewModels
@@ -169,6 +166,15 @@ namespace ElApp.ViewModels
         private int plateFollowFluting;
         private int plateFollowLiner;
         private ushort customPopup;
+        private string flutingTxt;
+        private string linerTxt;
+        private string errorTxt;
+
+        public static AlarmData AlarmData { get; set; } = new AlarmData();
+
+        public DelegateCommand LoginCommand { get; private set; }
+
+        public DelegateCommand LanguageCommand { get; private set; }
 
 
         // Properties
@@ -228,9 +234,23 @@ namespace ElApp.ViewModels
             set { SetProperty(ref customPopup, value); }
         }
 
-        public static AlarmData AlarmData { get; set; } = new AlarmData();
+        public string FlutingTxt
+        {
+            get { return flutingTxt; }
+            set { SetProperty(ref flutingTxt, value); }
+        }
 
-        public DelegateCommand LoginCommand { get; private set; }
+        public string LinerTxt
+        {
+            get { return linerTxt; }
+            set { SetProperty(ref linerTxt, value); }
+        }
+
+        public string ErrorTxt
+        {
+            get { return errorTxt; }
+            set { SetProperty(ref errorTxt, value); }
+        }
 
 
         // Ctor
@@ -256,10 +276,17 @@ namespace ElApp.ViewModels
             this.dialogService = dialogService;
             this.eventAggregator = eventAggregator;
             this.eventAggregator.GetEvent<LoginMsgEvent>().Subscribe(LoginEvent, arg => arg.Code == 300);
+            this.eventAggregator.GetEvent<ChangeLangEvent>().Subscribe(SwitchToChinese, arg => arg.Code == 100);
+            this.eventAggregator.GetEvent<ChangeLangEvent>().Subscribe(SwitchToEnglish, arg => arg.Code == 101);
 
             this.messageBox = messageBox;
 
             LoginCommand = new DelegateCommand(Login);
+            LanguageCommand = new DelegateCommand(Language);
+
+            FlutingTxt = "瓦纸";
+            LinerTxt = "里纸";
+            ErrorTxt = "错误";
         }
 
 
@@ -340,9 +367,28 @@ namespace ElApp.ViewModels
             });
         }
 
+        private void Language()
+        {
+            this.dialogService.ShowDialog("Language");
+        }
+
         private void LoginEvent(LoginMsgModel model)
         {
             UserInfo = model.Name + "-" + ((Role)model.Role).ToChineseText();
+        }
+
+        private void SwitchToChinese(ChangeLangModel model)
+        {
+            FlutingTxt = "瓦纸";
+            LinerTxt = "里纸";
+            ErrorTxt = "错误";
+        }
+
+        private void SwitchToEnglish(ChangeLangModel model)
+        {
+            FlutingTxt = "Fluting";
+            LinerTxt = "Liner";
+            ErrorTxt = "Error";
         }
     }
 }

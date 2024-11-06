@@ -11,6 +11,10 @@ using ElApp.Views.WorkAreaView;
 using Prism.DryIoc;
 using Prism.Ioc;
 using Prism.Mvvm;
+using System;
+using System.Configuration;
+using System.IO;
+using System.Reflection;
 using System.Windows;
 
 namespace ElApp
@@ -23,6 +27,16 @@ namespace ElApp
         protected override Window CreateShell()
         {
             return Container.Resolve<MainView>();
+        }
+
+        protected override void OnInitialized()
+        {
+            var config = ConfigurationManager.OpenExeConfiguration(ConfigurationUserLevel.None);
+
+            string language = config.AppSettings.Settings["language"].Value;
+            ElApp.Resources.ResourceExtension.Instance.CurrentCulture = language;
+
+            base.OnInitialized();
         }
 
         protected override void RegisterTypes(IContainerRegistry services)
@@ -67,6 +81,7 @@ namespace ElApp
 
             // Dialog injection
             services.RegisterDialog<LoginView, LoginViewModel>("Login");
+            services.RegisterDialog<LanguageView, LanguageViewModel>("Language");
         }
 
         protected override void ConfigureViewModelLocator()

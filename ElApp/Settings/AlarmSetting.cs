@@ -10,7 +10,7 @@ namespace ElApp.Settings
 {
     public static class AlarmSetting
     {
-        public static List<AlarmConfigItem> AlarmItems { get; } = new List<AlarmConfigItem>()
+        public static List<AlarmConfigItem> AlarmItemsChinese { get; } = new List<AlarmConfigItem>()
         {
             new AlarmConfigItem(()=>{return HeaderViewModel.AlarmData.PlcCommInterrupted; }, "1", "通讯状态", "上位机与PLC通讯故障"),
             new AlarmConfigItem(()=>{return HeaderViewModel.AlarmData.Group0CommStatus; }, "2", "GROUP0通讯故障", "GROUP0瓦纸通讯故障"),
@@ -31,6 +31,26 @@ namespace ElApp.Settings
             new AlarmConfigItem(()=>{return HeaderViewModel.AlarmData.AlarmDummy2; }, "100", "测试对象2", "测试文本报警测试文本报警测试文本报警"),
         };
 
+        public static List<AlarmConfigItem> AlarmItemsEnglish { get; } = new List<AlarmConfigItem>()
+        {
+            new AlarmConfigItem(()=>{return HeaderViewModel.AlarmData.PlcCommInterrupted; }, "1", "Communication", "HMI and PLC communication interrupted"),
+            new AlarmConfigItem(()=>{return HeaderViewModel.AlarmData.Group0CommStatus; }, "2", "GROUP0通讯故障", "GROUP0瓦纸通讯故障"),
+            new AlarmConfigItem(()=>{return HeaderViewModel.AlarmData.Group1CommStatus; }, "3", "GROUP1通讯故障", "GROUP1底纸通讯故障"),
+            new AlarmConfigItem(()=>{return HeaderViewModel.AlarmData.DrSideSensorError; }, "4", "sensor_lost32", "驱动侧传感器故障"),
+            new AlarmConfigItem(()=>{return HeaderViewModel.AlarmData.OpSideSensorError; }, "5", "sensor_lost31", "操作侧传感器故障"),
+            new AlarmConfigItem(()=>{return HeaderViewModel.AlarmData.DrSideExMechLimit; }, "6", "外机械限位32", "External mechanical limit on drive side"),
+            new AlarmConfigItem(()=>{return HeaderViewModel.AlarmData.OpSideExMechLimit; }, "7", "外机械限位31", "External mechanical limit on operating side"),
+            new AlarmConfigItem(()=>{return HeaderViewModel.AlarmData.OpSideInMechLimit; }, "8", "内机械限位31", "Inner mechanical limit on operating side"),
+            new AlarmConfigItem(()=>{return HeaderViewModel.AlarmData.DrSideInMechLimit; }, "9", "内机械限位32", "Inner mechanical limit on drive side"),
+            new AlarmConfigItem(()=>{return HeaderViewModel.AlarmData.OpSideMaxLimit; }, "10", "operate_max_limit", "操作侧超过最大限位"),
+            new AlarmConfigItem(()=>{return HeaderViewModel.AlarmData.OpSideMinLimit; }, "11", "operate_min_limit", "操作侧超过最小限位"),
+            new AlarmConfigItem(()=>{return HeaderViewModel.AlarmData.DrSideMaxLimit; }, "12", "drive_max_limit", "驱动侧超过最大限位"),
+            new AlarmConfigItem(()=>{return HeaderViewModel.AlarmData.DrSideMinLimit; }, "13", "drive_min_limit", "驱动侧超过最小限位"),
+            new AlarmConfigItem(()=>{return HeaderViewModel.AlarmData.FlutingBreak; }, "14", "瓦纸断纸", "跟随瓦纸状态下检测到瓦纸断纸"),
+            new AlarmConfigItem(()=>{return HeaderViewModel.AlarmData.LinerBreak; }, "15", "里纸断纸", "跟随里纸状态下检测到里纸断纸"),
+            new AlarmConfigItem(()=>{return HeaderViewModel.AlarmData.AlarmDummy1; }, "99", "测试对象1", "报警测试文本报警测试文本报警测试文本"),
+            new AlarmConfigItem(()=>{return HeaderViewModel.AlarmData.AlarmDummy2; }, "100", "测试对象2", "测试文本报警测试文本报警测试文本报警"),
+        };
 
     }
 }

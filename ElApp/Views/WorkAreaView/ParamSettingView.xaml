@@ -194,8 +194,8 @@
                     <TextBlock Text="瓦纸动作延迟"
                                FontSize="25"
                                HorizontalAlignment="Left"
-                               VerticalAlignment="Center"
-                               Margin="50,0,0,0" />
+                               VerticalAlignment="Bottom"
+                               Margin="50,0,0,8" />
                     <TextBox Grid.Column="1"
                              Width="250"
                              HorizontalContentAlignment="Center"

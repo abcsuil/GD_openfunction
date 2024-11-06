@@ -53,11 +53,13 @@ namespace ElApp.Services.Alarm
         // Functions
         public void AddAlarmItem(Func<bool> condition, string number, string alarmType, string msg)
         {
+            alarmItems.Clear();
             alarmItems.Add(new AlarmConfigItem(condition, number, alarmType, msg));
         }
 
         public void AddAlarmItem(List<AlarmConfigItem> items)
         {
+            alarmItems.Clear();
             alarmItems.AddRange(items);
         }
 
@@ -131,7 +133,7 @@ namespace ElApp.Services.Alarm
                         AlarmTriggerOff?.Invoke(this, new EventArgs());
                         anyAlmOn = false;
                     }
-                        
+
                 }
             }
         }

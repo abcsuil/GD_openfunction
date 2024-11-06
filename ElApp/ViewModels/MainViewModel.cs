@@ -27,7 +27,7 @@ namespace ElApp.ViewModels
         // Properties
         public DelegateCommand ConnectPlcCommand { get; private set; }
         public DelegateCommand DisConnectPlcCommand { get; private set; }
-        public DelegateCommand AlarmConfigCommand {  get; private set; }
+        public DelegateCommand AlarmConfigCommand { get; private set; }
 
 
         // Ctor
@@ -44,14 +44,13 @@ namespace ElApp.ViewModels
 
             this.regionManager.RegisterViewWithRegion("HeaderViewRegion", typeof(HeaderView));
             this.regionManager.RegisterViewWithRegion("WorkAreaViewRegion", typeof(GlueDamView));
-            this.regionManager.RegisterViewWithRegion("DynamicBtnViewRegion",typeof(DynBtnGlueDamView));
-            this.regionManager.RegisterViewWithRegion("StaticBtnViewRegion",typeof(StaticBtnView));
-            this.regionManager.RegisterViewWithRegion("BtnHostViewRegion",typeof(BtnHostView));
+            this.regionManager.RegisterViewWithRegion("DynamicBtnViewRegion", typeof(DynBtnGlueDamView));
+            this.regionManager.RegisterViewWithRegion("StaticBtnViewRegion", typeof(StaticBtnView));
+            this.regionManager.RegisterViewWithRegion("BtnHostViewRegion", typeof(BtnHostView));
 
             this.ConnectPlcCommand = new DelegateCommand(ConnectPlc);
             this.DisConnectPlcCommand = new DelegateCommand(DisconnectPlc);
             this.AlarmConfigCommand = new DelegateCommand(ConfigureAlarm);
-
         }
 
 
@@ -85,7 +84,14 @@ namespace ElApp.ViewModels
         private void ConfigureAlarm()
         {
             var al = alarmService;
-            al!.AddAlarmItem(AlarmSetting.AlarmItems);
+            if ("zh-CN" == ElApp.Resources.ResourceExtension.Instance.CurrentCulture)
+            {
+                al!.AddAlarmItem(AlarmSetting.AlarmItemsChinese);
+            }
+            else if ("en-US" == ElApp.Resources.ResourceExtension.Instance.CurrentCulture)
+            {
+                al!.AddAlarmItem(AlarmSetting.AlarmItemsEnglish);
+            }
             al.BeginTaskRun();
         }
     }
