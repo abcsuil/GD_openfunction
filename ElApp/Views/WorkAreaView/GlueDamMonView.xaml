@@ -57,8 +57,7 @@
                          UseLayoutRounding="True"
                          Margin="0,0,0,10">
                     <WindowsFormsHost Name="pictureHost1"
-                                      Margin="0"
-                                      ChildChanged="pictureHost1_ChildChanged">
+                                      Margin="0">
                         <wfc:PictureBox x:Name="realPlayWnd1"
                                         BorderStyle="Fixed3D"
                                         Dock="None" />
@@ -103,6 +102,7 @@
                                           PressChangedOffCommand="{Binding DrSidePlateMinusOffCommand}"
                                           ExecuteOnPressAndRelease="True"
                                           Margin="20,0">
+                        <Image Source="\Assets\Button\Arrow_Left.png" />
                     </tfpb:ElStdPushButton>
 
                     <tfpb:ElStdPushButton Name="b12"
@@ -115,6 +115,7 @@
                                           PressChangedOffCommand="{Binding DrSidePlateMinusOffCommand}"
                                           ExecuteOnPressAndRelease="True"
                                           Margin="50,0">
+                        <Image Source="\Assets\Button\Arrow_Right.png" />
                     </tfpb:ElStdPushButton>
 
                     <tfpb:ElStdPushButton Name="b21"
@@ -127,6 +128,7 @@
                                           PressChangedOffCommand="{Binding DrSidePlateMinusOffCommand}"
                                           ExecuteOnPressAndRelease="True"
                                           Margin="50,0">
+                        <Image Source="\Assets\Button\Arrow_Left.png" />
                     </tfpb:ElStdPushButton>
 
                     <tfpb:ElStdPushButton Name="b22"
@@ -139,6 +141,7 @@
                                           PressChangedOffCommand="{Binding DrSidePlateMinusOffCommand}"
                                           ExecuteOnPressAndRelease="True"
                                           Margin="20,0">
+                        <Image Source="\Assets\Button\Arrow_Right.png" />
                     </tfpb:ElStdPushButton>
                 </UniformGrid>
             </Grid>
@@ -154,6 +157,7 @@
                                   PressChangedOnCommand="{Binding DrSidePlateMinusOnCommand}"
                                   PressChangedOffCommand="{Binding DrSidePlateMinusOffCommand}"
                                   ExecuteOnPressAndRelease="True">
+                <Image Source="\Assets\Button\Arrow_Left.png" />
             </tfpb:ElStdPushButton>
 
             <tfpb:ElStdPushButton Name="right"
@@ -167,6 +171,7 @@
                                   PressChangedOnCommand="{Binding DrSidePlateMinusOnCommand}"
                                   PressChangedOffCommand="{Binding DrSidePlateMinusOffCommand}"
                                   ExecuteOnPressAndRelease="True">
+                <Image Source="\Assets\Button\Arrow_Right.png" />
             </tfpb:ElStdPushButton>
 
         </Grid>

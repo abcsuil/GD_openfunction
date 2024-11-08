@@ -2,6 +2,7 @@
 using ElApp.PlcService;
 using ElApp.Services.UserMgt;
 using ElApp.Shared.Events;
+using ElApp.Views;
 using Prism.Commands;
 using Prism.Events;
 using Prism.Mvvm;
@@ -24,6 +25,7 @@ namespace ElApp.ViewModels
         private bool btnLedLinerDrAuto;
         private bool btnLedLinerDrCtrg;
         private bool btnLedLinerDrMan;
+        private bool popUp;
 
         private readonly IRegionManager regionManager;
         private readonly IPlcService plcService;
@@ -100,22 +102,20 @@ namespace ElApp.ViewModels
             set { SetProperty(ref btnLedLinerDrMan, value); }
         }
 
+        public bool PopUp
+        {
+            get { return popUp; }
+            set { SetProperty(ref popUp, value); }
+        }
+
         public DelegateCommand OpenElTracViewCommand { get; private set; }
-
         public DelegateCommand OpenGlueDamViewCommand { get; private set; }
-
         public DelegateCommand OpenParamSettingViewCommand { get; private set; }
-
         public DelegateCommand OpenServiceFuncViewCommand { get; private set; }
-
         public DelegateCommand OpenUserMgtViewCommand { get; private set; }
-
         public DelegateCommand OpenGlueDamMonViewCommand { get; private set; }
-
         public DelegateCommand OpenRealTimeAlarmViewCommand { get; private set; }
-
         public DelegateCommand OpenHistoricalAlarmViewCommand { get; private set; }
-
 
 
         // Ctor
@@ -132,6 +132,8 @@ namespace ElApp.ViewModels
             this.eventAggregator.GetEvent<MessageEvent>().Subscribe(Next, arg => arg.Code == 200);
             this.eventAggregator.GetEvent<MessageEvent>().Subscribe(Back, arg => arg.Code == 201);
             this.eventAggregator.GetEvent<LoginMsgEvent>().Subscribe(LoginEvent, arg => arg.Code == 300);
+            this.eventAggregator.GetEvent<PopUpEvent>().Subscribe(PopUpOn, arg => arg.Code == 100);
+            this.eventAggregator.GetEvent<PopUpEvent>().Subscribe(PopUpOff, arg => arg.Code == 101);
 
             OpenElTracViewCommand = new DelegateCommand(OpenElTracView);
             OpenGlueDamViewCommand = new DelegateCommand(OpenGlueDamView);
@@ -141,7 +143,6 @@ namespace ElApp.ViewModels
             OpenGlueDamMonViewCommand = new DelegateCommand(OpenGlueDamMonView);
             OpenRealTimeAlarmViewCommand = new DelegateCommand(OpenRealTimeAlarmView);
             OpenHistoricalAlarmViewCommand = new DelegateCommand(OpenHistoricalAlarmView);
-
 
             IsVisElTracView = true;
             IsVisGlueDamView = true;
@@ -153,6 +154,8 @@ namespace ElApp.ViewModels
             IsVisHistoricalAlarmView = false;
         }
 
+
+        // Functions
         private void OnPlcServiceValuesRefreshed(object? sender, EventArgs e)
         {
             BtnLedLinerDrAuto = this.plcService.BtnLedLinerDrAuto;
@@ -160,8 +163,6 @@ namespace ElApp.ViewModels
             BtnLedLinerDrMan = this.plcService.BtnLedLinerDrMan;
         }
 
-
-        // Functions
         private void Next(MessageModel model)
         {
             if (workAreaRegionJournal != null
@@ -283,7 +284,7 @@ namespace ElApp.ViewModels
                     workAreaRegionJournal = callback.Context.NavigationService.Journal;
                 }
             });
-            this.regionManager.RequestNavigate("DynamicBtnViewRegion", "DynamicBtnAView", callback =>
+            this.regionManager.RequestNavigate("DynamicBtnViewRegion", "DynBtnGlueDamMonView", callback =>
             {
                 if (callback.Success)
                 {
@@ -376,6 +377,16 @@ namespace ElApp.ViewModels
                     IsVisHistoricalAlarmView = false;
                     break;
             }
+        }
+
+        private void PopUpOn(PopUpModel model)
+        {
+            PopUp = true;
+        }
+
+        private void PopUpOff(PopUpModel model)
+        {
+            PopUp = false;
         }
     }
 }

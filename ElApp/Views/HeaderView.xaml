@@ -323,23 +323,25 @@
             <StackPanel Orientation="Horizontal"
                         FlowDirection="RightToLeft"
                         Width="300">
-                <Button Width="100"
-                        Height="100"
-                        Margin="30,0,0,0"
-                        Padding="12"
-                        BorderThickness="0"
-                        hc:BorderElement.CornerRadius="15">
+                <ToggleButton Width="100"
+                              Height="100"
+                              Margin="30,0,0,0"
+                              Padding="12"
+                              BorderThickness="0"
+                              hc:BorderElement.CornerRadius="15"
+                              Checked="PopUpOn"
+                              Unchecked="PopUpOff">
                     <Image Margin="10"
                            Source="\Assets\Header\Question.png" />
-                    <Button.Background>
+                    <ToggleButton.Background>
                         <LinearGradientBrush>
                             <GradientStop Offset="0"
                                           Color="#878787" />
                             <GradientStop Offset="1"
                                           Color="#585858" />
                         </LinearGradientBrush>
-                    </Button.Background>
-                </Button>
+                    </ToggleButton.Background>
+                </ToggleButton>
 
                 <Button Width="100"
                         Height="100"

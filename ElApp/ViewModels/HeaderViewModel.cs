@@ -171,9 +171,7 @@ namespace ElApp.ViewModels
         private string errorTxt;
 
         public static AlarmData AlarmData { get; set; } = new AlarmData();
-
         public DelegateCommand LoginCommand { get; private set; }
-
         public DelegateCommand LanguageCommand { get; private set; }
 
 

@@ -83,5 +83,23 @@ namespace ElApp.Views
             txbSpeedTxt.Visibility = Visibility.Collapsed;
             txbSpeedValue.Visibility = Visibility.Collapsed;
         }
+
+        private void PopUpOn(object sender, RoutedEventArgs e)
+        {
+            PopUpModel message = new PopUpModel()
+            {
+                Code = 100,
+            };
+            this.eventAggregator.GetEvent<PopUpEvent>().Publish(message);
+        }
+
+        private void PopUpOff(object sender, RoutedEventArgs e)
+        {
+            PopUpModel message = new PopUpModel()
+            {
+                Code = 101,
+            };
+            this.eventAggregator.GetEvent<PopUpEvent>().Publish(message);
+        }
     }
 }

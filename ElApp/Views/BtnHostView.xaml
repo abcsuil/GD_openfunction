@@ -5,6 +5,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:local="clr-namespace:ElApp.Views"
              xmlns:hc="https://handyorg.github.io/handycontrol"
+             xmlns:res="clr-namespace:ElApp.Resources"
              xmlns:prism="http://prismlibrary.com/"
              prism:ViewModelLocator.AutoWireViewModel="True"
              xmlns:converter="clr-namespace:ElApp.Converters"
@@ -47,7 +48,20 @@
                     Command="{Binding OpenElTracViewCommand}"
                     Visibility="{Binding IsVisElTracView, Converter={StaticResource VisibilityConverter}}"
                     Style="{StaticResource ElStdButton}">
-                <Image Source="\Assets\Button\El_Trac.png" />
+                <StackPanel>
+                    <Image Source="\Assets\Button\El_Trac.png" />
+                    <Popup IsOpen="{Binding PopUp}"
+                           AllowsTransparency="True">
+                        <Border BorderThickness="1"
+                                BorderBrush="Black"
+                                Background="LightYellow"
+                                CornerRadius="3">
+                            <TextBlock Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=OpMode}"
+                                       Background="Transparent"
+                                       Padding="3" />
+                        </Border>
+                    </Popup>
+                </StackPanel>
             </Button>
 
             <Button Name="OpenGlueDamViewBtn"
@@ -57,7 +71,9 @@
                     Margin="10"
                     Command="{Binding OpenGlueDamViewCommand}"
                     Visibility="{Binding IsVisGlueDamView, Converter={StaticResource VisibilityConverter}}"
-                    Style="{StaticResource ElStdButton}" />
+                    Style="{StaticResource ElStdButton}">
+                <Image Source="\Assets\Button\Glue_Dam.png" />
+            </Button>
 
             <Button Name="OpenParamSettingViewBtn"
                     DockPanel.Dock="Left"
@@ -89,7 +105,7 @@
                     Command="{Binding OpenUserMgtViewCommand}"
                     Visibility="{Binding IsVisUserMgtView, Converter={StaticResource VisibilityConverter}}"
                     Style="{StaticResource ElStdButton}">
-
+                <Image Source="\Assets\Button\User_Mgt.png" />
             </Button>
 
         </DockPanel>
@@ -102,11 +118,11 @@
                     DockPanel.Dock="Left"
                     Height="110"
                     Width="110"
-                    Margin="10"
+                    Margin="20,10,10,10"
                     Command="{Binding OpenGlueDamMonViewCommand}"
                     Visibility="{Binding IsVisGlueDamMonView, Converter={StaticResource VisibilityConverter}}"
                     Style="{StaticResource ElStdButton}">
-                <Image Source="\Assets\Button\Monitor1.png" />
+                <Image Source="\Assets\Button\Monitors.png" />
             </Button>
 
         </DockPanel>
@@ -119,12 +135,12 @@
                     DockPanel.Dock="Left"
                     Height="110"
                     Width="110"
-                    Margin="10"
+                    Margin="20,10,10,10"
                     Command="{Binding OpenRealTimeAlarmViewCommand}"
                     Visibility="{Binding IsVisRealTimeAlarmView, Converter={
                 StaticResource VisibilityConverter}}"
                     Style="{StaticResource ElStdButton}">
-                <Image Source="\Assets\Button\Alarm_Info.png" />
+                <Image Source="\Assets\Button\Real_Time_Alarm.png" />
             </Button>
 
             <Button Name="OpenHistoricalAlarmViewBtn"
@@ -135,6 +151,7 @@
                     Command="{Binding OpenHistoricalAlarmViewCommand}"
                     Visibility="{Binding IsVisHistoricalAlarmView, Converter={StaticResource VisibilityConverter}}"
                     Style="{StaticResource ElStdButton}">
+                <Image Source="\Assets\Button\Alarm_History.png" />
             </Button>
         </DockPanel>
 
@@ -143,21 +160,21 @@
                    LastChildFill="False">
             <ledbtn:ElLedPushButton Width="110"
                                     Height="110"
-                                    Margin="10,10,0,10"
+                                    Margin="20,10,10,10"
                                     Led="{Binding BtnLedLinerDrAuto}">
                 <Image Source="\Assets\Button\Manual.png" />
             </ledbtn:ElLedPushButton>
 
             <ledbtn:ElLedPushButton Width="110"
                                     Height="110"
-                                    Margin="10,10,0,10"
+                                    Margin="10"
                                     Led="{Binding BtnLedLinerDrCtrg}">
                 <Image Source="\Assets\Button\Centering.png" />
             </ledbtn:ElLedPushButton>
 
             <ledbtn:ElLedPushButton Width="110"
                                     Height="110"
-                                    Margin="10,10,0,10"
+                                    Margin="10"
                                     Led="{Binding BtnLedLinerDrMan}">
                 <Image Source="\Assets\Button\Automatic.png" />
             </ledbtn:ElLedPushButton>

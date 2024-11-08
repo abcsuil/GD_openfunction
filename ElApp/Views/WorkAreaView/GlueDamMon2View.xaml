@@ -1,0 +1,179 @@
+﻿<UserControl x:Class="ElApp.Views.WorkAreaView.GlueDamMon2View"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:wfc="clr-namespace:System.Windows.Forms;assembly=System.Windows.Forms"
+             xmlns:hc="https://handyorg.github.io/handycontrol"
+             xmlns:tfpb="clr-namespace:ElApp.Shared.Controls.Buttons;assembly=ElApp.Shared"
+             xmlns:local="clr-namespace:ElApp.Views.WorkAreaView"
+             mc:Ignorable="d"
+             d:DesignHeight="750"
+             d:DesignWidth="1790">
+
+    <Grid Style="{StaticResource WorkAreaStyle}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto" />
+            <RowDefinition Height="20" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="50" />
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="50" />
+            <ColumnDefinition Width="auto" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="50" />
+        </Grid.ColumnDefinitions>
+
+        <TextBlock Grid.Column="1"
+                   Margin="10"
+                   FontSize="30"
+                   FontWeight="Bold">
+       Glue Dam Monitoring 2
+        </TextBlock>
+
+        <Grid Grid.Row="2"
+              Grid.Column="1"
+              Grid.ColumnSpan="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="10*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="4*" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <Viewbox Grid.Column="1"
+                         Name="viewBox1"
+                         Stretch="Uniform"
+                         Width="848"
+                         Height="477"
+                         VerticalAlignment="Bottom"
+                         UseLayoutRounding="True"
+                         Margin="0,0,0,10">
+                    <WindowsFormsHost Name="pictureHost3"
+                                      Margin="0">
+                        <wfc:PictureBox x:Name="realPlayWnd3"
+                                        BorderStyle="Fixed3D"
+                                        Dock="None" />
+                    </WindowsFormsHost>
+
+                    <Viewbox.RenderTransform>
+                        <TranslateTransform X="-440"
+                                            Y="-10" />
+                    </Viewbox.RenderTransform>
+                </Viewbox>
+
+                <Viewbox Grid.Column="1"
+                         Name="viewBox2"
+                         Stretch="Uniform"
+                         Width="848"
+                         Height="477"
+                         VerticalAlignment="Bottom"
+                         UseLayoutRounding="True"
+                         Margin="0,0,0,10">
+                    <WindowsFormsHost Name="pictureHost4"
+                                      Margin="0">
+                        <wfc:PictureBox x:Name="realPlayWnd4"
+                                        BorderStyle="Fixed3D"
+                                        Dock="None" />
+                    </WindowsFormsHost>
+
+                    <Viewbox.RenderTransform>
+                        <TranslateTransform X="440"
+                                            Y="-10" />
+                    </Viewbox.RenderTransform>
+                </Viewbox>
+
+                <UniformGrid Grid.Row="1"
+                             Columns="4">
+                    <tfpb:ElStdPushButton Name="b11"
+                                          Width="110"
+                                          Height="110"
+                                          HorizontalAlignment="Left"
+                                          VerticalAlignment="Center"
+                                          Style="{StaticResource ElStdButton}"
+                                          PressChangedOnCommand="{Binding DrSidePlateMinusOnCommand}"
+                                          PressChangedOffCommand="{Binding DrSidePlateMinusOffCommand}"
+                                          ExecuteOnPressAndRelease="True"
+                                          Margin="20,0">
+                        <Image Source="\Assets\Button\Arrow_Left.png" />
+                    </tfpb:ElStdPushButton>
+
+                    <tfpb:ElStdPushButton Name="b12"
+                                          Width="110"
+                                          Height="110"
+                                          HorizontalAlignment="Left"
+                                          VerticalAlignment="Center"
+                                          Style="{StaticResource ElStdButton}"
+                                          PressChangedOnCommand="{Binding DrSidePlateMinusOnCommand}"
+                                          PressChangedOffCommand="{Binding DrSidePlateMinusOffCommand}"
+                                          ExecuteOnPressAndRelease="True"
+                                          Margin="50,0">
+                        <Image Source="\Assets\Button\Arrow_Right.png" />
+                    </tfpb:ElStdPushButton>
+
+                    <tfpb:ElStdPushButton Name="b21"
+                                          Width="110"
+                                          Height="110"
+                                          HorizontalAlignment="Right"
+                                          VerticalAlignment="Center"
+                                          Style="{StaticResource ElStdButton}"
+                                          PressChangedOnCommand="{Binding DrSidePlateMinusOnCommand}"
+                                          PressChangedOffCommand="{Binding DrSidePlateMinusOffCommand}"
+                                          ExecuteOnPressAndRelease="True"
+                                          Margin="50,0">
+                        <Image Source="\Assets\Button\Arrow_Left.png" />
+                    </tfpb:ElStdPushButton>
+
+                    <tfpb:ElStdPushButton Name="b22"
+                                          Width="110"
+                                          Height="110"
+                                          HorizontalAlignment="Right"
+                                          VerticalAlignment="Center"
+                                          Style="{StaticResource ElStdButton}"
+                                          PressChangedOnCommand="{Binding DrSidePlateMinusOnCommand}"
+                                          PressChangedOffCommand="{Binding DrSidePlateMinusOffCommand}"
+                                          ExecuteOnPressAndRelease="True"
+                                          Margin="20,0">
+                        <Image Source="\Assets\Button\Arrow_Right.png" />
+                    </tfpb:ElStdPushButton>
+                </UniformGrid>
+            </Grid>
+
+            <tfpb:ElStdPushButton Name="left"
+                                  Grid.Column="0"
+                                  Width="110"
+                                  Height="110"
+                                  HorizontalAlignment="Center"
+                                  VerticalAlignment="Center"
+                                  Visibility="Collapsed"
+                                  Style="{StaticResource ElStdButton}"
+                                  PressChangedOnCommand="{Binding DrSidePlateMinusOnCommand}"
+                                  PressChangedOffCommand="{Binding DrSidePlateMinusOffCommand}"
+                                  ExecuteOnPressAndRelease="True">
+                <Image Source="\Assets\Button\Arrow_Left.png" />
+            </tfpb:ElStdPushButton>
+
+            <tfpb:ElStdPushButton Name="right"
+                                  Grid.Column="2"
+                                  Width="110"
+                                  Height="110"
+                                  HorizontalAlignment="Center"
+                                  VerticalAlignment="Center"
+                                  Visibility="Collapsed"
+                                  Style="{StaticResource ElStdButton}"
+                                  PressChangedOnCommand="{Binding DrSidePlateMinusOnCommand}"
+                                  PressChangedOffCommand="{Binding DrSidePlateMinusOffCommand}"
+                                  ExecuteOnPressAndRelease="True">
+                <Image Source="\Assets\Button\Arrow_Right.png" />
+            </tfpb:ElStdPushButton>
+
+        </Grid>
+    </Grid>
+</UserControl>

@@ -70,6 +70,8 @@ namespace ElApp
             services.RegisterForNavigation<GlueDamSimView>();
             services.RegisterForNavigation<ServiceFuncView>();
             services.RegisterForNavigation<GlueDamMonView>();
+            services.RegisterForNavigation<GlueDamMon2View>();
+            services.RegisterForNavigation<GlueDamMonRecView>();
             services.RegisterForNavigation<RealTimeAlarmView>();
             services.RegisterForNavigation<HistoricalAlarmView>();
             services.RegisterForNavigation<UserMgtView>();
@@ -78,6 +80,7 @@ namespace ElApp
             services.RegisterForNavigation<DynamicBtnBView>();
             services.RegisterForNavigation<DynBtnParamSettingView>();
             services.RegisterForNavigation<DynBtnGlueDamView>();
+            services.RegisterForNavigation<DynBtnGlueDamMonView>();
 
             // Dialog injection
             services.RegisterDialog<LoginView, LoginViewModel>("Login");
@@ -97,6 +100,8 @@ namespace ElApp
             ViewModelLocationProvider.Register<ServiceFuncView, ServiceFuncViewModel>();
             ViewModelLocationProvider.Register<UserMgtView, UserMgtViewModel>();
             ViewModelLocationProvider.Register<GlueDamMonView, GlueDamMonViewModel>();
+            ViewModelLocationProvider.Register<GlueDamMon2View, GlueDamMon2ViewModel>();
+            ViewModelLocationProvider.Register<GlueDamMonRecView, GlueDamMonRecViewModel>();
             ViewModelLocationProvider.Register<RealTimeAlarmView, RealTimeAlarmViewModel>();
             ViewModelLocationProvider.Register<HistoricalAlarmView, HistoricalAlarmViewModel>();
 
@@ -105,6 +110,7 @@ namespace ElApp
             ViewModelLocationProvider.Register<DynamicBtnBView, DynamicBtnBViewModel>();
             ViewModelLocationProvider.Register<DynBtnParamSettingView, DynBtnParamSettingViewModel>();
             ViewModelLocationProvider.Register<DynBtnGlueDamView, DynBtnGlueDamViewModel>();
+            ViewModelLocationProvider.Register<DynBtnGlueDamMonView, DynBtnGlueDamMonViewModel>();
         }
     }
 }

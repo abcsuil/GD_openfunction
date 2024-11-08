@@ -69,14 +69,20 @@
             </UniformGrid>
 
             <Border Grid.Column="3"
-                    BorderBrush="Gray"
-                    BorderThickness="1"
+                    BorderBrush="#707070"
+                    BorderThickness="0"
                     Height="400"
                     Width="800"
-                    CornerRadius="3"
+                    CornerRadius="8"
                     Background="#c7d6eb"
                     HorizontalAlignment="Left"
                     Margin="150,0,0,0">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="20"
+                                      ShadowDepth="0"
+                                      Color="Black"
+                                      Opacity="0.4" />
+                </Border.Effect>
                 <Grid HorizontalAlignment="Stretch"
                       Margin="15"
                       Background="#aebdd2">
@@ -124,7 +130,7 @@
                         Margin="0,75,0,0"
                         Click="Increase"
                         Style="{StaticResource ElStdButton}">
-                    <Image Source="\Assets\Button\Manual.png" />
+                    <Image Source="\Assets\Button\Arrow_Up.png" />
                 </Button>
                 <Button Width="110"
                         Height="110"
@@ -132,7 +138,7 @@
                         Click="Decrease"
                         VerticalAlignment="Top"
                         Style="{StaticResource ElStdButton}">
-                    <Image Source="\Assets\Button\Manual.png" />
+                    <Image Source="\Assets\Button\Arrow_Down.png" />
                 </Button>
             </UniformGrid>
 

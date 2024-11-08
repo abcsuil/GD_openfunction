@@ -14,7 +14,7 @@
         <elbtn:ElLedPushButton DockPanel.Dock="Top"
                                Height="110"
                                Width="110"
-                               Margin="10,10,10,0"
+                               Margin="10"
                                Led="{Binding OneClickCalib}"
                                PressChangedOnCommand="{Binding}"
                                PressChangedOffCommand="{Binding}">

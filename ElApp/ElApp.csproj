@@ -14,7 +14,13 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Remove="Assets\Button\Alarm_Info.png" />
+    <None Remove="Assets\Button\Alarm_History.png" />
+    <None Remove="Assets\Button\Arrow_Down.png" />
+    <None Remove="Assets\Button\Arrow_Left.png" />
+    <None Remove="Assets\Button\Arrow_Right.png" />
+    <None Remove="Assets\Button\Arrow_SXS_Left.png" />
+    <None Remove="Assets\Button\Arrow_SXS_Right.png" />
+    <None Remove="Assets\Button\Arrow_Up.png" />
     <None Remove="Assets\Button\Automatic.png" />
     <None Remove="Assets\Button\Centering.png" />
     <None Remove="Assets\Button\Chinese.png" />
@@ -24,15 +30,20 @@
     <None Remove="Assets\Button\Flw_Fluting_On.png" />
     <None Remove="Assets\Button\Flw_Liner_Off.png" />
     <None Remove="Assets\Button\Flw_Liner_On.png" />
+    <None Remove="Assets\Button\Glue_Dam.png" />
     <None Remove="Assets\Button\Manual.png" />
     <None Remove="Assets\Button\Monitor1.png" />
     <None Remove="Assets\Button\Monitor2.png" />
+    <None Remove="Assets\Button\Monitors.png" />
     <None Remove="Assets\Button\Next_View.png" />
+    <None Remove="Assets\Button\NVR.png" />
     <None Remove="Assets\Button\Ok.png" />
     <None Remove="Assets\Button\One_Click_Calib.png" />
     <None Remove="Assets\Button\Para_Setting.png" />
     <None Remove="Assets\Button\Previous_View.png" />
+    <None Remove="Assets\Button\Real_Time_Alarm.png" />
     <None Remove="Assets\Button\Service_Function.png" />
+    <None Remove="Assets\Button\User_Mgt.png" />
     <None Remove="Assets\Language.png" />
     <None Remove="Assets\Login\Password.png" />
     <None Remove="Assets\Login\User.png" />
@@ -63,7 +74,13 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Resource Include="Assets\Button\Alarm_Info.png" />
+    <Resource Include="Assets\Button\Alarm_History.png" />
+    <Resource Include="Assets\Button\Arrow_Down.png" />
+    <Resource Include="Assets\Button\Arrow_Left.png" />
+    <Resource Include="Assets\Button\Arrow_Right.png" />
+    <Resource Include="Assets\Button\Arrow_SXS_Left.png" />
+    <Resource Include="Assets\Button\Arrow_SXS_Right.png" />
+    <Resource Include="Assets\Button\Arrow_Up.png" />
     <Resource Include="Assets\Button\Automatic.png" />
     <Resource Include="Assets\Button\Centering.png" />
     <Resource Include="Assets\Button\Chinese.png" />
@@ -73,15 +90,20 @@
     <Resource Include="Assets\Button\Flw_Fluting_On.png" />
     <Resource Include="Assets\Button\Flw_Liner_Off.png" />
     <Resource Include="Assets\Button\Flw_Liner_On.png" />
+    <Resource Include="Assets\Button\Glue_Dam.png" />
     <Resource Include="Assets\Button\Manual.png" />
     <Resource Include="Assets\Button\Monitor1.png" />
     <Resource Include="Assets\Button\Monitor2.png" />
+    <Resource Include="Assets\Button\Monitors.png" />
     <Resource Include="Assets\Button\Next_View.png" />
+    <Resource Include="Assets\Button\NVR.png" />
     <Resource Include="Assets\Button\Ok.png" />
     <Resource Include="Assets\Button\One_Click_Calib.png" />
     <Resource Include="Assets\Button\Para_Setting.png" />
     <Resource Include="Assets\Button\Previous_View.png" />
+    <Resource Include="Assets\Button\Real_Time_Alarm.png" />
     <Resource Include="Assets\Button\Service_Function.png" />
+    <Resource Include="Assets\Button\User_Mgt.png" />
     <Resource Include="Assets\Header\Language.png" />
     <Resource Include="Assets\Login\Password.png" />
     <Resource Include="Assets\Login\User.png" />

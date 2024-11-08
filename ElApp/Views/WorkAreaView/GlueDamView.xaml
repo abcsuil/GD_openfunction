@@ -63,12 +63,18 @@
                         Width="540"
                         Height="70"
                         BorderBrush="Black"
-                        BorderThickness="1"
+                        BorderThickness="0"
                         CornerRadius="15"
                         VerticalAlignment="Center"
                         HorizontalAlignment="Center"
                         UseLayoutRounding="True"
                         Background="#96B5D0">
+                    <Border.Effect>
+                        <DropShadowEffect BlurRadius="20"
+                                          ShadowDepth="0"
+                                          Color="Black"
+                                          Opacity="0.4" />
+                    </Border.Effect>
                     <StackPanel Orientation="Horizontal">
                         <Label Height="25"
                                FontSize="25"
@@ -93,12 +99,18 @@
                         Width="540"
                         Height="70"
                         BorderBrush="Black"
-                        BorderThickness="1"
+                        BorderThickness="0"
                         CornerRadius="15"
                         VerticalAlignment="Center"
                         HorizontalAlignment="Center"
                         UseLayoutRounding="True"
                         Background="#96B5D0">
+                    <Border.Effect>
+                        <DropShadowEffect BlurRadius="20"
+                                          ShadowDepth="0"
+                                          Color="Black"
+                                          Opacity="0.4" />
+                    </Border.Effect>
                     <StackPanel Orientation="Horizontal">
                         <Label Height="25"
                                FontSize="25"
@@ -121,17 +133,22 @@
 
             </Grid>
 
-
             <StackPanel Grid.Row="1">
                 <Border Width="1523"
                         Height="50"
                         CornerRadius="15"
                         HorizontalAlignment="Center"
                         VerticalAlignment="Center"
-                        BorderThickness="1"
-                        BorderBrush="Black"
+                        BorderThickness="2"
+                        BorderBrush="White"
                         Margin="0,0,0,5"
                         Background="{Binding Group0CommStatus, Converter={StaticResource BooleanToBrushRGConverter}}">
+                    <Border.Effect>
+                        <DropShadowEffect BlurRadius="20"
+                                          ShadowDepth="0"
+                                          Color="Black"
+                                          Opacity="0.4" />
+                    </Border.Effect>
                     <UniformGrid Columns="4">
                         <TextBlock FontSize="25"
                                    FontWeight="Bold"
@@ -218,24 +235,50 @@
                                           Style="{StaticResource ElStdButton}"
                                           PressChangedOnCommand="{Binding DrSidePlatePlusOnCommand}"
                                           PressChangedOffCommand="{Binding DrSidePlatePlusOffCommand}"
-                                          ExecuteOnPressAndRelease="True" />
+                                          ExecuteOnPressAndRelease="True">
+                        <Image Source="\Assets\Button\Arrow_Left.png" />
+                    </tfpb:ElStdPushButton>
+
                     <StackPanel>
-                        <Border Grid.Column="1"
-                                BorderThickness="1"
-                                BorderBrush="Black"
-                                Background="LightGray"
-                                CornerRadius="3"
-                                Width="200"
-                                Height="60"
-                                Margin="0,30,0,10">
+                        <Grid Width="200"
+                              Height="60"
+                              Margin="0,30,0,10">
+                            <Rectangle Width="200"
+                                       Height="60"
+                                       Fill="LightGray"
+                                       Stroke="#707070"
+                                       StrokeThickness="1"
+                                       RadiusX="8"
+                                       RadiusY="8" />
+                            <Rectangle Width="200"
+                                       Height="60"
+                                       Fill="Transparent"
+                                       Stroke="#707070"
+                                       StrokeThickness="1"
+                                       RadiusX="8"
+                                       RadiusY="8">
+                                <Rectangle.Effect>
+                                    <DropShadowEffect ShadowDepth="0"
+                                                      BlurRadius="15"
+                                                      Color="Black" />
+                                </Rectangle.Effect>
+                                <Rectangle.Clip>
+                                    <RectangleGeometry Rect="0,0,200,60"
+                                                       RadiusX="8"
+                                                       RadiusY="8" />
+                                </Rectangle.Clip>
+                            </Rectangle>
+
                             <TextBlock FontSize="25"
                                        FontWeight="Bold"
                                        HorizontalAlignment="Right"
                                        VerticalAlignment="Center"
+                                       Background="Transparent"
                                        Margin="0,0,60,0"
                                        Text="{Binding ContactPlateDrPos, StringFormat={}{0:F0}mm}"
                                        d:Text="12mm" />
-                        </Border>
+                        </Grid>
+
                         <TextBlock TextWrapping="NoWrap"
                                    FontSize="25"
                                    FontWeight="Bold"
@@ -243,6 +286,7 @@
                                    HorizontalAlignment="Center"
                                    Text="挡胶板驱动侧位置" />
                     </StackPanel>
+
                     <tfpb:ElStdPushButton Name="DrSidePlateMinusBtn"
                                           Width="110"
                                           Height="110"
@@ -252,17 +296,41 @@
                                           Style="{StaticResource ElStdButton}"
                                           PressChangedOnCommand="{Binding DrSidePlateMinusOnCommand}"
                                           PressChangedOffCommand="{Binding DrSidePlateMinusOffCommand}"
-                                          ExecuteOnPressAndRelease="True" />
+                                          ExecuteOnPressAndRelease="True">
+                        <Image Source="\Assets\Button\Arrow_Right.png" />
+                    </tfpb:ElStdPushButton>
                 </UniformGrid>
 
                 <StackPanel Grid.Column="1">
-                    <Border BorderThickness="1"
-                            BorderBrush="Black"
-                            Background="LightGray"
-                            CornerRadius="3"
-                            Width="200"
-                            Height="60"
-                            Margin="0,30,0,10">
+                    <Grid Width="200"
+                          Height="60"
+                          Margin="0,30,0,10">
+                        <Rectangle Width="200"
+                                   Height="60"
+                                   Fill="LightGray"
+                                   Stroke="#707070"
+                                   StrokeThickness="1"
+                                   RadiusX="8"
+                                   RadiusY="8" />
+                        <Rectangle Width="200"
+                                   Height="60"
+                                   Fill="Transparent"
+                                   Stroke="#707070"
+                                   StrokeThickness="1"
+                                   RadiusX="8"
+                                   RadiusY="8">
+                            <Rectangle.Effect>
+                                <DropShadowEffect ShadowDepth="0"
+                                                  BlurRadius="15"
+                                                  Color="Black" />
+                            </Rectangle.Effect>
+                            <Rectangle.Clip>
+                                <RectangleGeometry Rect="0,0,200,60"
+                                                   RadiusX="8"
+                                                   RadiusY="8" />
+                            </Rectangle.Clip>
+                        </Rectangle>
+
                         <TextBlock FontSize="25"
                                    FontWeight="Bold"
                                    HorizontalAlignment="Right"
@@ -271,7 +339,8 @@
                                    Text="{Binding GlueGrooveWidth, StringFormat={}{0:F0}mm}"
                                    d:Text="12mm" />
 
-                    </Border>
+                    </Grid>
+
                     <TextBlock TextWrapping="NoWrap"
                                FontSize="25"
                                FontWeight="Bold"
@@ -291,17 +360,40 @@
                                           Style="{StaticResource ElStdButton}"
                                           PressChangedOnCommand="{Binding OpSidePlatePlusOnCommand}"
                                           PressChangedOffCommand="{Binding OpSidePlatePlusOffCommand}"
-                                          ExecuteOnPressAndRelease="True" />
+                                          ExecuteOnPressAndRelease="True">
+                        <Image Source="\Assets\Button\Arrow_Left.png" />
+                    </tfpb:ElStdPushButton>
 
                     <StackPanel>
-                        <Border Grid.Column="1"
-                                BorderThickness="1"
-                                BorderBrush="Black"
-                                Background="LightGray"
-                                CornerRadius="3"
-                                Width="200"
-                                Height="60"
-                                Margin="0,30,0,10">
+                        <Grid Width="200"
+                              Height="60"
+                              Margin="0,30,0,10">
+                            <Rectangle Width="200"
+                                       Height="60"
+                                       Fill="LightGray"
+                                       Stroke="#707070"
+                                       StrokeThickness="1"
+                                       RadiusX="8"
+                                       RadiusY="8" />
+                            <Rectangle Width="200"
+                                       Height="60"
+                                       Fill="Transparent"
+                                       Stroke="#707070"
+                                       StrokeThickness="1"
+                                       RadiusX="8"
+                                       RadiusY="8">
+                                <Rectangle.Effect>
+                                    <DropShadowEffect ShadowDepth="0"
+                                                      BlurRadius="15"
+                                                      Color="Black" />
+                                </Rectangle.Effect>
+                                <Rectangle.Clip>
+                                    <RectangleGeometry Rect="0,0,200,60"
+                                                       RadiusX="8"
+                                                       RadiusY="8" />
+                                </Rectangle.Clip>
+                            </Rectangle>
+
                             <TextBlock FontSize="25"
                                        FontWeight="Bold"
                                        HorizontalAlignment="Right"
@@ -309,7 +401,8 @@
                                        Margin="0,0,60,0"
                                        Text="{Binding ContactPlateOpPos, StringFormat={}{0:F0}mm}"
                                        d:Text="12mm" />
-                        </Border>
+                        </Grid>
+
                         <TextBlock TextWrapping="NoWrap"
                                    FontSize="25"
                                    FontWeight="Bold"
@@ -327,7 +420,9 @@
                                           Style="{StaticResource ElStdButton}"
                                           PressChangedOnCommand="{Binding OpSidePlateMinusOnCommand}"
                                           PressChangedOffCommand="{Binding OpSidePlateMinusOffCommand}"
-                                          ExecuteOnPressAndRelease="True" />
+                                          ExecuteOnPressAndRelease="True">
+                        <Image Source="\Assets\Button\Arrow_Right.png" />
+                    </tfpb:ElStdPushButton>
                 </UniformGrid>
 
             </Grid>
@@ -355,18 +450,37 @@
                                                     MethodName="DrSideOffsetPlusOne" />
                             </i:EventTrigger>
                         </i:Interaction.Triggers>
+                        <Image Source="\Assets\Button\Arrow_SXS_Left.png" />
                     </Button>
                     <StackPanel>
-                        <Border x:Name="bdr"
-                                Focusable="True"
-                                Grid.Column="1"
-                                BorderThickness="1"
-                                BorderBrush="Black"
-                                CornerRadius="3"
-                                Background="White"
-                                Width="200"
-                                Height="60"
-                                Margin="0,30,0,10">
+                        <Grid Width="200"
+                              Height="60"
+                              Margin="0,30,0,10">
+                            <Rectangle Width="200"
+                                       Height="60"
+                                       Fill="White"
+                                       Stroke="#707070"
+                                       StrokeThickness="1"
+                                       RadiusX="8"
+                                       RadiusY="8" />
+                            <Rectangle Width="200"
+                                       Height="60"
+                                       Fill="Transparent"
+                                       Stroke="#707070"
+                                       StrokeThickness="1"
+                                       RadiusX="8"
+                                       RadiusY="8">
+                                <Rectangle.Effect>
+                                    <DropShadowEffect ShadowDepth="0"
+                                                      BlurRadius="15"
+                                                      Color="Black" />
+                                </Rectangle.Effect>
+                                <Rectangle.Clip>
+                                    <RectangleGeometry Rect="0,0,200,60"
+                                                       RadiusX="8"
+                                                       RadiusY="8" />
+                                </Rectangle.Clip>
+                            </Rectangle>
 
                             <TextBox Width="200"
                                      Height="60"
@@ -386,9 +500,8 @@
                                                 Key="Enter" />
                                 </TextBox.InputBindings>
                             </TextBox>
+                        </Grid>
 
-
-                        </Border>
                         <TextBlock TextWrapping="NoWrap"
                                    FontSize="25"
                                    FontWeight="Bold"
@@ -409,6 +522,7 @@
                                                     MethodName="DrSideOffsetMinusOne" />
                             </i:EventTrigger>
                         </i:Interaction.Triggers>
+                        <Image Source="\Assets\Button\Arrow_SXS_Right.png" />
                     </Button>
                 </UniformGrid>
 
@@ -426,17 +540,38 @@
                                                     MethodName="OpSideOffsetPlusOne" />
                             </i:EventTrigger>
                         </i:Interaction.Triggers>
+                        <Image Source="\Assets\Button\Arrow_SXS_Left.png" />
                     </Button>
 
                     <StackPanel>
-                        <Border Grid.Column="1"
-                                BorderThickness="1"
-                                BorderBrush="Black"
-                                Background="White"
-                                CornerRadius="3"
-                                Width="200"
-                                Height="60"
-                                Margin="0,30,0,10">
+                        <Grid Width="200"
+                              Height="60"
+                              Margin="0,30,0,10">
+                            <Rectangle Width="200"
+                                       Height="60"
+                                       Fill="White"
+                                       Stroke="#707070"
+                                       StrokeThickness="1"
+                                       RadiusX="8"
+                                       RadiusY="8" />
+                            <Rectangle Width="200"
+                                       Height="60"
+                                       Fill="Transparent"
+                                       Stroke="#707070"
+                                       StrokeThickness="1"
+                                       RadiusX="8"
+                                       RadiusY="8">
+                                <Rectangle.Effect>
+                                    <DropShadowEffect ShadowDepth="0"
+                                                      BlurRadius="15"
+                                                      Color="Black" />
+                                </Rectangle.Effect>
+                                <Rectangle.Clip>
+                                    <RectangleGeometry Rect="0,0,200,60"
+                                                       RadiusX="8"
+                                                       RadiusY="8" />
+                                </Rectangle.Clip>
+                            </Rectangle>
 
                             <TextBox Width="200"
                                      Height="60"
@@ -456,8 +591,8 @@
                                                 Key="Enter" />
                                 </TextBox.InputBindings>
                             </TextBox>
+                        </Grid>
 
-                        </Border>
                         <TextBlock TextWrapping="NoWrap"
                                    FontSize="25"
                                    FontWeight="Bold"
@@ -478,6 +613,7 @@
                                                     MethodName="OpSideOffsetMinusOne" />
                             </i:EventTrigger>
                         </i:Interaction.Triggers>
+                        <Image Source="\Assets\Button\Arrow_SXS_Right.png" />
                     </Button>
                 </UniformGrid>
 
@@ -521,10 +657,16 @@
                         CornerRadius="15"
                         HorizontalAlignment="Center"
                         VerticalAlignment="Center"
-                        BorderThickness="1"
-                        BorderBrush="Black"
+                        BorderThickness="2"
+                        BorderBrush="White"
                         Margin="0,5,0,0"
                         Background="{Binding Group1CommStatus, Converter={StaticResource BooleanToBrushRGConverter}}">
+                    <Border.Effect>
+                        <DropShadowEffect BlurRadius="20"
+                                          ShadowDepth="0"
+                                          Color="Black"
+                                          Opacity="0.4" />
+                    </Border.Effect>
                     <UniformGrid Columns="4">
                         <TextBlock FontSize="25"
                                    FontWeight="Bold"

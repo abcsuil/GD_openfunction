@@ -1,9 +1,12 @@
 ﻿using ElApp.Extensions.NVR;
 using ElApp.Services.MsgBox;
+using ElApp.Shared.Events;
+using Prism.Events;
 using System;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Forms;
 using System.Windows.Media;
 using MessageBox = System.Windows.MessageBox;
@@ -17,10 +20,12 @@ namespace ElApp.Views.WorkAreaView
     public partial class GlueDamMonView : UserControl
     {
         // Fields
-        public IMessageBox messageBox;
+        private readonly IMessageBox messageBox;
+        private readonly IEventAggregator eventAggregator;
 
+        bool initResult = false;
         private uint iLastErr = 0;
-        private Int32 lUserID = -1;
+        public static Int32 lUserID = -1;
         private Int32 lRealHandle1 = -1;
         private Int32 lRealHandle2 = -1;
         private string? str;
@@ -33,21 +38,27 @@ namespace ElApp.Views.WorkAreaView
 
 
         // Ctor
-        public GlueDamMonView(IMessageBox messageBox)
+        public GlueDamMonView(IMessageBox messageBox, IEventAggregator eventAggregator)
         {
             InitializeComponent();
 
             this.messageBox = messageBox;
 
             // NVR initialization
-            CHCNetSDK.NET_DVR_Init();
+            initResult = CHCNetSDK.NET_DVR_Init();
+            if (false == initResult)
+            {
+                this.messageBox.Error("NVR初始化失败，请检查NVR是否已就绪");
+                return;
+            }
+
+            //CHCNetSDK.NET_DVR_SetLogToFile(3, "\\SdkLog\\", true);
+            LoadNVR();
 
             pictureBox1 = pictureHost1.Child as PictureBox;
             pictureBox1.MouseDoubleClick += PictureBox1_MouseDoubleClick;
             pictureBox2 = pictureHost2.Child as PictureBox;
             pictureBox2.MouseDoubleClick += PictureBox2_MouseDoubleClick;
-
-            LoadNVR();
         }
 
 
@@ -56,7 +67,7 @@ namespace ElApp.Views.WorkAreaView
         {
             viewBox1.Width = 1312;
             viewBox1.Height = 738;
-            viewBox1.RenderTransform = new TranslateTransform(0, 130);
+            viewBox1.RenderTransform = new TranslateTransform(0, 150);
             viewBox2.Visibility = Visibility.Collapsed;
             pictureBox1.MouseDoubleClick -= PictureBox1_MouseDoubleClick;
             pictureBox1.MouseDoubleClick += PictureBox1_MouseDoubleClick2;
@@ -90,7 +101,7 @@ namespace ElApp.Views.WorkAreaView
         {
             viewBox2.Width = 1312;
             viewBox2.Height = 738;
-            viewBox2.RenderTransform = new TranslateTransform(0, 130);
+            viewBox2.RenderTransform = new TranslateTransform(0, 150);
             viewBox1.Visibility = Visibility.Collapsed;
             pictureBox2.MouseDoubleClick -= PictureBox2_MouseDoubleClick;
             pictureBox2.MouseDoubleClick += PictureBox2_MouseDoubleClick2;
@@ -120,8 +131,6 @@ namespace ElApp.Views.WorkAreaView
             right.Visibility = Visibility.Collapsed;
         }
 
-
-        // Funcitons
         private void LoadNVR()
         {
             CHCNetSDK.NET_DVR_PREVIEWINFO lpPreviewInfo1 = new CHCNetSDK.NET_DVR_PREVIEWINFO();
@@ -179,7 +188,9 @@ namespace ElApp.Views.WorkAreaView
                     {
                         iLastErr = CHCNetSDK.NET_DVR_GetLastError();
                         str = "NET_DVR_Login_V40 failed, error code= " + iLastErr; //登录失败，输出错误号
-                        this.messageBox.Error($"登录NVR失败，请检查NVR连接");
+                        this.messageBox.Error($"NVR登录失败，错误代码：{str}");
+                        CHCNetSDK.NET_DVR_Cleanup();
+
                         return;
                     }
                     else
@@ -198,11 +209,6 @@ namespace ElApp.Views.WorkAreaView
                     }
                 });
             }
-        }
-
-        private void pictureHost1_ChildChanged(object sender, System.Windows.Forms.Integration.ChildChangedEventArgs e)
-        {
-
         }
     }
 }

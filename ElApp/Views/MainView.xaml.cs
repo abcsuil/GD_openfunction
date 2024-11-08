@@ -3,6 +3,11 @@ using System;
 using System.Windows;
 using System.Configuration;
 using System.IO;
+using ElApp.Extensions.NVR;
+using ElApp.Services.MsgBox;
+using System.Windows.Forms;
+using ElApp.Shared.Events;
+using Prism.Events;
 
 namespace ElApp.Views
 {
@@ -16,6 +21,7 @@ namespace ElApp.Views
             InitializeComponent();
         }
 
+        // Functions
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
             this.WindowState = System.Windows.WindowState.Normal;
