@@ -19,7 +19,8 @@
                             </LinearGradientBrush>
                         </Border.Background>
 
-                        <Border RenderTransformOrigin=".5,.5"
+                        <Border x:Name="innerBorder"
+                                RenderTransformOrigin=".5,.5"
                                 CornerRadius="{Binding RelativeSource={RelativeSource AncestorType=Border},Path=CornerRadius}">
                             <Border.RenderTransform>
                                 <ScaleTransform ScaleX=".92"
@@ -51,6 +52,24 @@
                                 <Setter.Value>
                                     <ScaleTransform ScaleX=".95"
                                                     ScaleY=".95" />
+                                </Setter.Value>
+                            </Setter>
+
+                            <Setter Property="RenderTransformOrigin"
+                                    Value=".5,.5" />
+                        </Trigger>
+
+                        <Trigger Property="Button.IsEnabled"
+                                 Value="False">
+                            <Setter TargetName="innerBorder"
+                                    Property="Background">
+                                <Setter.Value>
+                                    <LinearGradientBrush>
+                                        <GradientStop Offset="0"
+                                                      Color="#878787" />
+                                        <GradientStop Offset="1"
+                                                      Color="#585858" />
+                                    </LinearGradientBrush>
                                 </Setter.Value>
                             </Setter>
 

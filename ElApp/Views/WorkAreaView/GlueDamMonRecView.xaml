@@ -3,11 +3,15 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:wfc="clr-namespace:System.Windows.Forms;assembly=System.Windows.Forms"
+             xmlns:hc="https://handyorg.github.io/handycontrol"
              xmlns:local="clr-namespace:ElApp.Views.WorkAreaView"
              mc:Ignorable="d"
              d:DesignHeight="750"
              d:DesignWidth="1790">
-    <Grid Style="{StaticResource WorkAreaStyle}">
+    <Grid Style="{StaticResource WorkAreaStyle}"
+          TextElement.FontSize="25"
+          TextElement.FontWeight="Bold">
         <Grid.RowDefinitions>
             <RowDefinition Height="auto" />
             <RowDefinition Height="20" />
@@ -43,27 +47,299 @@
                     <RowDefinition Height="1*" />
                 </Grid.RowDefinitions>
 
-                <Grid Grid.Row="1">
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="1*" />
-                        <RowDefinition Height="auto" />
-                    </Grid.RowDefinitions>
+                <!--<Border BorderBrush="White"
+                        BorderThickness="2"
+                        CornerRadius="8"
+                        Margin="0,0,5,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="2*" />
+                            <ColumnDefinition Width="2*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
 
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="auto" />
-                        <ColumnDefinition Width="1*" />
-                    </Grid.ColumnDefinitions>
-                    
-                </Grid>
+                        <UniformGrid  Rows="2"
+                                      Height="120"
+                                      Grid.Column="0">
+                            <Grid Margin="5">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
 
-                <Grid Grid.Column="1">
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="auto" />
-                        <RowDefinition Height="1*" />
-                        <RowDefinition Height="auto" />
-                    </Grid.RowDefinitions>
-                </Grid>
+                                <TextBlock Width="120"
+                                           VerticalAlignment="Center"
+                                           Margin="30,0,0,0"
+                                           Text="设备IP" />
+                                <TextBox Width="250"
+                                         Height="40"
+                                         Grid.Column="1" />
+                            </Grid>
+
+                            <Grid Margin="5">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Width="120"
+                                           VerticalAlignment="Center"
+                                           Margin="30,0,0,0"
+                                           Text="用户名" />
+                                <TextBox Width="250"
+                                         Height="40"
+                                         Grid.Column="1" />
+                            </Grid>
+
+                        </UniformGrid>
+
+                        <UniformGrid Rows="2"
+                                     Grid.Column="1">
+                            <Grid Margin="5">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Width="120"
+                                           VerticalAlignment="Center"
+                                           Margin="30,0,0,0"
+                                           Text="设备端口" />
+                                <TextBox Width="250"
+                                         Height="40"
+                                         Grid.Column="1" />
+                            </Grid>
+
+                            <Grid Margin="5">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Width="120"
+                                           VerticalAlignment="Center"
+                                           Margin="30,0,0,0"
+                                           Text="密 码" />
+                                <TextBox Width="250"
+                                         Height="40"
+                                         Grid.Column="1" />
+                            </Grid>
+                        </UniformGrid>
+
+                        <Button Grid.Column="2"
+                                Content="登 录"
+                                FontSize="25"
+                                Width="180"
+                                Height="80"
+                                Margin="10"
+                                hc:BorderElement.CornerRadius="8"
+                                Foreground="White"
+                                Background="{StaticResource PrimaryBrush}" />
+                    </Grid>
+                </Border>-->
+
+                <Border Grid.Row="1"
+                        BorderBrush="White"
+                        BorderThickness="2"
+                        Margin="0,0,10,0"
+                        CornerRadius="8">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="1*" />
+                            <RowDefinition Height="auto" />
+                        </Grid.RowDefinitions>
+
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <ListView Name="listViewIPChannel"
+                                  Width="300"
+                                  FontSize="20"
+                                  Margin="15,25,5,25"
+                                  SelectionChanged="listViewIPChannel_SelectionChanged">
+                            <ListView.View>
+                                <GridView>
+                                    <GridViewColumn Header="通道"
+                                                    Width="150"
+                                                    DisplayMemberBinding="{Binding Channel}" />
+                                    <GridViewColumn Header="状态"
+                                                    Width="100"
+                                                    DisplayMemberBinding="{Binding Status}" />
+                                </GridView>
+                            </ListView.View>
+                        </ListView>
+
+                        <StackPanel Grid.Column="1"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center">
+                            <Viewbox Name="viewBox"
+                                     Stretch="Uniform"
+                                     Width="800"
+                                     Height="450"
+                                     HorizontalAlignment="Center"
+                                     VerticalAlignment="Center"
+                                     UseLayoutRounding="True">
+                                <WindowsFormsHost Name="pictureHostRec"
+                                                  Margin="0">
+                                    <wfc:PictureBox x:Name="VideoPlayWnd"
+                                                    BorderStyle="Fixed3D"
+                                                    Dock="None" />
+                                </WindowsFormsHost>
+                            </Viewbox>
+
+                            <ProgressBar Name="PlaybackprogressBar"
+                                         VerticalAlignment="Top"
+                                         Height="25"
+                                         Width="{Binding ElementName=viewBox, Path=Width}" />
+
+                            <WrapPanel Margin="0,43,0,0">
+                                <Button Name="btnPause"
+                                        FontSize="25"
+                                        Width="150"
+                                        Height="50"
+                                        d:Content="暂 停"
+                                        Click="btnPause_Click"
+                                        Margin="0,5,0,5" />
+                                <Button Name="btnSlow"
+                                        FontSize="25"
+                                        Width="150"
+                                        Height="50"
+                                        d:Content="慢 放"
+                                        Click="btnSlow_Click"
+                                        Margin="12,5,0,5" />
+                                <Button Name="btnFast"
+                                        FontSize="25"
+                                        Width="150"
+                                        Height="50"
+                                        d:Content="快 放"
+                                        Click="btnFast_Click"
+                                        Margin="12,5,0,5" />
+                                <Button Name="btnFrame"
+                                        FontSize="25"
+                                        Width="150"
+                                        Height="50"
+                                        d:Content="单 帧"
+                                        Click="btnFrame_Click"
+                                        Margin="12,5,0,5" />
+                                <Button Name="btnResume"
+                                        FontSize="25"
+                                        Width="150"
+                                        Height="50"
+                                        d:Content="恢复常速"
+                                        Click="btnResume_Click"
+                                        Margin="12,5,0,5" />
+                            </WrapPanel>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
             </Grid>
+
+            <Border Grid.Column="1"
+                    BorderBrush="White"
+                    BorderThickness="2"
+                    CornerRadius="8"
+                    Margin="10,0,0,0"
+                    Width="500">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="auto" />
+                        <RowDefinition Height="1*" />
+                        <RowDefinition Height="auto" />
+                    </Grid.RowDefinitions>
+
+                    <UniformGrid Rows="2"
+                                 Height="120">
+                        <Grid Margin="5">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <TextBlock FontSize="25"
+                                       Width="100"
+                                       VerticalAlignment="Center"
+                                       Margin="20,0,0,0"
+                                       Text="开始时间" />
+                            <DatePicker Grid.Column="1"
+                                        Name="dateTimeStart"
+                                        FontSize="20"
+                                        Width="300"
+                                        Height="40"
+                                        SelectedDate="{Binding StartDate}"
+                                        Margin="10,0,10,0" />
+                        </Grid>
+
+                        <Grid Margin="5">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="auto" />
+                                <ColumnDefinition Width="133*" />
+                                <ColumnDefinition Width="233*" />
+                            </Grid.ColumnDefinitions>
+
+                            <TextBlock FontSize="25"
+                                       Width="100"
+                                       VerticalAlignment="Center"
+                                       Margin="20,0,0,0"
+                                       Text="结束时间" />
+                            <DatePicker Grid.Column="1"
+                                        Name="dateTimeEnd"
+                                        FontSize="20"
+                                        Width="300"
+                                        Height="40"
+                                        SelectedDate="{Binding EndDate}"
+                                        Margin="33,5,33,5"
+                                        Grid.ColumnSpan="2" />
+                        </Grid>
+                    </UniformGrid>
+
+                    <ListView Grid.Row="1"
+                              Name="listViewFile"
+                              FontSize="20"
+                              Margin="15,5,15,5"
+                              SelectionChanged="listViewFile_SelectedChanged">
+                        <ListView.View>
+                            <GridView>
+                                <GridViewColumn Header="文件"
+                                                Width="120"
+                                                DisplayMemberBinding="{Binding File}" />
+                                <GridViewColumn Header="开始时间"
+                                                Width="150"
+                                                DisplayMemberBinding="{Binding StartTime}" />
+                                <GridViewColumn Header="结束时间"
+                                                Width="150"
+                                                DisplayMemberBinding="{Binding EndTime}" />
+                            </GridView>
+                        </ListView.View>
+                    </ListView>
+
+                    <WrapPanel Grid.Row="2"
+                               Margin="5">
+                        <Button FontSize="25"
+                                Width="150"
+                                Height="50"
+                                Content="搜 索"
+                                Margin="10,5,0,5"
+                                Click="btnSearch_Click" />
+                        <Button FontSize="25"
+                                Width="150"
+                                Height="50"
+                                Content="播 放"
+                                Margin="7,5,0,5"
+                                Click="btnPlaybackName_Click"
+                                Style="{StaticResource ButtonSuccess}" />
+                        <Button Name="btnStopPlayback"
+                                FontSize="25"
+                                Width="150"
+                                Height="50"
+                                Content="停 止"
+                                Click="btnStopPlayback_Click"
+                                Margin="7,5,0,5" />
+                    </WrapPanel>
+                </Grid>
+            </Border>
         </Grid>
     </Grid>
 </UserControl>

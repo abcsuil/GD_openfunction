@@ -1,5 +1,7 @@
 ﻿using ElApp.Core;
+using ElApp.Shared.Events;
 using Prism.Commands;
+using Prism.Events;
 using Prism.Navigation.Regions;
 using System;
 using System.Collections.Generic;

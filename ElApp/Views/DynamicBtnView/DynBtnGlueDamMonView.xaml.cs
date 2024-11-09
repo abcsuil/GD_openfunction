@@ -1,4 +1,6 @@
-﻿using System;
+﻿using ElApp.Shared.Events;
+using Prism.Events;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -20,9 +22,27 @@ namespace ElApp.Views.DynamicBtnView
     /// </summary>
     public partial class DynBtnGlueDamMonView : UserControl
     {
-        public DynBtnGlueDamMonView()
+        // Fields
+        private readonly IEventAggregator eventAggregator;
+
+
+        // Ctor
+        public DynBtnGlueDamMonView(IEventAggregator eventAggregator)
         {
             InitializeComponent();
+            OpenGlueDamMonView2Btn.IsEnabled = false;
+            OpenGlueDamMonRecViewBtn.IsEnabled = false;
+
+            this.eventAggregator = eventAggregator;
+            this.eventAggregator.GetEvent<RecEnableMsgEvent>().Subscribe(BtnEnable, arg => arg.Code == 100);
+        }
+
+
+        // Functions
+        private void BtnEnable(RecEnableMsgModel model)
+        {
+            OpenGlueDamMonView2Btn.IsEnabled = true;
+            OpenGlueDamMonRecViewBtn.IsEnabled = true;
         }
     }
 }

@@ -34,7 +34,7 @@ namespace ElApp.Views.WorkAreaView
 
         public CHCNetSDK.NET_DVR_USER_LOGIN_INFO struLogInfo;
         CHCNetSDK.LOGINRESULTCALLBACK LoginCallBack = null;
-        public CHCNetSDK.NET_DVR_DEVICEINFO_V40 DeviceInfo;
+        public static CHCNetSDK.NET_DVR_DEVICEINFO_V40 DeviceInfo;
 
 
         // Ctor
@@ -43,6 +43,7 @@ namespace ElApp.Views.WorkAreaView
             InitializeComponent();
 
             this.messageBox = messageBox;
+            this.eventAggregator = eventAggregator;
 
             // NVR initialization
             initResult = CHCNetSDK.NET_DVR_Init();
@@ -53,7 +54,7 @@ namespace ElApp.Views.WorkAreaView
             }
 
             //CHCNetSDK.NET_DVR_SetLogToFile(3, "\\SdkLog\\", true);
-            LoadNVR();
+            LoadNvrAsync();
 
             pictureBox1 = pictureHost1.Child as PictureBox;
             pictureBox1.MouseDoubleClick += PictureBox1_MouseDoubleClick;
@@ -131,7 +132,7 @@ namespace ElApp.Views.WorkAreaView
             right.Visibility = Visibility.Collapsed;
         }
 
-        private void LoadNVR()
+        private async void LoadNvrAsync()
         {
             CHCNetSDK.NET_DVR_PREVIEWINFO lpPreviewInfo1 = new CHCNetSDK.NET_DVR_PREVIEWINFO();
             lpPreviewInfo1.hPlayWnd = realPlayWnd1.Handle;//预览窗口
@@ -155,7 +156,7 @@ namespace ElApp.Views.WorkAreaView
 
             if (lUserID < 0)
             {
-                Task.Run(() =>
+                await Task.Run(() =>
                 {
                     struLogInfo = new CHCNetSDK.NET_DVR_USER_LOGIN_INFO();
 
@@ -208,6 +209,12 @@ namespace ElApp.Views.WorkAreaView
                         }
                     }
                 });
+
+                RecEnableMsgModel message = new RecEnableMsgModel()
+                {
+                    Code = 100
+                };
+                this.eventAggregator.GetEvent<RecEnableMsgEvent>().Publish(message);
             }
         }
     }
