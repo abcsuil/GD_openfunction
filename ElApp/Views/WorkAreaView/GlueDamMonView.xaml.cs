@@ -54,7 +54,6 @@ namespace ElApp.Views.WorkAreaView
             }
 
             //CHCNetSDK.NET_DVR_SetLogToFile(3, "\\SdkLog\\", true);
-            LoadNvrAsync();
 
             pictureBox1 = pictureHost1.Child as PictureBox;
             pictureBox1.MouseDoubleClick += PictureBox1_MouseDoubleClick;
@@ -64,6 +63,11 @@ namespace ElApp.Views.WorkAreaView
 
 
         // Functions
+        private void GlueDamMonView_Loaded(object sender, RoutedEventArgs e)
+        {
+            LoadNvrAsync();
+        }
+
         private void PictureBox1_MouseDoubleClick(object? sender, MouseEventArgs e)
         {
             viewBox1.Width = 1312;

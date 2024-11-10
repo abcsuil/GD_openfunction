@@ -51,19 +51,28 @@
                 <ledBtn:ElLedPushButton Width="110"
                                         Height="110"
                                         Margin="0,75,0,0"
-                                        Led="{Binding BtnLedLinerDrAuto}">
+                                        Led="{Binding BtnLedLinerDrAuto}"
+                                        PressChangedOnCommand="{Binding SetFlutingDrManOnCommand}"
+                                        PressChangedOffCommand="{Binding SetFlutingDrManOffCommand}"
+                                        ExecuteOnPressAndRelease="True">
                     <Image Source="\Assets\Button\Manual.png" />
                 </ledBtn:ElLedPushButton>
                 <ledBtn:ElLedPushButton Width="110"
                                         Height="110"
                                         Margin="0,0,0,0"
-                                        Led="{Binding BtnLedLinerDrCtrg}">
+                                        Led="{Binding BtnLedLinerDrCtrg}"
+                                        PressChangedOnCommand="{Binding SetFlutingDrCtrgOnCommand}"
+                                        PressChangedOffCommand="{Binding SetFlutingDrCtrgOffCommand}"
+                                        ExecuteOnPressAndRelease="True">
                     <Image Source="\Assets\Button\Centering.png" />
                 </ledBtn:ElLedPushButton>
                 <ledBtn:ElLedPushButton Width="110"
                                         Height="110"
                                         Margin="0,0,0,75"
-                                        Led="{Binding BtnLedLinerDrMan}">
+                                        Led="{Binding BtnLedLinerDrMan}"
+                                        PressChangedOnCommand="{Binding SetFlutingDrAutoOnCommand}"
+                                        PressChangedOffCommand="{Binding SetFlutingDrAutoOffCommand}"
+                                        ExecuteOnPressAndRelease="True">
                     <Image Source="\Assets\Button\Automatic.png" />
                 </ledBtn:ElLedPushButton>
             </UniformGrid>

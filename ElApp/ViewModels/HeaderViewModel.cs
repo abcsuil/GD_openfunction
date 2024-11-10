@@ -153,6 +153,15 @@ namespace ElApp.ViewModels
         private ConnectionStates plcConnectionState;
         private int plcScanTime;
         private string? userInfo;
+        private int plateFollowFluting;
+        private int plateFollowLiner;
+        private ushort customPopup;
+        private string flutingTxt;
+        private string linerTxt;
+        private string errorTxt;
+        private bool manAutoLed;
+        private string manualTxt;
+        private string automaticTxt;
 
         private readonly IPlcService plcService;
         private readonly AlarmService alarmService;
@@ -162,13 +171,6 @@ namespace ElApp.ViewModels
 
         Action<string, bool> action;
         private Dispatcher dispatcher = Application.Current.Dispatcher;
-
-        private int plateFollowFluting;
-        private int plateFollowLiner;
-        private ushort customPopup;
-        private string flutingTxt;
-        private string linerTxt;
-        private string errorTxt;
 
         public static AlarmData AlarmData { get; set; } = new AlarmData();
         public DelegateCommand LoginCommand { get; private set; }
@@ -250,6 +252,24 @@ namespace ElApp.ViewModels
             set { SetProperty(ref errorTxt, value); }
         }
 
+        public bool ManAutoLed
+        {
+            get { return manAutoLed; }
+            set { SetProperty(ref manAutoLed, value); }
+        }
+
+        public string ManualTxt
+        {
+            get { return manualTxt; }
+            set { SetProperty(ref manualTxt, value); }
+        }
+
+        public string AutomaticTxt
+        {
+            get { return automaticTxt; }
+            set { SetProperty(ref automaticTxt, value); }
+        }
+
 
         // Ctor
         public HeaderViewModel(IPlcService plcservice, AlarmService alarmService, Action<string, bool> alarmTrig,
@@ -285,6 +305,8 @@ namespace ElApp.ViewModels
             FlutingTxt = "瓦纸";
             LinerTxt = "里纸";
             ErrorTxt = "错误";
+            ManualTxt = "手动";
+            AutomaticTxt = "自动";
         }
 
 
@@ -333,6 +355,7 @@ namespace ElApp.ViewModels
             PlateFollowLiner = Convert.ToInt32(this.plcService.PlateFollowLiner);
 
             CustomPopup = this.plcService.CustomPopup;
+            ManAutoLed = this.plcService.ManAutoLed;
         }
 
         private void TimeTick(object? sender, EventArgs e)
@@ -380,6 +403,8 @@ namespace ElApp.ViewModels
             FlutingTxt = "瓦纸";
             LinerTxt = "里纸";
             ErrorTxt = "错误";
+            ManualTxt = "手动";
+            AutomaticTxt = "自动";
         }
 
         private void SwitchToEnglish(ChangeLangModel model)
@@ -387,6 +412,8 @@ namespace ElApp.ViewModels
             FlutingTxt = "Fluting";
             LinerTxt = "Liner";
             ErrorTxt = "Error";
+            ManualTxt = "Manual";
+            AutomaticTxt = "Automatic";
         }
     }
 }

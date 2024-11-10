@@ -165,53 +165,6 @@ namespace ElApp.ViewModels.WorkAreaViewModel
             OpSidePlateMinusOnCommand = new DelegateCommand(OpSidePlateMinusOn);
             OpSidePlateMinusOffCommand = new DelegateCommand(OpSidePlateMinusOff);
             OpSideOffsetEnterCommand = new DelegateCommand<object>(OpSideOffsetEnter);
-
-            // only for test
-            ChangeTbCommand = new DelegateCommand<object>(ChangeTb);
-
-            tf = new System.Timers.Timer();
-            tf.Interval = 2000;
-            tf.Elapsed += OnTimerElapsed;
-            tf.Start();
-        }
-
-
-        // Functions
-        // only for test
-        private void OnTimerElapsed(object? sender, ElapsedEventArgs e)
-        {
-            try
-            {
-                tf.Stop();
-
-                string? s = TB;
-                StringBuilder sb = new StringBuilder();
-                foreach (char c in s)
-                {
-                    if ((Convert.ToInt32(c) >= 48) && (Convert.ToInt32(c) <= 57))
-                    {
-                        sb.Append(c);
-                    }
-                }
-
-                int n = 0;
-                if (int.TryParse(sb.ToString(), out n))
-                {
-                    int number = Convert.ToInt32(sb.ToString());
-                    number += 1;
-                    TB = number.ToString() + "mm";
-                }
-            }
-            finally
-            {
-                tf.Start();
-            }
-        }
-
-        private void ChangeTb(object obj)
-        {
-            //var tbx = obj as TextBox;
-            //this.plcService.WriteDrSideOffset(float.Parse(tbx.Text));
         }
 
 

@@ -116,6 +116,12 @@ namespace ElApp.ViewModels
         public DelegateCommand OpenGlueDamMonViewCommand { get; private set; }
         public DelegateCommand OpenRealTimeAlarmViewCommand { get; private set; }
         public DelegateCommand OpenHistoricalAlarmViewCommand { get; private set; }
+        public DelegateCommand SetFlutingDrAutoOnCommand { get; private set; }
+        public DelegateCommand SetFlutingDrAutoOffCommand { get; private set; }
+        public DelegateCommand SetFlutingDrCtrgOnCommand { get; private set; }
+        public DelegateCommand SetFlutingDrCtrgOffCommand { get; private set; }
+        public DelegateCommand SetFlutingDrManOnCommand { get; private set; }
+        public DelegateCommand SetFlutingDrManOffCommand { get; private set; }
 
 
         // Ctor
@@ -143,6 +149,12 @@ namespace ElApp.ViewModels
             OpenGlueDamMonViewCommand = new DelegateCommand(OpenGlueDamMonView);
             OpenRealTimeAlarmViewCommand = new DelegateCommand(OpenRealTimeAlarmView);
             OpenHistoricalAlarmViewCommand = new DelegateCommand(OpenHistoricalAlarmView);
+            SetFlutingDrAutoOnCommand = new DelegateCommand(SetFlutingDrAutoOn);
+            SetFlutingDrAutoOffCommand = new DelegateCommand(SetFlutingDrAutoOff);
+            SetFlutingDrCtrgOnCommand = new DelegateCommand(SetFlutingDrCtrgOn);
+            SetFlutingDrCtrgOffCommand = new DelegateCommand(SetFlutingDrCtrgOff);
+            SetFlutingDrManOnCommand = new DelegateCommand(SetFlutingDrManOn);
+            SetFlutingDrManOffCommand = new DelegateCommand(SetFlutingDrManOff);
 
             IsVisElTracView = true;
             IsVisGlueDamView = true;
@@ -387,6 +399,36 @@ namespace ElApp.ViewModels
         private void PopUpOff(PopUpModel model)
         {
             PopUp = false;
+        }
+
+        private void SetFlutingDrAutoOn()
+        {
+            this.plcService.WriteSetFlutingDrAutoOn();
+        }
+
+        private void SetFlutingDrAutoOff()
+        {
+            this.plcService.WriteSetFlutingDrAutoOff();
+        }
+
+        private void SetFlutingDrCtrgOn()
+        {
+            this.plcService.WriteSetFlutingDrCtrgOn();
+        }
+
+        private void SetFlutingDrCtrgOff()
+        {
+            this.plcService.WriteSetFlutingDrCtrgOff();
+        }
+
+        private void SetFlutingDrManOn()
+        {
+            this.plcService.WriteSetLinerDrManOn();
+        }
+
+        private void SetFlutingDrManOff()
+        {
+            this.plcService.WriteSetLinerDrManOff();
         }
     }
 }

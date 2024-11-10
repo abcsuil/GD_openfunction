@@ -29,8 +29,7 @@
                       Width="110"
                       Height="110"
                       Margin="10,10,10,10"
-                      Style="{StaticResource ElToggleButton}"
-                      IsChecked="{Binding Test}">
+                      Style="{StaticResource ElToggleButton}">
             <Image>
                 <Image.Style>
                     <Style TargetType="Image">
@@ -66,8 +65,7 @@
                                     Width="110"
                                     Height="110"
                                     Margin="10,10,10,0"
-                                    Led="True"
-                                    >
+                                    Led="{Binding PlateFollowLiner}">
             <Image>
                 <Image.Style>
                     <Style TargetType="Image">
@@ -86,13 +84,24 @@
                     </Style>
                 </Image.Style>
             </Image>
+            <i:Interaction.Triggers>
+                <i:EventTrigger EventName="Checked">
+                    <i:CallMethodAction TargetObject="{Binding}"
+                                        MethodName="BackingPaperOn" />
+                </i:EventTrigger>
+
+                <i:EventTrigger EventName="Unchecked">
+                    <i:CallMethodAction TargetObject="{Binding}"
+                                        MethodName="BackingPaperOff" />
+                </i:EventTrigger>
+            </i:Interaction.Triggers>
         </ledtgbtn:ElLedToggleButton>
 
         <ledtgbtn:ElLedToggleButton DockPanel.Dock="Bottom"
                                     Width="110"
                                     Height="110"
                                     Margin="10,10,10,0"
-                                    Led="False">
+                                    Led="{Binding PlateFollowFluting}">
             <Image>
                 <Image.Style>
                     <Style TargetType="Image">
@@ -111,14 +120,27 @@
                     </Style>
                 </Image.Style>
             </Image>
+            <i:Interaction.Triggers>
+                <i:EventTrigger EventName="Checked">
+                    <i:CallMethodAction TargetObject="{Binding}"
+                                        MethodName="TilingPaperOn" />
+                </i:EventTrigger>
+
+                <i:EventTrigger EventName="Unchecked">
+                    <i:CallMethodAction TargetObject="{Binding}"
+                                        MethodName="TilingPaperOff" />
+                </i:EventTrigger>
+            </i:Interaction.Triggers>
         </ledtgbtn:ElLedToggleButton>
 
-        <Button DockPanel.Dock="Bottom"
-                Width="110"
-                Height="110"
-                Margin="10,10,10,0"
-                Style="{StaticResource ElStdButton}">
+        <ledtgbtn:ElStdPushButton DockPanel.Dock="Bottom"
+                                  Width="110"
+                                  Height="110"
+                                  Margin="10,10,10,0"
+                                  Style="{StaticResource ElStdButton}"
+                                  PressChangedOnCommand="{Binding ResetCommand}"
+                                  ExecuteOnPressAndRelease="True">
             <Image Source="/Assets/Button/Ok.png" />
-        </Button>
+        </ledtgbtn:ElStdPushButton>
     </DockPanel>
 </UserControl>

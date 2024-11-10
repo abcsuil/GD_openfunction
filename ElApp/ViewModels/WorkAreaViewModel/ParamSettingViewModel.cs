@@ -135,7 +135,6 @@ namespace ElApp.ViewModels.WorkAreaViewModel
             this.plcService = plcService;
 
             this.PropertyChanged += OnPropertyChanged;
-
         }
 
         private async void OnPropertyChanged(object? sender, PropertyChangedEventArgs e)

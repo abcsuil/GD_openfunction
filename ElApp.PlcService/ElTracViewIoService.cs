@@ -1,4 +1,5 @@
-﻿using Boolean = S7.Net.Types.Boolean;
+﻿using S7.Net;
+using Boolean = S7.Net.Types.Boolean;
 
 namespace ElApp.PlcService
 {
@@ -20,19 +21,99 @@ namespace ElApp.PlcService
             BtnLedLinerDrMan = Boolean.GetValue(VB0_VB719.Skip(155).Take(1).ToArray()[0], 2);
         }
 
-        public Task WriteSetFlutingDr()
+        public async Task WriteSetFlutingDrAutoOn()
         {
-            return Task.Run(() =>
+            await Task.Run(() =>
             {
-
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 105, false, 3);
+                Thread.Sleep(30);
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 205, false, 3);
+                Thread.Sleep(30);
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 105, true, 0);
+                Thread.Sleep(30);
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 205, true, 0);
+                Thread.Sleep(30);
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 105, false, 1);
+                Thread.Sleep(30);
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 205, false, 1);
+                Thread.Sleep(30);
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 105, false, 2);
+                Thread.Sleep(30);
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 205, false, 2);
             });
         }
 
-        public Task WriteSetLinerDr()
+        public async Task WriteSetFlutingDrAutoOff()
         {
-            return Task.Run(() =>
+            await Task.Run(() =>
             {
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 105, true, 3);
+                Thread.Sleep(30);
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 205, true, 3);
+            });
+        }
 
+        public async Task WriteSetFlutingDrCtrgOn()
+        {
+            await Task.Run(() =>
+            {
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 105, false, 3);
+                Thread.Sleep(30);
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 205, false, 3);
+                Thread.Sleep(30);
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 105, false, 0);
+                Thread.Sleep(30);
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 205, false, 0);
+                Thread.Sleep(30);
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 105, true, 1);
+                Thread.Sleep(30);
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 205, true, 1);
+                Thread.Sleep(30);
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 105, false, 2);
+                Thread.Sleep(30);
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 205, false, 2);
+            });
+        }
+
+        public async Task WriteSetFlutingDrCtrgOff()
+        {
+            await Task.Run(() =>
+            {
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 105, true, 3);
+                Thread.Sleep(30);
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 205, true, 3);
+            });
+        }
+
+        public async Task WriteSetLinerDrManOn()
+        {
+            await Task.Run(() =>
+            {
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 105, false, 3);
+                Thread.Sleep(30);
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 205, false, 3);
+                Thread.Sleep(30);
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 105, false, 0);
+                Thread.Sleep(30);
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 205, false, 0);
+                Thread.Sleep(30);
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 105, false, 1);
+                Thread.Sleep(30);
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 205, false, 1);
+                Thread.Sleep(30);
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 105, true, 2);
+                Thread.Sleep(30);
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 205, true, 2);
+            });
+        }
+
+        public async Task WriteSetLinerDrManOff()
+        {
+            await Task.Run(() =>
+            {
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 105, true, 3);
+                Thread.Sleep(30);
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 205, true, 3);
             });
         }
     }

@@ -161,21 +161,30 @@
             <ledbtn:ElLedPushButton Width="110"
                                     Height="110"
                                     Margin="20,10,10,10"
-                                    Led="{Binding BtnLedLinerDrAuto}">
+                                    Led="{Binding BtnLedLinerDrAuto}"
+                                    PressChangedOnCommand="{Binding SetFlutingDrManOnCommand}"
+                                    PressChangedOffCommand="{Binding SetFlutingDrManOffCommand}"
+                                    ExecuteOnPressAndRelease="True">
                 <Image Source="\Assets\Button\Manual.png" />
             </ledbtn:ElLedPushButton>
 
             <ledbtn:ElLedPushButton Width="110"
                                     Height="110"
                                     Margin="10"
-                                    Led="{Binding BtnLedLinerDrCtrg}">
+                                    Led="{Binding BtnLedLinerDrCtrg}"
+                                    PressChangedOnCommand="{Binding SetFlutingDrCtrgOnCommand}"
+                                    PressChangedOffCommand="{Binding SetFlutingDrCtrgOffCommand}"
+                                    ExecuteOnPressAndRelease="True">
                 <Image Source="\Assets\Button\Centering.png" />
             </ledbtn:ElLedPushButton>
 
             <ledbtn:ElLedPushButton Width="110"
                                     Height="110"
                                     Margin="10"
-                                    Led="{Binding BtnLedLinerDrMan}">
+                                    Led="{Binding BtnLedLinerDrMan}"
+                                    PressChangedOnCommand="{Binding SetFlutingDrAutoOnCommand}"
+                                    PressChangedOffCommand="{Binding SetFlutingDrAutoOffCommand}"
+                                    ExecuteOnPressAndRelease="True">
                 <Image Source="\Assets\Button\Automatic.png" />
             </ledbtn:ElLedPushButton>
         </DockPanel>

@@ -1,0 +1,19 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ElApp.PlcService
+{
+    public partial interface IPlcService
+    {
+        Task WriteReset();
+
+        Task WriteTilingPaper(bool value);
+
+        Task WriteBackingPaper(bool value);
+
+        Task WriteManAutoOpMode(bool value);
+    }
+}

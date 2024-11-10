@@ -28,7 +28,7 @@ namespace ElApp.PlcService
 
         partial void GlueDamSimulationViewRefreshValues(byte[] VB0_VB719);
 
-        partial void HeaderViewRefreshValues(byte[] VB0_VB719);
+        partial void HeaderViewRefreshValues(byte[] VB0_VB719, byte[] QB0_QB1);
 
         partial void ElTracViewRefreshValues(byte[] VB0_VB719);
 
@@ -124,7 +124,7 @@ namespace ElApp.PlcService
                     ParamSettingViewRefreshValues(VB0_VB719, VB2200_2219, VB2250_2251, VB2304_2307);
                     SensorSettingViewRefreshValues(VB0_VB719);
                     GlueDamSimulationViewRefreshValues(VB0_VB719);
-                    HeaderViewRefreshValues(VB0_VB719);
+                    HeaderViewRefreshValues(VB0_VB719, QB0_QB1);
                     ElTracViewRefreshValues(VB0_VB719);
                 }
                 else

@@ -13,26 +13,46 @@ namespace ElApp.ViewModels
     public class StaticBtnViewModel : NavigationViewModel
     {
         // Fields
+        private bool manAutoLed;
+        private bool plateFollowFluting;
+        private bool plateFollowLiner;
+
         private readonly IEventAggregator aggregator;
         private readonly IPlcService plcService;
-        public DelegateCommand NextCommand { get; private set; }
-        public DelegateCommand BackCommand { get; private set; }
 
-        // Only for test
-        private bool test;
 
-        public bool Test
+        //Properties
+        public bool ManAutoLed
         {
-            get { return test; }
-            set { SetProperty(ref test, value); }
+            get { return manAutoLed; }
+            set { SetProperty(ref manAutoLed, value); }
         }
+
+        public bool PlateFollowFluting
+        {
+            get { return plateFollowFluting; }
+            set { SetProperty(ref plateFollowFluting, value); }
+        }
+
+        public bool PlateFollowLiner
+        {
+            get { return plateFollowLiner; }
+            set { SetProperty(ref plateFollowLiner, value); }
+        }
+
+        //public DelegateCommand NextCommand { get; private set; }
+        //public DelegateCommand BackCommand { get; private set; }
+        public DelegateCommand ResetCommand { get; private set; }
+        public DelegateCommand TilingPaperCommand { get; private set; }
+        public DelegateCommand BackingPaperCommand { get; private set; }
 
 
         // Ctor
         public StaticBtnViewModel(IEventAggregator aggregator, IPlcService plcService)
         {
-            NextCommand = new DelegateCommand(Next);
-            BackCommand = new DelegateCommand(Back);
+            //NextCommand = new DelegateCommand(Next);
+            //BackCommand = new DelegateCommand(Back);
+            ResetCommand = new DelegateCommand(Reset);
 
             this.aggregator = aggregator;
             this.plcService = plcService;
@@ -41,13 +61,15 @@ namespace ElApp.ViewModels
             OnPlcServiceValuesRefreshed(null, EventArgs.Empty);
         }
 
-        private void OnPlcServiceValuesRefreshed(object? sender, EventArgs e)
-        {
-            
-        }
-
 
         // Functions
+        private void OnPlcServiceValuesRefreshed(object? sender, EventArgs e)
+        {
+            ManAutoLed = this.plcService.ManAutoLed;
+            PlateFollowFluting = this.plcService.PlateFollowFluting;
+            PlateFollowLiner = this.plcService.PlateFollowLiner;
+        }
+
         private void Next()
         {
             MessageModel message = new MessageModel()
@@ -70,14 +92,45 @@ namespace ElApp.ViewModels
             aggregator.GetEvent<MessageEvent>().Publish(message);
         }
 
+        private void Reset()
+        {
+            this.plcService.WriteReset();
+        }
+
         public void Automatic(object sender, RoutedEventArgs e)
         {
             var btn = sender as ToggleBlock;
+            this.plcService.WriteManAutoOpMode(true);
         }
 
         public void Manual(object sender, RoutedEventArgs e)
         {
             var btn = sender as ToggleBlock;
+            this.plcService.WriteManAutoOpMode(false);
+        }
+
+        public void TilingPaperOn(object sender, RoutedEventArgs e)
+        {
+            var btn = sender as ToggleBlock;
+            this.plcService.WriteTilingPaper(true);
+        }
+
+        public void TilingPaperOff(object sender, RoutedEventArgs e)
+        {
+            var btn = sender as ToggleBlock;
+            this.plcService.WriteTilingPaper(false);
+        }
+
+        public void BackingPaperOn(object sender, RoutedEventArgs e)
+        {
+            var btn = sender as ToggleBlock;
+            this.plcService.WriteBackingPaper(true);
+        }
+
+        public void BackingPaperOff(object sender, RoutedEventArgs e)
+        {
+            var btn = sender as ToggleBlock;
+            this.plcService.WriteBackingPaper(false);
         }
     }
 }

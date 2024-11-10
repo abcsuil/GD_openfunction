@@ -8,6 +8,8 @@ namespace ElApp.PlcService
 {
     public partial interface IPlcService
     {
+        public bool ManAutoLed { get; }
+
         public bool PlateFollowFluting { get; }
 
         public bool PlateFollowLiner { get; }

@@ -14,8 +14,16 @@ namespace ElApp.PlcService
 
         public bool BtnLedLinerDrMan { get; }
 
-        Task WriteSetFlutingDr();
+        Task WriteSetFlutingDrAutoOn();
 
-        Task WriteSetLinerDr();
+        Task WriteSetFlutingDrAutoOff();
+
+        Task WriteSetFlutingDrCtrgOn();
+
+        Task WriteSetFlutingDrCtrgOff();
+
+        Task WriteSetLinerDrManOn();
+
+        Task WriteSetLinerDrManOff();
     }
 }

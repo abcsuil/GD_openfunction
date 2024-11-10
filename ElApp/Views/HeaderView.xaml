@@ -95,7 +95,8 @@
                                    FontSize="25"
                                    FontWeight="Bold"
                                    TextTrimming="CharacterEllipsis"
-                                   Text="自动"
+                                   d:Text="自动"
+                                   Text="{cal:Binding '(ManAutoLed ? AutomaticTxt : ManualTxt)'}"
                                    Margin="0,6,0,0"
                                    HorizontalAlignment="Left" />
                     </StackPanel>
@@ -111,7 +112,7 @@
                                    FontWeight="Bold"
                                    TextTrimming="CharacterEllipsis"
                                    d:Text="瓦纸"
-                                   Text="{cal:Binding 'PlateFollowFluting > PlateFollowLiner ? FlutingTxt : PlateFollowFluting != PlateFollowLiner ? LinerTxt : ErrorTxt'}"
+                                   Text="{cal:Binding '(PlateFollowFluting > PlateFollowLiner ? FlutingTxt : PlateFollowFluting != PlateFollowLiner ? LinerTxt : ErrorTxt)'}"
                                    Margin="0,6,0,0"
                                    HorizontalAlignment="Left" />
                     </StackPanel>

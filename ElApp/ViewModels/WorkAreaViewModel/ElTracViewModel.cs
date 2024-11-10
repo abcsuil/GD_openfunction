@@ -1,5 +1,6 @@
 ﻿using ElApp.Core;
 using ElApp.PlcService;
+using Prism.Commands;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -16,7 +17,6 @@ namespace ElApp.ViewModels.WorkAreaViewModel
         private bool btnLedLinerDrMan;
 
         private readonly IPlcService plcService;
-
 
         // Properties
         public bool BtnLedLinerDrAuto
@@ -37,6 +37,13 @@ namespace ElApp.ViewModels.WorkAreaViewModel
             set { SetProperty(ref btnLedLinerDrMan, value); }
         }
 
+        public DelegateCommand SetFlutingDrAutoOnCommand { get; private set; }
+        public DelegateCommand SetFlutingDrAutoOffCommand { get; private set; }
+        public DelegateCommand SetFlutingDrCtrgOnCommand { get; private set; }
+        public DelegateCommand SetFlutingDrCtrgOffCommand { get; private set; }
+        public DelegateCommand SetFlutingDrManOnCommand { get; private set; }
+        public DelegateCommand SetFlutingDrManOffCommand { get; private set; }
+
 
         // Ctor
         public ElTracViewModel(IPlcService plcService)
@@ -45,6 +52,13 @@ namespace ElApp.ViewModels.WorkAreaViewModel
 
             this.plcService.ValuesRefreshed += OnPlcServiceValuesRefreshed;
             OnPlcServiceValuesRefreshed(null, EventArgs.Empty);
+
+            SetFlutingDrAutoOnCommand = new DelegateCommand(SetFlutingDrAutoOn);
+            SetFlutingDrAutoOffCommand = new DelegateCommand(SetFlutingDrAutoOff);
+            SetFlutingDrCtrgOnCommand = new DelegateCommand(SetFlutingDrCtrgOn);
+            SetFlutingDrCtrgOffCommand = new DelegateCommand(SetFlutingDrCtrgOff);
+            SetFlutingDrManOnCommand = new DelegateCommand(SetFlutingDrManOn);
+            SetFlutingDrManOffCommand = new DelegateCommand(SetFlutingDrManOff);
         }
 
 
@@ -56,9 +70,34 @@ namespace ElApp.ViewModels.WorkAreaViewModel
             BtnLedLinerDrMan = this.plcService.BtnLedLinerDrMan;
         }
 
-        private void WriteSetFlutingDr()
+        private void SetFlutingDrAutoOn()
         {
+            this.plcService.WriteSetFlutingDrAutoOn();
+        }
 
+        private void SetFlutingDrAutoOff()
+        {
+            this.plcService.WriteSetFlutingDrAutoOff();
+        }
+
+        private void SetFlutingDrCtrgOn()
+        {
+            this.plcService.WriteSetFlutingDrCtrgOn();
+        }
+
+        private void SetFlutingDrCtrgOff()
+        {
+            this.plcService.WriteSetFlutingDrCtrgOff();
+        }
+
+        private void SetFlutingDrManOn()
+        {
+            this.plcService.WriteSetLinerDrManOn();
+        }
+
+        private void SetFlutingDrManOff()
+        {
+            this.plcService.WriteSetLinerDrManOff();
         }
     }
 }
