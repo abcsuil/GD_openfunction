@@ -15,6 +15,7 @@
                 Width="110"
                 Margin="10,10,10,0"
                 Style="{StaticResource ElStdButton}">
+            <Image Source="\Assets\Button\Sensor.png" />
             <i:Interaction.Triggers>
                 <i:EventTrigger EventName="Click">
                     <i:CallMethodAction TargetObject="{Binding}"
@@ -27,6 +28,7 @@
                 Width="110"
                 Margin="10"
                 Style="{StaticResource ElStdButton}">
+            <Image Source="\Assets\Button\Simulation.png" />
             <i:Interaction.Triggers>
                 <i:EventTrigger EventName="Click">
                     <i:CallMethodAction TargetObject="{Binding}"

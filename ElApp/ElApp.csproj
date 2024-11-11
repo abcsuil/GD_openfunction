@@ -31,6 +31,7 @@
     <None Remove="Assets\Button\Flw_Liner_Off.png" />
     <None Remove="Assets\Button\Flw_Liner_On.png" />
     <None Remove="Assets\Button\Glue_Dam.png" />
+    <None Remove="Assets\Button\Left_Arrow.png" />
     <None Remove="Assets\Button\Manual.png" />
     <None Remove="Assets\Button\Monitor1.png" />
     <None Remove="Assets\Button\Monitor2.png" />
@@ -42,7 +43,11 @@
     <None Remove="Assets\Button\Para_Setting.png" />
     <None Remove="Assets\Button\Previous_View.png" />
     <None Remove="Assets\Button\Real_Time_Alarm.png" />
+    <None Remove="Assets\Button\Right_Arrow.png" />
+    <None Remove="Assets\Button\sensor.png" />
     <None Remove="Assets\Button\Service_Function.png" />
+    <None Remove="Assets\Button\simulation.png" />
+    <None Remove="Assets\Button\trend.png" />
     <None Remove="Assets\Button\User_Mgt.png" />
     <None Remove="Assets\Language.png" />
     <None Remove="Assets\Login\Password.png" />
@@ -91,6 +96,7 @@
     <Resource Include="Assets\Button\Flw_Liner_Off.png" />
     <Resource Include="Assets\Button\Flw_Liner_On.png" />
     <Resource Include="Assets\Button\Glue_Dam.png" />
+    <Resource Include="Assets\Button\Left_Arrow.png" />
     <Resource Include="Assets\Button\Manual.png" />
     <Resource Include="Assets\Button\Monitor1.png" />
     <Resource Include="Assets\Button\Monitor2.png" />
@@ -102,7 +108,11 @@
     <Resource Include="Assets\Button\Para_Setting.png" />
     <Resource Include="Assets\Button\Previous_View.png" />
     <Resource Include="Assets\Button\Real_Time_Alarm.png" />
+    <Resource Include="Assets\Button\Right_Arrow.png" />
+    <Resource Include="Assets\Button\sensor.png" />
     <Resource Include="Assets\Button\Service_Function.png" />
+    <Resource Include="Assets\Button\simulation.png" />
+    <Resource Include="Assets\Button\trend.png" />
     <Resource Include="Assets\Button\User_Mgt.png" />
     <Resource Include="Assets\Header\Language.png" />
     <Resource Include="Assets\Login\Password.png" />

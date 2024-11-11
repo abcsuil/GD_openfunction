@@ -66,9 +66,11 @@ namespace ElApp
             services.RegisterForNavigation<ElTracView>();
             services.RegisterForNavigation<GlueDamView>();
             services.RegisterForNavigation<ParamSettingView>();
+            services.RegisterForNavigation<ParamSetting2View>();
             services.RegisterForNavigation<SensorSettingView>();
             services.RegisterForNavigation<GlueDamSimView>();
             services.RegisterForNavigation<ServiceFuncView>();
+            services.RegisterForNavigation<ServiceFuncTrendView>();
             services.RegisterForNavigation<GlueDamMonView>();
             services.RegisterForNavigation<GlueDamMon2View>();
             services.RegisterForNavigation<GlueDamMonRecView>();
@@ -81,6 +83,7 @@ namespace ElApp
             services.RegisterForNavigation<DynBtnParamSettingView>();
             services.RegisterForNavigation<DynBtnGlueDamView>();
             services.RegisterForNavigation<DynBtnGlueDamMonView>();
+            services.RegisterForNavigation<DynBtnServiceFuncView>();
 
             // Dialog injection
             services.RegisterDialog<LoginView, LoginViewModel>("Login");
@@ -95,9 +98,11 @@ namespace ElApp
             ViewModelLocationProvider.Register<ElTracView, ElTracViewModel>();
             ViewModelLocationProvider.Register<GlueDamView, GlueDamViewModel>();
             ViewModelLocationProvider.Register<ParamSettingView, ParamSettingViewModel>();
+            ViewModelLocationProvider.Register<ParamSetting2View, ParamSetting2ViewModel>();
             ViewModelLocationProvider.Register<SensorSettingView, SensorSettingViewModel>();
             ViewModelLocationProvider.Register<GlueDamSimView, GlueDamSimViewModel>();
             ViewModelLocationProvider.Register<ServiceFuncView, ServiceFuncViewModel>();
+            ViewModelLocationProvider.Register<ServiceFuncTrendView, ServiceFuncTrendViewModel>();
             ViewModelLocationProvider.Register<UserMgtView, UserMgtViewModel>();
             ViewModelLocationProvider.Register<GlueDamMonView, GlueDamMonViewModel>();
             ViewModelLocationProvider.Register<GlueDamMon2View, GlueDamMon2ViewModel>();
@@ -111,6 +116,7 @@ namespace ElApp
             ViewModelLocationProvider.Register<DynBtnParamSettingView, DynBtnParamSettingViewModel>();
             ViewModelLocationProvider.Register<DynBtnGlueDamView, DynBtnGlueDamViewModel>();
             ViewModelLocationProvider.Register<DynBtnGlueDamMonView, DynBtnGlueDamMonViewModel>();
+            ViewModelLocationProvider.Register<DynBtnServiceFuncView, DynBtnServiceFuncViewModel>();
         }
     }
 }

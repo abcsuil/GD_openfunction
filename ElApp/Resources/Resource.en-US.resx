@@ -124,261 +124,261 @@
     <value>Production</value>
   </data>
   <data name="PlateFlwObject" xml:space="preserve">
-    <value>n/a</value>
+    <value>Dam stopper following target</value>
   </data>
   <data name="MachSpeed" xml:space="preserve">
-    <value>n/a</value>
+    <value>Machine speed display</value>
   </data>
   <data name="CpDrSideSensor" xml:space="preserve">
-    <value>n/a</value>
+    <value>Drive side baffle sensor value</value>
   </data>
   <data name="CpOpSideSensor" xml:space="preserve">
-    <value>n/a</value>
+    <value>Operating side baffle sensor value</value>
   </data>
   <data name="FlutingDrSideSensor" xml:space="preserve">
-    <value>n/a</value>
+    <value>Flute paper Drive side</value>
   </data>
   <data name="FlutingOpSideSensor" xml:space="preserve">
-    <value>n/a</value>
+    <value>Flute paper operating side</value>
   </data>
   <data name="FlutingWidth" xml:space="preserve">
-    <value>n/a</value>
+    <value>Flute paper width</value>
   </data>
   <data name="FlutingDifference" xml:space="preserve">
-    <value>n/a</value>
+    <value>Flute paper left/right difference</value>
   </data>
   <data name="LinerDrSideSensor" xml:space="preserve">
-    <value>n/a</value>
+    <value>Liner paper drive side</value>
   </data>
   <data name="LinerOpSideSensor" xml:space="preserve">
-    <value>n/a</value>
+    <value>Liner paper operation side</value>
   </data>
   <data name="LinerWidth" xml:space="preserve">
-    <value>n/a</value>
+    <value>Liner paper width</value>
   </data>
   <data name="LinerDifference" xml:space="preserve">
-    <value>n/a</value>
+    <value>Liner difference-left&amp;right </value>
   </data>
   <data name="ContactPlateDrPos" xml:space="preserve">
-    <value>n/a</value>
+    <value>Dam drive side position</value>
   </data>
   <data name="DrSideOffset" xml:space="preserve">
-    <value>n/a</value>
+    <value>Drive side offset</value>
   </data>
   <data name="ContactPlateOpPos" xml:space="preserve">
-    <value>n/a</value>
+    <value>Dam operating side position</value>
   </data>
   <data name="OpSideOffset" xml:space="preserve">
-    <value>n/a</value>
+    <value>Operating side offset</value>
   </data>
   <data name="GlueGrooveWidth" xml:space="preserve">
-    <value>n/a</value>
+    <value>Total width of the dam</value>
   </data>
   <data name="MechLimitBlock" xml:space="preserve">
-    <value>n/a</value>
+    <value>Deactive mechanical limit</value>
   </data>
   <data name="SoftLimitBlock" xml:space="preserve">
-    <value>n/a</value>
+    <value>Deactive software Limit</value>
   </data>
   <data name="BreakDetectEnable" xml:space="preserve">
-    <value>n/a</value>
+    <value>Paper break detection enable</value>
   </data>
   <data name="SoftLimitExt31" xml:space="preserve">
-    <value>n/a</value>
+    <value>Operating side outer limit</value>
   </data>
   <data name="SoftLimitInt31" xml:space="preserve">
-    <value>n/a</value>
+    <value>Operator side inner limit</value>
   </data>
   <data name="SoftLimitExt32" xml:space="preserve">
-    <value>n/a</value>
+    <value>Drive side outer limit</value>
   </data>
   <data name="SoftLimitInt32" xml:space="preserve">
-    <value>n/a</value>
+    <value>Drive side inner limit</value>
   </data>
   <data name="FlutingActDelay" xml:space="preserve">
-    <value>n/a</value>
+    <value>Flute action delay</value>
   </data>
   <data name="LinerActDelay" xml:space="preserve">
-    <value>n/a</value>
+    <value>Liner operation delay</value>
   </data>
   <data name="FlutLinerBreakWidth" xml:space="preserve">
-    <value>n/a</value>
+    <value>Flute Liner break width</value>
   </data>
   <data name="ObjectWidthFilterValue" xml:space="preserve">
-    <value>n/a</value>
+    <value>Flute width minus liner width is less than this value, then flute, otherwise liner</value>
   </data>
   <data name="SamplingFreq" xml:space="preserve">
-    <value>n/a</value>
+    <value>Sampling frequency</value>
   </data>
   <data name="SamplingTime" xml:space="preserve">
-    <value>n/a</value>
+    <value>Sampling time</value>
   </data>
   <data name="HeaderSpdSwitch" xml:space="preserve">
-    <value>n/a</value>
+    <value>Flute bar speed display</value>
   </data>
   <data name="FlutingRvsDirection" xml:space="preserve">
-    <value>n/a</value>
+    <value>Flute direction reverse</value>
   </data>
   <data name="LinerRvsDirection" xml:space="preserve">
-    <value>n/a</value>
+    <value>Reverse direction of liner</value>
   </data>
   <data name="Range32" xml:space="preserve">
-    <value>n/a</value>
+    <value>Range</value>
   </data>
   <data name="Range31" xml:space="preserve">
-    <value>n/a</value>
+    <value>Range</value>
   </data>
   <data name="SystemOffset31" xml:space="preserve">
-    <value>n/a</value>
+    <value>System Offset</value>
   </data>
   <data name="SystemOffset32" xml:space="preserve">
-    <value>n/a</value>
+    <value>System Offset</value>
   </data>
   <data name="FixedLength31" xml:space="preserve">
-    <value>n/a</value>
+    <value>Standard Width</value>
   </data>
   <data name="FixedLength32" xml:space="preserve">
-    <value>n/a</value>
+    <value>Standard Width</value>
   </data>
   <data name="Speed311" xml:space="preserve">
-    <value>n/a</value>
+    <value>Speed 1</value>
   </data>
   <data name="Speed312" xml:space="preserve">
-    <value>n/a</value>
+    <value>Speed 2</value>
   </data>
   <data name="Speed321" xml:space="preserve">
-    <value>n/a</value>
+    <value>Speed 1</value>
   </data>
   <data name="Speed322" xml:space="preserve">
-    <value>n/a</value>
+    <value>Speed 2</value>
   </data>
   <data name="SlowInterval31" xml:space="preserve">
-    <value>n/a</value>
+    <value>Variable speed range</value>
   </data>
   <data name="NeuInter31" xml:space="preserve">
-    <value>n/a</value>
+    <value>Neutral range</value>
   </data>
   <data name="SlowInterval32" xml:space="preserve">
-    <value>n/a</value>
+    <value>Variable speed range</value>
   </data>
   <data name="NeuInter32" xml:space="preserve">
-    <value>n/a</value>
+    <value>Neutral range</value>
   </data>
   <data name="OpPos31" xml:space="preserve">
-    <value>n/a</value>
+    <value>Operating position</value>
   </data>
   <data name="OpPos32" xml:space="preserve">
-    <value>n/a</value>
+    <value>Operating position</value>
   </data>
   <data name="FlutingLeftSensor" xml:space="preserve">
-    <value>n/a</value>
+    <value>Flute left sensor</value>
   </data>
   <data name="LinerLeftSensor" xml:space="preserve">
-    <value>n/a</value>
+    <value>Liner left sensor</value>
   </data>
   <data name="CpDrSide" xml:space="preserve">
-    <value>n/a</value>
+    <value>Drive side dam</value>
   </data>
   <data name="FlutingRightSensor" xml:space="preserve">
-    <value>n/a</value>
+    <value>Flute right sensor</value>
   </data>
   <data name="LinerRightSensor" xml:space="preserve">
-    <value>n/a</value>
+    <value>Liner right sensor</value>
   </data>
   <data name="PlateFuncSimulation" xml:space="preserve">
-    <value>n/a</value>
+    <value>Analog dam function</value>
   </data>
   <data name="DI00" xml:space="preserve">
-    <value>n/a</value>
+    <value>DI0.0-Operating side outward movement button EL</value>
   </data>
   <data name="DI01" xml:space="preserve">
-    <value>n/a</value>
+    <value>DI0.1-Operating side inward movement button EL</value>
   </data>
   <data name="DI02" xml:space="preserve">
-    <value>n/a</value>
+    <value>DI0.2-Driver side inward movement button EL</value>
   </data>
   <data name="DI03" xml:space="preserve">
-    <value>n/a</value>
+    <value>DI0.3-Driver side outer shift button EL</value>
   </data>
   <data name="DI04" xml:space="preserve">
-    <value>n/a</value>
+    <value>DI0.4-32 external shift signal (spare)</value>
   </data>
   <data name="DI05" xml:space="preserve">
-    <value>n/a</value>
+    <value>DI0.5-32 internal shift signal (spare)</value>
   </data>
   <data name="DI06" xml:space="preserve">
-    <value>n/a</value>
+    <value>DI0.6-31 internal shift signal (spare)</value>
   </data>
   <data name="DI07" xml:space="preserve">
-    <value>n/a</value>
+    <value>DI0.7-31 external shift signal (spare)</value>
   </data>
   <data name="DI10" xml:space="preserve">
-    <value>n/a</value>
+    <value>DI1.0-Increase feedback on operation side-standby</value>
   </data>
   <data name="DI11" xml:space="preserve">
-    <value>n/a</value>
+    <value>DI1.1-Operating side decrease feedback-standby</value>
   </data>
   <data name="DI12" xml:space="preserve">
-    <value>n/a</value>
+    <value>DI1.2-Driver side decrease feedback-standby</value>
   </data>
   <data name="DI13" xml:space="preserve">
-    <value>n/a</value>
+    <value>DI1.3-Driver side increase feedback-standby</value>
   </data>
   <data name="DI14" xml:space="preserve">
-    <value>n/a</value>
+    <value>DI1.4-Enable switch</value>
   </data>
   <data name="DI15" xml:space="preserve">
-    <value>n/a</value>
+    <value>DI1.5-Auto switch</value>
   </data>
   <data name="DQb6" xml:space="preserve">
-    <value>n/a</value>
+    <value>DQb.6-Spare</value>
   </data>
   <data name="DQb7" xml:space="preserve">
-    <value>n/a</value>
+    <value>DQb.7-Spare</value>
   </data>
   <data name="DQ00" xml:space="preserve">
-    <value>n/a</value>
+    <value>DQ0.0-Spare</value>
   </data>
   <data name="DQ01" xml:space="preserve">
-    <value>n/a</value>
+    <value>DQ0.1-Spare</value>
   </data>
   <data name="DQ02" xml:space="preserve">
-    <value>n/a</value>
+    <value>DQ0.2-Spare</value>
   </data>
   <data name="DQ03" xml:space="preserve">
-    <value>n/a</value>
+    <value>DQ0.3-operating side plus</value>
   </data>
   <data name="DQ04" xml:space="preserve">
-    <value>n/a</value>
+    <value>DQ0.4-Operating side minus</value>
   </data>
   <data name="DQ05" xml:space="preserve">
-    <value>n/a</value>
+    <value>DQ0.5-Drive side minus</value>
   </data>
   <data name="DQ06" xml:space="preserve">
-    <value>n/a</value>
+    <value>DQ0.6-drive side plus</value>
   </data>
   <data name="DQ07" xml:space="preserve">
-    <value>n/a</value>
+    <value>DQ0.7-standby</value>
   </data>
   <data name="DQ10" xml:space="preserve">
-    <value>n/a</value>
+    <value>DQ1.0-Enable</value>
   </data>
   <data name="DQ11" xml:space="preserve">
-    <value>n/a</value>
+    <value>DQ1.1-Automatic mode</value>
   </data>
   <data name="DQ12" xml:space="preserve">
-    <value>n/a</value>
+    <value>DQ1.2-Spare</value>
   </data>
   <data name="DQ13" xml:space="preserve">
-    <value>n/a</value>
+    <value>DQ1.3-Spare</value>
   </data>
   <data name="OneClickCalib" xml:space="preserve">
-    <value>n/a</value>
+    <value>One-touch calibration</value>
   </data>
   <data name="AIW16" xml:space="preserve">
-    <value>n/a</value>
+    <value>AIW16-Analog of drive-side sensor</value>
   </data>
   <data name="AIW18" xml:space="preserve">
-    <value>n/a</value>
+    <value>AIW18-Analog quantity of operation side sensor</value>
   </data>
 </root>

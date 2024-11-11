@@ -11,10 +11,10 @@
              d:DesignWidth="140">
     <DockPanel LastChildFill="False"
                Background="#9B9B9B">
-        <Button DockPanel.Dock="Top"
+        <!--<Button DockPanel.Dock="Top"
                 Height="110"
                 Width="110"
                 Margin="10"
-                Style="{StaticResource ElStdButton}" />
+                Style="{StaticResource ElStdButton}" />-->
     </DockPanel>
 </UserControl>

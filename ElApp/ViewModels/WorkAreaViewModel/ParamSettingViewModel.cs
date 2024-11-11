@@ -1,5 +1,6 @@
 ﻿using ElApp.Core;
 using ElApp.PlcService;
+using Prism.Commands;
 using Prism.Events;
 using Prism.Mvvm;
 using Prism.Navigation.Regions;
@@ -32,6 +33,7 @@ namespace ElApp.ViewModels.WorkAreaViewModel
         private bool flutingRvsDirection;
         private bool linerRvsDirection;
 
+        private readonly IRegionManager regionManager;
         private readonly IPlcService plcService;
 
 
@@ -126,17 +128,24 @@ namespace ElApp.ViewModels.WorkAreaViewModel
             set { SetProperty(ref linerRvsDirection, value); }
         }
 
-        private bool speedVis;
+        //private bool speedVis;
+
+        public DelegateCommand OpenParamSetting2ViewCommand { get; private set; }
 
 
         // Ctor
-        public ParamSettingViewModel(IPlcService plcService)
+        public ParamSettingViewModel(IRegionManager regionManager, IPlcService plcService)
         {
+            this.regionManager = regionManager;
             this.plcService = plcService;
 
             this.PropertyChanged += OnPropertyChanged;
+
+            OpenParamSetting2ViewCommand = new DelegateCommand(OpenParamSetting2View);
         }
 
+
+        // Functions
         private async void OnPropertyChanged(object? sender, PropertyChangedEventArgs e)
         {
             if (nameof(MechLimitBlock) == e.PropertyName)
@@ -165,8 +174,6 @@ namespace ElApp.ViewModels.WorkAreaViewModel
             }
         }
 
-
-        // Functions
         public void OnNavigatedTo(NavigationContext navigationContext)
         {
             MechLimitBlock = this.plcService.MechLimitBlock;
@@ -184,6 +191,11 @@ namespace ElApp.ViewModels.WorkAreaViewModel
             SamplingTime = this.plcService.SamplingTime;
             FlutingRvsDirection = this.plcService.FlutingRvsDirection;
             LinerRvsDirection = this.plcService.LinerRvsDirection;
+        }
+
+        private void OpenParamSetting2View()
+        {
+            this.regionManager.RequestNavigate("WorkAreaViewRegion", "ParamSetting2View");
         }
 
         public bool IsNavigationTarget(NavigationContext navigationContext)
