@@ -302,11 +302,22 @@ namespace ElApp.ViewModels
             LoginCommand = new DelegateCommand(Login);
             LanguageCommand = new DelegateCommand(Language);
 
-            FlutingTxt = "瓦纸";
-            LinerTxt = "里纸";
-            ErrorTxt = "错误";
-            ManualTxt = "手动";
-            AutomaticTxt = "自动";
+            if ("zh-CN" == ElApp.Resources.ResourceExtension.Instance.CurrentCulture)
+            {
+                FlutingTxt = "瓦纸";
+                LinerTxt = "里纸";
+                ErrorTxt = "错误";
+                ManualTxt = "手动";
+                AutomaticTxt = "自动";
+            }
+            else if ("en-US" == ElApp.Resources.ResourceExtension.Instance.CurrentCulture)
+            {
+                FlutingTxt = "Fluting";
+                LinerTxt = "Liner";
+                ErrorTxt = "Error";
+                ManualTxt = "Manual";
+                AutomaticTxt = "Automatic";
+            }
         }
 
 

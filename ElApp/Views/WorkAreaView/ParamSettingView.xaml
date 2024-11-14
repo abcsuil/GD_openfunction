@@ -4,10 +4,18 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:sliderBtn="clr-namespace:ElApp.Shared.Controls.Buttons;assembly=ElApp.Shared"
+             xmlns:converter="clr-namespace:ElApp.Converters"
+             xmlns:res="clr-namespace:ElApp.Resources"
+             xmlns:range="clr-namespace:ElApp.Extensions"
              xmlns:local="clr-namespace:ElApp.Views.WorkAreaView"
              mc:Ignorable="d"
              d:DesignHeight="750"
              d:DesignWidth="1790">
+
+    <UserControl.Resources>
+        <converter:InputNullFloatConverter x:Key="InputNullFloatConverter" />
+        <converter:InputNullUshortConverter x:Key="InputNullUshortConverter" />
+    </UserControl.Resources>
 
     <Grid TextElement.FontSize="25"
           TextElement.FontWeight="Bold"
@@ -52,7 +60,8 @@
                         <ColumnDefinition />
                         <ColumnDefinition />
                     </Grid.ColumnDefinitions>
-                    <TextBlock Text="机械限位屏蔽"
+                    <TextBlock d:Text="机械限位屏蔽"
+                               Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=MechLimitBlock}"
                                FontSize="25"
                                HorizontalAlignment="Left"
                                VerticalAlignment="Center"
@@ -71,7 +80,8 @@
                         <ColumnDefinition />
                         <ColumnDefinition />
                     </Grid.ColumnDefinitions>
-                    <TextBlock Text="程序软限位屏蔽"
+                    <TextBlock d:Text="程序软限位屏蔽"
+                               Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=SoftLimitBlock}"
                                FontSize="25"
                                HorizontalAlignment="Left"
                                VerticalAlignment="Center"
@@ -82,8 +92,7 @@
                                               Width="250"
                                               FontSize="25"
                                               Style="{StaticResource ElSliderButtonRect}"
-                                              IsChecked="{Binding SoftLimitBlock}"
-                                              Content="`" />
+                                              IsChecked="{Binding SoftLimitBlock}" />
                 </Grid>
 
                 <Grid Margin="0,5">
@@ -91,7 +100,8 @@
                         <ColumnDefinition />
                         <ColumnDefinition />
                     </Grid.ColumnDefinitions>
-                    <TextBlock Text="断纸检测启用"
+                    <TextBlock d:Text="断纸检测启用"
+                               Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=BreakDetectEnable}"
                                FontSize="25"
                                HorizontalAlignment="Left"
                                VerticalAlignment="Center"
@@ -105,72 +115,139 @@
                                               IsChecked="{Binding BreakDetectEnable}" />
                 </Grid>
 
-                <Grid Margin="0,5">
+                <Grid Margin="0,5"
+                      Focusable="True"
+                      FocusVisualStyle="{x:Null}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition />
                         <ColumnDefinition />
                     </Grid.ColumnDefinitions>
-                    <TextBlock Text="操作侧外限位"
+                    <TextBlock d:Text="操作侧外限位"
+                               Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=SoftLimitExt31}"
                                FontSize="25"
                                HorizontalAlignment="Left"
                                VerticalAlignment="Center"
                                Margin="50,0,0,0" />
                     <TextBox Grid.Column="1"
                              Width="250"
+                             GotFocus="TextBox_Float_OnGotFocus"
+                             LostFocus="TextBox_Float_OnLostFocus"
+                             KeyUp="TextBox_Float_KeyUp"
                              HorizontalContentAlignment="Center"
                              VerticalContentAlignment="Center"
-                             Text="{Binding SoftLimitExt31, StringFormat={}{0:F1}mm}" />
+                             Text="{Binding SoftLimitExt31, Converter={StaticResource InputNullFloatConverter}, ConverterParameter=1}"
+                             range:TextBoxFloatExtensions.FloatRange="True"
+                             range:TextBoxFloatExtensions.FloatMaximum="10000000000.0"
+                             range:TextBoxFloatExtensions.FloatMinimum="-10000000000.0"
+                             Height="45"
+                             Margin="26,0,25,0"
+                             VerticalAlignment="Top">
+                        <TextBox.InputBindings>
+                            <KeyBinding Command="{Binding SoftLimitExt31EnterCommand}"
+                                        CommandParameter="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=TextBox}}"
+                                        Key="Enter" />
+                        </TextBox.InputBindings>
+                    </TextBox>
                 </Grid>
 
-                <Grid Margin="0,5">
+                <Grid Margin="0,5"
+                      Focusable="True"
+                      FocusVisualStyle="{x:Null}">
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition />
-                        <ColumnDefinition />
+                        <ColumnDefinition Width="300*" />
+                        <ColumnDefinition Width="184*" />
+                        <ColumnDefinition Width="117*" />
                     </Grid.ColumnDefinitions>
-                    <TextBlock Text="操作侧内限位"
+                    <TextBlock d:Text="操作侧内限位"
+                               Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=SoftLimitInt31}"
                                FontSize="25"
                                HorizontalAlignment="Left"
                                VerticalAlignment="Center"
                                Margin="50,0,0,0" />
                     <TextBox Grid.Column="1"
                              Width="250"
+                             GotFocus="TextBox_Float_OnGotFocus"
+                             LostFocus="TextBox_Float_OnLostFocus"
+                             KeyUp="TextBox_Float_KeyUp"
                              HorizontalContentAlignment="Center"
                              VerticalContentAlignment="Center"
-                             Text="{Binding SoftLimitInt31, StringFormat={}{0:F1}mm}" />
+                             Text="{Binding SoftLimitInt31, Converter={StaticResource InputNullFloatConverter}, ConverterParameter=1}"
+                             range:TextBoxFloatExtensions.FloatRange="True"
+                             range:TextBoxFloatExtensions.FloatMaximum="10000000000.0"
+                             range:TextBoxFloatExtensions.FloatMinimum="-10000000000.0"
+                             Grid.ColumnSpan="2"
+                             Margin="26,0,25,0">
+                        <TextBox.InputBindings>
+                            <KeyBinding Command="{Binding SoftLimitInt31EnterCommand}"
+                                        CommandParameter="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=TextBox}}"
+                                        Key="Enter" />
+                        </TextBox.InputBindings>
+                    </TextBox>
                 </Grid>
 
-                <Grid Margin="0,5">
+                <Grid Margin="0,5"
+                      Focusable="True"
+                      FocusVisualStyle="{x:Null}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition />
                         <ColumnDefinition />
                     </Grid.ColumnDefinitions>
-                    <TextBlock Text="驱动侧外限位"
+                    <TextBlock d:Text="驱动侧外限位"
+                               Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=SoftLimitExt32}"
                                FontSize="25"
                                HorizontalAlignment="Left"
                                VerticalAlignment="Center"
                                Margin="50,0,0,0" />
                     <TextBox Grid.Column="1"
                              Width="250"
+                             GotFocus="TextBox_Float_OnGotFocus"
+                             LostFocus="TextBox_Float_OnLostFocus"
+                             KeyUp="TextBox_Float_KeyUp"
                              HorizontalContentAlignment="Center"
                              VerticalContentAlignment="Center"
-                             Text="{Binding SoftLimitExt32, StringFormat={}{0:F1}mm}" />
+                             Text="{Binding SoftLimitExt32, Converter={StaticResource InputNullFloatConverter}, ConverterParameter=1}"
+                             range:TextBoxFloatExtensions.FloatRange="True"
+                             range:TextBoxFloatExtensions.FloatMaximum="10000000000.0"
+                             range:TextBoxFloatExtensions.FloatMinimum="-10000000000.0">
+                        <TextBox.InputBindings>
+                            <KeyBinding Command="{Binding SoftLimitExt32EnterCommand}"
+                                        CommandParameter="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=TextBox}}"
+                                        Key="Enter" />
+                        </TextBox.InputBindings>
+                    </TextBox>
+
                 </Grid>
 
-                <Grid Margin="0,5">
+                <Grid Margin="0,5"
+                      Focusable="True"
+                      FocusVisualStyle="{x:Null}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition />
                         <ColumnDefinition />
                     </Grid.ColumnDefinitions>
-                    <TextBlock Text="驱动侧内限位"
+                    <TextBlock d:Text="驱动侧内限位"
+                               Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=SoftLimitInt32}"
                                FontSize="25"
                                HorizontalAlignment="Left"
                                VerticalAlignment="Center"
                                Margin="50,0,0,0" />
                     <TextBox Grid.Column="1"
                              Width="250"
+                             GotFocus="TextBox_Float_OnGotFocus"
+                             LostFocus="TextBox_Float_OnLostFocus"
+                             KeyUp="TextBox_Float_KeyUp"
                              HorizontalContentAlignment="Center"
                              VerticalContentAlignment="Center"
-                             Text="{Binding SoftLimitInt32, StringFormat={}{0:F1}mm}" />
+                             Text="{Binding SoftLimitInt32, Converter={StaticResource InputNullFloatConverter}, ConverterParameter=1}"
+                             range:TextBoxFloatExtensions.FloatRange="True"
+                             range:TextBoxFloatExtensions.FloatMaximum="10000000000.0"
+                             range:TextBoxFloatExtensions.FloatMinimum="-10000000000.0">
+                        <TextBox.InputBindings>
+                            <KeyBinding Command="{Binding SoftLimitInt32EnterCommand}"
+                                        CommandParameter="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=TextBox}}"
+                                        Key="Enter" />
+                        </TextBox.InputBindings>
+                    </TextBox>
                 </Grid>
 
                 <Grid Margin="0,5">
@@ -187,69 +264,116 @@
                              Visibility="Hidden" />
                 </Grid>
 
-                <Grid Margin="0,5">
+                <Grid Margin="0,5"
+                      Focusable="True"
+                      FocusVisualStyle="{x:Null}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition />
                         <ColumnDefinition />
                     </Grid.ColumnDefinitions>
-                    <TextBlock Text="瓦纸动作延迟"
+                    <TextBlock d:Text="瓦纸动作延迟"
+                               Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=FlutingActDelay}"
                                FontSize="25"
                                HorizontalAlignment="Left"
                                VerticalAlignment="Bottom"
                                Margin="50,0,0,8" />
                     <TextBox Grid.Column="1"
                              Width="250"
+                             GotFocus="TextBox_Ushort_Sec_OnGotFocus"
+                             LostFocus="TextBox_Ushort_Sec_OnLostFocus"
+                             KeyUp="TextBox_UShort_Sec_KeyUp"
                              HorizontalContentAlignment="Center"
                              VerticalContentAlignment="Center"
-                             Text="{Binding FlutingActDelay, StringFormat={}{0:F1}mm}" />
+                             Text="{Binding FlutingActDelay, Converter={StaticResource InputNullUshortConverter}, ConverterParameter='s'}"
+                             range:TextBoxUshortExtensions.UshortRange="True"
+                             range:TextBoxUshortExtensions.UshortMaximum="500"
+                             range:TextBoxFloatExtensions.FloatMinimum="0">
+                        <TextBox.InputBindings>
+                            <KeyBinding Command="{Binding FlutingActDelayEnterCommand}"
+                                        CommandParameter="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=TextBox}}"
+                                        Key="Enter" />
+                        </TextBox.InputBindings>
+                    </TextBox>
                 </Grid>
 
-                <Grid Margin="0,5">
+                <Grid Margin="0,5"
+                      Focusable="True"
+                      FocusVisualStyle="{x:Null}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition />
                         <ColumnDefinition />
                     </Grid.ColumnDefinitions>
-                    <TextBlock Text="里纸动作延迟"
+                    <TextBlock d:Text="里纸动作延迟"
+                               Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=LinerActDelay}"
                                FontSize="25"
                                HorizontalAlignment="Left"
                                VerticalAlignment="Center"
                                Margin="50,0,0,0" />
                     <TextBox Grid.Column="1"
                              Width="250"
+                             GotFocus="TextBox_Ushort_Sec_OnGotFocus"
+                             LostFocus="TextBox_Ushort_Sec_OnLostFocus"
+                             KeyUp="TextBox_UShort_Sec_KeyUp"
                              HorizontalContentAlignment="Center"
                              VerticalContentAlignment="Center"
-                             Text="{Binding LinerActDelay, StringFormat={}{0:F1}mm}" />
+                             Text="{Binding LinerActDelay, Converter={StaticResource InputNullUshortConverter}, ConverterParameter='s'}"
+                             range:TextBoxUshortExtensions.UshortRange="True"
+                             range:TextBoxUshortExtensions.UshortMaximum="500"
+                             range:TextBoxFloatExtensions.FloatMinimum="0">
+                        <TextBox.InputBindings>
+                            <KeyBinding Command="{Binding LinerActDelayEnterCommand}"
+                                        CommandParameter="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=TextBox}}"
+                                        Key="Enter" />
+                        </TextBox.InputBindings>
+                    </TextBox>
                 </Grid>
 
-                <Grid Margin="0,5">
+                <Grid Margin="0,5"
+                      Focusable="True"
+                      FocusVisualStyle="{x:Null}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition />
                         <ColumnDefinition />
                     </Grid.ColumnDefinitions>
-                    <TextBlock Text="瓦纸里纸断纸宽度"
+                    <TextBlock d:Text="瓦纸里纸断纸宽度"
+                               Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=FlutLinerBreakWidth}"
                                FontSize="25"
                                HorizontalAlignment="Left"
                                VerticalAlignment="Center"
                                Margin="50,0,0,0" />
                     <TextBox Grid.Column="1"
                              Width="250"
+                             GotFocus="TextBox_Float_OnGotFocus"
+                             LostFocus="TextBox_Float_OnLostFocus"
+                             KeyUp="TextBox_Float_KeyUp"
                              HorizontalContentAlignment="Center"
                              VerticalContentAlignment="Center"
-                             Text="{Binding FlutLinerBreakWidth, StringFormat={}{0:F0}mm}" />
+                             Text="{Binding FlutLinerBreakWidth, Converter={StaticResource InputNullFloatConverter}, ConverterParameter=0}"
+                             range:TextBoxFloatExtensions.FloatRange="True"
+                             range:TextBoxFloatExtensions.FloatMaximum="2000.0"
+                             range:TextBoxFloatExtensions.FloatMinimum="1.0">
+                        <TextBox.InputBindings>
+                            <KeyBinding Command="{Binding FlutLinerBreakWidthEnterCommand}"
+                                        CommandParameter="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=TextBox}}"
+                                        Key="Enter" />
+                        </TextBox.InputBindings>
+                    </TextBox>
                 </Grid>
             </UniformGrid>
 
             <UniformGrid Grid.Column="2"
                          Rows="11"
                          Margin="10,10,80,10">
-                <Grid>
+                <Grid Focusable="True"
+                      FocusVisualStyle="{x:Null}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
                     <Grid>
-                        <TextBlock Text="瓦纸宽度-里纸宽度&lt;=该值，
+                        <TextBlock d:Text="瓦纸宽度-里纸宽度&lt;=该值，
 则对瓦纸，否则对里纸"
+                                   Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=ObjectWidthFilterValue}"
                                    FontSize="23"
                                    HorizontalAlignment="Left"
                                    VerticalAlignment="Center"
@@ -260,41 +384,83 @@
                     <TextBox Grid.Column="1"
                              Margin="0,5"
                              Width="250"
+                             GotFocus="TextBox_Float_OnGotFocus"
+                             LostFocus="TextBox_Float_OnLostFocus"
+                             KeyUp="TextBox_Float_KeyUp"
                              HorizontalContentAlignment="Center"
                              VerticalContentAlignment="Center"
-                             Text="{Binding ObjectWidthFilterValue, StringFormat={}{0:F1}mm}" />
+                             Text="{Binding ObjectWidthFilterValue, Converter={StaticResource InputNullFloatConverter}, ConverterParameter=1}"
+                             range:TextBoxFloatExtensions.FloatRange="True"
+                             range:TextBoxFloatExtensions.FloatMaximum="10000000000.0"
+                             range:TextBoxFloatExtensions.FloatMinimum="-10000000000.0">
+                        <TextBox.InputBindings>
+                            <KeyBinding Command="{Binding ObjectWidthFilterValueEnterCommand}"
+                                        CommandParameter="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=TextBox}}"
+                                        Key="Enter" />
+                        </TextBox.InputBindings>
+                    </TextBox>
                 </Grid>
 
-                <Grid Margin="0,5">
+                <Grid Margin="0,5"
+                      Focusable="True"
+                      FocusVisualStyle="{x:Null}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition />
                         <ColumnDefinition />
                     </Grid.ColumnDefinitions>
-                    <TextBlock Text="采样次数"
+                    <TextBlock d:Text="采样次数"
+                               Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=SamplingFreq}"
                                FontSize="25"
                                HorizontalAlignment="Left"
                                VerticalAlignment="Center" />
                     <TextBox Grid.Column="1"
                              Width="250"
+                             GotFocus="TextBox_Ushort_OnGotFocus"
+                             LostFocus="TextBox_Ushort_OnLostFocus"
+                             KeyUp="TextBox_UShort_KeyUp"
                              HorizontalContentAlignment="Center"
                              VerticalContentAlignment="Center"
-                             Text="{Binding SamplingFreq, StringFormat={}{0:F0}mm}" />
+                             Text="{Binding SamplingFreq, Converter={StaticResource InputNullUshortConverter}}"
+                             range:TextBoxUshortExtensions.UshortRange="True"
+                             range:TextBoxUshortExtensions.UshortMaximum="20"
+                             range:TextBoxFloatExtensions.FloatMinimum="1">
+                        <TextBox.InputBindings>
+                            <KeyBinding Command="{Binding SamplingFreqEnterCommand}"
+                                        CommandParameter="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=TextBox}}"
+                                        Key="Enter" />
+                        </TextBox.InputBindings>
+                    </TextBox>
                 </Grid>
 
-                <Grid Margin="0,5">
+                <Grid Margin="0,5"
+                      Focusable="True"
+                      FocusVisualStyle="{x:Null}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition />
                         <ColumnDefinition />
                     </Grid.ColumnDefinitions>
-                    <TextBlock Text="采样时间"
+                    <TextBlock d:Text="采样时间"
+                               Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=SamplingTime}"
                                FontSize="25"
                                HorizontalAlignment="Left"
                                VerticalAlignment="Center" />
                     <TextBox Grid.Column="1"
                              Width="250"
+                             GotFocus="TextBox_Ushort_Sec_OnGotFocus"
+                             LostFocus="TextBox_Ushort_Sec_OnLostFocus"
+                             KeyUp="TextBox_UShort_Sec_KeyUp"
                              HorizontalContentAlignment="Center"
                              VerticalContentAlignment="Center"
-                             Text="{Binding SamplingTime, StringFormat={}{0:F0}mm}" />
+                             Text="{Binding SamplingTime, Converter={StaticResource InputNullUshortConverter}, ConverterParameter='s'}"
+                             range:TextBoxUshortExtensions.UshortRange="True"
+                             range:TextBoxUshortExtensions.UshortMaximum="100"
+                             range:TextBoxFloatExtensions.FloatMinimum="1">
+                        <TextBox.InputBindings>
+                            <KeyBinding Command="{Binding SamplingTimeEnterCommand}"
+                                        CommandParameter="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=TextBox}}"
+                                        Key="Enter" />
+                        </TextBox.InputBindings>
+                    </TextBox>
                 </Grid>
 
                 <Grid Margin="0,5">
@@ -302,7 +468,8 @@
                         <ColumnDefinition />
                         <ColumnDefinition />
                     </Grid.ColumnDefinitions>
-                    <TextBlock Text="标题栏速度显示"
+                    <TextBlock d:Text="标题栏速度显示"
+                               Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=HeaderSpdSwitch}"
                                FontSize="25"
                                HorizontalAlignment="Left"
                                VerticalAlignment="Center" />
@@ -321,7 +488,8 @@
                         <ColumnDefinition />
                         <ColumnDefinition />
                     </Grid.ColumnDefinitions>
-                    <TextBlock Text="瓦纸方向反向"
+                    <TextBlock d:Text="瓦纸方向反向"
+                               Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=FlutingRvsDirection}"
                                FontSize="25"
                                HorizontalAlignment="Left"
                                VerticalAlignment="Center" />
@@ -339,7 +507,8 @@
                         <ColumnDefinition />
                         <ColumnDefinition />
                     </Grid.ColumnDefinitions>
-                    <TextBlock Text="里纸方向反向"
+                    <TextBlock d:Text="里纸方向反向"
+                               Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=LinerRvsDirection}"
                                FontSize="25"
                                HorizontalAlignment="Left"
                                VerticalAlignment="Center" />

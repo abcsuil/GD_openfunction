@@ -1,9 +1,11 @@
 ﻿using ElApp.Shared.Events;
+using Microsoft.EntityFrameworkCore.Metadata.Conventions;
 using Prism.Events;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
@@ -12,6 +14,7 @@ using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using System.Windows.Media.TextFormatting;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
@@ -34,6 +37,8 @@ namespace ElApp.Views.WorkAreaView
             this.eventAggregator = eventAggregator;
         }
 
+
+        // Functions
         private void SpeedVisOff(object sender, RoutedEventArgs e)
         {
             ToggleMsgModel message = new ToggleMsgModel()
@@ -50,6 +55,168 @@ namespace ElApp.Views.WorkAreaView
                 Code = 101,
             };
             this.eventAggregator.GetEvent<ToggleMsgEvent>().Publish(message);
+        }
+
+        private void TextBox_Float_OnGotFocus(object sender, RoutedEventArgs e)
+        {
+            TextBox? tb = sender as TextBox;
+            if (tb == null) return;
+            tb.Clear();
+        }
+
+        private void TextBox_Float_OnLostFocus(object sender, RoutedEventArgs e)
+        {
+            TextBox? tb = sender as TextBox;
+            if (tb == null) return;
+            BindingExpression expression = tb.GetBindingExpression(TextBox.TextProperty);
+            if (expression == null) return;
+            // send current value to source
+            //expression.UpdateSource();
+            // enable updates from source
+            BindingOperations.ClearBinding(tb, TextBlock.TextProperty);
+            tb.SetBinding(TextBox.TextProperty, new Binding(expression.ParentBinding.Path.Path)
+            {
+                Mode = BindingMode.TwoWay,
+                UpdateSourceTrigger = UpdateSourceTrigger.LostFocus,
+                Converter = new Converters.InputNullFloatConverter(),
+                ConverterParameter = 1,
+            });
+
+            //Keyboard.ClearFocus();
+            //Keyboard.Focus((IInputElement)tb.Parent);
+        }
+
+        private void TextBox_Float_KeyUp(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.Enter)
+            {
+                TextBox? tb = sender as TextBox;
+                if (tb == null) return;
+                BindingExpression expression = tb.GetBindingExpression(TextBox.TextProperty);
+                if (expression == null) return;
+                // send current value to source
+                //expression.UpdateSource();
+                // enable updates from source
+                BindingOperations.ClearBinding(tb, TextBlock.TextProperty);
+                tb.SetBinding(TextBox.TextProperty, new Binding(expression.ParentBinding.Path.Path)
+                {
+                    Mode = BindingMode.TwoWay,
+                    UpdateSourceTrigger = UpdateSourceTrigger.LostFocus,
+                    Converter = new Converters.InputNullFloatConverter(),
+                    ConverterParameter = 1,
+                });
+
+                Keyboard.ClearFocus();
+                Keyboard.Focus((IInputElement)tb.Parent);
+            }
+        }
+
+        private void TextBox_Ushort_Sec_OnGotFocus(object sender, RoutedEventArgs e)
+        {
+            TextBox? tb = sender as TextBox;
+            if (tb == null) return;
+            tb.Clear();
+        }
+
+        private void TextBox_Ushort_Sec_OnLostFocus(object sender, RoutedEventArgs e)
+        {
+            TextBox? tb = sender as TextBox;
+            if (tb == null) return;
+            BindingExpression expression = tb.GetBindingExpression(TextBox.TextProperty);
+            if (expression == null) return;
+            // send current value to source
+            //expression.UpdateSource();
+            // enable updates from source
+            BindingOperations.ClearBinding(tb, TextBlock.TextProperty);
+            tb.SetBinding(TextBox.TextProperty, new Binding(expression.ParentBinding.Path.Path)
+            {
+                Mode = BindingMode.TwoWay,
+                UpdateSourceTrigger = UpdateSourceTrigger.LostFocus,
+                Converter = new Converters.InputNullUshortConverter(),
+                ConverterParameter = 's',
+            });
+
+            //Keyboard.ClearFocus();
+            //Keyboard.Focus((IInputElement)tb.Parent);
+        }
+
+        private void TextBox_UShort_Sec_KeyUp(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.Enter)
+            {
+                TextBox? tb = sender as TextBox;
+                if (tb == null) return;
+                BindingExpression expression = tb.GetBindingExpression(TextBox.TextProperty);
+                if (expression == null) return;
+                // send current value to source
+                //expression.UpdateSource();
+                // enable updates from source
+                BindingOperations.ClearBinding(tb, TextBlock.TextProperty);
+                tb.SetBinding(TextBox.TextProperty, new Binding(expression.ParentBinding.Path.Path)
+                {
+                    Mode = BindingMode.TwoWay,
+                    UpdateSourceTrigger = UpdateSourceTrigger.LostFocus,
+                    Converter = new Converters.InputNullUshortConverter(),
+                    ConverterParameter = 's',
+                });
+
+                Keyboard.ClearFocus();
+                Keyboard.Focus((IInputElement)tb.Parent);
+            }
+        }
+
+        private void TextBox_Ushort_OnGotFocus(object sender, RoutedEventArgs e)
+        {
+            TextBox? tb = sender as TextBox;
+            if (tb == null) return;
+            tb.Clear();
+        }
+
+        private void TextBox_Ushort_OnLostFocus(object sender, RoutedEventArgs e)
+        {
+            TextBox? tb = sender as TextBox;
+            if (tb == null) return;
+            BindingExpression expression = tb.GetBindingExpression(TextBox.TextProperty);
+            if (expression == null) return;
+            // send current value to source
+            //expression.UpdateSource();
+            // enable updates from source
+            BindingOperations.ClearBinding(tb, TextBlock.TextProperty);
+            tb.SetBinding(TextBox.TextProperty, new Binding(expression.ParentBinding.Path.Path)
+            {
+                Mode = BindingMode.TwoWay,
+                UpdateSourceTrigger = UpdateSourceTrigger.LostFocus,
+                Converter = new Converters.InputNullUshortConverter(),
+
+            });
+
+            //Keyboard.ClearFocus();
+            //Keyboard.Focus((IInputElement)tb.Parent);
+        }
+
+        private void TextBox_UShort_KeyUp(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.Enter)
+            {
+                TextBox? tb = sender as TextBox;
+                if (tb == null) return;
+                BindingExpression expression = tb.GetBindingExpression(TextBox.TextProperty);
+                if (expression == null) return;
+                // send current value to source
+                //expression.UpdateSource();
+                // enable updates from source
+                BindingOperations.ClearBinding(tb, TextBlock.TextProperty);
+                tb.SetBinding(TextBox.TextProperty, new Binding(expression.ParentBinding.Path.Path)
+                {
+                    Mode = BindingMode.TwoWay,
+                    UpdateSourceTrigger = UpdateSourceTrigger.LostFocus,
+                    Converter = new Converters.InputNullUshortConverter(),
+
+                });
+
+                Keyboard.ClearFocus();
+                Keyboard.Focus((IInputElement)tb.Parent);
+            }
         }
     }
 }

@@ -24,5 +24,59 @@ namespace ElApp.Views.WorkAreaView
         {
             InitializeComponent();
         }
+
+        private void TextBox_Float_OnGotFocus(object sender, RoutedEventArgs e)
+        {
+            TextBox? tb = sender as TextBox;
+            if (tb == null) return;
+            tb.Clear();
+        }
+
+        private void TextBox_Float_OnLostFocus(object sender, RoutedEventArgs e)
+        {
+            TextBox? tb = sender as TextBox;
+            if (tb == null) return;
+            BindingExpression expression = tb.GetBindingExpression(TextBox.TextProperty);
+            if (expression == null) return;
+            // send current value to source
+            //expression.UpdateSource();
+            // enable updates from source
+            BindingOperations.ClearBinding(tb, TextBlock.TextProperty);
+            tb.SetBinding(TextBox.TextProperty, new Binding(expression.ParentBinding.Path.Path)
+            {
+                Mode = BindingMode.TwoWay,
+                UpdateSourceTrigger = UpdateSourceTrigger.LostFocus,
+                Converter = new Converters.InputNullFloatConverter(),
+                ConverterParameter = 1,
+            });
+
+            //Keyboard.ClearFocus();
+            //Keyboard.Focus((IInputElement)tb.Parent);
+        }
+
+        private void TextBox_Float_KeyUp(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.Enter)
+            {
+                TextBox? tb = sender as TextBox;
+                if (tb == null) return;
+                BindingExpression expression = tb.GetBindingExpression(TextBox.TextProperty);
+                if (expression == null) return;
+                // send current value to source
+                //expression.UpdateSource();
+                // enable updates from source
+                BindingOperations.ClearBinding(tb, TextBlock.TextProperty);
+                tb.SetBinding(TextBox.TextProperty, new Binding(expression.ParentBinding.Path.Path)
+                {
+                    Mode = BindingMode.TwoWay,
+                    UpdateSourceTrigger = UpdateSourceTrigger.LostFocus,
+                    Converter = new Converters.InputNullFloatConverter(),
+                    ConverterParameter = 1,
+                });
+
+                Keyboard.ClearFocus();
+                Keyboard.Focus((IInputElement)tb.Parent);
+            }
+        }
     }
 }

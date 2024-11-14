@@ -69,7 +69,6 @@ namespace ElApp.ViewModels
             }
             else
             {
-
                 config.AppSettings.Settings["language"].Value = "zh-CN";
                 config.Save(ConfigurationSaveMode.Modified);
             }

@@ -1,4 +1,5 @@
-﻿using ElApp.Core;
+﻿using DryIoc.FastExpressionCompiler.LightExpression;
+using ElApp.Core;
 using ElApp.PlcService;
 using Prism.Commands;
 using Prism.Events;
@@ -10,6 +11,7 @@ using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Controls;
 using System.Windows.Media.Converters;
 
 namespace ElApp.ViewModels.WorkAreaViewModel
@@ -129,7 +131,16 @@ namespace ElApp.ViewModels.WorkAreaViewModel
         }
 
         //private bool speedVis;
-
+        public DelegateCommand<object> SoftLimitExt31EnterCommand { get; private set; }
+        public DelegateCommand<object> SoftLimitInt31EnterCommand { get; private set; }
+        public DelegateCommand<object> SoftLimitExt32EnterCommand { get; private set; }
+        public DelegateCommand<object> SoftLimitInt32EnterCommand { get; private set; }
+        public DelegateCommand<object> FlutingActDelayEnterCommand { get; private set; }
+        public DelegateCommand<object> LinerActDelayEnterCommand { get; private set; }
+        public DelegateCommand<object> FlutLinerBreakWidthEnterCommand { get; private set; }
+        public DelegateCommand<object> ObjectWidthFilterValueEnterCommand { get; private set; }
+        public DelegateCommand<object> SamplingFreqEnterCommand { get; private set; }
+        public DelegateCommand<object> SamplingTimeEnterCommand { get; private set; }
         public DelegateCommand OpenParamSetting2ViewCommand { get; private set; }
 
 
@@ -138,10 +149,22 @@ namespace ElApp.ViewModels.WorkAreaViewModel
         {
             this.regionManager = regionManager;
             this.plcService = plcService;
+            this.plcService.ValuesRefreshed += OnPlcServiceValuesRefreshed;
+            OnPlcServiceValuesRefreshed(null, EventArgs.Empty);
 
             this.PropertyChanged += OnPropertyChanged;
 
             OpenParamSetting2ViewCommand = new DelegateCommand(OpenParamSetting2View);
+            SoftLimitExt31EnterCommand = new DelegateCommand<object>(SoftLimitExt31Enter);
+            SoftLimitInt31EnterCommand = new DelegateCommand<object>(SoftLimitInt31Enter);
+            SoftLimitExt32EnterCommand = new DelegateCommand<object>(SoftLimitExt32Enter);
+            SoftLimitInt32EnterCommand = new DelegateCommand<object>(SoftLimitInt32Enter);
+            FlutingActDelayEnterCommand = new DelegateCommand<object>(FlutingActDelayEnter);
+            LinerActDelayEnterCommand = new DelegateCommand<object>(LinerActDelayEnter);
+            FlutLinerBreakWidthEnterCommand = new DelegateCommand<object>(FlutLinerBreakWidthEnter);
+            ObjectWidthFilterValueEnterCommand = new DelegateCommand<object>(ObjectWidthFilterValueEnter);
+            SamplingFreqEnterCommand = new DelegateCommand<object>(SamplingFreqEnter);
+            SamplingTimeEnterCommand = new DelegateCommand<object>(SamplingTimeEnter);
         }
 
 
@@ -160,10 +183,6 @@ namespace ElApp.ViewModels.WorkAreaViewModel
             {
                 await this.plcService.WriteBreakDetectEnable(BreakDetectEnable);
             }
-            else if (nameof(SamplingTime) == e.PropertyName)
-            {
-                await this.plcService.WriteSamplingTime(SamplingTime);
-            }
             else if (nameof(FlutingRvsDirection) == e.PropertyName)
             {
                 await this.plcService.WriteFlutingRvsDirection(FlutingRvsDirection);
@@ -179,6 +198,12 @@ namespace ElApp.ViewModels.WorkAreaViewModel
             MechLimitBlock = this.plcService.MechLimitBlock;
             SoftLimitBlock = this.plcService.SoftLimitBlock;
             BreakDetectEnable = this.plcService.BreakDetectEnable;
+            FlutingRvsDirection = this.plcService.FlutingRvsDirection;
+            LinerRvsDirection = this.plcService.LinerRvsDirection;
+        }
+
+        private void OnPlcServiceValuesRefreshed(object? sender, EventArgs e)
+        {
             SoftLimitExt31 = this.plcService.SoftLimitExt31;
             SoftLimitInt31 = this.plcService.SoftLimitInt31;
             SoftLimitExt32 = this.plcService.SoftLimitExt32;
@@ -189,8 +214,96 @@ namespace ElApp.ViewModels.WorkAreaViewModel
             ObjectWidthFilterValue = this.plcService.ObjectWidthFilterValue;
             SamplingFreq = this.plcService.SamplingFreq;
             SamplingTime = this.plcService.SamplingTime;
-            FlutingRvsDirection = this.plcService.FlutingRvsDirection;
-            LinerRvsDirection = this.plcService.LinerRvsDirection;
+        }
+
+        private void SoftLimitExt31Enter(object obj)
+        {
+            var tbx = obj as TextBox;
+            if ("" != tbx.Text)
+            {
+                this.plcService.WriteSoftLimitExt31(float.Parse(tbx.Text));
+            }
+        }
+
+        private void SoftLimitInt31Enter(object obj)
+        {
+            var tbx = obj as TextBox;
+            if ("" != tbx.Text)
+            {
+                this.plcService.WriteSoftLimitInt31(float.Parse(tbx.Text));
+            }
+        }
+
+        private void SoftLimitExt32Enter(object obj)
+        {
+            var tbx = obj as TextBox;
+            if ("" != tbx.Text)
+            {
+                this.plcService.WriteSoftLimitExt32(float.Parse(tbx.Text));
+            }
+        }
+
+        private void SoftLimitInt32Enter(object obj)
+        {
+            var tbx = obj as TextBox;
+            if ("" != tbx.Text)
+            {
+                this.plcService.WriteSoftLimitInt32(float.Parse(tbx.Text));
+            }
+        }
+
+        private void FlutingActDelayEnter(object obj)
+        {
+            var tbx = obj as TextBox;
+            if ("" != tbx.Text)
+            {
+                this.plcService.WriteFlutingActDelay(ushort.Parse(tbx.Text));
+            }
+        }
+
+        private void LinerActDelayEnter(object obj)
+        {
+            var tbx = obj as TextBox;
+            if ("" != tbx.Text)
+            {
+                this.plcService.WriteLinerActDelay(ushort.Parse(tbx.Text));
+            }
+        }
+
+        private void FlutLinerBreakWidthEnter(object obj)
+        {
+            var tbx = obj as TextBox;
+            if ("" != tbx.Text)
+            {
+                this.plcService.WriteFlutLinerBreakWidth(float.Parse(tbx.Text));
+            }
+        }
+
+        private void ObjectWidthFilterValueEnter(object obj)
+        {
+            var tbx = obj as TextBox;
+            if ("" != tbx.Text)
+            {
+                this.plcService.WriteObjectWidthFilterValue(float.Parse(tbx.Text));
+            }
+        }
+
+        private void SamplingFreqEnter(object obj)
+        {
+            var tbx = obj as TextBox;
+            if ("" != tbx.Text)
+            {
+                this.plcService.WriteSamplingFreq(ushort.Parse(tbx.Text));
+            }
+        }
+
+        private void SamplingTimeEnter(object obj)
+        {
+            var tbx = obj as TextBox;
+            if ("" != tbx.Text)
+            {
+                this.plcService.WriteSamplingTime(ushort.Parse(tbx.Text));
+            }
         }
 
         private void OpenParamSetting2View()

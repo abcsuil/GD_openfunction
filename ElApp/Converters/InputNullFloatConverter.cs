@@ -8,11 +8,20 @@ using System.Windows.Data;
 
 namespace ElApp.Converters
 {
-    public class InputNullConverter : IValueConverter
+    public class InputNullFloatConverter : IValueConverter
     {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
-            return Math.Round((float)value).ToString() + "mm";
+            int digits = 0;
+            bool success = int.TryParse(parameter.ToString(), out digits);
+            if (success)
+            {
+                return Math.Round((float)value, digits).ToString() + "mm";
+            }
+            else
+            {
+                return 0 + "mm";
+            }
         }
 
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)

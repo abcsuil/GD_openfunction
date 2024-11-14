@@ -211,14 +211,14 @@ namespace ElApp.Views.WorkAreaView
                             IntPtr pUser = new IntPtr();//用户数据
                             lRealHandle2 = CHCNetSDK.NET_DVR_RealPlay_V40(lUserID, ref lpPreviewInfo2, null/*RealData*/, pUser);
                         }
+
+                        RecEnableMsgModel message = new RecEnableMsgModel()
+                        {
+                            Code = 100
+                        };
+                        this.eventAggregator.GetEvent<RecEnableMsgEvent>().Publish(message);
                     }
                 });
-
-                RecEnableMsgModel message = new RecEnableMsgModel()
-                {
-                    Code = 100
-                };
-                this.eventAggregator.GetEvent<RecEnableMsgEvent>().Publish(message);
             }
         }
     }

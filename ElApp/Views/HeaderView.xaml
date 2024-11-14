@@ -105,7 +105,8 @@
                         <TextBlock TextWrapping="NoWrap"
                                    FontSize="15"
                                    TextTrimming="CharacterEllipsis"
-                                   Text="挡胶板跟随目标"
+                                   d:Text="挡胶板跟随目标"
+                                   Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=PlateFlwObject}"
                                    HorizontalAlignment="Left" />
                         <TextBlock TextWrapping="NoWrap"
                                    FontSize="25"
@@ -122,7 +123,8 @@
                                    TextWrapping="NoWrap"
                                    FontSize="15"
                                    TextTrimming="CharacterEllipsis"
-                                   Text="机器速度显示"
+                                   d:Text="机器速度显示"
+                                   Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=MachSpeed}"
                                    d:Visibility="Visible"
                                    Visibility="Collapsed"
                                    HorizontalAlignment="Left" />

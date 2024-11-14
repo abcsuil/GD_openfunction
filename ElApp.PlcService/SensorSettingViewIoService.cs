@@ -58,14 +58,6 @@ namespace ElApp.PlcService
             });
         }
 
-        public Task WriteSystemOffset31(float value)
-        {
-            return Task.Run(() =>
-            {
-                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 516, value, -1);
-            });
-        }
-
         public Task WriteSystemOffset32(float value)
         {
             return Task.Run(() =>
@@ -74,11 +66,11 @@ namespace ElApp.PlcService
             });
         }
 
-        public Task WriteFixedLength31(float value)
+        public Task WriteSystemOffset31(float value)
         {
             return Task.Run(() =>
             {
-                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 18, value, -1);
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 516, value, -1);
             });
         }
 
@@ -90,19 +82,11 @@ namespace ElApp.PlcService
             });
         }
 
-        public Task WriteSlowInterval31(float value)
+        public Task WriteFixedLength31(float value)
         {
             return Task.Run(() =>
             {
-                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 34, value, -1);
-            });
-        }
-
-        public Task WriteNeuInter31(float value)
-        {
-            return Task.Run(() =>
-            {
-                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 38, value, -1);
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 18, value, -1);
             });
         }
 
@@ -114,11 +98,27 @@ namespace ElApp.PlcService
             });
         }
 
+        public Task WriteSlowInterval31(float value)
+        {
+            return Task.Run(() =>
+            {
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 34, value, -1);
+            });
+        }
+
         public Task WriteNeuInter32(float value)
         {
             return Task.Run(() =>
             {
                 s7Protocol.WriteToPLC(DataType.DataBlock, 1, 46, value, -1);
+            });
+        }
+
+        public Task WriteNeuInter31(float value)
+        {
+            return Task.Run(() =>
+            {
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 38, value, -1);
             });
         }
     }

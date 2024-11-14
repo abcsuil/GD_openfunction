@@ -205,8 +205,7 @@
     <value>瓦纸里纸断纸宽度</value>
   </data>
   <data name="ObjectWidthFilterValue" xml:space="preserve">
-    <value>瓦纸宽度-里纸宽度&amp;lt;=该值，
-则对瓦纸，否则对里纸</value>
+    <value>瓦纸宽度-里纸宽度&amp;lt;=该值，则对瓦纸，否则对里纸</value>
   </data>
   <data name="SamplingFreq" xml:space="preserve">
     <value>采样次数</value>

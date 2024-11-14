@@ -54,9 +54,9 @@ namespace ElApp.Views.WorkAreaView
         private void TextBox_OnGotFocus(object sender, RoutedEventArgs e)
         {
             TextBox? tb = sender as TextBox;
+            if (tb == null) return;
             tb.Clear();
 
-            if (tb == null) return;
             BindingExpression expression = tb.GetBindingExpression(TextBox.TextProperty);
             if (expression == null) return;
             // disable updates from source
@@ -66,7 +66,27 @@ namespace ElApp.Views.WorkAreaView
                 Mode = BindingMode.OneWayToSource,
                 UpdateSourceTrigger = UpdateSourceTrigger.Explicit,
                 FallbackValue = tb.Text,
-                Converter = new Converters.InputNullConverter(),
+                Converter = new Converters.InputNullFloatConverter(),
+                ConverterParameter = 0,
+            });
+        }
+
+        private void TextBox_OnLostFocus(object sender, RoutedEventArgs e)
+        {
+            TextBox? tb = sender as TextBox;
+            if (tb == null) return;
+            BindingExpression expression = tb.GetBindingExpression(TextBox.TextProperty);
+            if (expression == null) return;
+            // send current value to source
+            //expression.UpdateSource();
+            // enable updates from source
+            BindingOperations.ClearBinding(tb, TextBlock.TextProperty);
+            tb.SetBinding(TextBox.TextProperty, new Binding(expression.ParentBinding.Path.Path)
+            {
+                Mode = BindingMode.TwoWay,
+                UpdateSourceTrigger = UpdateSourceTrigger.LostFocus,
+                Converter = new Converters.InputNullFloatConverter(),
+                ConverterParameter = 0,
             });
         }
 
@@ -86,7 +106,8 @@ namespace ElApp.Views.WorkAreaView
                 {
                     Mode = BindingMode.TwoWay,
                     UpdateSourceTrigger = UpdateSourceTrigger.LostFocus,
-                    Converter = new Converters.InputNullConverter(),
+                    Converter = new Converters.InputNullFloatConverter(),
+                    ConverterParameter = 0,
                 });
 
                 Keyboard.ClearFocus();

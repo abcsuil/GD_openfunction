@@ -32,20 +32,24 @@ namespace ElApp.PlcService
 
         Task WriteRange31(float value);
 
-        Task WriteSystemOffset31(float value);
-
         Task WriteSystemOffset32(float value);
 
-        Task WriteFixedLength31(float value);
+        Task WriteSystemOffset31(float value);
 
         Task WriteFixedLength32(float value);
 
-        Task WriteSlowInterval31(float value);
-
-        Task WriteNeuInter31(float value);
+        Task WriteFixedLength31(float value);
 
         Task WriteSlowInterval32(float value);
 
+        Task WriteSlowInterval31(float value);
+
         Task WriteNeuInter32(float value);
+
+        Task WriteNeuInter31(float value);
+
+
+
+
     }
 }

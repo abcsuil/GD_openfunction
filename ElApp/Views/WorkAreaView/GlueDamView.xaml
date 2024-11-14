@@ -7,6 +7,8 @@
              xmlns:converter="clr-namespace:ElApp.Converters"
              xmlns:hc="https://handyorg.github.io/handycontrol"
              xmlns:tfpb="clr-namespace:ElApp.Shared.Controls.Buttons;assembly=ElApp.Shared"
+             xmlns:res="clr-namespace:ElApp.Resources"
+             xmlns:range="clr-namespace:ElApp.Extensions"
              xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
              xmlns:local="clr-namespace:ElApp.Views.WorkAreaView"
              mc:Ignorable="d"
@@ -15,7 +17,7 @@
 
     <UserControl.Resources>
         <converter:BooleanToBrushRGConverter x:Key="BooleanToBrushRGConverter" />
-        <converter:InputNullConverter x:Key="InputNullConverter" />
+        <converter:InputNullFloatConverter x:Key="InputNullFloatConverter" />
     </UserControl.Resources>
 
     <Grid TextElement.FontSize="25"
@@ -85,7 +87,8 @@
                                BorderThickness="0"
                                Background="Transparent"
                                VerticalAlignment="Center"
-                               Content="驱动侧挡胶板传感器值" />
+                               d:Content="驱动侧挡胶板传感器值"
+                               Content="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=CpDrSideSensor}" />
                         <TextBlock FontSize="25"
                                    FontWeight="Bold"
                                    HorizontalAlignment="Center"
@@ -121,7 +124,8 @@
                                BorderThickness="0"
                                Background="Transparent"
                                VerticalAlignment="Center"
-                               Content="操作侧挡胶板传感器值" />
+                               d:Content="操作侧挡胶板传感器值"
+                               Content="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=CpOpSideSensor}" />
                         <TextBlock FontSize="25"
                                    FontWeight="Bold"
                                    HorizontalAlignment="Center"
@@ -192,25 +196,29 @@
                                    VerticalAlignment="Center"
                                    HorizontalAlignment="Left"
                                    Margin="60,0,0,0"
-                                   Text="瓦纸驱动侧" />
+                                   d:Text="瓦纸驱动侧"
+                                   Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=FlutingDrSideSensor}" />
                         <TextBlock FontSize="25"
                                    FontWeight="Bold"
                                    VerticalAlignment="Center"
                                    HorizontalAlignment="Left"
                                    Margin="108,0,0,0"
-                                   Text="瓦纸宽度" />
+                                   d:Text="瓦纸宽度"
+                                   Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=FlutingWidth}" />
                         <TextBlock FontSize="25"
                                    FontWeight="Bold"
                                    VerticalAlignment="Center"
                                    HorizontalAlignment="Right"
                                    Margin="0,0,82,0"
-                                   Text="瓦纸左右差值" />
+                                   d:Text="瓦纸左右差值"
+                                   Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=FlutingDifference}" />
                         <TextBlock FontSize="25"
                                    FontWeight="Bold"
                                    VerticalAlignment="Center"
                                    HorizontalAlignment="Right"
                                    Margin="0,0,65,0"
-                                   Text="瓦纸操作侧" />
+                                   d:Text="瓦纸操作侧"
+                                   Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=FlutingOpSideSensor}" />
                     </UniformGrid>
                 </Border>
             </StackPanel>
@@ -284,7 +292,8 @@
                                    FontWeight="Bold"
                                    TextTrimming="CharacterEllipsis"
                                    HorizontalAlignment="Center"
-                                   Text="挡胶板驱动侧位置" />
+                                   d:Text="挡胶板驱动侧位置"
+                                   Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=ContactPlateDrPos}" />
                     </StackPanel>
 
                     <tfpb:ElStdPushButton Name="DrSidePlateMinusBtn"
@@ -346,7 +355,8 @@
                                FontWeight="Bold"
                                TextTrimming="CharacterEllipsis"
                                HorizontalAlignment="Center"
-                               Text="隔糊总宽" />
+                               d:Text="隔糊总宽"
+                               Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=GlueGrooveWidth}" />
                 </StackPanel>
 
                 <UniformGrid Grid.Column="2"
@@ -408,7 +418,8 @@
                                    FontWeight="Bold"
                                    TextTrimming="CharacterEllipsis"
                                    HorizontalAlignment="Center"
-                                   Text="挡胶板操作侧位置" />
+                                   d:Text="挡胶板操作侧位置"
+                                   Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=ContactPlateOpPos}" />
                     </StackPanel>
 
                     <tfpb:ElStdPushButton Name="OpSidePlateMinusBtn"
@@ -452,10 +463,13 @@
                         </i:Interaction.Triggers>
                         <Image Source="\Assets\Button\Arrow_SXS_Left.png" />
                     </Button>
+
                     <StackPanel>
                         <Grid Width="200"
                               Height="60"
-                              Margin="0,30,0,10">
+                              Margin="0,30,0,10"
+                              Focusable="True"
+                              FocusVisualStyle="{x:Null}">
                             <Rectangle Width="200"
                                        Height="60"
                                        Fill="White"
@@ -490,10 +504,14 @@
                                      HorizontalAlignment="Center"
                                      VerticalAlignment="Center"
                                      GotFocus="TextBox_OnGotFocus"
+                                     LostFocus="TextBox_OnLostFocus"
                                      KeyUp="TextBox_KeyUp"
                                      Background="Transparent"
                                      TextAlignment="Center"
-                                     Text="{Binding DrSideOffset, Converter={StaticResource InputNullConverter}}">
+                                     Text="{Binding DrSideOffset, Converter={StaticResource InputNullFloatConverter}, ConverterParameter=0}"
+                                     range:TextBoxFloatExtensions.FloatRange="True"
+                                     range:TextBoxFloatExtensions.FloatMaximum="10000000000.0"
+                                     range:TextBoxFloatExtensions.FloatMinimum="-10000000000.0">
                                 <TextBox.InputBindings>
                                     <KeyBinding Command="{Binding DrSideOffsetEnterCommand}"
                                                 CommandParameter="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=TextBox}}"
@@ -507,7 +525,8 @@
                                    FontWeight="Bold"
                                    TextTrimming="CharacterEllipsis"
                                    HorizontalAlignment="Center"
-                                   Text="驱动侧偏移" />
+                                   d:Text="驱动侧偏移"
+                                   Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=DrSideOffset}" />
                     </StackPanel>
                     <Button Name="DrSideOffsetMinusOneBtn"
                             Width="110"
@@ -546,7 +565,9 @@
                     <StackPanel>
                         <Grid Width="200"
                               Height="60"
-                              Margin="0,30,0,10">
+                              Margin="0,30,0,10"
+                              Focusable="True"
+                              FocusVisualStyle="{x:Null}">
                             <Rectangle Width="200"
                                        Height="60"
                                        Fill="White"
@@ -581,10 +602,14 @@
                                      HorizontalAlignment="Center"
                                      VerticalAlignment="Center"
                                      GotFocus="TextBox_OnGotFocus"
+                                     LostFocus="TextBox_OnLostFocus"
                                      KeyUp="TextBox_KeyUp"
                                      Background="Transparent"
                                      TextAlignment="Center"
-                                     Text="{Binding OpSideOffset, Converter={StaticResource InputNullConverter}}">
+                                     Text="{Binding OpSideOffset, Converter={StaticResource InputNullFloatConverter}, ConverterParameter=0}"
+                                     range:TextBoxFloatExtensions.FloatRange="True"
+                                     range:TextBoxFloatExtensions.FloatMaximum="10000000000.0"
+                                     range:TextBoxFloatExtensions.FloatMinimum="-10000000000.0">
                                 <TextBox.InputBindings>
                                     <KeyBinding Command="{Binding OpSideOffsetEnterCommand}"
                                                 CommandParameter="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=TextBox}}"
@@ -598,7 +623,8 @@
                                    FontWeight="Bold"
                                    TextTrimming="CharacterEllipsis"
                                    HorizontalAlignment="Center"
-                                   Text="操作侧偏移" />
+                                   d:Text="操作侧偏移"
+                                   Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=OpSideOffset}" />
                     </StackPanel>
 
                     <Button Width="110"
@@ -631,25 +657,29 @@
                                    VerticalAlignment="Center"
                                    HorizontalAlignment="Left"
                                    Margin="60,0,0,0"
-                                   Text="里纸驱动侧" />
+                                   d:Text="里纸驱动侧"
+                                   Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=LinerDrSideSensor}" />
                         <TextBlock FontSize="25"
                                    FontWeight="Bold"
                                    VerticalAlignment="Center"
                                    HorizontalAlignment="Left"
                                    Margin="108,0,0,0"
-                                   Text="里纸宽度" />
+                                   d:Text="里纸宽度"
+                                   Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=LinerWidth}" />
                         <TextBlock FontSize="25"
                                    FontWeight="Bold"
                                    VerticalAlignment="Center"
                                    HorizontalAlignment="Right"
                                    Margin="0,0,82,0"
-                                   Text="里纸左右差值" />
+                                   d:Text="里纸左右差值"
+                                   Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=LinerDifference}" />
                         <TextBlock FontSize="25"
                                    FontWeight="Bold"
                                    VerticalAlignment="Center"
                                    HorizontalAlignment="Right"
                                    Margin="0,0,65,0"
-                                   Text="里纸操作侧" />
+                                   d:Text="里纸操作侧"
+                                   Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=LinerOpSideSensor}" />
                     </UniformGrid>
                 </Border>
                 <Border Width="1523"

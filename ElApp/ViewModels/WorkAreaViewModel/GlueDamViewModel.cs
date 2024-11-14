@@ -6,6 +6,7 @@ using System.Text;
 using System.Timers;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Forms.VisualStyles;
 
 namespace ElApp.ViewModels.WorkAreaViewModel
 {
@@ -211,7 +212,10 @@ namespace ElApp.ViewModels.WorkAreaViewModel
         private void DrSideOffsetEnter(object obj)
         {
             var tbx = obj as TextBox;
-            this.plcService.WriteDrSideOffset(float.Parse(tbx.Text));
+            if ("" != tbx.Text)
+            {
+                this.plcService.WriteDrSideOffset(float.Parse(tbx.Text));
+            }
         }
 
         public void DrSideOffsetMinusOne(object sender, RoutedEventArgs e)
@@ -249,7 +253,10 @@ namespace ElApp.ViewModels.WorkAreaViewModel
         private void OpSideOffsetEnter(object obj)
         {
             var tbx = obj as TextBox;
-            this.plcService.WriteOpSideOffset(float.Parse(tbx.Text));
+            if ("" != tbx.Text)
+            {
+                this.plcService.WriteOpSideOffset(float.Parse(tbx.Text));
+            }
         }
 
         public void OpSideOffsetMinusOne(object sender, RoutedEventArgs e)
