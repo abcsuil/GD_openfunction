@@ -127,6 +127,7 @@ namespace ElApp.Services.UserMgt
                 sql.Open();
                 var cmd = sql.CreateCommand();
                 cmd.CommandText = $"UPDATE User set Password='{newPassword}' where Name = '{name}'";
+                var ret = cmd.ExecuteNonQuery();
             }
         }
 

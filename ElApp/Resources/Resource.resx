@@ -265,9 +265,6 @@
   <data name="LinerRightSensor" xml:space="preserve">
     <value></value>
   </data>
-  <data name="PlateFuncSimulation" xml:space="preserve">
-    <value></value>
-  </data>
   <data name="DI00" xml:space="preserve">
     <value></value>
   </data>
@@ -359,6 +356,150 @@
     <value></value>
   </data>
   <data name="AIW18" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="ElTracBtn" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="GlueDamBtn" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="ParamSettingBtn" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="ServiceFuncBtn" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="UserMgmtBtn" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="GlueDamMonBtn" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="RealTimeAlarmBtn" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="HistAlarmBtn" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="PlateFuncSimulation" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="CpOpSide" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="UserLogin" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Login" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="InputUserName" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="InputPassword" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="LangChange" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="QuitBtn" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="StartTime" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="EndTime" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Id" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Date" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Time" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="AlarmObj" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Info" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="NameColon" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="InputLoginName" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="StatusColon" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="RoleColon" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="AddBtn" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="UserName" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Role" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Operate" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="AccountChange" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="FreezeUser" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="ModifyRole" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="ChangePasswprd" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="OldPassColon" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="NewPassColon" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="ConfirmBtn" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Normal" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Freeze" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Administrator" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Technician" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Operator" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Modify" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Delete" xml:space="preserve">
     <value></value>
   </data>
 </root>

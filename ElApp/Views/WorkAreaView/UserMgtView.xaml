@@ -6,6 +6,7 @@
              xmlns:local="clr-namespace:ElApp.Views.WorkAreaView"
              xmlns:hc="https://handyorg.github.io/handycontrol"
              xmlns:converter="clr-namespace:ElApp.Converters"
+             xmlns:res="clr-namespace:ElApp.Resources"
              mc:Ignorable="d"
              d:DesignHeight="750"
              d:DesignWidth="1790">
@@ -67,37 +68,39 @@
                     Margin="0,10,0,0">
                 <StackPanel Orientation="Horizontal"
                             Margin="10,10,10,10">
-                    <hc:TextBox hc:TitleElement.Title="姓名："
+                    <hc:TextBox hc:TitleElement.Title="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=NameColon}"
                                 hc:TitleElement.TitlePlacement="Left"
                                 hc:TitleElement.VerticalAlignment="Center"
-                                hc:InfoElement.Placeholder="请输入登录名称"
+                                hc:InfoElement.Placeholder="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=InputLoginName}"
                                 Width="350"
-                                Text="{Binding UserName}">
+                                Text="{Binding UserName}"
+                                Margin="20,0">
                     </hc:TextBox>
 
-                    <hc:ComboBox hc:TitleElement.Title="状态："
+                    <hc:ComboBox hc:TitleElement.Title="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=StatusColon}"
                                  hc:TitleElement.TitlePlacement="Left"
                                  hc:TitleElement.VerticalAlignment="Center"
                                  SelectedIndex="{Binding State}"
                                  Width="300"
                                  Margin="50,0,0,0">
-                        <TextBlock Text="正常" />
-                        <TextBlock Text="冻结" />
+                        <TextBlock Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=Normal}" />
+                        <TextBlock Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=Freeze}" />
                     </hc:ComboBox>
 
                     <hc:ComboBox x:Name="roleCbox"
                                  Width="300"
-                                 hc:TitleElement.Title="角色："
+                                 hc:TitleElement.Title="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=RoleColon}"
                                  hc:TitleElement.TitlePlacement="Left"
                                  hc:TitleElement.VerticalAlignment="Center"
                                  SelectedIndex="{Binding Role}"
                                  Margin="50,0,0,0">
-                        <TextBlock Text="管理员" />
-                        <TextBlock Text="技术员" />
-                        <TextBlock Text="操作员" />
+                        <TextBlock Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=Administrator}" />
+                        <TextBlock Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=Technician}" />
+                        <TextBlock Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=Operator}" />
                     </hc:ComboBox>
 
-                    <Button Content="添加"
+                    <Button d:Content="添加"
+                            Content="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=AddBtn}"
                             FontSize="25"
                             Width="150"
                             Height="50"
@@ -121,29 +124,35 @@
                           IsReadOnly="True"
                           BorderThickness="0">
                     <DataGrid.Columns>
-                        <DataGridTextColumn Header="用户名称"
+                        <DataGridTextColumn d:Header="用户名称"
+                                            Header="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=UserName}"
                                             Width="*"
                                             Binding="{Binding Name}" />
-                        <DataGridTextColumn Header="状态"
+                        <DataGridTextColumn d:Header="状态"
+                                            Header="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=Status}"
                                             Width="*"
                                             Binding="{Binding State}" />
-                        <DataGridTextColumn Header="角色"
+                        <DataGridTextColumn d:Header="角色"
+                                            Header="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=Role}"
                                             Width="*"
                                             Binding="{Binding Role}" />
-                        <DataGridTemplateColumn Header="操作"
+                        <DataGridTemplateColumn d:Header="操作"
+                                                Header="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=Operate}"
                                                 Width="2*">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
                                     <StackPanel Orientation="Horizontal">
-                                        <Button Content="修改"
-                                                Width="60"
+                                        <Button d:Content="修改"
+                                                Content="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=Modify}"
+                                                Width="80"
                                                 Command="{Binding ModifyCommand}"
                                                 CommandParameter="{Binding ElementName=dataGrid, Path=SelectedItem}" />
                                         <Rectangle Fill="{StaticResource SecondaryBorderBrush}"
                                                    Width="1"
                                                    Margin="5" />
-                                        <Button Content="删除"
-                                                Width="60"
+                                        <Button d:Content="删除"
+                                                Content="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=Delete}"
+                                                Width="80"
                                                 Style="{StaticResource ButtonDanger}"
                                                 Command="{Binding DeleteCommand}"
                                                 CommandParameter="{Binding ElementName=dataGrid, Path=SelectedItem}" />
@@ -157,7 +166,8 @@
                 <Border Grid.Column="1"
                         Width="450"
                         Margin="2,0,0,0">
-                    <GroupBox Header="账户修改"
+                    <GroupBox d:Header="账户修改"
+                              Header="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=AccountChange}"
                               Margin="10,0">
                         <StackPanel Margin="10,0,10,0">
                             <TextBlock Text="{Binding ModifyUserName}"
@@ -169,30 +179,33 @@
                                        Fill="Gray"
                                        Margin="10" />
 
-                            <CheckBox Content="冻结用户"
+                            <CheckBox d:Content="冻结用户"
+                                      Content="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=FreezeUser}"
                                       IsChecked="{Binding IsModifyFreeze}"
                                       Visibility="{Binding IsVisibleModifyItem, Converter={StaticResource VisibilityConverter}}"
                                       Margin="5" />
 
-                            <CheckBox Content="修改角色"
+                            <CheckBox d:Content="修改角色"
+                                      Content="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=ModifyRole}"
                                       IsChecked="{Binding IsModifyRole}"
                                       Visibility="{Binding IsVisibleModifyItem, Converter={StaticResource VisibilityConverter}}"
                                       Margin="5" />
 
-                            <CheckBox Content="修改密码"
+                            <CheckBox d:Content="修改密码"
+                                      Content="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=ChangePasswprd}"
                                       IsChecked="{Binding IsModifyPassword}"
                                       Margin="5" />
 
-                            <hc:ComboBox hc:TitleElement.Title="角色："
+                            <hc:ComboBox hc:TitleElement.Title="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=RoleColon}"
                                          Visibility="{Binding IsVisibleModifyItem, Converter={StaticResource VisibilityConverter}}"
                                          SelectedIndex="{Binding ModifyRole}"
                                          Margin="10,5,10,0">
-                                <TextBlock Text="管理员" />
-                                <TextBlock Text="技术员" />
-                                <TextBlock Text="操作员" />
+                                <TextBlock Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=Administrator}" />
+                                <TextBlock Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=Technician}" />
+                                <TextBlock Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=Operator}" />
                             </hc:ComboBox>
 
-                            <hc:PasswordBox hc:TitleElement.Title="原密码："
+                            <hc:PasswordBox hc:TitleElement.Title="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=OldPassColon}"
                                             IsSafeEnabled="False"
                                             UnsafePassword="{Binding OldPassword}"
                                             Margin="10,10,10,0">
@@ -205,7 +218,7 @@
                                 </hc:PasswordBox.Visibility>
                             </hc:PasswordBox>
 
-                            <hc:PasswordBox hc:TitleElement.Title="新密码："
+                            <hc:PasswordBox hc:TitleElement.Title="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=NewPassColon}"
                                             IsSafeEnabled="False"
                                             UnsafePassword="{Binding NewPassword}"
                                             Margin="10,10,10,0" />
@@ -213,13 +226,15 @@
                             <StackPanel Orientation="Horizontal"
                                         HorizontalAlignment="Center"
                                         Margin="0,15,0,0">
-                                <Button Content="确认"
+                                <Button d:Content="确认"
+                                        Content="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=ConfirmBtn}"
                                         FontSize="25"
                                         Width="150"
                                         Height="50"
                                         Command="{Binding ModifyConfirmCommand}"
                                         Style="{StaticResource ButtonSuccess}" />
-                                <Button Content="退出"
+                                <Button d:Content="退出"
+                                        Content="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=QuitBtn}"
                                         FontSize="25"
                                         Width="150"
                                         Height="50"

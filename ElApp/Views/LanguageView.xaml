@@ -4,6 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:hc="https://handyorg.github.io/handycontrol"
+             xmlns:res="clr-namespace:ElApp.Resources"
              xmlns:prism="http://prismlibrary.com/"
              prism:ViewModelLocator.AutoWireViewModel="True"
              xmlns:local="clr-namespace:ElApp.Views"
@@ -57,9 +58,10 @@
                        VerticalAlignment="Center"
                        Source="\Assets\Logo\EL_Logo.png" />
 
-                <Label Content="语言切换"
+                <Label d:Content="语言切换"
+                       Content="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=LangChange}"
                        Height="40"
-                       FontSize="40"
+                       FontSize="35"
                        FontWeight="Bold"
                        Background="Transparent"
                        Foreground="#767676"
@@ -99,7 +101,8 @@
                     Height="50"
                     FontSize="25"
                     Foreground="White"
-                    Content="退 出"
+                    d:Content="退 出"
+                    Content="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=QuitBtn}"
                     Command="{Binding QuitCommand}"
                     Margin="175,0,0,45"
                     hc:BorderElement.CornerRadius="6">

@@ -110,7 +110,9 @@
                              Fill="{Binding DI02, Converter={StaticResource BooleanToBrushGGConverter}}" />
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
-                               Text="DI0.2-驱动侧内移按钮EL" />
+                               TextWrapping="Wrap"
+                               d:Text="DI0.2-驱动侧内移按钮EL"
+                               Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=DI02}" />
                 </Grid>
 
                 <Grid>
@@ -126,7 +128,9 @@
                              Fill="{Binding DI03, Converter={StaticResource BooleanToBrushGGConverter}}" />
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
-                               Text="DI0.3-驱动侧外移按钮EL" />
+                               TextWrapping="Wrap"
+                               d:Text="DI0.3-驱动侧外移按钮EL"
+                               Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=DI03}" />
                 </Grid>
 
                 <Grid>
@@ -142,7 +146,9 @@
                              Fill="{Binding DI04, Converter={StaticResource BooleanToBrushGGConverter}}" />
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
-                               Text="DI0.4-32外移信号（备用）" />
+                               TextWrapping="Wrap"
+                               d:Text="DI0.4-32外移信号（备用）"
+                               Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=DI04}" />
                 </Grid>
 
                 <Grid>
@@ -158,7 +164,9 @@
                              Fill="{Binding DI05, Converter={StaticResource BooleanToBrushGGConverter}}" />
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
-                               Text="DI0.5-32内移信号（备用）" />
+                               TextWrapping="Wrap"
+                               d:Text="DI0.5-32内移信号（备用）"
+                               Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=DI05}" />
                 </Grid>
 
                 <Grid>
@@ -174,7 +182,9 @@
                              Fill="{Binding DI06, Converter={StaticResource BooleanToBrushGGConverter}}" />
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
-                               Text="DI0.6-31内移信号（备用）" />
+                               TextWrapping="Wrap"
+                               d:Text="DI0.6-31内移信号（备用）"
+                               Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=DI06}" />
                 </Grid>
 
                 <Grid>
@@ -190,7 +200,9 @@
                              Fill="{Binding DI06, Converter={StaticResource BooleanToBrushGGConverter}}" />
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
-                               Text="DI0.7-31外移信号（备用）" />
+                               TextWrapping="Wrap"
+                               d:Text="DI0.7-31外移信号（备用）"
+                               Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=DI07}" />
                 </Grid>
             </UniformGrid>
 
@@ -210,7 +222,9 @@
                              Fill="{Binding DI10, Converter={StaticResource BooleanToBrushGGConverter}}" />
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
-                               Text="DI1.0-操作侧增加反馈-备用" />
+                               TextWrapping="Wrap"
+                               d:Text="DI1.0-操作侧增加反馈-备用"
+                               Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=DI10}" />
                 </Grid>
 
                 <Grid>
@@ -226,7 +240,9 @@
                              Fill="{Binding DI11, Converter={StaticResource BooleanToBrushGGConverter}}" />
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
-                               Text="DI1.1-操作侧减小反馈-备用" />
+                               TextWrapping="Wrap"
+                               d:Text="DI1.1-操作侧减小反馈-备用"
+                               Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=DI11}" />
                 </Grid>
 
                 <Grid>
@@ -242,7 +258,9 @@
                              Fill="{Binding DI12, Converter={StaticResource BooleanToBrushGGConverter}}" />
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
-                               Text="DI1.2-驱动侧减小反馈-备用" />
+                               TextWrapping="Wrap"
+                               d:Text="DI1.2-驱动侧减小反馈-备用"
+                               Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=DI12}" />
                 </Grid>
 
                 <Grid>
@@ -258,7 +276,9 @@
                              Fill="{Binding DI13, Converter={StaticResource BooleanToBrushGGConverter}}" />
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
-                               Text="DI1.3-驱动侧增加反馈-备用" />
+                               TextWrapping="Wrap"
+                               d:Text="DI1.3-驱动侧增加反馈-备用"
+                               Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=DI13}" />
                 </Grid>
 
                 <Grid>
@@ -274,7 +294,9 @@
                              Fill="{Binding DI14, Converter={StaticResource BooleanToBrushGGConverter}}" />
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
-                               Text="DI1.4-使能开关" />
+                               TextWrapping="Wrap"
+                               d:Text="DI1.4-使能开关"
+                               Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=DI14}" />
                 </Grid>
 
                 <Grid>
@@ -290,7 +312,9 @@
                              Fill="{Binding DI15, Converter={StaticResource BooleanToBrushGGConverter}}" />
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
-                               Text="DI1.5-自动开关" />
+                               TextWrapping="Wrap"
+                               d:Text="DI1.5-自动开关"
+                               Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=DI15}" />
                 </Grid>
 
                 <Grid>
@@ -305,7 +329,9 @@
                              Stroke="Black" />
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
-                               Text="DQb.6-备用" />
+                               TextWrapping="Wrap"
+                               d:Text="DQb.6-备用"
+                               Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=DQb6}" />
                 </Grid>
 
                 <Grid>
@@ -320,7 +346,9 @@
                              Stroke="Black" />
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
-                               Text="DQb.7-备用" />
+                               TextWrapping="Wrap"
+                               d:Text="DQb.7-备用"
+                               Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=DQb7}" />
                 </Grid>
             </UniformGrid>
 
@@ -340,7 +368,9 @@
                              Fill="{Binding DQ00, Converter={StaticResource BooleanToBrushGGConverter}}" />
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
-                               Text="DQ0.0-备用" />
+                               TextWrapping="Wrap"
+                               d:Text="DQ0.0-备用"
+                               Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=DQ00}" />
                 </Grid>
 
                 <Grid>
@@ -356,7 +386,9 @@
                              Fill="{Binding DQ01, Converter={StaticResource BooleanToBrushGGConverter}}" />
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
-                               Text="DQ0.1-备用" />
+                               TextWrapping="Wrap"
+                               d:Text="DQ0.1-备用"
+                               Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=DQ01}" />
                 </Grid>
 
                 <Grid>
@@ -372,7 +404,9 @@
                              Fill="{Binding DQ02, Converter={StaticResource BooleanToBrushGGConverter}}" />
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
-                               Text="DQ0.2-备用" />
+                               TextWrapping="Wrap"
+                               d:Text="DQ0.2-备用"
+                               Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=DQ02}" />
                 </Grid>
 
                 <Grid>
@@ -388,7 +422,9 @@
                              Fill="{Binding DQ03, Converter={StaticResource BooleanToBrushGGConverter}}" />
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
-                               Text="DQ0.3-操作侧加" />
+                               TextWrapping="Wrap"
+                               d:Text="DQ0.3-操作侧加"
+                               Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=DQ03}" />
                 </Grid>
 
                 <Grid>
@@ -404,7 +440,9 @@
                              Fill="{Binding DQ04, Converter={StaticResource BooleanToBrushGGConverter}}" />
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
-                               Text="DQ0.4-操作侧减" />
+                               TextWrapping="Wrap"
+                               d:Text="DQ0.4-操作侧减"
+                               Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=DQ04}" />
                 </Grid>
 
                 <Grid>
@@ -420,7 +458,9 @@
                              Fill="{Binding DQ05, Converter={StaticResource BooleanToBrushGGConverter}}" />
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
-                               Text="DQ0.5-驱动侧减" />
+                               TextWrapping="Wrap"
+                               d:Text="DQ0.5-驱动侧减"
+                               Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=DQ00}" />
                 </Grid>
 
                 <Grid>
@@ -436,7 +476,9 @@
                              Fill="{Binding DQ06, Converter={StaticResource BooleanToBrushGGConverter}}" />
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
-                               Text="DQ0.6-驱动侧加" />
+                               TextWrapping="Wrap"
+                               d:Text="DQ0.6-驱动侧加"
+                               Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=DQ06}" />
                 </Grid>
 
                 <Grid>
@@ -452,7 +494,9 @@
                              Fill="{Binding DQ07, Converter={StaticResource BooleanToBrushGGConverter}}" />
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
-                               Text="DQ0.7-备用" />
+                               TextWrapping="Wrap"
+                               d:Text="DQ0.7-备用"
+                               Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=DQ07}" />
                 </Grid>
             </UniformGrid>
 
@@ -472,7 +516,9 @@
                              Fill="{Binding DQ10, Converter={StaticResource BooleanToBrushGGConverter}}" />
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
-                               Text="DQ1.0-使能中" />
+                               TextWrapping="Wrap"
+                               d:Text="DQ1.0-使能中"
+                               Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=DQ10}" />
                 </Grid>
 
                 <Grid>
@@ -488,7 +534,9 @@
                              Fill="{Binding DQ11, Converter={StaticResource BooleanToBrushGGConverter}}" />
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
-                               Text="DQ1.1-自动模式中" />
+                               TextWrapping="Wrap"
+                               d:Text="DQ1.1-自动模式中"
+                               Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=DQ11}" />
                 </Grid>
 
                 <Grid>
@@ -504,7 +552,9 @@
                              Fill="{Binding DQ12, Converter={StaticResource BooleanToBrushGGConverter}}" />
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
-                               Text="DQ1.2-备用" />
+                               TextWrapping="Wrap"
+                               d:Text="DQ1.2-备用"
+                               Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=DQ12}" />
                 </Grid>
 
                 <Grid>
@@ -520,7 +570,9 @@
                              Fill="{Binding DQ13, Converter={StaticResource BooleanToBrushGGConverter}}" />
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
-                               Text="DQ1.3-备用" />
+                               TextWrapping="Wrap"
+                               d:Text="DQ1.3-备用"
+                               Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=DQ12}" />
                 </Grid>
 
                 <Grid>
@@ -536,7 +588,9 @@
                              Fill="{Binding OneClickCalib, Converter={StaticResource BooleanToBrushGGConverter}}" />
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
-                               Text="一键校准中" />
+                               TextWrapping="Wrap"
+                               d:Text="一键校准中"
+                               Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=OneClickCalib}" />
                 </Grid>
 
                 <Grid>
@@ -592,7 +646,7 @@
                     Background="#96B5D0"
                     Margin="0,0,100,0">
                 <StackPanel Orientation="Horizontal">
-                    <Label Height="25"
+                    <Label Height="30"
                            FontSize="25"
                            FontWeight="Bold"
                            Padding="0"
@@ -601,7 +655,8 @@
                            BorderThickness="0"
                            Background="Transparent"
                            VerticalAlignment="Center"
-                           Content="AIW16-驱动侧传感器模拟量" />
+                           d:Content="AIW16-驱动侧传感器模拟量"
+                           Content="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=AIW16}" />
                     <TextBlock FontSize="25"
                                FontWeight="Bold"
                                HorizontalAlignment="Center"
@@ -625,7 +680,7 @@
                     Background="#96B5D0"
                     Margin="100,0,0,0">
                 <StackPanel Orientation="Horizontal">
-                    <Label Height="25"
+                    <Label Height="30"
                            FontSize="25"
                            FontWeight="Bold"
                            Padding="0"
@@ -634,7 +689,8 @@
                            BorderThickness="0"
                            Background="Transparent"
                            VerticalAlignment="Center"
-                           Content="AIW18-操作侧传感器模拟量" />
+                           d:Content="AIW18-操作侧传感器模拟量"
+                           Content="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=AIW18}" />
                     <TextBlock FontSize="25"
                                FontWeight="Bold"
                                HorizontalAlignment="Center"

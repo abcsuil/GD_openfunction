@@ -1,6 +1,7 @@
 ﻿using ElApp.Services.Alarm;
 using ElApp.Settings;
 using ElApp.Shared.Events;
+using HandyControl.Tools;
 using Prism.Commands;
 using Prism.Dialogs;
 using Prism.Events;
@@ -8,6 +9,7 @@ using Prism.Mvvm;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -61,7 +63,7 @@ namespace ElApp.ViewModels
         private void SwitchToChinese()
         {
             ElApp.Resources.ResourceExtension.Instance.CurrentCulture = "zh-CN";
-            
+
             Configuration config = ConfigurationManager.OpenExeConfiguration(ConfigurationUserLevel.None);
             if (null == config.AppSettings.Settings["language"])
             {

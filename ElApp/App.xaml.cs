@@ -8,14 +8,17 @@ using ElApp.ViewModels.WorkAreaViewModel;
 using ElApp.Views;
 using ElApp.Views.DynamicBtnView;
 using ElApp.Views.WorkAreaView;
+using HandyControl.Tools;
 using Prism.DryIoc;
 using Prism.Ioc;
 using Prism.Mvvm;
 using System;
 using System.Configuration;
+using System.Globalization;
 using System.IO;
 using System.Reflection;
 using System.Windows;
+using System.Windows.Markup;
 
 namespace ElApp
 {
@@ -32,8 +35,29 @@ namespace ElApp
         protected override void OnInitialized()
         {
             var config = ConfigurationManager.OpenExeConfiguration(ConfigurationUserLevel.None);
-
             string language = config.AppSettings.Settings["language"].Value;
+
+            // Fix handy's effect on languge switch of datepicker control
+            if ("en-US" == language)
+            {
+                CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
+                CultureInfo.DefaultThreadCurrentCulture = CultureInfo.InvariantCulture;
+                ConfigHelper.Instance.SetLang("en");
+            }
+            else if("zh-CN"== language)
+            {
+                CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
+                CultureInfo.DefaultThreadCurrentCulture = CultureInfo.InvariantCulture;
+                ConfigHelper.Instance.SetLang("zh-cn");
+            }
+            else
+            {
+                CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
+                CultureInfo.DefaultThreadCurrentCulture = CultureInfo.InvariantCulture;
+                ConfigHelper.Instance.SetLang("en");
+            }
+
+            //
             ElApp.Resources.ResourceExtension.Instance.CurrentCulture = language;
 
             base.OnInitialized();

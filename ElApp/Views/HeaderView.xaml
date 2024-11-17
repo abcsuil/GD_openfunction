@@ -258,15 +258,33 @@
             </Rectangle>
 
             <Grid Width="400">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="60" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="1.5*" />
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
 
-                <Button Grid.Column="1"
+                <TextBlock Grid.ColumnSpan="2"
+                           Width="300"
+                           TextWrapping="NoWrap"
+                           FontSize="25"
+                           FontWeight="Bold"
+                           TextTrimming="CharacterEllipsis"
+                           HorizontalAlignment="Left"
+                           VerticalAlignment="Bottom"
+                           Margin="45,20,10,0"
+                           Text="{Binding UserInfo, StringFormat={}{0}}" />
+
+                <Button Grid.Row="1"
+                        Grid.Column="1"
                         Width="100"
                         Height="100"
-                        Margin="0,0,30,0"
+                        VerticalAlignment="Top"
+                        Margin="30,8,30,0"
                         BorderThickness="0"
                         Padding="18"
                         hc:BorderElement.CornerRadius="15"
@@ -283,17 +301,12 @@
                     </Button.Background>
                 </Button>
 
-                <StackPanel FlowDirection="LeftToRight"
-                            HorizontalAlignment="Right"
-                            VerticalAlignment="Center">
-                    <TextBlock Width="180"
-                               TextWrapping="NoWrap"
-                               FontSize="25"
-                               FontWeight="Bold"
-                               TextTrimming="CharacterEllipsis"
-                               HorizontalAlignment="Left"
-                               Margin="0,6"
-                               Text="{Binding UserInfo, StringFormat={}{0}}" />
+                <StackPanel Grid.Row="1"
+                            FlowDirection="LeftToRight"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Margin="30,30,0,0">
+
                     <TextBlock Width="180"
                                TextWrapping="NoWrap"
                                FontSize="25"
@@ -328,7 +341,7 @@
                         Width="300">
                 <ToggleButton Width="100"
                               Height="100"
-                              Margin="30,0,0,0"
+                              Margin="10,45,0,0"
                               Padding="12"
                               BorderThickness="0"
                               hc:BorderElement.CornerRadius="15"
@@ -348,7 +361,7 @@
 
                 <Button Width="100"
                         Height="100"
-                        Margin="10,0,0,0"
+                        Margin="30,45,0,0"
                         Padding="18"
                         BorderThickness="0"
                         hc:BorderElement.CornerRadius="15"

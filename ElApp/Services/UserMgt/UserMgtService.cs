@@ -27,7 +27,10 @@ namespace ElApp.Services.UserMgt
         {
             if (null == userName)
             {
-                messageBox.Error("用户名不能为空");
+                if ("zh-CN" == ElApp.Resources.ResourceExtension.Instance.CurrentCulture)
+                    messageBox.Error("用户名不能为空");
+                else if ("en-US" == ElApp.Resources.ResourceExtension.Instance.CurrentCulture)
+                    messageBox.Error("User name cannnot be empty");
                 return;
             }
 
@@ -77,8 +80,8 @@ namespace ElApp.Services.UserMgt
                     list.Add(new UserItem()
                     {
                         Name = user.UserName,
-                        State = user.State.ToChineseText(),
-                        Role = user.Role.ToChineseText()
+                        State = user.State.DescToText(),
+                        Role = user.Role.DescToText()
                     });
                 }
             }
@@ -89,8 +92,8 @@ namespace ElApp.Services.UserMgt
                 list.Add(new UserItem()
                 {
                     Name = user.UserName,
-                    State = user.State.ToChineseText(),
-                    Role = user.Role.ToChineseText()
+                    State = user.State.DescToText(),
+                    Role = user.Role.DescToText()
                 });
             }
 

@@ -8,34 +8,34 @@ namespace ElApp.Services.UserMgt
     // Enumerations
     public enum Role
     {
-        [Description("管理员")]
+        [Description("Administrator")]
         Administrator,
-        [Description("技术员")]
+        [Description("Technician")]
         Technician,
-        [Description("操作员")]
+        [Description("Operator")]
         Operator
     }
 
     public enum ErrInfo
     {
-        [Description("用户名不存在")]
+        [Description("User doesn't exist")]
         UserDoesNotExist,
-        [Description("密码错误")]
+        [Description("Incorrect password")]
         IncorrectPassword
     }
 
     public enum State
     {
-        [Description("正常")]
+        [Description("Normal")]
         Normal,
-        [Description("冻结")]
+        [Description("freeze")]
         Freeze
     }
 
 
     public static class UserMgtExtend
     {
-        public static string ToChineseText(this Enum enm)
+        public static string DescToText(this Enum enm)
         {
             var type = enm.GetType();
             var fieldInfo = type.GetField(enm.ToString());

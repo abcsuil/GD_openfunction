@@ -4,6 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:local="clr-namespace:ElApp.Views.WorkAreaView"
+             xmlns:res="clr-namespace:ElApp.Resources"
              mc:Ignorable="d"
              d:DesignHeight="750"
              d:DesignWidth="1790">
@@ -40,19 +41,24 @@
                   ItemsSource="{Binding RealTimeAlarmItems}"
                   IsReadOnly="True">
             <DataGrid.Columns>
-                <DataGridTextColumn Header="编号"
+                <DataGridTextColumn d:Header="编号"
+                                    Header="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=Id}"
                                     Binding="{Binding Number}"
                                     Width="*" />
-                <DataGridTextColumn Header="日期"
+                <DataGridTextColumn d:Header="日期"
+                                    Header="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=Date}"
                                     Binding="{Binding Date}"
                                     Width="2.5*" />
-                <DataGridTextColumn Header="时间"
+                <DataGridTextColumn d:Header="时间"
+                                    Header="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=Time}"
                                     Binding="{Binding Time}"
                                     Width="2.5*" />
-                <DataGridTextColumn Header="报警对象"
+                <DataGridTextColumn d:Header="报警对象"
+                                    Header="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=AlarmObj}"
                                     Binding="{Binding AlarmObject}"
                                     Width="2*" />
-                <DataGridTextColumn Header="信息"
+                <DataGridTextColumn d:Header="信息"
+                                    Header="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=Info}"
                                     Width="6*"
                                     Binding="{Binding Msg}" />
             </DataGrid.Columns>

@@ -57,7 +57,6 @@ namespace ElApp.ViewModels.WorkAreaViewModel
             set { SetProperty(ref systemOffset32, value); }
         }
 
-
         public float SystemOffset31
         {
             get { return systemOffset31; }
@@ -150,10 +149,6 @@ namespace ElApp.ViewModels.WorkAreaViewModel
 
 
         // Functions
-        public void OnNavigatedTo(NavigationContext navigationContext)
-        {
-        }
-
         private void Range32Enter(object obj)
         {
             var tbx = obj as TextBox;
@@ -242,6 +237,10 @@ namespace ElApp.ViewModels.WorkAreaViewModel
             {
                 this.plcService.WriteNeuInter31(float.Parse(tbx.Text));
             }
+        }
+
+        public void OnNavigatedTo(NavigationContext navigationContext)
+        {
         }
 
         public bool IsNavigationTarget(NavigationContext navigationContext)

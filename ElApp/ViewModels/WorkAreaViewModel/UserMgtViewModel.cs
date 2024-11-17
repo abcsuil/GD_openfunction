@@ -167,19 +167,23 @@ namespace ElApp.ViewModels.WorkAreaViewModel
             ModifyViewWidth = 450;
 
             if (Services.UserMgt.Role.Administrator == this.userMgt.CurrentRole)
+            {
                 IsVisibleModifyItem = true;
+            }
             else
+            {
                 IsVisibleModifyItem = false;
+            }
         }
 
         private void ModifyConfirm()
         {
             if (Services.UserMgt.Role.Administrator == this.userMgt.CurrentRole &&
-                (Services.UserMgt.Role.Administrator.ToChineseText() == selectItem.Role) &&
-                selectItem.Name != this.userMgt.CurrentUser)
+                (Services.UserMgt.Role.Administrator.DescToText() == selectItem.Role &&
+                selectItem.Name != this.userMgt.CurrentUser))
             {
                 this.userMgtService.messageBox.Info(string.Format("{0}不能修改其他{0}",
-                    Services.UserMgt.Role.Administrator.ToChineseText()));
+                    Services.UserMgt.Role.Administrator.DescToText()));
                 return;
             }
 
@@ -188,7 +192,9 @@ namespace ElApp.ViewModels.WorkAreaViewModel
                 this.userMgt.Operate.FreezeAccount(ModifyUserName, IsModifyFreeze);
 
                 if (IsModifyRole)
+                {
                     this.userMgt.Operate.ModifyRole(ModifyUserName, ModifyRole);
+                }
             }
 
             if (IsModifyPassword)
@@ -196,12 +202,16 @@ namespace ElApp.ViewModels.WorkAreaViewModel
                 if (Services.UserMgt.Role.Administrator == this.userMgt.CurrentRole)
                 {
                     if (!this.userMgtService.CheckPassword(ModifyUserName, OldPassword, NewPassword, false))
+                    {
                         return;
+                    }
                 }
                 else
                 {
-                    if (this.userMgtService.CheckPassword(ModifyUserName, OldPassword, NewPassword, true))
+                    if (!this.userMgtService.CheckPassword(ModifyUserName, OldPassword, NewPassword, true))
+                    {
                         return;
+                    }
                 }
                 this.userMgt.Operate.ModifyPassword(ModifyUserName, NewPassword);
             }
@@ -220,7 +230,6 @@ namespace ElApp.ViewModels.WorkAreaViewModel
             NewPassword = "";
         }
 
-
         private List<UserItem> GetAllUserInfo()
         {
             var ret = this.userMgtService.GetAllUserInfo();
@@ -238,6 +247,6 @@ namespace ElApp.ViewModels.WorkAreaViewModel
         {
             UserItems = GetAllUserInfo();
         }
-        
+
     }
 }

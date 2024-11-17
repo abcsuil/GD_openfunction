@@ -2,6 +2,9 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:res="clr-namespace:ElApp.Resources"
+             xmlns:hc="https://handyorg.github.io/handycontrol"
+             xmlns:cultrue="clr-namespace:ElApp.Extensions"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:local="clr-namespace:ElApp.Views.WorkAreaView"
              mc:Ignorable="d"
@@ -45,23 +48,32 @@
                     Background="{StaticResource SecondaryRegionBrush}">
                 <StackPanel Orientation="Horizontal"
                             Margin="10,10,0,10">
-                    <TextBlock Text="开始时间："
-                               Margin="50,0,50,0"
+                    <TextBlock d:Text="开始时间："
+                               Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=StartTime}"
+                               Margin="20,0,50,0"
                                VerticalAlignment="Center" />
-                    <DatePicker SelectedDate="{Binding StartDate}"
+                    <DatePicker x:Name="startDp"
+                                SelectedDate="{Binding StartDate}"
+                                cultrue:CultureBehavior.Culture="{Binding CultrueString}"
+                                FontSize="20"
                                 Width="200" />
-                    <TextBlock Text="结束时间"
+                    <TextBlock d:Text="结束时间"
+                               Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=EndTime}"
                                Margin="50,0,50,0"
                                VerticalAlignment="Center" />
-                    <DatePicker SelectedDate="{Binding EndDate}"
+                    <DatePicker x:Name="endDp"
+                                SelectedDate="{Binding EndDate}"
+                                cultrue:CultureBehavior.Culture="{Binding CultrueString}"
+                                FontSize="20"
                                 Width="200"
                                 Margin="0,0,50,0" />
-                    <Button Content="查 询"
+                    <Button d:Content="查 询"
+                            Content="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=Search}"
                             FontSize="25"
                             Width="180"
                             Height="50"
                             Style="{StaticResource ButtonPrimary}"
-                            Command="{Binding SearchCommand}"/>
+                            Command="{Binding SearchCommand}" />
                 </StackPanel>
             </Border>
 
@@ -72,19 +84,24 @@
                       IsReadOnly="True"
                       Margin="0,10,0,0">
                 <DataGrid.Columns>
-                    <DataGridTextColumn Header="编号"
+                    <DataGridTextColumn d:Header="编号"
+                                        Header="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=Id}"
                                         Binding="{Binding Number}"
                                         Width="*" />
-                    <DataGridTextColumn Header="日期"
+                    <DataGridTextColumn d:Header="日期"
+                                        Header="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=Date}"
                                         Binding="{Binding Date}"
                                         Width="2.5*" />
-                    <DataGridTextColumn Header="时间"
+                    <DataGridTextColumn d:Header="时间"
+                                        Header="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=Time}"
                                         Binding="{Binding Time}"
                                         Width="2.5*" />
-                    <DataGridTextColumn Header="报警对象"
+                    <DataGridTextColumn d:Header="报警对象"
+                                        Header="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=AlarmObj}"
                                         Binding="{Binding AlarmObject}"
                                         Width="2*" />
-                    <DataGridTextColumn Header="信息"
+                    <DataGridTextColumn d:Header="信息"
+                                        Header="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=Info}"
                                         Width="6*"
                                         Binding="{Binding Msg}" />
                 </DataGrid.Columns>

@@ -285,9 +285,6 @@
   <data name="LinerRightSensor" xml:space="preserve">
     <value>里纸右电眼</value>
   </data>
-  <data name="PlateFuncSimulation" xml:space="preserve">
-    <value>模拟胶板功能</value>
-  </data>
   <data name="DI00" xml:space="preserve">
     <value>DI0.0-操作侧外移按钮EL</value>
   </data>
@@ -380,5 +377,149 @@
   </data>
   <data name="AIW18" xml:space="preserve">
     <value>AIW18-操作侧传感器模拟量</value>
+  </data>
+  <data name="ElTracBtn" xml:space="preserve">
+    <value>EL TRAC模块</value>
+  </data>
+  <data name="GlueDamBtn" xml:space="preserve">
+    <value>挡胶板控制</value>
+  </data>
+  <data name="ParamSettingBtn" xml:space="preserve">
+    <value>参数设置</value>
+  </data>
+  <data name="ServiceFuncBtn" xml:space="preserve">
+    <value>服务功能</value>
+  </data>
+  <data name="UserMgmtBtn" xml:space="preserve">
+    <value>用户管理</value>
+  </data>
+  <data name="GlueDamMonBtn" xml:space="preserve">
+    <value>挡胶板监控</value>
+  </data>
+  <data name="RealTimeAlarmBtn" xml:space="preserve">
+    <value>实时报警</value>
+  </data>
+  <data name="HistAlarmBtn" xml:space="preserve">
+    <value>历史报警</value>
+  </data>
+  <data name="PlateFuncSimulation" xml:space="preserve">
+    <value>档胶板模拟功能</value>
+  </data>
+  <data name="CpOpSide" xml:space="preserve">
+    <value>操作侧挡胶板</value>
+  </data>
+  <data name="UserLogin" xml:space="preserve">
+    <value>用户登录</value>
+  </data>
+  <data name="Login" xml:space="preserve">
+    <value>登 录</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>取 消</value>
+  </data>
+  <data name="InputUserName" xml:space="preserve">
+    <value>请输入用户名</value>
+  </data>
+  <data name="InputPassword" xml:space="preserve">
+    <value>请输入密码</value>
+  </data>
+  <data name="LangChange" xml:space="preserve">
+    <value>语言切换</value>
+  </data>
+  <data name="QuitBtn" xml:space="preserve">
+    <value>退 出</value>
+  </data>
+  <data name="StartTime" xml:space="preserve">
+    <value>开始时间：</value>
+  </data>
+  <data name="EndTime" xml:space="preserve">
+    <value>结束时间：</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>查 询</value>
+  </data>
+  <data name="Id" xml:space="preserve">
+    <value>编号</value>
+  </data>
+  <data name="Date" xml:space="preserve">
+    <value>日期</value>
+  </data>
+  <data name="Time" xml:space="preserve">
+    <value>时间</value>
+  </data>
+  <data name="AlarmObj" xml:space="preserve">
+    <value>报警对象</value>
+  </data>
+  <data name="Info" xml:space="preserve">
+    <value>信息</value>
+  </data>
+  <data name="NameColon" xml:space="preserve">
+    <value>姓名：</value>
+  </data>
+  <data name="InputLoginName" xml:space="preserve">
+    <value>请输入登录名称</value>
+  </data>
+  <data name="StatusColon" xml:space="preserve">
+    <value>状态：</value>
+  </data>
+  <data name="RoleColon" xml:space="preserve">
+    <value>角色：</value>
+  </data>
+  <data name="AddBtn" xml:space="preserve">
+    <value>添 加</value>
+  </data>
+  <data name="UserName" xml:space="preserve">
+    <value>用户名称</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>状态</value>
+  </data>
+  <data name="Role" xml:space="preserve">
+    <value>角色</value>
+  </data>
+  <data name="Operate" xml:space="preserve">
+    <value>操作</value>
+  </data>
+  <data name="AccountChange" xml:space="preserve">
+    <value>账户修改</value>
+  </data>
+  <data name="FreezeUser" xml:space="preserve">
+    <value>冻结账户</value>
+  </data>
+  <data name="ModifyRole" xml:space="preserve">
+    <value>修改角色</value>
+  </data>
+  <data name="ChangePasswprd" xml:space="preserve">
+    <value>修改密码</value>
+  </data>
+  <data name="OldPassColon" xml:space="preserve">
+    <value>原密码：</value>
+  </data>
+  <data name="NewPassColon" xml:space="preserve">
+    <value>新密码：</value>
+  </data>
+  <data name="ConfirmBtn" xml:space="preserve">
+    <value>确 认</value>
+  </data>
+  <data name="Normal" xml:space="preserve">
+    <value>正常</value>
+  </data>
+  <data name="Freeze" xml:space="preserve">
+    <value>冻结</value>
+  </data>
+  <data name="Administrator" xml:space="preserve">
+    <value>管理员</value>
+  </data>
+  <data name="Technician" xml:space="preserve">
+    <value>技术员</value>
+  </data>
+  <data name="Operator" xml:space="preserve">
+    <value>操作员</value>
+  </data>
+  <data name="Modify" xml:space="preserve">
+    <value>修 改</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>删 除</value>
   </data>
 </root>

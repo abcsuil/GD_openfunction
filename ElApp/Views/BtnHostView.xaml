@@ -56,7 +56,7 @@
                                 BorderBrush="Black"
                                 Background="LightYellow"
                                 CornerRadius="3">
-                            <TextBlock Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=OpMode}"
+                            <TextBlock Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=ElTracBtn}"
                                        Background="Transparent"
                                        Padding="3" />
                         </Border>
@@ -72,7 +72,20 @@
                     Command="{Binding OpenGlueDamViewCommand}"
                     Visibility="{Binding IsVisGlueDamView, Converter={StaticResource VisibilityConverter}}"
                     Style="{StaticResource ElStdButton}">
-                <Image Source="\Assets\Button\Glue_Dam.png" />
+                <StackPanel>
+                    <Image Source="\Assets\Button\Glue_Dam.png" />
+                    <Popup IsOpen="{Binding PopUp}"
+                           AllowsTransparency="True">
+                        <Border BorderThickness="1"
+                                BorderBrush="Black"
+                                Background="LightYellow"
+                                CornerRadius="3">
+                            <TextBlock Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=GlueDamBtn}"
+                                       Background="Transparent"
+                                       Padding="3" />
+                        </Border>
+                    </Popup>
+                </StackPanel>
             </Button>
 
             <Button Name="OpenParamSettingViewBtn"
@@ -83,7 +96,20 @@
                     Command="{Binding OpenParamSettingViewCommand}"
                     Visibility="{Binding IsVisParamSettingView, Converter={StaticResource VisibilityConverter}}"
                     Style="{StaticResource ElStdButton}">
-                <Image Source="\Assets\Button\Para_Setting.png" />
+                <StackPanel>
+                    <Image Source="\Assets\Button\Para_Setting.png" />
+                    <Popup IsOpen="{Binding PopUp}"
+                           AllowsTransparency="True">
+                        <Border BorderThickness="1"
+                                BorderBrush="Black"
+                                Background="LightYellow"
+                                CornerRadius="3">
+                            <TextBlock Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=ParamSettingBtn}"
+                                       Background="Transparent"
+                                       Padding="3" />
+                        </Border>
+                    </Popup>
+                </StackPanel>
             </Button>
 
             <Button Name="OpenServiceFuncViewBtn"
@@ -94,7 +120,20 @@
                     Command="{Binding OpenServiceFuncViewCommand}"
                     Visibility="{Binding IsVisServiceFuncView, Converter={StaticResource VisibilityConverter}}"
                     Style="{StaticResource ElStdButton}">
-                <Image Source="\Assets\Button\Service_Function.png" />
+                <StackPanel>
+                    <Image Source="\Assets\Button\Service_Function.png" />
+                    <Popup IsOpen="{Binding PopUp}"
+                           AllowsTransparency="True">
+                        <Border BorderThickness="1"
+                                BorderBrush="Black"
+                                Background="LightYellow"
+                                CornerRadius="3">
+                            <TextBlock Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=ServiceFuncBtn}"
+                                       Background="Transparent"
+                                       Padding="3" />
+                        </Border>
+                    </Popup>
+                </StackPanel>
             </Button>
 
             <Button Name="OpenUserMgtViewBtn"
@@ -105,7 +144,20 @@
                     Command="{Binding OpenUserMgtViewCommand}"
                     Visibility="{Binding IsVisUserMgtView, Converter={StaticResource VisibilityConverter}}"
                     Style="{StaticResource ElStdButton}">
-                <Image Source="\Assets\Button\User_Mgt.png" />
+                <StackPanel>
+                    <Image Source="\Assets\Button\User_Mgt.png" />
+                    <Popup IsOpen="{Binding PopUp}"
+                           AllowsTransparency="True">
+                        <Border BorderThickness="1"
+                                BorderBrush="Black"
+                                Background="LightYellow"
+                                CornerRadius="3">
+                            <TextBlock Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=UserMgmtBtn}"
+                                       Background="Transparent"
+                                       Padding="3" />
+                        </Border>
+                    </Popup>
+                </StackPanel>
             </Button>
 
         </DockPanel>
@@ -122,7 +174,20 @@
                     Command="{Binding OpenGlueDamMonViewCommand}"
                     Visibility="{Binding IsVisGlueDamMonView, Converter={StaticResource VisibilityConverter}}"
                     Style="{StaticResource ElStdButton}">
-                <Image Source="\Assets\Button\Monitors.png" />
+                <StackPanel>
+                    <Image Source="\Assets\Button\Monitors.png" />
+                    <Popup IsOpen="{Binding PopUp}"
+                           AllowsTransparency="True">
+                        <Border BorderThickness="1"
+                                BorderBrush="Black"
+                                Background="LightYellow"
+                                CornerRadius="3">
+                            <TextBlock Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=GlueDamMonBtn}"
+                                       Background="Transparent"
+                                       Padding="3" />
+                        </Border>
+                    </Popup>
+                </StackPanel>
             </Button>
 
         </DockPanel>
@@ -140,7 +205,20 @@
                     Visibility="{Binding IsVisRealTimeAlarmView, Converter={
                 StaticResource VisibilityConverter}}"
                     Style="{StaticResource ElStdButton}">
-                <Image Source="\Assets\Button\Real_Time_Alarm.png" />
+                <StackPanel>
+                    <Image Source="\Assets\Button\Real_Time_Alarm.png" />
+                    <Popup IsOpen="{Binding PopUp}"
+                           AllowsTransparency="True">
+                        <Border BorderThickness="1"
+                                BorderBrush="Black"
+                                Background="LightYellow"
+                                CornerRadius="3">
+                            <TextBlock Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=RealTimeAlarmBtn}"
+                                       Background="Transparent"
+                                       Padding="3" />
+                        </Border>
+                    </Popup>
+                </StackPanel>
             </Button>
 
             <Button Name="OpenHistoricalAlarmViewBtn"
@@ -151,7 +229,20 @@
                     Command="{Binding OpenHistoricalAlarmViewCommand}"
                     Visibility="{Binding IsVisHistoricalAlarmView, Converter={StaticResource VisibilityConverter}}"
                     Style="{StaticResource ElStdButton}">
-                <Image Source="\Assets\Button\Alarm_History.png" />
+                <StackPanel>
+                    <Image Source="\Assets\Button\Alarm_History.png" />
+                    <Popup IsOpen="{Binding PopUp}"
+                           AllowsTransparency="True">
+                        <Border BorderThickness="1"
+                                BorderBrush="Black"
+                                Background="LightYellow"
+                                CornerRadius="3">
+                            <TextBlock Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=HistAlarmBtn}"
+                                       Background="Transparent"
+                                       Padding="3" />
+                        </Border>
+                    </Popup>
+                </StackPanel>
             </Button>
         </DockPanel>
 

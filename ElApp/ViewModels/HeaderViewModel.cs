@@ -406,7 +406,7 @@ namespace ElApp.ViewModels
 
         private void LoginEvent(LoginMsgModel model)
         {
-            UserInfo = model.Name + "-" + ((Role)model.Role).ToChineseText();
+            UserInfo = model.Name + "-" + ((Role)model.Role).DescToText();
         }
 
         private void SwitchToChinese(ChangeLangModel model)

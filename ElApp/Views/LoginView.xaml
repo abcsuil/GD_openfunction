@@ -4,6 +4,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:hc="https://handyorg.github.io/handycontrol"
+             xmlns:res="clr-namespace:ElApp.Resources"
              xmlns:prism="http://prismlibrary.com/"
              prism:ViewModelLocator.AutoWireViewModel="True"
              xmlns:local="clr-namespace:ElApp.Views"
@@ -56,9 +57,10 @@
                        VerticalAlignment="Center"
                        Source="\Assets\Logo\EL_Logo.png" />
 
-                <Label Content="用户登录"
+                <Label d:Content="用户登录"
+                       Content="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=UserLogin}"
                        Height="40"
-                       FontSize="40"
+                       FontSize="35"
                        FontWeight="Bold"
                        Background="Transparent"
                        Foreground="#767676"
@@ -97,7 +99,7 @@
                     <hc:TextBox Grid.Column="1"
                                 FontSize="25"
                                 FontWeight="Normal"
-                                hc:InfoElement.Placeholder="请输入用户名"
+                                hc:InfoElement.Placeholder="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=InputUserName}"
                                 Text="{Binding UserName}"
                                 BorderThickness="0" />
                 </Grid>
@@ -124,7 +126,7 @@
                                     FontSize="25"
                                     FontWeight="Normal"
                                     BorderThickness="0"
-                                    hc:InfoElement.Placeholder="请输入密码"
+                                    hc:InfoElement.Placeholder="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=InputPassword}"
                                     UnsafePassword="{Binding Password}"
                                     IsSafeEnabled="False" />
                 </Grid>
@@ -137,7 +139,8 @@
                     Height="50"
                     FontSize="25"
                     Foreground="White"
-                    Content="登 录"
+                    d:Content="登 录"
+                    Content="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=Login}"
                     Command="{Binding LoginCommand}"
                     Margin="95,0,0,45"
                     hc:BorderElement.CornerRadius="6">
@@ -156,7 +159,8 @@
                     Height="50"
                     FontSize="25"
                     Foreground="White"
-                    Content="取 消"
+                    d:Content="取 消"
+                    Content="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=Cancel}"
                     Command="{Binding CancelCommand}"
                     Margin="10,0,0,45"
                     hc:BorderElement.CornerRadius="6">
