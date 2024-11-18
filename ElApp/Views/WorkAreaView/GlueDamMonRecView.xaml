@@ -5,6 +5,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:wfc="clr-namespace:System.Windows.Forms;assembly=System.Windows.Forms"
              xmlns:hc="https://handyorg.github.io/handycontrol"
+             xmlns:res="clr-namespace:ElApp.Resources"
              xmlns:local="clr-namespace:ElApp.Views.WorkAreaView"
              mc:Ignorable="d"
              d:DesignHeight="750"
@@ -161,10 +162,12 @@
                                   SelectionChanged="listViewIPChannel_SelectionChanged">
                             <ListView.View>
                                 <GridView>
-                                    <GridViewColumn Header="通道"
+                                    <GridViewColumn d:Header="通道"
+                                                    Header="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=Channel}"
                                                     Width="150"
                                                     DisplayMemberBinding="{Binding Channel}" />
-                                    <GridViewColumn Header="状态"
+                                    <GridViewColumn d:Header="状态"
+                                                    Header="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=Status}"
                                                     Width="100"
                                                     DisplayMemberBinding="{Binding Status}" />
                                 </GridView>
@@ -206,28 +209,28 @@
                                         FontSize="25"
                                         Width="150"
                                         Height="50"
-                                        d:Content="慢 放"
+                                        Content="慢 放"
                                         Click="btnSlow_Click"
                                         Margin="12,5,0,5" />
                                 <Button Name="btnFast"
                                         FontSize="25"
                                         Width="150"
                                         Height="50"
-                                        d:Content="快 放"
+                                        Content="快 放"
                                         Click="btnFast_Click"
                                         Margin="12,5,0,5" />
                                 <Button Name="btnFrame"
                                         FontSize="25"
                                         Width="150"
                                         Height="50"
-                                        d:Content="单 帧"
+                                        Content="单 帧"
                                         Click="btnFrame_Click"
                                         Margin="12,5,0,5" />
                                 <Button Name="btnResume"
                                         FontSize="25"
                                         Width="150"
                                         Height="50"
-                                        d:Content="恢复常速"
+                                        Content="常 速"
                                         Click="btnResume_Click"
                                         Margin="12,5,0,5" />
                             </WrapPanel>
@@ -259,14 +262,15 @@
                             </Grid.ColumnDefinitions>
 
                             <TextBlock FontSize="25"
-                                       Width="100"
+                                       Width="120"
                                        VerticalAlignment="Center"
                                        Margin="20,0,0,0"
-                                       Text="开始时间" />
+                                       d:Text="开始时间："
+                                       Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=StartTimeColon}" />
                             <DatePicker Grid.Column="1"
                                         Name="dateTimeStart"
                                         FontSize="20"
-                                        Width="300"
+                                        Width="280"
                                         Height="40"
                                         SelectedDate="{Binding StartDate}"
                                         Margin="10,0,10,0" />
@@ -280,14 +284,15 @@
                             </Grid.ColumnDefinitions>
 
                             <TextBlock FontSize="25"
-                                       Width="100"
+                                       Width="120"
                                        VerticalAlignment="Center"
                                        Margin="20,0,0,0"
-                                       Text="结束时间" />
+                                       d:Text="结束时间："
+                                       Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=EndTimeColon}" />
                             <DatePicker Grid.Column="1"
                                         Name="dateTimeEnd"
                                         FontSize="20"
-                                        Width="300"
+                                        Width="280"
                                         Height="40"
                                         SelectedDate="{Binding EndDate}"
                                         Margin="33,5,33,5"
@@ -302,13 +307,16 @@
                               SelectionChanged="listViewFile_SelectedChanged">
                         <ListView.View>
                             <GridView>
-                                <GridViewColumn Header="文件"
+                                <GridViewColumn d:Header="文件"
+                                                Header="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=File}"
                                                 Width="120"
                                                 DisplayMemberBinding="{Binding File}" />
-                                <GridViewColumn Header="开始时间"
+                                <GridViewColumn d:Header="开始时间"
+                                                Header="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=StartDate}"
                                                 Width="150"
                                                 DisplayMemberBinding="{Binding StartTime}" />
-                                <GridViewColumn Header="结束时间"
+                                <GridViewColumn d:Header="结束时间"
+                                                Header="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=EndDate}"
                                                 Width="150"
                                                 DisplayMemberBinding="{Binding EndTime}" />
                             </GridView>

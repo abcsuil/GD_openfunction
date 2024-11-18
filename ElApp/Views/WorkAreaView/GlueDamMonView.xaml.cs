@@ -49,7 +49,7 @@ namespace ElApp.Views.WorkAreaView
             initResult = CHCNetSDK.NET_DVR_Init();
             if (false == initResult)
             {
-                this.messageBox.Error("NVR初始化失败，请检查NVR是否已就绪");
+                this.messageBox.Error(ElApp.Resources.ResourceExtension.Instance.Msg_NvrInitFailed);
                 return;
             }
 
@@ -193,7 +193,7 @@ namespace ElApp.Views.WorkAreaView
                     {
                         iLastErr = CHCNetSDK.NET_DVR_GetLastError();
                         str = "NET_DVR_Login_V40 failed, error code= " + iLastErr; //登录失败，输出错误号
-                        this.messageBox.Error($"NVR登录失败，错误代码：{str}");
+                        this.messageBox.Error(ElApp.Resources.ResourceExtension.Instance.Msg_NvrLoginFailed + $"{str}");
                         CHCNetSDK.NET_DVR_Cleanup();
 
                         return;

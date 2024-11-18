@@ -128,6 +128,7 @@
                                           HorizontalAlignment="Right"
                                           VerticalAlignment="Center"
                                           Margin="80,0,100,0"
+                                          Visibility="Collapsed"
                                           Style="{StaticResource ElStdButton}"
                                           PressChangedOnCommand="{Binding DrSidePlatePlusOnCommand}"
                                           PressChangedOffCommand="{Binding DrSidePlatePlusOffCommand}"
@@ -141,6 +142,7 @@
                                           Height="110"
                                           HorizontalAlignment="Left"
                                           VerticalAlignment="Center"
+                                          Visibility="Collapsed"
                                           Margin="100,0,80,0"
                                           Style="{StaticResource ElStdButton}"
                                           PressChangedOnCommand="{Binding DrSidePlateMinusOnCommand}"
@@ -158,6 +160,7 @@
                             Height="110"
                             HorizontalAlignment="Right"
                             VerticalAlignment="Center"
+                            Visibility="Collapsed"
                             Margin="80,0,100,0"
                             Style="{StaticResource ElStdButton}">
                         <Image Source="\Assets\Button\Arrow_SXS_Left.png" />
@@ -169,6 +172,7 @@
                             Height="110"
                             HorizontalAlignment="Left"
                             VerticalAlignment="Center"
+                            Visibility="Collapsed"
                             Margin="100,0,80,0"
                             Style="{StaticResource ElStdButton}">
                         <Image Source="\Assets\Button\Arrow_SXS_Right.png" />

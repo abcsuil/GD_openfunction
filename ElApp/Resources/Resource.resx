@@ -409,10 +409,10 @@
   <data name="QuitBtn" xml:space="preserve">
     <value></value>
   </data>
-  <data name="StartTime" xml:space="preserve">
+  <data name="StartTimeColon" xml:space="preserve">
     <value></value>
   </data>
-  <data name="EndTime" xml:space="preserve">
+  <data name="EndTimeColon" xml:space="preserve">
     <value></value>
   </data>
   <data name="Search" xml:space="preserve">
@@ -500,6 +500,129 @@
     <value></value>
   </data>
   <data name="Delete" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Msg_UserNameNoEmpty" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Msg_NeedSelectRoleStatus" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Msg_NeedSelectRole" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Msg_InsufficientAuthority" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Msg_InsufficientAuthorityExt" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Msg_FailToAdd" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Msg_OldPassNoEmpty" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Msg_NewPassNoEmpty" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Msg_OldPassIncorrect" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Msg_UserNoEmpty" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Msg_PassNoEmpty" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Msg_UserFrozen" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Msg_WrongPass" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Msg_UserNotExist" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Msg_NvrInitFailed" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Msg_NvrLoginFailed" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Msg_ReLoginRequired" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Msg_PlaybackSearchFail" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Msg_SelectPbFileFirst" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Msg_PlaybackStopFail" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Msg_PlaybackFail" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Msg_PlaybackCtrlFail" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Msg_PlaybackFailNetwork" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Msg_PlaybackPauseFail" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Msg_PlaybackResumFail" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Msg_MinSpdReached" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Msg_MaxSpdReached" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Msg_SglFramePlaybackFail" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Msg_NormalPlaybackFail" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="RecPauseBtn" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="RecSlowBtn" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="RecFastBtn" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="RecFrameBtn" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="RecNormalBtn" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="RecSearchBtn" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="RecPlayBtn" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="RecStopBtn" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="Channel" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="File" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="StartDate" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="EndDate" xml:space="preserve">
     <value></value>
   </data>
 </root>

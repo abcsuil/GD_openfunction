@@ -60,10 +60,10 @@ namespace ElApp.Views.WorkAreaView
         {
             InitializeComponent();
             btnPause.Content = "暂 停";
-            btnSlow.Content = "慢 放";
-            btnFast.Content = "快 放";
-            btnFrame.Content = "单 帧";
-            btnResume.Content = "恢复常速";
+            //btnSlow.Content = "慢 放";
+            //btnFast.Content = "快 放";
+            //btnFrame.Content = "单 帧";
+            //btnResume.Content = "常 速";
             btnStopPlayback.IsEnabled = false;
 
             this.messageBox = messageBox;
@@ -77,7 +77,7 @@ namespace ElApp.Views.WorkAreaView
         {
             if (GlueDamMonView.lUserID < 0)
             {
-                this.messageBox.Error("未登录到NVR，请重新登录");
+                this.messageBox.Error(ElApp.Resources.ResourceExtension.Instance.Msg_ReLoginRequired);
                 return;
             }
             else
@@ -196,7 +196,7 @@ namespace ElApp.Views.WorkAreaView
             if (m_lFindHandle < 0)
             {
                 iLastErr = CHCNetSDK.NET_DVR_GetLastError();
-                str = "回放文件查找失败，错误代码：" + iLastErr;
+                str = ElApp.Resources.ResourceExtension.Instance.Msg_PlaybackSearchFail + iLastErr;
                 this.messageBox.Error(str);
                 return;
             }
@@ -259,7 +259,7 @@ namespace ElApp.Views.WorkAreaView
         {
             if (sPlayBackFileName == null)
             {
-                this.messageBox.Ask("请先选择回放的文件");
+                this.messageBox.Ask(ElApp.Resources.ResourceExtension.Instance.Msg_SelectPbFileFirst);
                 return;
             }
 
@@ -268,7 +268,7 @@ namespace ElApp.Views.WorkAreaView
                 if (!CHCNetSDK.NET_DVR_StopPlayBack(m_lPlayHandle))
                 {
                     iLastErr = CHCNetSDK.NET_DVR_GetLastError();
-                    str = "回放停止失败，错误代码：" + iLastErr;
+                    str = ElApp.Resources.ResourceExtension.Instance.Msg_PlaybackStopFail + iLastErr;
                     this.messageBox.Error(str);
                     return;
                 }
@@ -284,7 +284,7 @@ namespace ElApp.Views.WorkAreaView
             if (m_lPlayHandle < 0)
             {
                 iLastErr = CHCNetSDK.NET_DVR_GetLastError();
-                str = "回放文件失败，错误代码：" + iLastErr;
+                str = ElApp.Resources.ResourceExtension.Instance.Msg_PlaybackFail + iLastErr;
                 this.messageBox.Error(str);
                 return;
             }
@@ -293,7 +293,7 @@ namespace ElApp.Views.WorkAreaView
             if (!CHCNetSDK.NET_DVR_PlayBackControl_V40(m_lPlayHandle, CHCNetSDK.NET_DVR_PLAYSTART, IntPtr.Zero, 0, IntPtr.Zero, ref iOutValue))
             {
                 iLastErr = CHCNetSDK.NET_DVR_GetLastError();
-                str = "回放控制失败，错误代码：" + iLastErr;
+                str = ElApp.Resources.ResourceExtension.Instance.Msg_PlaybackCtrlFail + iLastErr;
                 this.messageBox.Error(str);
                 return;
             }
@@ -331,7 +331,7 @@ namespace ElApp.Views.WorkAreaView
                 if (!CHCNetSDK.NET_DVR_StopPlayBack(m_lPlayHandle))
                 {
                     iLastErr = CHCNetSDK.NET_DVR_GetLastError();
-                    str = "停止回放失败，错误代码：" + iLastErr;
+                    str = ElApp.Resources.ResourceExtension.Instance.Msg_PlaybackStopFail + iLastErr;
                     this.messageBox.Error(str);
                     return;
                 }
@@ -341,7 +341,7 @@ namespace ElApp.Views.WorkAreaView
 
             if (iPos == 200)
             {
-                this.messageBox.Error("网络异常，回放失败");
+                this.messageBox.Error(ElApp.Resources.ResourceExtension.Instance.Msg_PlaybackFailNetwork);
                 timerPlayback.Stop();
             }
             Marshal.FreeHGlobal(lpOutBuffer);
@@ -357,7 +357,7 @@ namespace ElApp.Views.WorkAreaView
             if (!CHCNetSDK.NET_DVR_StopPlayBack(m_lPlayHandle))
             {
                 iLastErr = CHCNetSDK.NET_DVR_GetLastError();
-                str = "停止播放失败，错误代码：" + iLastErr;
+                str = ElApp.Resources.ResourceExtension.Instance.Msg_PlaybackStopFail + iLastErr;
                 this.messageBox.Error(str);
                 return;
             }
@@ -382,7 +382,7 @@ namespace ElApp.Views.WorkAreaView
                 if (!CHCNetSDK.NET_DVR_PlayBackControl_V40(m_lPlayHandle, CHCNetSDK.NET_DVR_PLAYPAUSE, IntPtr.Zero, 0, IntPtr.Zero, ref iOutValue))
                 {
                     iLastErr = CHCNetSDK.NET_DVR_GetLastError();
-                    str = "暂停回放失败，错误代码：" + iLastErr;
+                    str = ElApp.Resources.ResourceExtension.Instance.Msg_PlaybackPauseFail + iLastErr;
                     this.messageBox.Error(str);
                     return;
                 }
@@ -394,7 +394,7 @@ namespace ElApp.Views.WorkAreaView
                 if (!CHCNetSDK.NET_DVR_PlayBackControl_V40(m_lPlayHandle, CHCNetSDK.NET_DVR_PLAYRESTART, IntPtr.Zero, 0, IntPtr.Zero, ref iOutValue))
                 {
                     iLastErr = CHCNetSDK.NET_DVR_GetLastError();
-                    str = "暂停中恢复回放失败，错误代码：" + iLastErr;
+                    str = ElApp.Resources.ResourceExtension.Instance.Msg_PlaybackResumFail + iLastErr;
                     this.messageBox.Error(str);
                     return;
                 }
@@ -412,7 +412,7 @@ namespace ElApp.Views.WorkAreaView
             if (!CHCNetSDK.NET_DVR_PlayBackControl_V40(m_lPlayHandle, CHCNetSDK.NET_DVR_PLAYSLOW, IntPtr.Zero, 0, IntPtr.Zero, ref iOutValue))
             {
                 iLastErr = CHCNetSDK.NET_DVR_GetLastError();
-                str = "已达最慢回放速度";
+                str = ElApp.Resources.ResourceExtension.Instance.Msg_MinSpdReached;
                 this.messageBox.Info(str);
                 return;
             }
@@ -425,7 +425,7 @@ namespace ElApp.Views.WorkAreaView
             if (!CHCNetSDK.NET_DVR_PlayBackControl_V40(m_lPlayHandle, CHCNetSDK.NET_DVR_PLAYFAST, IntPtr.Zero, 0, IntPtr.Zero, ref iOutValue))
             {
                 iLastErr = CHCNetSDK.NET_DVR_GetLastError();
-                str = "已达最快回放速度";
+                str = ElApp.Resources.ResourceExtension.Instance.Msg_MaxSpdReached;
                 this.messageBox.Info(str);
                 return;
             }
@@ -438,7 +438,7 @@ namespace ElApp.Views.WorkAreaView
             if (!CHCNetSDK.NET_DVR_PlayBackControl_V40(m_lPlayHandle, CHCNetSDK.NET_DVR_PLAYFRAME, IntPtr.Zero, 0, IntPtr.Zero, ref iOutValue))
             {
                 iLastErr = CHCNetSDK.NET_DVR_GetLastError();
-                str = "单帧回放失败，错误代码：" + iLastErr; //回放控制失败，输出错误号
+                str = ElApp.Resources.ResourceExtension.Instance.Msg_SglFramePlaybackFail + iLastErr; //回放控制失败，输出错误号
                 this.messageBox.Error(str);
                 return;
             }
@@ -451,7 +451,7 @@ namespace ElApp.Views.WorkAreaView
             if (!CHCNetSDK.NET_DVR_PlayBackControl_V40(m_lPlayHandle, CHCNetSDK.NET_DVR_PLAYNORMAL, IntPtr.Zero, 0, IntPtr.Zero, ref iOutValue))
             {
                 iLastErr = CHCNetSDK.NET_DVR_GetLastError();
-                str = "常速回放失败，错误代码：" + iLastErr; //回放控制失败，输出错误号
+                str = ElApp.Resources.ResourceExtension.Instance.Msg_NormalPlaybackFail + iLastErr; //回放控制失败，输出错误号
                 this.messageBox.Error(str);
                 return;
             }

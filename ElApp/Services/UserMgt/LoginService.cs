@@ -33,13 +33,13 @@ namespace ElApp.Services.UserMgt
         {
             if (name == null)
             {
-                messageBox.Error("用户名不能为空", "错误");
+                messageBox.Error(ElApp.Resources.ResourceExtension.Instance.Msg_UserNameNoEmpty);
                 return false;
             }
 
             if (password == null)
             {
-                messageBox.Error("密码不能为空", "错误");
+                messageBox.Error(ElApp.Resources.ResourceExtension.Instance.Msg_PassNoEmpty);
                 return false;
             }
 
@@ -49,19 +49,19 @@ namespace ElApp.Services.UserMgt
             {
                 if (State.Freeze == info.State)
                 {
-                    messageBox.Info("该用户已被冻结", "提示");
+                    messageBox.Info(ElApp.Resources.ResourceExtension.Instance.Msg_UserFrozen);
                     return false;
                 }
 
                 if (ErrInfo.IncorrectPassword == info.ErrInfo)
                 {
-                    messageBox.Info("密码错误", "提示");
+                    messageBox.Info(ElApp.Resources.ResourceExtension.Instance.Msg_WrongPass);
                     return false;
                 }
 
                 if (ErrInfo.UserDoesNotExist == info.ErrInfo)
                 {
-                    messageBox.Info("该用户不存在", "提示");
+                    messageBox.Info(ElApp.Resources.ResourceExtension.Instance.Msg_UserNotExist);
                     return false;
                 }
             }

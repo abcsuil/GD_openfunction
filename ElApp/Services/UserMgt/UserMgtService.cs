@@ -3,6 +3,7 @@ using ElApp.Services.MsgBox;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 
 namespace ElApp.Services.UserMgt
 {
@@ -27,28 +28,25 @@ namespace ElApp.Services.UserMgt
         {
             if (null == userName)
             {
-                if ("zh-CN" == ElApp.Resources.ResourceExtension.Instance.CurrentCulture)
-                    messageBox.Error("用户名不能为空");
-                else if ("en-US" == ElApp.Resources.ResourceExtension.Instance.CurrentCulture)
-                    messageBox.Error("User name cannnot be empty");
+                messageBox.Error(ElApp.Resources.ResourceExtension.Instance.Msg_UserNameNoEmpty);
                 return;
             }
 
             if (state < 0)
             {
-                messageBox.Error("需要选择角色状态");
+                messageBox.Error(ElApp.Resources.ResourceExtension.Instance.Msg_NeedSelectRoleStatus);
                 return;
             }
 
             if (role < 0)
             {
-                messageBox.Error("需要选择角色");
+                messageBox.Error(ElApp.Resources.ResourceExtension.Instance.Msg_NeedSelectRole);
                 return;
             }
 
             if (Role.Administrator != userMgt!.CurrentRole)
             {
-                messageBox.Fatal($"权限不足需要 {Role.Administrator} 权限！");
+                messageBox.Fatal(ElApp.Resources.ResourceExtension.Instance.Msg_InsufficientAuthority + $"{Role.Administrator}" + ElApp.Resources.ResourceExtension.Instance.Msg_InsufficientAuthorityExt);
                 return;
             }
 
@@ -63,7 +61,7 @@ namespace ElApp.Services.UserMgt
             }
             catch (Exception ex)
             {
-                messageBox.Error($"添加失败，原因为{ex.Message}");
+                messageBox.Error(ElApp.Resources.ResourceExtension.Instance.Msg_FailToAdd + $"{ex.Message}");
             }
         }
 
@@ -107,19 +105,19 @@ namespace ElApp.Services.UserMgt
             {
                 if (string.IsNullOrEmpty(oldPassword))
                 {
-                    messageBox.Error("旧密码不能为空");
+                    messageBox.Error(ElApp.Resources.ResourceExtension.Instance.Msg_OldPassNoEmpty);
                     return false;
                 }
 
                 if (string.IsNullOrEmpty(newPassword))
                 {
-                    messageBox.Error("新密码不能为空");
+                    messageBox.Error(ElApp.Resources.ResourceExtension.Instance.Msg_NewPassNoEmpty);
                 }
 
                 var info = this.userInfo.FirstOrDefault(n => n.UserName == userName);
                 if (oldPassword != info.Password)
                 {
-                    messageBox.Error("旧密码不正确");
+                    messageBox.Error(ElApp.Resources.ResourceExtension.Instance.Msg_OldPassIncorrect);
                     return false;
                 }
             }
@@ -127,7 +125,7 @@ namespace ElApp.Services.UserMgt
             {
                 if (string.IsNullOrEmpty(newPassword))
                 {
-                    messageBox.Error("新密码不能为空");
+                    messageBox.Error(ElApp.Resources.ResourceExtension.Instance.Msg_NewPassNoEmpty);
                     return false;
                 }
             }

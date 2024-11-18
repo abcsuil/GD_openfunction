@@ -435,11 +435,11 @@ Alarm</value>
   <data name="QuitBtn" xml:space="preserve">
     <value>Quit</value>
   </data>
-  <data name="StartTime" xml:space="preserve">
-    <value>Start Time: </value>
+  <data name="StartTimeColon" xml:space="preserve">
+    <value>Start time: </value>
   </data>
-  <data name="EndTime" xml:space="preserve">
-    <value>End Time:</value>
+  <data name="EndTimeColon" xml:space="preserve">
+    <value>End time:</value>
   </data>
   <data name="Search" xml:space="preserve">
     <value>Search</value>
@@ -527,5 +527,128 @@ Alarm</value>
   </data>
   <data name="Delete" xml:space="preserve">
     <value>Delete</value>
+  </data>
+  <data name="Msg_UserNameNoEmpty" xml:space="preserve">
+    <value>User name cannot be empty</value>
+  </data>
+  <data name="Msg_NeedSelectRoleStatus" xml:space="preserve">
+    <value>Need to select role status</value>
+  </data>
+  <data name="Msg_NeedSelectRole" xml:space="preserve">
+    <value>Need to select role</value>
+  </data>
+  <data name="Msg_InsufficientAuthority" xml:space="preserve">
+    <value>Authority not enough, </value>
+  </data>
+  <data name="Msg_InsufficientAuthorityExt" xml:space="preserve">
+    <value> permissions required</value>
+  </data>
+  <data name="Msg_FailToAdd" xml:space="preserve">
+    <value>Fail to add as </value>
+  </data>
+  <data name="Msg_OldPassNoEmpty" xml:space="preserve">
+    <value>The old password cannot be empty</value>
+  </data>
+  <data name="Msg_NewPassNoEmpty" xml:space="preserve">
+    <value>The new password cannot be empty</value>
+  </data>
+  <data name="Msg_OldPassIncorrect" xml:space="preserve">
+    <value>The old password is incorrect</value>
+  </data>
+  <data name="Msg_UserNoEmpty" xml:space="preserve">
+    <value>The user name cannot be empty</value>
+  </data>
+  <data name="Msg_PassNoEmpty" xml:space="preserve">
+    <value>The password cannot be empty</value>
+  </data>
+  <data name="Msg_UserFrozen" xml:space="preserve">
+    <value>The user has been frozen</value>
+  </data>
+  <data name="Msg_WrongPass" xml:space="preserve">
+    <value>Wrong password</value>
+  </data>
+  <data name="Msg_UserNotExist" xml:space="preserve">
+    <value>The user does not exist</value>
+  </data>
+  <data name="Msg_NvrInitFailed" xml:space="preserve">
+    <value>NVR initialization failed, please check whether NVR is ready</value>
+  </data>
+  <data name="Msg_NvrLoginFailed" xml:space="preserve">
+    <value>NVR login failed, error code: </value>
+  </data>
+  <data name="Msg_ReLoginRequired" xml:space="preserve">
+    <value>Not logged in to NVR, please log in again</value>
+  </data>
+  <data name="Msg_PlaybackSearchFail" xml:space="preserve">
+    <value>Failed to find playback files, error code: </value>
+  </data>
+  <data name="Msg_SelectPbFileFirst" xml:space="preserve">
+    <value>Please select the file to playback first</value>
+  </data>
+  <data name="Msg_PlaybackStopFail" xml:space="preserve">
+    <value>Failed to stop playback, error code: </value>
+  </data>
+  <data name="Msg_PlaybackFail" xml:space="preserve">
+    <value>Failed to playback file, error code: </value>
+  </data>
+  <data name="Msg_PlaybackCtrlFail" xml:space="preserve">
+    <value>Failed to control playback, error code: </value>
+  </data>
+  <data name="Msg_PlaybackFailNetwork" xml:space="preserve">
+    <value>Failed to playback due to network problem</value>
+  </data>
+  <data name="Msg_PlaybackPauseFail" xml:space="preserve">
+    <value>Failed to pause playback, error code: </value>
+  </data>
+  <data name="Msg_PlaybackResumFail" xml:space="preserve">
+    <value>Failed to resume playback during a pause, error code: </value>
+  </data>
+  <data name="Msg_MinSpdReached" xml:space="preserve">
+    <value>Minimum playback speed has been reached</value>
+  </data>
+  <data name="Msg_MaxSpdReached" xml:space="preserve">
+    <value>Maximum playback speed has been reached</value>
+  </data>
+  <data name="Msg_SglFramePlaybackFail" xml:space="preserve">
+    <value>Single frame playback failed, error code: </value>
+  </data>
+  <data name="Msg_NormalPlaybackFail" xml:space="preserve">
+    <value>Normal speed playback failed, error code: </value>
+  </data>
+  <data name="RecPauseBtn" xml:space="preserve">
+    <value>Pause</value>
+  </data>
+  <data name="RecSlowBtn" xml:space="preserve">
+    <value>Slow</value>
+  </data>
+  <data name="RecFastBtn" xml:space="preserve">
+    <value>Fast</value>
+  </data>
+  <data name="RecFrameBtn" xml:space="preserve">
+    <value>Frame</value>
+  </data>
+  <data name="RecNormalBtn" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="RecSearchBtn" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="RecPlayBtn" xml:space="preserve">
+    <value>Play</value>
+  </data>
+  <data name="RecStopBtn" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="Channel" xml:space="preserve">
+    <value>Channel</value>
+  </data>
+  <data name="File" xml:space="preserve">
+    <value>File</value>
+  </data>
+  <data name="StartDate" xml:space="preserve">
+    <value>Start date</value>
+  </data>
+  <data name="EndDate" xml:space="preserve">
+    <value>End date</value>
   </data>
 </root>

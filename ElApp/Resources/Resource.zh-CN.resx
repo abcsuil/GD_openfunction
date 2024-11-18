@@ -429,10 +429,10 @@
   <data name="QuitBtn" xml:space="preserve">
     <value>退 出</value>
   </data>
-  <data name="StartTime" xml:space="preserve">
+  <data name="StartTimeColon" xml:space="preserve">
     <value>开始时间：</value>
   </data>
-  <data name="EndTime" xml:space="preserve">
+  <data name="EndTimeColon" xml:space="preserve">
     <value>结束时间：</value>
   </data>
   <data name="Search" xml:space="preserve">
@@ -521,5 +521,128 @@
   </data>
   <data name="Delete" xml:space="preserve">
     <value>删 除</value>
+  </data>
+  <data name="Msg_UserNameNoEmpty" xml:space="preserve">
+    <value>用户名不能为空</value>
+  </data>
+  <data name="Msg_NeedSelectRoleStatus" xml:space="preserve">
+    <value>需要选择角色状态</value>
+  </data>
+  <data name="Msg_NeedSelectRole" xml:space="preserve">
+    <value>需要选择角色</value>
+  </data>
+  <data name="Msg_InsufficientAuthority" xml:space="preserve">
+    <value>权限不足需要，</value>
+  </data>
+  <data name="Msg_InsufficientAuthorityExt" xml:space="preserve">
+    <value>权限</value>
+  </data>
+  <data name="Msg_FailToAdd" xml:space="preserve">
+    <value>添加失败，原因为</value>
+  </data>
+  <data name="Msg_OldPassNoEmpty" xml:space="preserve">
+    <value>旧密码不能为空</value>
+  </data>
+  <data name="Msg_NewPassNoEmpty" xml:space="preserve">
+    <value>新密码未能为空</value>
+  </data>
+  <data name="Msg_OldPassIncorrect" xml:space="preserve">
+    <value>旧密码不正确</value>
+  </data>
+  <data name="Msg_UserNoEmpty" xml:space="preserve">
+    <value>用户名不能为空</value>
+  </data>
+  <data name="Msg_PassNoEmpty" xml:space="preserve">
+    <value>密码不能为空</value>
+  </data>
+  <data name="Msg_UserFrozen" xml:space="preserve">
+    <value>该用户已被冻结</value>
+  </data>
+  <data name="Msg_WrongPass" xml:space="preserve">
+    <value>密码错误</value>
+  </data>
+  <data name="Msg_UserNotExist" xml:space="preserve">
+    <value>该用户不存在</value>
+  </data>
+  <data name="Msg_NvrInitFailed" xml:space="preserve">
+    <value>NVR初始化失败，请检查NVR是否已就绪</value>
+  </data>
+  <data name="Msg_NvrLoginFailed" xml:space="preserve">
+    <value>NVR登录失败，错误代码：</value>
+  </data>
+  <data name="Msg_ReLoginRequired" xml:space="preserve">
+    <value>未登录到NVR，请重新登录</value>
+  </data>
+  <data name="Msg_PlaybackSearchFail" xml:space="preserve">
+    <value>回放文件查找失败，错误代码：</value>
+  </data>
+  <data name="Msg_SelectPbFileFirst" xml:space="preserve">
+    <value>请先选择回放的文件</value>
+  </data>
+  <data name="Msg_PlaybackStopFail" xml:space="preserve">
+    <value>回放停止失败，错误代码：</value>
+  </data>
+  <data name="Msg_PlaybackFail" xml:space="preserve">
+    <value>回放文件失败，错误代码：</value>
+  </data>
+  <data name="Msg_PlaybackCtrlFail" xml:space="preserve">
+    <value>回放控制失败，错误代码：</value>
+  </data>
+  <data name="Msg_PlaybackFailNetwork" xml:space="preserve">
+    <value>网络异常，回放失败</value>
+  </data>
+  <data name="Msg_PlaybackPauseFail" xml:space="preserve">
+    <value>暂停回放失败，错误代码：</value>
+  </data>
+  <data name="Msg_PlaybackResumFail" xml:space="preserve">
+    <value>暂停中恢复回放失败，错误代码：</value>
+  </data>
+  <data name="Msg_MinSpdReached" xml:space="preserve">
+    <value>已达最慢回放速度</value>
+  </data>
+  <data name="Msg_MaxSpdReached" xml:space="preserve">
+    <value>已达最快回放速度</value>
+  </data>
+  <data name="Msg_SglFramePlaybackFail" xml:space="preserve">
+    <value>单帧回放失败，错误代码：</value>
+  </data>
+  <data name="Msg_NormalPlaybackFail" xml:space="preserve">
+    <value>常速回放失败，错误代码：</value>
+  </data>
+  <data name="RecPauseBtn" xml:space="preserve">
+    <value>暂 停</value>
+  </data>
+  <data name="RecSlowBtn" xml:space="preserve">
+    <value>慢 放</value>
+  </data>
+  <data name="RecFastBtn" xml:space="preserve">
+    <value>快 放</value>
+  </data>
+  <data name="RecFrameBtn" xml:space="preserve">
+    <value>单 帧</value>
+  </data>
+  <data name="RecNormalBtn" xml:space="preserve">
+    <value>常 速</value>
+  </data>
+  <data name="RecSearchBtn" xml:space="preserve">
+    <value>搜 索</value>
+  </data>
+  <data name="RecPlayBtn" xml:space="preserve">
+    <value>播 放</value>
+  </data>
+  <data name="RecStopBtn" xml:space="preserve">
+    <value>停 止</value>
+  </data>
+  <data name="Channel" xml:space="preserve">
+    <value>通道</value>
+  </data>
+  <data name="File" xml:space="preserve">
+    <value>文件</value>
+  </data>
+  <data name="StartDate" xml:space="preserve">
+    <value>开始时间</value>
+  </data>
+  <data name="EndDate" xml:space="preserve">
+    <value>结束时间</value>
   </data>
 </root>

@@ -144,6 +144,15 @@ namespace ElApp.Resources {
         /// <summary>
         ///   查找类似  的本地化字符串。
         /// </summary>
+        public static string Channel {
+            get {
+                return ResourceManager.GetString("Channel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
         public static string ConfirmBtn {
             get {
                 return ResourceManager.GetString("ConfirmBtn", resourceCulture);
@@ -495,9 +504,27 @@ namespace ElApp.Resources {
         /// <summary>
         ///   查找类似  的本地化字符串。
         /// </summary>
-        public static string EndTime {
+        public static string EndDate {
             get {
-                return ResourceManager.GetString("EndTime", resourceCulture);
+                return ResourceManager.GetString("EndDate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
+        public static string EndTimeColon {
+            get {
+                return ResourceManager.GetString("EndTimeColon", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
+        public static string File {
+            get {
+                return ResourceManager.GetString("File", resourceCulture);
             }
         }
         
@@ -846,6 +873,267 @@ namespace ElApp.Resources {
         /// <summary>
         ///   查找类似  的本地化字符串。
         /// </summary>
+        public static string Msg_FailToAdd {
+            get {
+                return ResourceManager.GetString("Msg_FailToAdd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
+        public static string Msg_InsufficientAuthority {
+            get {
+                return ResourceManager.GetString("Msg_InsufficientAuthority", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
+        public static string Msg_InsufficientAuthorityExt {
+            get {
+                return ResourceManager.GetString("Msg_InsufficientAuthorityExt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
+        public static string Msg_MaxSpdReached {
+            get {
+                return ResourceManager.GetString("Msg_MaxSpdReached", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
+        public static string Msg_MinSpdReached {
+            get {
+                return ResourceManager.GetString("Msg_MinSpdReached", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
+        public static string Msg_NeedSelectRole {
+            get {
+                return ResourceManager.GetString("Msg_NeedSelectRole", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
+        public static string Msg_NeedSelectRoleStatus {
+            get {
+                return ResourceManager.GetString("Msg_NeedSelectRoleStatus", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
+        public static string Msg_NewPassNoEmpty {
+            get {
+                return ResourceManager.GetString("Msg_NewPassNoEmpty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
+        public static string Msg_NormalPlaybackFail {
+            get {
+                return ResourceManager.GetString("Msg_NormalPlaybackFail", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
+        public static string Msg_NvrInitFailed {
+            get {
+                return ResourceManager.GetString("Msg_NvrInitFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
+        public static string Msg_NvrLoginFailed {
+            get {
+                return ResourceManager.GetString("Msg_NvrLoginFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
+        public static string Msg_OldPassIncorrect {
+            get {
+                return ResourceManager.GetString("Msg_OldPassIncorrect", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
+        public static string Msg_OldPassNoEmpty {
+            get {
+                return ResourceManager.GetString("Msg_OldPassNoEmpty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
+        public static string Msg_PassNoEmpty {
+            get {
+                return ResourceManager.GetString("Msg_PassNoEmpty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
+        public static string Msg_PlaybackCtrlFail {
+            get {
+                return ResourceManager.GetString("Msg_PlaybackCtrlFail", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
+        public static string Msg_PlaybackFail {
+            get {
+                return ResourceManager.GetString("Msg_PlaybackFail", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
+        public static string Msg_PlaybackFailNetwork {
+            get {
+                return ResourceManager.GetString("Msg_PlaybackFailNetwork", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
+        public static string Msg_PlaybackPauseFail {
+            get {
+                return ResourceManager.GetString("Msg_PlaybackPauseFail", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
+        public static string Msg_PlaybackResumFail {
+            get {
+                return ResourceManager.GetString("Msg_PlaybackResumFail", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
+        public static string Msg_PlaybackSearchFail {
+            get {
+                return ResourceManager.GetString("Msg_PlaybackSearchFail", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
+        public static string Msg_PlaybackStopFail {
+            get {
+                return ResourceManager.GetString("Msg_PlaybackStopFail", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
+        public static string Msg_ReLoginRequired {
+            get {
+                return ResourceManager.GetString("Msg_ReLoginRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
+        public static string Msg_SelectPbFileFirst {
+            get {
+                return ResourceManager.GetString("Msg_SelectPbFileFirst", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
+        public static string Msg_SglFramePlaybackFail {
+            get {
+                return ResourceManager.GetString("Msg_SglFramePlaybackFail", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
+        public static string Msg_UserFrozen {
+            get {
+                return ResourceManager.GetString("Msg_UserFrozen", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
+        public static string Msg_UserNameNoEmpty {
+            get {
+                return ResourceManager.GetString("Msg_UserNameNoEmpty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
+        public static string Msg_UserNoEmpty {
+            get {
+                return ResourceManager.GetString("Msg_UserNoEmpty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
+        public static string Msg_UserNotExist {
+            get {
+                return ResourceManager.GetString("Msg_UserNotExist", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
+        public static string Msg_WrongPass {
+            get {
+                return ResourceManager.GetString("Msg_WrongPass", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
         public static string NameColon {
             get {
                 return ResourceManager.GetString("NameColon", resourceCulture);
@@ -1035,6 +1323,78 @@ namespace ElApp.Resources {
         /// <summary>
         ///   查找类似  的本地化字符串。
         /// </summary>
+        public static string RecFastBtn {
+            get {
+                return ResourceManager.GetString("RecFastBtn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
+        public static string RecFrameBtn {
+            get {
+                return ResourceManager.GetString("RecFrameBtn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
+        public static string RecNormalBtn {
+            get {
+                return ResourceManager.GetString("RecNormalBtn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
+        public static string RecPauseBtn {
+            get {
+                return ResourceManager.GetString("RecPauseBtn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
+        public static string RecPlayBtn {
+            get {
+                return ResourceManager.GetString("RecPlayBtn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
+        public static string RecSearchBtn {
+            get {
+                return ResourceManager.GetString("RecSearchBtn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
+        public static string RecSlowBtn {
+            get {
+                return ResourceManager.GetString("RecSlowBtn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
+        public static string RecStopBtn {
+            get {
+                return ResourceManager.GetString("RecStopBtn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
         public static string Role {
             get {
                 return ResourceManager.GetString("Role", resourceCulture);
@@ -1188,9 +1548,18 @@ namespace ElApp.Resources {
         /// <summary>
         ///   查找类似  的本地化字符串。
         /// </summary>
-        public static string StartTime {
+        public static string StartDate {
             get {
-                return ResourceManager.GetString("StartTime", resourceCulture);
+                return ResourceManager.GetString("StartDate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
+        public static string StartTimeColon {
+            get {
+                return ResourceManager.GetString("StartTimeColon", resourceCulture);
             }
         }
         
