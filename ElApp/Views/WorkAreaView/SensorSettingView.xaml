@@ -5,12 +5,13 @@
              xmlns:converter="clr-namespace:ElApp.Converters"
              xmlns:res="clr-namespace:ElApp.Resources"
              xmlns:range="clr-namespace:ElApp.Extensions"
+             xmlns:hc="https://handyorg.github.io/handycontrol"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:local="clr-namespace:ElApp.Views.WorkAreaView"
              mc:Ignorable="d"
              d:DesignHeight="750"
              d:DesignWidth="1790">
-    
+
     <UserControl.Resources>
         <converter:InputNullFloatConverter x:Key="InputNullFloatConverter" />
     </UserControl.Resources>
@@ -56,23 +57,61 @@
                         <ColumnDefinition />
                         <ColumnDefinition />
                     </Grid.ColumnDefinitions>
-                    <TextBox Width="250"
-                             GotFocus="TextBox_Float_OnGotFocus"
-                             LostFocus="TextBox_Float_OnLostFocus"
-                             KeyUp="TextBox_Float_KeyUp"
-                             HorizontalContentAlignment="Center"
-                             VerticalContentAlignment="Center"
-                             d:Text="12.1mm"
-                             Text="{Binding Range32, Converter={StaticResource InputNullFloatConverter}, ConverterParameter=1}"
-                             range:TextBoxFloatExtensions.FloatRange="True"
-                             range:TextBoxFloatExtensions.FloatMaximum="10000000000.0"
-                             range:TextBoxFloatExtensions.FloatMinimum="-10000000000.0">
-                        <TextBox.InputBindings>
-                            <KeyBinding Command="{Binding Range32EnterCommand}"
-                                        CommandParameter="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=TextBox}}"
-                                        Key="Enter" />
-                        </TextBox.InputBindings>
-                    </TextBox>
+                    <Grid Width="250"
+                          Height="50"
+                          Focusable="True"
+                          FocusVisualStyle="{x:Null}"
+                          Margin="25,0,25,3"
+                          VerticalAlignment="Bottom">
+                        <Rectangle Width="250"
+                                   Height="50"
+                                   Fill="White"
+                                   Stroke="#707070"
+                                   StrokeThickness="1"
+                                   RadiusX="8"
+                                   RadiusY="8" />
+                        <Rectangle Width="250"
+                                   Height="50"
+                                   Fill="Transparent"
+                                   Stroke="#707070"
+                                   StrokeThickness="1"
+                                   RadiusX="8"
+                                   RadiusY="8">
+                            <Rectangle.Effect>
+                                <DropShadowEffect ShadowDepth="0"
+                                                  BlurRadius="15"
+                                                  Color="Black" />
+                            </Rectangle.Effect>
+                            <Rectangle.Clip>
+                                <RectangleGeometry Rect="0,0,250,50"
+                                                   RadiusX="8"
+                                                   RadiusY="8" />
+                            </Rectangle.Clip>
+                        </Rectangle>
+
+                        <TextBox Width="250"
+                                 Height="50"
+                                 BorderThickness="0"
+                                 Background="Transparent"
+                                 hc:BorderElement.CornerRadius="8"
+                                 GotFocus="TextBox_Float_OnGotFocus"
+                                 LostFocus="TextBox_Float_OnLostFocus"
+                                 KeyUp="TextBox_Float_KeyUp"
+                                 HorizontalContentAlignment="Center"
+                                 VerticalContentAlignment="Center"
+                                 d:Text="12.1mm"
+                                 Text="{Binding Range32, Converter={StaticResource InputNullFloatConverter}, ConverterParameter=1}"
+                                 range:TextBoxFloatExtensions.FloatRange="True"
+                                 range:TextBoxFloatExtensions.FloatMaximum="10000000000.0"
+                                 range:TextBoxFloatExtensions.FloatMinimum="-10000000000.0">
+                            <TextBox.InputBindings>
+                                <KeyBinding Command="{Binding Range32EnterCommand}"
+                                            CommandParameter="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=TextBox}}"
+                                            Key="Enter" />
+                            </TextBox.InputBindings>
+                        </TextBox>
+                    </Grid>
+
                     <TextBlock Grid.Column="1"
                                d:Text=" 量      程 "
                                Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=Range32}"
@@ -86,13 +125,19 @@
                         Width="500"
                         Height="60"
                         BorderBrush="Black"
-                        BorderThickness="1"
+                        BorderThickness="0"
                         CornerRadius="15"
                         VerticalAlignment="Center"
                         HorizontalAlignment="Left"
                         UseLayoutRounding="True"
                         Background="#96B5D0"
                         Margin="75,3,0,3">
+                    <Border.Effect>
+                        <DropShadowEffect BlurRadius="20"
+                                          ShadowDepth="0"
+                                          Color="Black"
+                                          Opacity="0.4" />
+                    </Border.Effect>
                     <StackPanel Orientation="Horizontal">
                         <Label Height="25"
                                FontSize="25"
@@ -119,34 +164,70 @@
                         <ColumnDefinition />
                         <ColumnDefinition />
                     </Grid.ColumnDefinitions>
-                    <TextBox Width="250"
-                             GotFocus="TextBox_Float_OnGotFocus"
-                             LostFocus="TextBox_Float_OnLostFocus"
-                             KeyUp="TextBox_Float_KeyUp"
-                             HorizontalContentAlignment="Center"
-                             VerticalContentAlignment="Center"
-                             d:Text="12.1mm"
-                             Text="{Binding SystemOffset32, Converter={StaticResource InputNullFloatConverter}, ConverterParameter=1}"
-                             range:TextBoxFloatExtensions.FloatRange="True"
-                             range:TextBoxFloatExtensions.FloatMaximum="10000000000.0"
-                             range:TextBoxFloatExtensions.FloatMinimum="-10000000000.0">
-                        <TextBox.InputBindings>
-                            <KeyBinding Command="{Binding SystemOffset32EnterCommand}"
-                                        CommandParameter="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=TextBox}}"
-                                        Key="Enter" />
-                        </TextBox.InputBindings>
-                    </TextBox>
+                    <Grid Width="250"
+                          Height="50"
+                          Focusable="True"
+                          FocusVisualStyle="{x:Null}">
+                        <Rectangle Width="250"
+                                   Height="50"
+                                   Fill="White"
+                                   Stroke="#707070"
+                                   StrokeThickness="1"
+                                   RadiusX="8"
+                                   RadiusY="8" />
+                        <Rectangle Width="250"
+                                   Height="50"
+                                   Fill="Transparent"
+                                   Stroke="#707070"
+                                   StrokeThickness="1"
+                                   RadiusX="8"
+                                   RadiusY="8">
+                            <Rectangle.Effect>
+                                <DropShadowEffect ShadowDepth="0"
+                                                  BlurRadius="15"
+                                                  Color="Black" />
+                            </Rectangle.Effect>
+                            <Rectangle.Clip>
+                                <RectangleGeometry Rect="0,0,250,50"
+                                                   RadiusX="8"
+                                                   RadiusY="8" />
+                            </Rectangle.Clip>
+                        </Rectangle>
+
+                        <TextBox Width="250"
+                                 Height="50"
+                                 BorderThickness="0"
+                                 Background="Transparent"
+                                 hc:BorderElement.CornerRadius="8"
+                                 GotFocus="TextBox_Float_OnGotFocus"
+                                 LostFocus="TextBox_Float_OnLostFocus"
+                                 KeyUp="TextBox_Float_KeyUp"
+                                 HorizontalContentAlignment="Center"
+                                 VerticalContentAlignment="Center"
+                                 d:Text="12.1mm"
+                                 Text="{Binding SystemOffset32, Converter={StaticResource InputNullFloatConverter}, ConverterParameter=1}"
+                                 range:TextBoxFloatExtensions.FloatRange="True"
+                                 range:TextBoxFloatExtensions.FloatMaximum="10000000000.0"
+                                 range:TextBoxFloatExtensions.FloatMinimum="-10000000000.0">
+                            <TextBox.InputBindings>
+                                <KeyBinding Command="{Binding SystemOffset32EnterCommand}"
+                                            CommandParameter="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=TextBox}}"
+                                            Key="Enter" />
+                            </TextBox.InputBindings>
+                        </TextBox>
+                    </Grid>
 
                     <TextBlock Grid.Column="1"
                                d:Text="系统偏移"
-                               Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=Range32}"
+                               Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=SystemOffset32}"
                                FontSize="25"
                                HorizontalAlignment="Left"
                                VerticalAlignment="Center"
                                Margin="50,0,0,0" />
                 </Grid>
 
-                <Grid Margin="50,5,0,5">
+                <Grid Margin="50,5,0,5"
+                      Visibility="Collapsed">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition />
                         <ColumnDefinition />
@@ -177,7 +258,8 @@
                                Margin="50,0,0,0" />
                 </Grid>
 
-                <Grid Margin="50,5,0,5">
+                <Grid Margin="50,5,0,5"
+                      Visibility="Collapsed">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition />
                         <ColumnDefinition />
@@ -195,7 +277,8 @@
                                Margin="50,0,0,0" />
                 </Grid>
 
-                <Grid Margin="50,5,0,5">
+                <Grid Margin="50,5,0,5"
+                      Visibility="Collapsed">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition />
                         <ColumnDefinition />
@@ -213,7 +296,8 @@
                                Margin="50,0,0,0" />
                 </Grid>
 
-                <Grid Margin="50,5,0,5">
+                <Grid Margin="50,5,0,5"
+                      Visibility="Collapsed">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition />
                         <ColumnDefinition />
@@ -249,23 +333,59 @@
                         <ColumnDefinition />
                         <ColumnDefinition />
                     </Grid.ColumnDefinitions>
-                    <TextBox Width="250"
-                             GotFocus="TextBox_Float_OnGotFocus"
-                             LostFocus="TextBox_Float_OnLostFocus"
-                             KeyUp="TextBox_Float_KeyUp"
-                             HorizontalContentAlignment="Center"
-                             VerticalContentAlignment="Center"
-                             d:Text="12.1mm"
-                             Text="{Binding NeuInter32, Converter={StaticResource InputNullFloatConverter}, ConverterParameter=1}"
-                             range:TextBoxFloatExtensions.FloatRange="True"
-                             range:TextBoxFloatExtensions.FloatMaximum="10000000000.0"
-                             range:TextBoxFloatExtensions.FloatMinimum="-10000000000.0">
-                        <TextBox.InputBindings>
-                            <KeyBinding Command="{Binding NeuInter32EnterCommand}"
-                                        CommandParameter="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=TextBox}}"
-                                        Key="Enter" />
-                        </TextBox.InputBindings>
-                    </TextBox>
+                    <Grid Width="250"
+                          Height="50"
+                          Focusable="True"
+                          FocusVisualStyle="{x:Null}">
+                        <Rectangle Width="250"
+                                   Height="50"
+                                   Fill="White"
+                                   Stroke="#707070"
+                                   StrokeThickness="1"
+                                   RadiusX="8"
+                                   RadiusY="8" />
+                        <Rectangle Width="250"
+                                   Height="50"
+                                   Fill="Transparent"
+                                   Stroke="#707070"
+                                   StrokeThickness="1"
+                                   RadiusX="8"
+                                   RadiusY="8">
+                            <Rectangle.Effect>
+                                <DropShadowEffect ShadowDepth="0"
+                                                  BlurRadius="15"
+                                                  Color="Black" />
+                            </Rectangle.Effect>
+                            <Rectangle.Clip>
+                                <RectangleGeometry Rect="0,0,250,50"
+                                                   RadiusX="8"
+                                                   RadiusY="8" />
+                            </Rectangle.Clip>
+                        </Rectangle>
+
+                        <TextBox Width="250"
+                                 Height="50"
+                                 BorderThickness="0"
+                                 Background="Transparent"
+                                 hc:BorderElement.CornerRadius="8"
+                                 GotFocus="TextBox_Float_OnGotFocus"
+                                 LostFocus="TextBox_Float_OnLostFocus"
+                                 KeyUp="TextBox_Float_KeyUp"
+                                 HorizontalContentAlignment="Center"
+                                 VerticalContentAlignment="Center"
+                                 d:Text="12.1mm"
+                                 Text="{Binding NeuInter32, Converter={StaticResource InputNullFloatConverter}, ConverterParameter=1}"
+                                 range:TextBoxFloatExtensions.FloatRange="True"
+                                 range:TextBoxFloatExtensions.FloatMaximum="10000000000.0"
+                                 range:TextBoxFloatExtensions.FloatMinimum="-10000000000.0">
+                            <TextBox.InputBindings>
+                                <KeyBinding Command="{Binding NeuInter32EnterCommand}"
+                                            CommandParameter="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=TextBox}}"
+                                            Key="Enter" />
+                            </TextBox.InputBindings>
+                        </TextBox>
+                    </Grid>
+
                     <TextBlock Grid.Column="1"
                                d:Text="中性区间"
                                Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=NeuInter32}"
@@ -275,7 +395,8 @@
                                Margin="50,0,0,0" />
                 </Grid>
 
-                <Grid Margin="50,5,0,5">
+                <Grid Margin="50,5,0,5"
+                      Visibility="Collapsed">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition />
                         <ColumnDefinition />
@@ -309,38 +430,78 @@
                                HorizontalAlignment="Right"
                                VerticalAlignment="Center"
                                Margin="0,0,50,0" />
-                    <TextBox Grid.Column="1"
-                             Width="250"
-                             GotFocus="TextBox_Float_OnGotFocus"
-                             LostFocus="TextBox_Float_OnLostFocus"
-                             KeyUp="TextBox_Float_KeyUp"
-                             HorizontalContentAlignment="Center"
-                             VerticalContentAlignment="Center"
-                             d:Text="12.1mm"
-                             Text="{Binding Range31, Converter={StaticResource InputNullFloatConverter}, ConverterParameter=1}"
-                             range:TextBoxFloatExtensions.FloatRange="True"
-                             range:TextBoxFloatExtensions.FloatMaximum="10000000000.0"
-                             range:TextBoxFloatExtensions.FloatMinimum="-10000000000.0">
-                        <TextBox.InputBindings>
-                            <KeyBinding Command="{Binding Range31EnterCommand}"
-                                        CommandParameter="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=TextBox}}"
-                                        Key="Enter" />
-                        </TextBox.InputBindings>
-                    </TextBox>
+                    <Grid Grid.Column="1"
+                          Width="250"
+                          Height="50"
+                          Focusable="True"
+                          FocusVisualStyle="{x:Null}">
+                        <Rectangle Width="250"
+                                   Height="50"
+                                   Fill="White"
+                                   Stroke="#707070"
+                                   StrokeThickness="1"
+                                   RadiusX="8"
+                                   RadiusY="8" />
+                        <Rectangle Width="250"
+                                   Height="50"
+                                   Fill="Transparent"
+                                   Stroke="#707070"
+                                   StrokeThickness="1"
+                                   RadiusX="8"
+                                   RadiusY="8">
+                            <Rectangle.Effect>
+                                <DropShadowEffect ShadowDepth="0"
+                                                  BlurRadius="15"
+                                                  Color="Black" />
+                            </Rectangle.Effect>
+                            <Rectangle.Clip>
+                                <RectangleGeometry Rect="0,0,250,50"
+                                                   RadiusX="8"
+                                                   RadiusY="8" />
+                            </Rectangle.Clip>
+                        </Rectangle>
 
+                        <TextBox Width="250"
+                                 Height="50"
+                                 BorderThickness="0"
+                                 Background="Transparent"
+                                 hc:BorderElement.CornerRadius="8"
+                                 GotFocus="TextBox_Float_OnGotFocus"
+                                 LostFocus="TextBox_Float_OnLostFocus"
+                                 KeyUp="TextBox_Float_KeyUp"
+                                 HorizontalContentAlignment="Center"
+                                 VerticalContentAlignment="Center"
+                                 d:Text="12.1mm"
+                                 Text="{Binding Range31, Converter={StaticResource InputNullFloatConverter}, ConverterParameter=1}"
+                                 range:TextBoxFloatExtensions.FloatRange="True"
+                                 range:TextBoxFloatExtensions.FloatMaximum="10000000000.0"
+                                 range:TextBoxFloatExtensions.FloatMinimum="-10000000000.0">
+                            <TextBox.InputBindings>
+                                <KeyBinding Command="{Binding Range31EnterCommand}"
+                                            CommandParameter="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=TextBox}}"
+                                            Key="Enter" />
+                            </TextBox.InputBindings>
+                        </TextBox>
+                    </Grid>
                 </Grid>
 
                 <Border Grid.Column="0"
                         Width="500"
                         Height="60"
                         BorderBrush="Black"
-                        BorderThickness="1"
+                        BorderThickness="0"
                         CornerRadius="15"
                         VerticalAlignment="Center"
                         HorizontalAlignment="Left"
                         UseLayoutRounding="True"
                         Background="#96B5D0"
                         Margin="115,3,0,3">
+                    <Border.Effect>
+                        <DropShadowEffect BlurRadius="20"
+                                          ShadowDepth="0"
+                                          Color="Black"
+                                          Opacity="0.4" />
+                    </Border.Effect>
                     <StackPanel Orientation="Horizontal">
                         <Label Height="25"
                                FontSize="25"
@@ -367,33 +528,70 @@
                         <ColumnDefinition />
                         <ColumnDefinition />
                     </Grid.ColumnDefinitions>
-                    <TextBox Grid.Column="1"
-                             Width="250"
-                             GotFocus="TextBox_Float_OnGotFocus"
-                             LostFocus="TextBox_Float_OnLostFocus"
-                             KeyUp="TextBox_Float_KeyUp"
-                             HorizontalContentAlignment="Center"
-                             VerticalContentAlignment="Center"
-                             d:Text="12.1mm"
-                             Text="{Binding SystemOffset31, Converter={StaticResource InputNullFloatConverter}, ConverterParameter=1}"
-                             range:TextBoxFloatExtensions.FloatRange="True"
-                             range:TextBoxFloatExtensions.FloatMaximum="10000000000.0"
-                             range:TextBoxFloatExtensions.FloatMinimum="-10000000000.0">
-                        <TextBox.InputBindings>
-                            <KeyBinding Command="{Binding SystemOffset31EnterCommand}"
-                                        CommandParameter="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=TextBox}}"
-                                        Key="Enter" />
-                        </TextBox.InputBindings>
-                    </TextBox>
+                    <Grid Grid.Column="1"
+                          Width="250"
+                          Height="50"
+                          Focusable="True"
+                          FocusVisualStyle="{x:Null}">
+                        <Rectangle Width="250"
+                                   Height="50"
+                                   Fill="White"
+                                   Stroke="#707070"
+                                   StrokeThickness="1"
+                                   RadiusX="8"
+                                   RadiusY="8" />
+                        <Rectangle Width="250"
+                                   Height="50"
+                                   Fill="Transparent"
+                                   Stroke="#707070"
+                                   StrokeThickness="1"
+                                   RadiusX="8"
+                                   RadiusY="8">
+                            <Rectangle.Effect>
+                                <DropShadowEffect ShadowDepth="0"
+                                                  BlurRadius="15"
+                                                  Color="Black" />
+                            </Rectangle.Effect>
+                            <Rectangle.Clip>
+                                <RectangleGeometry Rect="0,0,250,50"
+                                                   RadiusX="8"
+                                                   RadiusY="8" />
+                            </Rectangle.Clip>
+                        </Rectangle>
+
+                        <TextBox Width="250"
+                                 Height="50"
+                                 BorderThickness="0"
+                                 Background="Transparent"
+                                 hc:BorderElement.CornerRadius="8"
+                                 GotFocus="TextBox_Float_OnGotFocus"
+                                 LostFocus="TextBox_Float_OnLostFocus"
+                                 KeyUp="TextBox_Float_KeyUp"
+                                 HorizontalContentAlignment="Center"
+                                 VerticalContentAlignment="Center"
+                                 d:Text="12.1mm"
+                                 Text="{Binding SystemOffset31, Converter={StaticResource InputNullFloatConverter}, ConverterParameter=1}"
+                                 range:TextBoxFloatExtensions.FloatRange="True"
+                                 range:TextBoxFloatExtensions.FloatMaximum="10000000000.0"
+                                 range:TextBoxFloatExtensions.FloatMinimum="-10000000000.0">
+                            <TextBox.InputBindings>
+                                <KeyBinding Command="{Binding SystemOffset31EnterCommand}"
+                                            CommandParameter="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=TextBox}}"
+                                            Key="Enter" />
+                            </TextBox.InputBindings>
+                        </TextBox>
+                    </Grid>
+
                     <TextBlock d:Text="系统偏移"
-                               Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=Range31}"
+                               Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=SystemOffset31}"
                                FontSize="25"
                                HorizontalAlignment="Right"
                                VerticalAlignment="Center"
                                Margin="0,0,50,0" />
                 </Grid>
 
-                <Grid Margin="0,5">
+                <Grid Margin="0,5"
+                      Visibility="Collapsed">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition />
                         <ColumnDefinition />
@@ -424,7 +622,8 @@
                                Margin="0,0,50,0" />
                 </Grid>
 
-                <Grid Margin="0,5">
+                <Grid Margin="0,5"
+                      Visibility="Collapsed">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition />
                         <ColumnDefinition />
@@ -442,7 +641,8 @@
                                Margin="0,0,50,0" />
                 </Grid>
 
-                <Grid Margin="0,5">
+                <Grid Margin="0,5"
+                      Visibility="Collapsed">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition />
                         <ColumnDefinition />
@@ -460,7 +660,8 @@
                                Margin="0,0,50,0" />
                 </Grid>
 
-                <Grid Margin="0,5">
+                <Grid Margin="0,5"
+                      Visibility="Collapsed">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition />
                         <ColumnDefinition />
@@ -496,24 +697,60 @@
                         <ColumnDefinition />
                         <ColumnDefinition />
                     </Grid.ColumnDefinitions>
-                    <TextBox Grid.Column="1"
-                             Width="250"
-                             GotFocus="TextBox_Float_OnGotFocus"
-                             LostFocus="TextBox_Float_OnLostFocus"
-                             KeyUp="TextBox_Float_KeyUp"
-                             HorizontalContentAlignment="Center"
-                             VerticalContentAlignment="Center"
-                             d:Text="12.1mm"
-                             Text="{Binding NeuInter31, Converter={StaticResource InputNullFloatConverter}, ConverterParameter=1}"
-                             range:TextBoxFloatExtensions.FloatRange="True"
-                             range:TextBoxFloatExtensions.FloatMaximum="10000000000.0"
-                             range:TextBoxFloatExtensions.FloatMinimum="-10000000000.0">
-                        <TextBox.InputBindings>
-                            <KeyBinding Command="{Binding NeuInter31EnterCommand}"
-                                        CommandParameter="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=TextBox}}"
-                                        Key="Enter" />
-                        </TextBox.InputBindings>
-                    </TextBox>
+                    <Grid Grid.Column="1"
+                          Width="250"
+                          Height="50"
+                          Focusable="True"
+                          FocusVisualStyle="{x:Null}">
+                        <Rectangle Width="250"
+                                   Height="50"
+                                   Fill="White"
+                                   Stroke="#707070"
+                                   StrokeThickness="1"
+                                   RadiusX="8"
+                                   RadiusY="8" />
+                        <Rectangle Width="250"
+                                   Height="50"
+                                   Fill="Transparent"
+                                   Stroke="#707070"
+                                   StrokeThickness="1"
+                                   RadiusX="8"
+                                   RadiusY="8">
+                            <Rectangle.Effect>
+                                <DropShadowEffect ShadowDepth="0"
+                                                  BlurRadius="15"
+                                                  Color="Black" />
+                            </Rectangle.Effect>
+                            <Rectangle.Clip>
+                                <RectangleGeometry Rect="0,0,250,50"
+                                                   RadiusX="8"
+                                                   RadiusY="8" />
+                            </Rectangle.Clip>
+                        </Rectangle>
+                        
+                        <TextBox Width="250"
+                                 Height="50"
+                                 BorderThickness="0"
+                                 Background="Transparent"
+                                 hc:BorderElement.CornerRadius="8"
+                                 GotFocus="TextBox_Float_OnGotFocus"
+                                 LostFocus="TextBox_Float_OnLostFocus"
+                                 KeyUp="TextBox_Float_KeyUp"
+                                 HorizontalContentAlignment="Center"
+                                 VerticalContentAlignment="Center"
+                                 d:Text="12.1mm"
+                                 Text="{Binding NeuInter31, Converter={StaticResource InputNullFloatConverter}, ConverterParameter=1}"
+                                 range:TextBoxFloatExtensions.FloatRange="True"
+                                 range:TextBoxFloatExtensions.FloatMaximum="10000000000.0"
+                                 range:TextBoxFloatExtensions.FloatMinimum="-10000000000.0">
+                            <TextBox.InputBindings>
+                                <KeyBinding Command="{Binding NeuInter31EnterCommand}"
+                                            CommandParameter="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=TextBox}}"
+                                            Key="Enter" />
+                            </TextBox.InputBindings>
+                        </TextBox>
+                    </Grid>
+
                     <TextBlock d:Text="中性区间"
                                Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=NeuInter31}"
                                FontSize="25"
@@ -522,7 +759,8 @@
                                Margin="0,0,50,0" />
                 </Grid>
 
-                <Grid Margin="0,5">
+                <Grid Margin="0,5"
+                      Visibility="Collapsed">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition />
                         <ColumnDefinition />

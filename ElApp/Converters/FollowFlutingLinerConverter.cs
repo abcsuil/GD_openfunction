@@ -28,7 +28,6 @@ namespace ElApp.Converters
             return "未连接";
         }
 
-
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
         {
             throw new NotImplementedException();

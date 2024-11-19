@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Documents;
 using Boolean = S7.Net.Types.Boolean;
 
 namespace ElApp.PlcService
@@ -48,6 +49,38 @@ namespace ElApp.PlcService
             return Task.Run(() =>
             {
                 s7Protocol.WriteToPLC(DataType.DataBlock, 1, 17, value, 4);
+            });
+        }
+
+        public Task WriteDrSideSimPlus(bool value)
+        {
+            return Task.Run(() =>
+            {
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 428, value, 2);
+            });
+        }
+
+        public Task WriteDrSideSimMinus(bool value)
+        {
+            return Task.Run(() =>
+            {
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 428, value, 3);
+            });
+        }
+
+        public Task WriteOpSideSimPlus(bool value)
+        {
+            return Task.Run(() =>
+            {
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 428, value, 0);
+            });
+        }
+
+        public Task WriteOpSideSimMinus(bool value)
+        {
+            return Task.Run(() =>
+            {
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 428, value, 1);
             });
         }
     }

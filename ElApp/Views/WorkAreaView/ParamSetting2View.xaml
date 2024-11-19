@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:tfpb="clr-namespace:ElApp.Shared.Controls.Buttons;assembly=ElApp.Shared"
              xmlns:local="clr-namespace:ElApp.Views.WorkAreaView"
              mc:Ignorable="d"
              d:DesignHeight="750"
@@ -44,53 +45,97 @@
             </Grid.ColumnDefinitions>
 
             <UniformGrid Grid.Column="0"
-                         Rows="11"
+                         Rows="6"
                          Margin="10,10,80,10">
                 <Grid Margin="0,5">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition />
                         <ColumnDefinition />
                     </Grid.ColumnDefinitions>
-                    <TextBlock Text="IP Adr: 192.168.80.32"
+                    <TextBlock Text="NET 1 IP Address: "
                                FontSize="25"
                                HorizontalAlignment="Left"
                                VerticalAlignment="Center"
                                Margin="50,0,0,0" />
-                    <Border Grid.Column="1"
-                            BorderBrush="Black"
-                            BorderThickness="1"
-                            CornerRadius="8"
-                            Margin="50,0">
-                        <TextBlock />
-                    </Border>
+                    <Grid Grid.Column="1">
+                        <Rectangle Width="200"
+                                   Height="60"
+                                   Fill="LightGray"
+                                   Stroke="#707070"
+                                   StrokeThickness="1"
+                                   RadiusX="8"
+                                   RadiusY="8" />
+                        <Rectangle Width="200"
+                                   Height="60"
+                                   Fill="Transparent"
+                                   Stroke="#707070"
+                                   StrokeThickness="1"
+                                   RadiusX="8"
+                                   RadiusY="8">
+                            <Rectangle.Effect>
+                                <DropShadowEffect ShadowDepth="0"
+                                                  BlurRadius="15"
+                                                  Color="Black" />
+                            </Rectangle.Effect>
+                            <Rectangle.Clip>
+                                <RectangleGeometry Rect="0,0,200,60"
+                                                   RadiusX="8"
+                                                   RadiusY="8" />
+                            </Rectangle.Clip>
+                        </Rectangle>
+                        <TextBlock HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"
+                                   Text="192.168.80.32" />
+                    </Grid>
                 </Grid>
+            </UniformGrid>
 
+            <UniformGrid Grid.Column="2"
+                         Rows="6"
+                         Margin="10,10,80,10">
                 <Grid Margin="0,5">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition />
                         <ColumnDefinition />
                     </Grid.ColumnDefinitions>
-                    <TextBlock Text="IP Adr: 192.168.80.33"
+                    <TextBlock Text="NET 2 IP Address: "
                                FontSize="25"
                                HorizontalAlignment="Left"
                                VerticalAlignment="Center"
                                Margin="50,0,0,0" />
                     <TextBlock Grid.Column="1" />
-                    <Border Grid.Column="1"
-                            BorderBrush="Black"
-                            BorderThickness="1"
-                            CornerRadius="8"
-                            Margin="50,0">
-                        <TextBlock />
-                    </Border>
-
+                    <Grid Grid.Column="1"
+                          Margin="50,0">
+                        <Rectangle Width="200"
+                                   Height="60"
+                                   Fill="LightGray"
+                                   Stroke="#707070"
+                                   StrokeThickness="1"
+                                   RadiusX="8"
+                                   RadiusY="8" />
+                        <Rectangle Width="200"
+                                   Height="60"
+                                   Fill="Transparent"
+                                   Stroke="#707070"
+                                   StrokeThickness="1"
+                                   RadiusX="8"
+                                   RadiusY="8">
+                            <Rectangle.Effect>
+                                <DropShadowEffect ShadowDepth="0"
+                                                  BlurRadius="15"
+                                                  Color="Black" />
+                            </Rectangle.Effect>
+                            <Rectangle.Clip>
+                                <RectangleGeometry Rect="0,0,200,60"
+                                                   RadiusX="8"
+                                                   RadiusY="8" />
+                            </Rectangle.Clip>
+                        </Rectangle>
+                        <TextBlock HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"
+                                   Text="192.168.80.33" />
+                    </Grid>
                 </Grid>
-            </UniformGrid>
-
-            <UniformGrid Grid.Column="2"
-                         Rows="11"
-                         Margin="10,10,80,10">
-
             </UniformGrid>
 
             <DockPanel Grid.Column="3"
@@ -102,6 +147,16 @@
                         Style="{StaticResource ElStdButton}">
                     <Image Source="\Assets\Button\Left_Arrow.png" />
                 </Button>
+                <tfpb:ElStdPushButton Width="110"
+                                      Height="110"
+                                      DockPanel.Dock="Bottom"
+                                      Margin="0,0,0,10"
+                                      Style="{StaticResource ElStdButton}"
+                                      PressChangedOnCommand="{Binding CommResetOnCommand}"
+                                      PressChangedOffCommand="{Binding CommResetOffCommand}"
+                                      ExecuteOnPressAndRelease="True">
+                    <Image Source="\Assets\Button\CommReset.png" />
+                </tfpb:ElStdPushButton>
             </DockPanel>
         </Grid>
     </Grid>

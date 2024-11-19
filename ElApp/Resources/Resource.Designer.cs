@@ -153,6 +153,15 @@ namespace ElApp.Resources {
         /// <summary>
         ///   查找类似  的本地化字符串。
         /// </summary>
+        public static string ClueDamMoveRange {
+            get {
+                return ResourceManager.GetString("ClueDamMoveRange", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
         public static string ConfirmBtn {
             get {
                 return ResourceManager.GetString("ConfirmBtn", resourceCulture);
@@ -567,6 +576,15 @@ namespace ElApp.Resources {
         /// <summary>
         ///   查找类似  的本地化字符串。
         /// </summary>
+        public static string FlutingDrSensor {
+            get {
+                return ResourceManager.GetString("FlutingDrSensor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
         public static string FlutingDrSideSensor {
             get {
                 return ResourceManager.GetString("FlutingDrSideSensor", resourceCulture);
@@ -576,9 +594,9 @@ namespace ElApp.Resources {
         /// <summary>
         ///   查找类似  的本地化字符串。
         /// </summary>
-        public static string FlutingLeftSensor {
+        public static string FlutingOpSensor {
             get {
-                return ResourceManager.GetString("FlutingLeftSensor", resourceCulture);
+                return ResourceManager.GetString("FlutingOpSensor", resourceCulture);
             }
         }
         
@@ -588,15 +606,6 @@ namespace ElApp.Resources {
         public static string FlutingOpSideSensor {
             get {
                 return ResourceManager.GetString("FlutingOpSideSensor", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   查找类似  的本地化字符串。
-        /// </summary>
-        public static string FlutingRightSensor {
-            get {
-                return ResourceManager.GetString("FlutingRightSensor", resourceCulture);
             }
         }
         
@@ -774,6 +783,15 @@ namespace ElApp.Resources {
         /// <summary>
         ///   查找类似  的本地化字符串。
         /// </summary>
+        public static string LinerDrSensor {
+            get {
+                return ResourceManager.GetString("LinerDrSensor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
         public static string LinerDrSideSensor {
             get {
                 return ResourceManager.GetString("LinerDrSideSensor", resourceCulture);
@@ -783,9 +801,9 @@ namespace ElApp.Resources {
         /// <summary>
         ///   查找类似  的本地化字符串。
         /// </summary>
-        public static string LinerLeftSensor {
+        public static string LinerOpSensor {
             get {
-                return ResourceManager.GetString("LinerLeftSensor", resourceCulture);
+                return ResourceManager.GetString("LinerOpSensor", resourceCulture);
             }
         }
         
@@ -795,15 +813,6 @@ namespace ElApp.Resources {
         public static string LinerOpSideSensor {
             get {
                 return ResourceManager.GetString("LinerOpSideSensor", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   查找类似  的本地化字符串。
-        /// </summary>
-        public static string LinerRightSensor {
-            get {
-                return ResourceManager.GetString("LinerRightSensor", resourceCulture);
             }
         }
         

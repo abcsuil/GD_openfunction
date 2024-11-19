@@ -20,5 +20,13 @@ namespace ElApp.PlcService
         Task WriteDrSidePlatePosSim(ushort value);
 
         Task WritePlateFuncSimulation(bool value);
+
+        Task WriteDrSideSimPlus(bool value);
+
+        Task WriteDrSideSimMinus(bool value);
+
+        Task WriteOpSideSimPlus(bool value);
+
+        Task WriteOpSideSimMinus(bool value);
     }
 }

@@ -36,8 +36,8 @@ namespace ElApp.ViewModels.WorkAreaViewModel
         private bool dQ12;
         private bool dQ13;
         private bool oneClickCalib;
-        private ushort aIW16;
-        private ushort aIW18;
+        private float aIW16;
+        private float aIW18;
 
         private readonly IPlcService plcService;
 
@@ -217,13 +217,13 @@ namespace ElApp.ViewModels.WorkAreaViewModel
             set { SetProperty(ref oneClickCalib, value); }
         }
 
-        public ushort AIW16
+        public float AIW16
         {
             get { return aIW16; }
             set { SetProperty(ref aIW16, value); }
         }
 
-        public ushort AIW18
+        public float AIW18
         {
             get { return aIW18; }
             set { SetProperty(ref aIW18, value); }

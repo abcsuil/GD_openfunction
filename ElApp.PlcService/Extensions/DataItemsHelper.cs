@@ -42,8 +42,8 @@ namespace ElApp.PlcService.Extensions
                 DataType = DataType.DataBlock,
                 VarType = VarType.Byte,
                 DB = 1,
-                Count = 4,
-                StartByteAdr = 2304,
+                Count = 8,
+                StartByteAdr = 2300,
                 Value = new object()
             },
 
@@ -74,6 +74,16 @@ namespace ElApp.PlcService.Extensions
                 StartByteAdr = 0,
                 Value = new object()
             },
+
+            new DataItem()
+            {
+                DataType = DataType.DataBlock,
+                VarType = VarType.Byte,
+                DB = 1,
+                Count = 8,
+                StartByteAdr = 2500,
+                Value = new object()
+            }
         };
     }
 }

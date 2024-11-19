@@ -1,13 +1,21 @@
 ﻿using ElApp.Core;
 using ElApp.PlcService;
+using Prism.Commands;
 using Prism.Mvvm;
 using Prism.Navigation.Regions;
+using S7.Net;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
+using System.Windows.Media;
 
 namespace ElApp.ViewModels.WorkAreaViewModel
 {
@@ -27,19 +35,57 @@ namespace ElApp.ViewModels.WorkAreaViewModel
         private bool plateFuncSimulation;
 
         private readonly IPlcService plcService;
+        private readonly object opValueLock = new object();
+        private readonly object drValueLock = new object();
 
 
         // Properties
         public ushort OpSidePlatePosSim
         {
             get { return opSidePlatePosSim; }
-            set { SetProperty(ref opSidePlatePosSim, value); }
+            set
+            {
+                opSidePlatePosSim = value;
+                RaisePropertyChanged();
+                lock (opValueLock)
+                {
+                    Monitor.PulseAll(opValueLock);
+                }
+                Task.Run(() =>
+                {
+                    lock (opValueLock)
+                    {
+                        if (!Monitor.Wait(opValueLock, 1000))
+                        {
+                            this.plcService.WriteOpSidePlatePosSim(value);
+                        }
+                    }
+                });
+            }
         }
 
         public ushort DrSidePlatePosSim
         {
             get { return drSidePlatePosSim; }
-            set { SetProperty(ref drSidePlatePosSim, value); }
+            set
+            {
+                drSidePlatePosSim = value;
+                RaisePropertyChanged();
+                lock (drValueLock)
+                {
+                    Monitor.PulseAll(drValueLock);
+                }
+                Task.Run(() =>
+                {
+                    lock (drValueLock)
+                    {
+                        if (!Monitor.Wait(drValueLock, 1000))
+                        {
+                            this.plcService.WriteDrSidePlatePosSim(value);
+                        }
+                    }
+                });
+            }
         }
 
         public float FlutingOpSideSensor
@@ -96,15 +142,37 @@ namespace ElApp.ViewModels.WorkAreaViewModel
             set { SetProperty(ref plateFuncSimulation, value); }
         }
 
+        public DelegateCommand DrSideSimPlusOnCommand { get; private set; }
+        public DelegateCommand DrSideSimPlusOffCommand { get; private set; }
+        public DelegateCommand DrSideSimMinusOnCommand { get; private set; }
+        public DelegateCommand DrSideSimMinusOffCommand { get; private set; }
+        public DelegateCommand OpSideSimPlusOnCommand { get; private set; }
+        public DelegateCommand OpSideSimPlusOffCommand { get; private set; }
+        public DelegateCommand OpSideSimMinusOnCommand { get; private set; }
+        public DelegateCommand OpSideSimMinusOffCommand { get; private set; }
+
 
         // Ctor
         public GlueDamSimViewModel(IPlcService plcService)
         {
             this.plcService = plcService;
 
-            this.PropertyChanged += OnPropertyChanged;
-        }
+            this.plcService.ValuesRefreshed += OnPlcServiceValuesRefreshed;
+            OnPlcServiceValuesRefreshed(null, EventArgs.Empty);
 
+            this.PropertyChanged += OnPropertyChanged;
+
+            DrSideSimPlusOnCommand = new DelegateCommand(DrSideSimPlusOn);
+            DrSideSimPlusOffCommand = new DelegateCommand(DrSideSimPlusOff);
+            DrSideSimMinusOnCommand = new DelegateCommand(DrSideSimMinusOn);
+            DrSideSimMinusOffCommand = new DelegateCommand(DrSideSimMinusOff);
+
+            OpSideSimPlusOnCommand = new DelegateCommand(OpSideSimPlusOn);
+            OpSideSimPlusOffCommand = new DelegateCommand(OpSideSimPlusOff);
+            OpSideSimMinusOnCommand = new DelegateCommand(OpSideSimMinusOn);
+            OpSideSimMinusOffCommand = new DelegateCommand(OpSideSimMinusOff);
+        }
+        
 
         // Functions
         private async void OnPropertyChanged(object? sender, PropertyChangedEventArgs e)
@@ -115,10 +183,8 @@ namespace ElApp.ViewModels.WorkAreaViewModel
             }
         }
 
-        public void OnNavigatedTo(NavigationContext navigationContext)
+        private void OnPlcServiceValuesRefreshed(object? sender, EventArgs e)
         {
-            OpSidePlatePosSim = this.plcService.OpSidePlatePosSim;
-            DrSidePlatePosSim = this.plcService.DrSidePlatePosSim;
             FlutingOpSideSensor = this.plcService.FlutingOpSideSensor;
             FlutingDrSideSensor = this.plcService.FlutingDrSideSensor;
             LinerOpSideSensor = this.plcService.LinerOpSideSensor;
@@ -127,6 +193,53 @@ namespace ElApp.ViewModels.WorkAreaViewModel
             CpDrSideSensor = this.plcService.CpDrSideSensor;
             ContactPlateDrPos = this.plcService.ContactPlateDrPos;
             ContactPlateOpPos = this.plcService.ContactPlateOpPos;
+        }
+
+        private void DrSideSimPlusOn()
+        {
+            this.plcService.WriteDrSideSimPlus(true);
+        }
+
+        private void DrSideSimPlusOff()
+        {
+            this.plcService.WriteDrSideSimPlus(false);
+        }
+
+        private void DrSideSimMinusOn()
+        {
+            this.plcService.WriteDrSideSimMinus(true);
+        }
+
+        private void DrSideSimMinusOff()
+        {
+            this.plcService.WriteDrSideSimMinus(false);
+        }
+
+        private void OpSideSimPlusOn()
+        {
+            this.plcService.WriteOpSideSimPlus(true);
+        }
+
+        private void OpSideSimPlusOff()
+        {
+            this.plcService.WriteOpSideSimPlus(false);
+        }
+
+        private void OpSideSimMinusOn()
+        {
+            this.plcService.WriteOpSideSimMinus(true);
+        }
+
+        private void OpSideSimMinusOff()
+        {
+            this.plcService.WriteOpSideSimMinus(false);
+        }
+
+
+        public void OnNavigatedTo(NavigationContext navigationContext)
+        {
+            OpSidePlatePosSim = this.plcService.OpSidePlatePosSim;
+            DrSidePlatePosSim = this.plcService.DrSidePlatePosSim;
             PlateFuncSimulation = this.plcService.PlateFuncSimulation;
         }
 

@@ -24,6 +24,7 @@
     <None Remove="Assets\Button\Automatic.png" />
     <None Remove="Assets\Button\Centering.png" />
     <None Remove="Assets\Button\Chinese.png" />
+    <None Remove="Assets\Button\CommReset.png" />
     <None Remove="Assets\Button\El_Trac.png" />
     <None Remove="Assets\Button\English.png" />
     <None Remove="Assets\Button\Flw_Fluting_Off.png" />
@@ -60,6 +61,8 @@
   <ItemGroup>
     <PackageReference Include="CalcBinding" Version="2.5.2" />
     <PackageReference Include="HandyControl" Version="3.5.1" />
+    <PackageReference Include="LiveCharts" Version="0.9.7" />
+    <PackageReference Include="LiveCharts.Wpf" Version="0.9.7" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="8.0.10" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="8.0.10">
       <PrivateAssets>all</PrivateAssets>
@@ -89,6 +92,7 @@
     <Resource Include="Assets\Button\Automatic.png" />
     <Resource Include="Assets\Button\Centering.png" />
     <Resource Include="Assets\Button\Chinese.png" />
+    <Resource Include="Assets\Button\CommReset.png" />
     <Resource Include="Assets\Button\El_Trac.png" />
     <Resource Include="Assets\Button\English.png" />
     <Resource Include="Assets\Button\Flw_Fluting_Off.png" />

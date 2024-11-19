@@ -40,6 +40,8 @@ namespace ElApp.PlcService
 
         public bool LinerRvsDirection { get; }
 
+        public float GlueDamHsMoveRange { get; }
+
         Task WriteMechLimitBlock(bool value);
 
         Task WriteSoftLimitBlock(bool value);
@@ -69,5 +71,7 @@ namespace ElApp.PlcService
         Task WriteFlutingRvsDirection(bool value);
 
         Task WriteLinerRvsDirection(bool value);
+
+        Task WriteGlueDamHsMoveRange(float value);
     }
 }

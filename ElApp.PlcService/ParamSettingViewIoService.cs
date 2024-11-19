@@ -11,6 +11,7 @@ namespace ElApp.PlcService
 {
     public partial class S7PlcService : IPlcService
     {
+        // Properties
         public bool MechLimitBlock { get; private set; }
 
         public bool SoftLimitBlock { get; private set; }
@@ -41,9 +42,11 @@ namespace ElApp.PlcService
 
         public bool LinerRvsDirection { get; private set; }
 
+        public float GlueDamHsMoveRange { get; private set; }
+
 
         // Functions
-        partial void ParamSettingViewRefreshValues(byte[] VB0_VB719, byte[] VB2200_2219, byte[] VB2250_2251, byte[] VB2304_2307)
+        partial void ParamSettingViewRefreshValues(byte[] VB0_VB719, byte[] VB2200_2219, byte[] VB2250_2251, byte[] VB2300_2307)
         {
             MechLimitBlock = Boolean.GetValue(VB0_VB719.Skip(16).Take(1).ToArray()[0], 4);
             SoftLimitBlock = Boolean.GetValue(VB0_VB719.Skip(17).Take(1).ToArray()[0], 5);
@@ -54,14 +57,17 @@ namespace ElApp.PlcService
             SoftLimitInt32 = Real.FromByteArray(VB0_VB719.Skip(512).Take(4).ToArray());
             FlutingActDelay = Word.FromByteArray(VB2200_2219.Skip(12).Take(2).ToArray());
             LinerActDelay = Word.FromByteArray(VB2200_2219.Skip(14).Take(2).ToArray());
-            FlutLinerBreakWidth = Real.FromByteArray(VB2304_2307.Skip(0).Take(4).ToArray());
+            FlutLinerBreakWidth = Real.FromByteArray(VB2300_2307.Skip(4).Take(4).ToArray());
             ObjectWidthFilterValue = Real.FromByteArray(VB0_VB719.Skip(524).Take(4).ToArray());
             SamplingFreq = Word.FromByteArray(VB0_VB719.Skip(650).Take(2).ToArray());
             SamplingTime = Word.FromByteArray(VB0_VB719.Skip(652).Take(2).ToArray());
-            FlutingRvsDirection = Boolean.GetValue(VB2200_2219.Skip(1).Take(1).ToArray()[0], 1);
-            LinerRvsDirection = Boolean.GetValue(VB2200_2219.Skip(1).Take(1).ToArray()[0], 2);
+            FlutingRvsDirection = Boolean.GetValue(VB2250_2251.Skip(0).Take(1).ToArray()[0], 1);
+            LinerRvsDirection = Boolean.GetValue(VB2250_2251.Skip(0).Take(1).ToArray()[0], 2);
+            GlueDamHsMoveRange = Real.FromByteArray(VB2300_2307.Skip(0).Take(4).ToArray());
         }
 
+
+        // Functions 
         public Task WriteMechLimitBlock(bool value)
         {
             return Task.Run(() =>
@@ -170,7 +176,7 @@ namespace ElApp.PlcService
         {
             return Task.Run(() =>
             {
-                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 2201, value, 1);
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 2250, value, 1);
             });
         }
 
@@ -178,7 +184,15 @@ namespace ElApp.PlcService
         {
             return Task.Run(() =>
             {
-                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 2201, value, 2);
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 2250, value, 2);
+            });
+        }
+
+        public Task WriteGlueDamHsMoveRange(float value)
+        {
+            return Task.Run(() =>
+            {
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 2300, value, -1);
             });
         }
     }

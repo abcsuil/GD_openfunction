@@ -1,22 +1,9 @@
 ﻿using ElApp.Shared.Events;
-using Microsoft.EntityFrameworkCore.Metadata.Conventions;
 using Prism.Events;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Text.RegularExpressions;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
-using System.Windows.Documents;
 using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Media.TextFormatting;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace ElApp.Views.WorkAreaView
 {
@@ -133,7 +120,7 @@ namespace ElApp.Views.WorkAreaView
                 Mode = BindingMode.TwoWay,
                 UpdateSourceTrigger = UpdateSourceTrigger.LostFocus,
                 Converter = new Converters.InputNullUshortConverter(),
-                ConverterParameter = 's',
+                //ConverterParameter = 's',
             });
 
             //Keyboard.ClearFocus();
@@ -157,7 +144,7 @@ namespace ElApp.Views.WorkAreaView
                     Mode = BindingMode.TwoWay,
                     UpdateSourceTrigger = UpdateSourceTrigger.LostFocus,
                     Converter = new Converters.InputNullUshortConverter(),
-                    ConverterParameter = 's',
+                    //ConverterParameter = 's',
                 });
 
                 Keyboard.ClearFocus();

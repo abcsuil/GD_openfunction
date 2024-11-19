@@ -66,8 +66,8 @@ namespace ElApp.PlcService
 
         public bool OneClickCalib { get; }
 
-        public ushort AIW16 { get; }
+        public float AIW16 { get; }
 
-        public ushort AIW18 { get; }    
+        public float AIW18 { get; }
     }
 }

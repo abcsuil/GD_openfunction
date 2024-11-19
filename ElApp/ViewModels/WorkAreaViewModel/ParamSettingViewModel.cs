@@ -34,6 +34,7 @@ namespace ElApp.ViewModels.WorkAreaViewModel
         private ushort samplingTime;
         private bool flutingRvsDirection;
         private bool linerRvsDirection;
+        private float glueDamHsMoveRange;
 
         private readonly IRegionManager regionManager;
         private readonly IPlcService plcService;
@@ -130,6 +131,13 @@ namespace ElApp.ViewModels.WorkAreaViewModel
             set { SetProperty(ref linerRvsDirection, value); }
         }
 
+        public float GlueDamHsMoveRange
+        {
+            get { return glueDamHsMoveRange; }
+            set { SetProperty(ref glueDamHsMoveRange, value); }
+        }
+
+
         //private bool speedVis;
         public DelegateCommand<object> SoftLimitExt31EnterCommand { get; private set; }
         public DelegateCommand<object> SoftLimitInt31EnterCommand { get; private set; }
@@ -141,6 +149,7 @@ namespace ElApp.ViewModels.WorkAreaViewModel
         public DelegateCommand<object> ObjectWidthFilterValueEnterCommand { get; private set; }
         public DelegateCommand<object> SamplingFreqEnterCommand { get; private set; }
         public DelegateCommand<object> SamplingTimeEnterCommand { get; private set; }
+        public DelegateCommand<object> GlueDamHsMoveRangeEnterCommand { get; private set; }
         public DelegateCommand OpenParamSetting2ViewCommand { get; private set; }
 
 
@@ -165,6 +174,7 @@ namespace ElApp.ViewModels.WorkAreaViewModel
             ObjectWidthFilterValueEnterCommand = new DelegateCommand<object>(ObjectWidthFilterValueEnter);
             SamplingFreqEnterCommand = new DelegateCommand<object>(SamplingFreqEnter);
             SamplingTimeEnterCommand = new DelegateCommand<object>(SamplingTimeEnter);
+            GlueDamHsMoveRangeEnterCommand = new DelegateCommand<object>(GlueDamHsMoveRangeEnter);
         }
 
 
@@ -214,6 +224,7 @@ namespace ElApp.ViewModels.WorkAreaViewModel
             ObjectWidthFilterValue = this.plcService.ObjectWidthFilterValue;
             SamplingFreq = this.plcService.SamplingFreq;
             SamplingTime = this.plcService.SamplingTime;
+            GlueDamHsMoveRange = this.plcService.GlueDamHsMoveRange;
         }
 
         private void SoftLimitExt31Enter(object obj)
@@ -303,6 +314,15 @@ namespace ElApp.ViewModels.WorkAreaViewModel
             if ("" != tbx.Text)
             {
                 this.plcService.WriteSamplingTime(ushort.Parse(tbx.Text));
+            }
+        }
+
+        private void GlueDamHsMoveRangeEnter(object obj)
+        {
+            var tbx = obj as TextBox;
+            if ("" != tbx.Text)
+            {
+                this.plcService.WriteGlueDamHsMoveRange(float.Parse(tbx.Text));
             }
         }
 

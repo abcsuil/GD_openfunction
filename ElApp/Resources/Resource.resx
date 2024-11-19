@@ -250,19 +250,19 @@
   <data name="OpPos32" xml:space="preserve">
     <value></value>
   </data>
-  <data name="FlutingLeftSensor" xml:space="preserve">
+  <data name="FlutingOpSensor" xml:space="preserve">
     <value></value>
   </data>
-  <data name="LinerLeftSensor" xml:space="preserve">
+  <data name="LinerOpSensor" xml:space="preserve">
     <value></value>
   </data>
   <data name="CpDrSide" xml:space="preserve">
     <value></value>
   </data>
-  <data name="FlutingRightSensor" xml:space="preserve">
+  <data name="FlutingDrSensor" xml:space="preserve">
     <value></value>
   </data>
-  <data name="LinerRightSensor" xml:space="preserve">
+  <data name="LinerDrSensor" xml:space="preserve">
     <value></value>
   </data>
   <data name="DI00" xml:space="preserve">
@@ -623,6 +623,9 @@
     <value></value>
   </data>
   <data name="EndDate" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="ClueDamMoveRange" xml:space="preserve">
     <value></value>
   </data>
 </root>

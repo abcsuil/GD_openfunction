@@ -217,10 +217,10 @@
     <value>标题栏速度显示</value>
   </data>
   <data name="FlutingRvsDirection" xml:space="preserve">
-    <value>瓦纸方向反向</value>
+    <value>瓦纸Op/Dr侧电眼反向</value>
   </data>
   <data name="LinerRvsDirection" xml:space="preserve">
-    <value>里纸方向反向</value>
+    <value>里纸Op/Dr侧电源反向</value>
   </data>
   <data name="Range32" xml:space="preserve">
     <value>量程</value>
@@ -270,62 +270,62 @@
   <data name="OpPos32" xml:space="preserve">
     <value>操作位置</value>
   </data>
-  <data name="FlutingLeftSensor" xml:space="preserve">
-    <value>瓦纸左电眼</value>
+  <data name="FlutingOpSensor" xml:space="preserve">
+    <value>瓦纸Op侧电眼</value>
   </data>
-  <data name="LinerLeftSensor" xml:space="preserve">
-    <value>里纸左电眼</value>
+  <data name="LinerOpSensor" xml:space="preserve">
+    <value>里纸Op侧电眼</value>
   </data>
   <data name="CpDrSide" xml:space="preserve">
     <value>驱动侧档胶板</value>
   </data>
-  <data name="FlutingRightSensor" xml:space="preserve">
-    <value>瓦纸右电眼</value>
+  <data name="FlutingDrSensor" xml:space="preserve">
+    <value>瓦纸Dr侧电眼</value>
   </data>
-  <data name="LinerRightSensor" xml:space="preserve">
-    <value>里纸右电眼</value>
+  <data name="LinerDrSensor" xml:space="preserve">
+    <value>里纸Dr侧电眼</value>
   </data>
   <data name="DI00" xml:space="preserve">
-    <value>DI0.0-操作侧外移按钮EL</value>
+    <value>DI0.0-操作侧快慢速增加输入CS</value>
   </data>
   <data name="DI01" xml:space="preserve">
-    <value>DI0.1-操作侧内移按钮EL</value>
+    <value>DI0.1-操作侧快慢速减小输入CS</value>
   </data>
   <data name="DI02" xml:space="preserve">
-    <value>DI0.2-驱动侧内移按钮EL</value>
+    <value>DI0.2-驱动侧快慢速增加输入CS</value>
   </data>
   <data name="DI03" xml:space="preserve">
-    <value>DI0.3-驱动侧外移按钮EL</value>
+    <value>DI0.3-操作侧快慢速减小输入CS</value>
   </data>
   <data name="DI04" xml:space="preserve">
-    <value>DI0.4-32外移信号（备用）</value>
+    <value>DI0.4-（备用）</value>
   </data>
   <data name="DI05" xml:space="preserve">
-    <value>DI0.5-32内移信号（备用）</value>
+    <value>DI0.5-（备用）</value>
   </data>
   <data name="DI06" xml:space="preserve">
-    <value>DI0.6-31内移信号（备用）</value>
+    <value>DI0.6-（备用）</value>
   </data>
   <data name="DI07" xml:space="preserve">
-    <value>DI0.7-31外移信号（备用）</value>
+    <value>DI0.7-（备用）</value>
   </data>
   <data name="DI10" xml:space="preserve">
-    <value>DI1.0-操作侧增加反馈-备用</value>
+    <value>DI1.0-操作侧慢速增加输入EL</value>
   </data>
   <data name="DI11" xml:space="preserve">
-    <value>DI1.1-操作侧减小反馈-备用</value>
+    <value>DI1.1-操作侧慢速减少输入EL</value>
   </data>
   <data name="DI12" xml:space="preserve">
-    <value>DI1.2-驱动侧减小反馈-备用</value>
+    <value>DI1.2-驱动侧慢速增加输入EL</value>
   </data>
   <data name="DI13" xml:space="preserve">
-    <value>DI1.3-驱动侧增加反馈-备用</value>
+    <value>DI1.3-驱动侧慢速减少输入EL</value>
   </data>
   <data name="DI14" xml:space="preserve">
-    <value>DI1.4-使能开关</value>
+    <value>DI1.4-CUS/EL 1=auto, 0=off</value>
   </data>
   <data name="DI15" xml:space="preserve">
-    <value>DI1.5-自动开关</value>
+    <value>DI1.5-Man/Auto Select</value>
   </data>
   <data name="DQb6" xml:space="preserve">
     <value>DQb.6-备用</value>
@@ -334,34 +334,34 @@
     <value>DQb.7-备用</value>
   </data>
   <data name="DQ00" xml:space="preserve">
-    <value>DQ0.0-备用</value>
+    <value>DQ0.0-操作测快速加</value>
   </data>
   <data name="DQ01" xml:space="preserve">
-    <value>DQ0.1-备用</value>
+    <value>DQ0.1-操作测快速减</value>
   </data>
   <data name="DQ02" xml:space="preserve">
-    <value>DQ0.2-备用</value>
+    <value>DQ0.2-驱动侧快速加</value>
   </data>
   <data name="DQ03" xml:space="preserve">
-    <value>DQ0.3-操作侧加</value>
+    <value>DQ0.3-驱动侧快速减</value>
   </data>
   <data name="DQ04" xml:space="preserve">
-    <value>DQ0.4-操作侧减</value>
+    <value>DQ0.4-操作测慢速加</value>
   </data>
   <data name="DQ05" xml:space="preserve">
-    <value>DQ0.5-驱动侧减</value>
+    <value>DQ0.5-操作侧慢速减</value>
   </data>
   <data name="DQ06" xml:space="preserve">
-    <value>DQ0.6-驱动侧加</value>
+    <value>DQ0.6-驱动侧慢速加</value>
   </data>
   <data name="DQ07" xml:space="preserve">
-    <value>DQ0.7-备用</value>
+    <value>DQ0.7-驱动侧慢速减</value>
   </data>
   <data name="DQ10" xml:space="preserve">
-    <value>DQ1.0-使能中</value>
+    <value>DQ1.0-喷水电磁阀</value>
   </data>
   <data name="DQ11" xml:space="preserve">
-    <value>DQ1.1-自动模式中</value>
+    <value>DQ1.1-备用</value>
   </data>
   <data name="DQ12" xml:space="preserve">
     <value>DQ1.2-备用</value>
@@ -373,10 +373,10 @@
     <value>一键校准中</value>
   </data>
   <data name="AIW16" xml:space="preserve">
-    <value>AIW16-驱动侧传感器模拟量</value>
+    <value>AIW16-驱动侧挡胶板位置</value>
   </data>
   <data name="AIW18" xml:space="preserve">
-    <value>AIW18-操作侧传感器模拟量</value>
+    <value>AIW18-操作侧挡胶板位置</value>
   </data>
   <data name="ElTracBtn" xml:space="preserve">
     <value>EL TRAC模块</value>
@@ -644,5 +644,8 @@
   </data>
   <data name="EndDate" xml:space="preserve">
     <value>结束时间</value>
+  </data>
+  <data name="ClueDamMoveRange" xml:space="preserve">
+    <value>挡胶板高速移动范围</value>
   </data>
 </root>
