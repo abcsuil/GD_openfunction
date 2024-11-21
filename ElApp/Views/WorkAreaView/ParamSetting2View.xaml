@@ -140,14 +140,16 @@
 
             <DockPanel Grid.Column="3"
                        LastChildFill="False">
-                <Button Height="110"
+                <Button Name="OpenParamSettingViewBtn"
+                        Height="110"
                         Width="110"
                         DockPanel.Dock="Bottom"
                         Command="{Binding OpenParamSettingViewCommand}"
                         Style="{StaticResource ElStdButton}">
                     <Image Source="\Assets\Button\Left_Arrow.png" />
                 </Button>
-                <tfpb:ElStdPushButton Width="110"
+                <tfpb:ElStdPushButton Name="CommResetBtn"
+                                      Width="110"
                                       Height="110"
                                       DockPanel.Dock="Bottom"
                                       Margin="0,0,0,10"

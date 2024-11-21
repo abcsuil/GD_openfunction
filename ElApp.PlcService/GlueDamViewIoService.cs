@@ -105,5 +105,13 @@ namespace ElApp.PlcService
                 s7Protocol.WriteToPLC(DataType.DataBlock, 1, 12, value, -1);
             });
         }
+
+        public Task WriteOneClickCalib(bool value)
+        {
+            return Task.Run(() =>
+            {
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 2201, value, 0);
+            });
+        }
     }
 }

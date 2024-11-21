@@ -7,6 +7,7 @@
     <ImplicitUsings>disable</ImplicitUsings>
     <UseWPF>true</UseWPF>
     <UseWindowsForms>True</UseWindowsForms>
+    <ApplicationIcon>ElApp_48x48.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>
@@ -25,6 +26,8 @@
     <None Remove="Assets\Button\Centering.png" />
     <None Remove="Assets\Button\Chinese.png" />
     <None Remove="Assets\Button\CommReset.png" />
+    <None Remove="Assets\Button\CUS.png" />
+    <None Remove="Assets\Button\EL.png" />
     <None Remove="Assets\Button\El_Trac.png" />
     <None Remove="Assets\Button\English.png" />
     <None Remove="Assets\Button\Flw_Fluting_Off.png" />
@@ -48,6 +51,8 @@
     <None Remove="Assets\Button\sensor.png" />
     <None Remove="Assets\Button\Service_Function.png" />
     <None Remove="Assets\Button\simulation.png" />
+    <None Remove="Assets\Button\Start.png" />
+    <None Remove="Assets\Button\Stop.png" />
     <None Remove="Assets\Button\trend.png" />
     <None Remove="Assets\Button\User_Mgt.png" />
     <None Remove="Assets\Language.png" />
@@ -56,6 +61,10 @@
     <None Remove="Assets\Logo\EL_Logo.png" />
     <None Remove="Assets\Question.png" />
     <None Remove="Assets\User.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="ElApp_48x48.ico" />
   </ItemGroup>
 
   <ItemGroup>
@@ -93,6 +102,8 @@
     <Resource Include="Assets\Button\Centering.png" />
     <Resource Include="Assets\Button\Chinese.png" />
     <Resource Include="Assets\Button\CommReset.png" />
+    <Resource Include="Assets\Button\CUS.png" />
+    <Resource Include="Assets\Button\EL.png" />
     <Resource Include="Assets\Button\El_Trac.png" />
     <Resource Include="Assets\Button\English.png" />
     <Resource Include="Assets\Button\Flw_Fluting_Off.png" />
@@ -113,10 +124,12 @@
     <Resource Include="Assets\Button\Previous_View.png" />
     <Resource Include="Assets\Button\Real_Time_Alarm.png" />
     <Resource Include="Assets\Button\Right_Arrow.png" />
-    <Resource Include="Assets\Button\sensor.png" />
+    <Resource Include="Assets\Button\Sensor.png" />
     <Resource Include="Assets\Button\Service_Function.png" />
-    <Resource Include="Assets\Button\simulation.png" />
-    <Resource Include="Assets\Button\trend.png" />
+    <Resource Include="Assets\Button\Simulation.png" />
+    <Resource Include="Assets\Button\Start.png" />
+    <Resource Include="Assets\Button\Stop.png" />
+    <Resource Include="Assets\Button\Trend.png" />
     <Resource Include="Assets\Button\User_Mgt.png" />
     <Resource Include="Assets\Header\Language.png" />
     <Resource Include="Assets\Login\Password.png" />

@@ -15,9 +15,10 @@
                                Height="110"
                                Width="110"
                                Margin="10"
-                               Led="{Binding OneClickCalib}"
-                               PressChangedOnCommand="{Binding}"
-                               PressChangedOffCommand="{Binding}">
+                               Led="{Binding OneClickCalibLed}"
+                               PressChangedOnCommand="{Binding OneClickCalibOnCommand}"
+                               PressChangedOffCommand="{Binding OneClickCalibOffCommand}"
+                               ExecuteOnPressAndRelease="True">
             <Image Source="\Assets\Button\One_Click_Calib.png" />
         </elbtn:ElLedPushButton>
 

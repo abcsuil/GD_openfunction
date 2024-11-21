@@ -5,6 +5,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:local="clr-namespace:ElApp.Views"
              xmlns:hc="https://handyorg.github.io/handycontrol"
+             xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
              xmlns:res="clr-namespace:ElApp.Resources"
              xmlns:prism="http://prismlibrary.com/"
              prism:ViewModelLocator.AutoWireViewModel="True"
@@ -20,10 +21,11 @@
 
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="5*" />
-            <ColumnDefinition Width="2*" />
-            <ColumnDefinition Width="2*" />
-            <ColumnDefinition Width="3*" />
+            <ColumnDefinition Width="5.3*" />
+            <ColumnDefinition Width="1.3*" />
+            <ColumnDefinition Width="2.3*" />
+            <ColumnDefinition Width="3.3*" />
+            <ColumnDefinition Width="1.3*" />
         </Grid.ColumnDefinitions>
 
         <Grid.Background>
@@ -170,7 +172,7 @@
                     DockPanel.Dock="Left"
                     Height="110"
                     Width="110"
-                    Margin="20,10,10,10"
+                    Margin="30,10,30,10"
                     Command="{Binding OpenGlueDamMonViewCommand}"
                     Visibility="{Binding IsVisGlueDamMonView, Converter={StaticResource VisibilityConverter}}"
                     Style="{StaticResource ElStdButton}">
@@ -200,7 +202,7 @@
                     DockPanel.Dock="Left"
                     Height="110"
                     Width="110"
-                    Margin="20,10,10,10"
+                    Margin="30,10,10,10"
                     Command="{Binding OpenRealTimeAlarmViewCommand}"
                     Visibility="{Binding IsVisRealTimeAlarmView, Converter={
                 StaticResource VisibilityConverter}}"
@@ -225,7 +227,7 @@
                     DockPanel.Dock="Left"
                     Height="110"
                     Width="110"
-                    Margin="10,10,0,10"
+                    Margin="10,10,30,10"
                     Command="{Binding OpenHistoricalAlarmViewCommand}"
                     Visibility="{Binding IsVisHistoricalAlarmView, Converter={StaticResource VisibilityConverter}}"
                     Style="{StaticResource ElStdButton}">
@@ -249,9 +251,10 @@
         <DockPanel Grid.Column="3"
                    Background="Transparent"
                    LastChildFill="False">
-            <ledbtn:ElLedPushButton Width="110"
+            <ledbtn:ElLedPushButton Name="SetFlutingDrManBtn"
+                                    Width="110"
                                     Height="110"
-                                    Margin="20,10,10,10"
+                                    Margin="30,10,10,10"
                                     Led="{Binding BtnLedLinerDrAuto}"
                                     PressChangedOnCommand="{Binding SetFlutingDrManOnCommand}"
                                     PressChangedOffCommand="{Binding SetFlutingDrManOffCommand}"
@@ -259,7 +262,8 @@
                 <Image Source="\Assets\Button\Manual.png" />
             </ledbtn:ElLedPushButton>
 
-            <ledbtn:ElLedPushButton Width="110"
+            <ledbtn:ElLedPushButton Name="SetFlutingDrCtrgBtn"
+                                    Width="110"
                                     Height="110"
                                     Margin="10"
                                     Led="{Binding BtnLedLinerDrCtrg}"
@@ -269,15 +273,58 @@
                 <Image Source="\Assets\Button\Centering.png" />
             </ledbtn:ElLedPushButton>
 
-            <ledbtn:ElLedPushButton Width="110"
+            <ledbtn:ElLedPushButton Name="SetFlutingDrAutoBtn"
+                                    Width="110"
                                     Height="110"
-                                    Margin="10"
+                                    Margin="10,10,30,10"
                                     Led="{Binding BtnLedLinerDrMan}"
                                     PressChangedOnCommand="{Binding SetFlutingDrAutoOnCommand}"
                                     PressChangedOffCommand="{Binding SetFlutingDrAutoOffCommand}"
                                     ExecuteOnPressAndRelease="True">
                 <Image Source="\Assets\Button\Automatic.png" />
             </ledbtn:ElLedPushButton>
+        </DockPanel>
+
+        <DockPanel Grid.Column="4"
+                   Background="Transparent"
+                   LastChildFill="False">
+            <ledbtn:ElLedToggleButton Name="ElCusModeBtn"
+                                      DockPanel.Dock="Right"
+                                      Width="110"
+                                      Height="110"
+                                      Margin="10,10,20,10"
+                                      Led="{Binding BtnLedElCusMode}">
+                <Image>
+                    <Image.Style>
+                        <Style TargetType="Image">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Path=IsChecked, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=ToggleButton}}"
+                                             Value="True">
+                                    <Setter Property="Source"
+                                            Value="/Assets/Button/EL.png" />
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding Path=IsChecked, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=ToggleButton}}"
+                                             Value="False">
+                                    <Setter Property="Source"
+                                            Value="/Assets/Button/CUS.png" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Image.Style>
+                </Image>
+
+                <i:Interaction.Triggers>
+                    <i:EventTrigger EventName="Checked">
+                        <i:CallMethodAction TargetObject="{Binding}"
+                                            MethodName="ElMode" />
+                    </i:EventTrigger>
+
+                    <i:EventTrigger EventName="Unchecked">
+                        <i:CallMethodAction TargetObject="{Binding}"
+                                            MethodName="CusMode" />
+                    </i:EventTrigger>
+                </i:Interaction.Triggers>
+            </ledbtn:ElLedToggleButton>
         </DockPanel>
     </Grid>
 </UserControl>

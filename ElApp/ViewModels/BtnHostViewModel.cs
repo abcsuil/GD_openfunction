@@ -3,11 +3,13 @@ using ElApp.PlcService;
 using ElApp.Services.UserMgt;
 using ElApp.Shared.Events;
 using ElApp.Views;
+using HandyControl.Controls;
 using Prism.Commands;
 using Prism.Events;
 using Prism.Mvvm;
 using Prism.Navigation.Regions;
 using System;
+using System.Windows;
 
 namespace ElApp.ViewModels
 {
@@ -26,6 +28,7 @@ namespace ElApp.ViewModels
         private bool btnLedLinerDrCtrg;
         private bool btnLedLinerDrMan;
         private bool popUp;
+        private bool btnLedElCusMode;
 
         private readonly IRegionManager regionManager;
         private readonly IPlcService plcService;
@@ -108,6 +111,12 @@ namespace ElApp.ViewModels
             set { SetProperty(ref popUp, value); }
         }
 
+        public bool BtnLedElCusMode
+        {
+            get { return btnLedElCusMode; }
+            set { SetProperty(ref btnLedElCusMode, value); }
+        }
+
         public DelegateCommand OpenElTracViewCommand { get; private set; }
         public DelegateCommand OpenGlueDamViewCommand { get; private set; }
         public DelegateCommand OpenParamSettingViewCommand { get; private set; }
@@ -173,6 +182,7 @@ namespace ElApp.ViewModels
             BtnLedLinerDrAuto = this.plcService.BtnLedLinerDrAuto;
             BtnLedLinerDrCtrg = this.plcService.BtnLedLinerDrCtrg;
             BtnLedLinerDrMan = this.plcService.BtnLedLinerDrMan;
+            BtnLedElCusMode = this.plcService.BtnLedElCusMode;
         }
 
         private void Next(MessageModel model)
@@ -429,6 +439,16 @@ namespace ElApp.ViewModels
         private void SetFlutingDrManOff()
         {
             this.plcService.WriteSetLinerDrManOff();
+        }
+
+        public void ElMode(object sender, RoutedEventArgs e)
+        {
+            this.plcService.WriteElCusMode(true);
+        }
+
+        public void CusMode(object sender, RoutedEventArgs e)
+        {
+            this.plcService.WriteElCusMode(false);
         }
     }
 }

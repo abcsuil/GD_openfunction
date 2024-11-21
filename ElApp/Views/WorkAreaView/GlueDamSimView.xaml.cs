@@ -1,17 +1,7 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
+using System.Windows.Controls.Primitives;
 using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace ElApp.Views.WorkAreaView
 {
@@ -23,6 +13,26 @@ namespace ElApp.Views.WorkAreaView
         public GlueDamSimView()
         {
             InitializeComponent();
+
+            RemoveButtonStylus();
+        }
+
+        private void RemoveButtonStylus()
+        {
+            ButtonBase[] buttons = new ButtonBase[]
+            {
+                DrSideSimPlusBtn,
+                DrSideSimMinusBtn,
+                OpSideSimPlusBtn,
+                OpSideSimMinusBtn
+            };
+            foreach (var item in buttons)
+            {
+                Stylus.SetIsFlicksEnabled(item, false);
+                Stylus.SetIsPressAndHoldEnabled(item, false);
+                Stylus.SetIsTapFeedbackEnabled(item, false);
+                Stylus.SetIsTouchFeedbackEnabled(item, false);
+            }
         }
     }
 }

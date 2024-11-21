@@ -25,5 +25,13 @@ namespace ElApp.PlcService
         Task WriteSetLinerDrManOn();
 
         Task WriteSetLinerDrManOff();
+
+        Task WriteUpArrowOn();
+
+        Task WriteUpArrowOff();
+
+        Task WriteDownArrowOn();
+
+        Task WriteDownArrowOff();
     }
 }

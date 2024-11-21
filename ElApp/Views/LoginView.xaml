@@ -144,7 +144,8 @@
 
         <StackPanel Grid.Row="2"
                     Orientation="Horizontal">
-            <Button Width="150"
+            <Button Name="LoginBtn"
+                    Width="150"
                     Height="50"
                     FontSize="25"
                     Foreground="White"
@@ -165,7 +166,8 @@
                 </Button.Background>
             </Button>
 
-            <Button Width="150"
+            <Button Name="CancelBtn"
+                    Width="150"
                     Height="50"
                     FontSize="25"
                     Foreground="White"

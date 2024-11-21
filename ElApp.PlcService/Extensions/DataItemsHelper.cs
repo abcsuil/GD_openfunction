@@ -52,8 +52,8 @@ namespace ElApp.PlcService.Extensions
                 DataType = DataType.DataBlock,
                 VarType = VarType.Byte,
                 DB = 1,
-                Count = 2,
-                StartByteAdr = 2403,
+                Count = 8,
+                StartByteAdr = 2400,
                 Value = new object()
             },
 

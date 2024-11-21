@@ -1011,7 +1011,8 @@
 
             <DockPanel Grid.Column="3"
                        LastChildFill="False">
-                <Button Height="110"
+                <Button Name="OpenParamSetting2View"
+                        Height="110"
                         Width="110"
                         DockPanel.Dock="Bottom"
                         Command="{Binding OpenParamSetting2ViewCommand}"

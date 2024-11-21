@@ -56,7 +56,7 @@
 
                 <UniformGrid Grid.Column="0"
                              Columns="2">
-                    <tfpb:ElStdPushButton Name="DrSidePlatePlusBtn"
+                    <tfpb:ElStdPushButton Name="DrSideSimPlusBtn"
                                           Width="110"
                                           Height="110"
                                           HorizontalAlignment="Right"
@@ -71,7 +71,7 @@
 
                     <!--<StackPanel Width="100"/>-->
 
-                    <tfpb:ElStdPushButton Name="DrSidePlateMinusBtn"
+                    <tfpb:ElStdPushButton Name="DrSideSimMinusBtn"
                                           Width="110"
                                           Height="110"
                                           HorizontalAlignment="Left"
@@ -89,7 +89,7 @@
 
                 <UniformGrid Grid.Column="2"
                              Columns="2">
-                    <tfpb:ElStdPushButton Name="OpSidePlatePlusBtn"
+                    <tfpb:ElStdPushButton Name="OpSideSimPlusBtn"
                                           Width="110"
                                           Height="110"
                                           HorizontalAlignment="Right"
@@ -104,7 +104,8 @@
 
                     <!--<StackPanel />-->
 
-                    <tfpb:ElStdPushButton Width="110"
+                    <tfpb:ElStdPushButton Name="OpSideSimMinusBtn"
+                                          Width="110"
                                           Height="110"
                                           HorizontalAlignment="Left"
                                           VerticalAlignment="Center"

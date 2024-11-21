@@ -47,9 +47,5 @@ namespace ElApp.PlcService
         Task WriteNeuInter32(float value);
 
         Task WriteNeuInter31(float value);
-
-
-
-
     }
 }

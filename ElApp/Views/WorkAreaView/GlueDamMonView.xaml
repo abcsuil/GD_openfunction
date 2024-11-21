@@ -93,20 +93,20 @@
 
                 <UniformGrid Grid.Row="1"
                              Columns="4">
-                    <tfpb:ElStdPushButton Name="b11"
+                    <tfpb:ElStdPushButton Name="DrSidePlatePlusBtn"
                                           Width="110"
                                           Height="110"
                                           HorizontalAlignment="Left"
                                           VerticalAlignment="Center"
                                           Style="{StaticResource ElStdButton}"
-                                          PressChangedOnCommand="{Binding DrSidePlateMinusOnCommand}"
-                                          PressChangedOffCommand="{Binding DrSidePlateMinusOffCommand}"
+                                          PressChangedOnCommand="{Binding DrSidePlatePlusOnCommand}"
+                                          PressChangedOffCommand="{Binding DrSidePlatePlusOffCommand}"
                                           ExecuteOnPressAndRelease="True"
                                           Margin="20,0">
                         <Image Source="\Assets\Button\Arrow_Left.png" />
                     </tfpb:ElStdPushButton>
 
-                    <tfpb:ElStdPushButton Name="b12"
+                    <tfpb:ElStdPushButton Name="DrSidePlateMinusBtn"
                                           Width="110"
                                           Height="110"
                                           HorizontalAlignment="Left"
@@ -119,27 +119,27 @@
                         <Image Source="\Assets\Button\Arrow_Right.png" />
                     </tfpb:ElStdPushButton>
 
-                    <tfpb:ElStdPushButton Name="b21"
+                    <tfpb:ElStdPushButton Name="OpSidePlatePlusBtn"
                                           Width="110"
                                           Height="110"
                                           HorizontalAlignment="Right"
                                           VerticalAlignment="Center"
                                           Style="{StaticResource ElStdButton}"
-                                          PressChangedOnCommand="{Binding DrSidePlateMinusOnCommand}"
-                                          PressChangedOffCommand="{Binding DrSidePlateMinusOffCommand}"
+                                          PressChangedOnCommand="{Binding OpSidePlatePlusOnCommand}"
+                                          PressChangedOffCommand="{Binding OpSidePlatePlusOffCommand}"
                                           ExecuteOnPressAndRelease="True"
                                           Margin="50,0">
                         <Image Source="\Assets\Button\Arrow_Left.png" />
                     </tfpb:ElStdPushButton>
 
-                    <tfpb:ElStdPushButton Name="b22"
+                    <tfpb:ElStdPushButton Name="OpSidePlateMinusBtn"
                                           Width="110"
                                           Height="110"
                                           HorizontalAlignment="Right"
                                           VerticalAlignment="Center"
                                           Style="{StaticResource ElStdButton}"
-                                          PressChangedOnCommand="{Binding DrSidePlateMinusOnCommand}"
-                                          PressChangedOffCommand="{Binding DrSidePlateMinusOffCommand}"
+                                          PressChangedOnCommand="{Binding OpSidePlateMinusOnCommand}"
+                                          PressChangedOffCommand="{Binding OpSidePlateMinusOffCommand}"
                                           ExecuteOnPressAndRelease="True"
                                           Margin="20,0">
                         <Image Source="\Assets\Button\Arrow_Right.png" />
@@ -147,7 +147,7 @@
                 </UniformGrid>
             </Grid>
 
-            <tfpb:ElStdPushButton Name="left"
+            <tfpb:ElStdPushButton Name="DrSidePlatePlus2Btn"
                                   Grid.Column="0"
                                   Width="110"
                                   Height="110"
@@ -155,13 +155,27 @@
                                   VerticalAlignment="Center"
                                   Visibility="Collapsed"
                                   Style="{StaticResource ElStdButton}"
-                                  PressChangedOnCommand="{Binding DrSidePlateMinusOnCommand}"
-                                  PressChangedOffCommand="{Binding DrSidePlateMinusOffCommand}"
+                                  PressChangedOnCommand="{Binding DrSidePlatePlusOnCommand}"
+                                  PressChangedOffCommand="{Binding DrSidePlatePlusOffCommand}"
                                   ExecuteOnPressAndRelease="True">
                 <Image Source="\Assets\Button\Arrow_Left.png" />
             </tfpb:ElStdPushButton>
 
-            <tfpb:ElStdPushButton Name="right"
+            <tfpb:ElStdPushButton Name="OpSidePlatePlus2Btn"
+                                  Grid.Column="0"
+                                  Width="110"
+                                  Height="110"
+                                  HorizontalAlignment="Center"
+                                  VerticalAlignment="Center"
+                                  Visibility="Collapsed"
+                                  Style="{StaticResource ElStdButton}"
+                                  PressChangedOnCommand="{Binding OpSidePlatePlusOnCommand}"
+                                  PressChangedOffCommand="{Binding OpSidePlatePlusOffCommand}"
+                                  ExecuteOnPressAndRelease="True">
+                <Image Source="\Assets\Button\Arrow_Left.png" />
+            </tfpb:ElStdPushButton>
+
+            <tfpb:ElStdPushButton Name="DrSidePlateMinus2Btn"
                                   Grid.Column="2"
                                   Width="110"
                                   Height="110"
@@ -171,6 +185,20 @@
                                   Style="{StaticResource ElStdButton}"
                                   PressChangedOnCommand="{Binding DrSidePlateMinusOnCommand}"
                                   PressChangedOffCommand="{Binding DrSidePlateMinusOffCommand}"
+                                  ExecuteOnPressAndRelease="True">
+                <Image Source="\Assets\Button\Arrow_Right.png" />
+            </tfpb:ElStdPushButton>
+
+            <tfpb:ElStdPushButton Name="OpSidePlateMinus2Btn"
+                                  Grid.Column="2"
+                                  Width="110"
+                                  Height="110"
+                                  HorizontalAlignment="Center"
+                                  VerticalAlignment="Center"
+                                  Visibility="Collapsed"
+                                  Style="{StaticResource ElStdButton}"
+                                  PressChangedOnCommand="{Binding OpSidePlatePlusOnCommand}"
+                                  PressChangedOffCommand="{Binding OpSidePlatePlusOffCommand}"
                                   ExecuteOnPressAndRelease="True">
                 <Image Source="\Assets\Button\Arrow_Right.png" />
             </tfpb:ElStdPushButton>

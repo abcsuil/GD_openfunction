@@ -1,9 +1,20 @@
 ﻿using S7.Net;
+using Boolean = S7.Net.Types.Boolean;
 
 namespace ElApp.PlcService
 {
     public partial class S7PlcService : IPlcService
     {
+        // Properties
+        public bool BtnLedElCusMode { get; private set; }
+
+
+        // Functions
+        partial void StaticBtnViewRefreshValues(byte[] VB2400_2407)
+        {
+            BtnLedElCusMode = Boolean.GetValue(VB2400_2407.Skip(4).Take(1).ToArray()[0], 0);
+        }
+
         public async Task WriteReset()
         {
             await Task.Run(() =>
@@ -35,6 +46,14 @@ namespace ElApp.PlcService
             return Task.Run(() =>
             {
                 s7Protocol.WriteToPLC(DataType.Input, 0, 1, value, 5);
+            });
+        }
+
+        public Task WriteElCusMode(bool value)
+        {
+            return Task.Run(() =>
+            {
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 2405, value, 1);
             });
         }
     }

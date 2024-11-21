@@ -35,7 +35,7 @@ namespace ElApp.ViewModels.WorkAreaViewModel
         private bool dQ11;
         private bool dQ12;
         private bool dQ13;
-        private bool oneClickCalib;
+        private bool oneClickCalibLed;
         private float aIW16;
         private float aIW18;
 
@@ -211,10 +211,10 @@ namespace ElApp.ViewModels.WorkAreaViewModel
             set { SetProperty(ref dQ13, value); }
         }
 
-        public bool OneClickCalib
+        public bool OneClickCalibLed
         {
-            get { return oneClickCalib; }
-            set { SetProperty(ref oneClickCalib, value); }
+            get { return oneClickCalibLed; }
+            set { SetProperty(ref oneClickCalibLed, value); }
         }
 
         public float AIW16
@@ -271,7 +271,7 @@ namespace ElApp.ViewModels.WorkAreaViewModel
             DQ12 = this.plcService.DQ12;
             DQ13 = this.plcService.DQ13;
             
-            OneClickCalib = this.plcService.OneClickCalib;
+            OneClickCalibLed = this.plcService.OneClickCalibLed;
 
             AIW16 = this.plcService.AIW16;
             AIW18 = this.plcService.AIW18;

@@ -8,6 +8,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows;
 using System.Windows.Threading;
 
 namespace ElApp.ViewModels.WorkAreaViewModel
@@ -50,12 +51,18 @@ namespace ElApp.ViewModels.WorkAreaViewModel
             set { SetProperty(ref trendValue4, value); }
         }
 
-        public ChartValues<TrendModel> PhaseChartValues { get; set; }
+        public ChartValues<TrendModel> Value1ChartValues { get; set; }
+
+        public ChartValues<TrendModel> Value2ChartValues { get; set; }
+
+        public ChartValues<TrendModel> Value3ChartValues { get; set; }
+
+        public ChartValues<TrendModel> Value4ChartValues { get; set; }
 
         public int Index
         {
             get { return index; }
-            set { index = value; Read(); }
+            set { index = value; RefreshValues(); }
         }
 
 
@@ -65,11 +72,15 @@ namespace ElApp.ViewModels.WorkAreaViewModel
             timer = new DispatcherTimer();
             timer.Interval = TimeSpan.FromSeconds(2);
             timer.Tick += TimeTick;
-            timer.Start();
 
-            var mapper = Mappers.Xy<TrendModel>().X(model => model.Index).Y(model => model.Value);
+            var mapper = Mappers.Xy<TrendModel>()
+                                .X(model => model.Index)
+                                .Y(model => model.Value);
             Charting.For<TrendModel>(mapper);
-            PhaseChartValues = new ChartValues<TrendModel>();
+            Value1ChartValues = new ChartValues<TrendModel>();
+            Value2ChartValues = new ChartValues<TrendModel>();
+            Value3ChartValues = new ChartValues<TrendModel>();
+            Value4ChartValues = new ChartValues<TrendModel>();
 
             this.plcService = plcService;
 
@@ -92,18 +103,61 @@ namespace ElApp.ViewModels.WorkAreaViewModel
             Index++;
         }
 
-        private void Read()
+        private void RefreshValues()
         {
-            PhaseChartValues.Add(new TrendModel()
+            Value1ChartValues.Add(new TrendModel()
             {
                 Index = this.Index,
                 Value = this.TrendValue1
             });
 
-            if (PhaseChartValues.Count > 20)
+            if (Value1ChartValues.Count > 20)
             {
-                PhaseChartValues.RemoveAt(0);
+                Value1ChartValues.RemoveAt(0);
             }
+
+            Value2ChartValues.Add(new TrendModel()
+            {
+                Index = this.Index,
+                Value = this.TrendValue2
+            });
+
+            if (Value2ChartValues.Count > 20)
+            {
+                Value2ChartValues.RemoveAt(0);
+            }
+
+            Value3ChartValues.Add(new TrendModel()
+            {
+                Index = this.Index,
+                Value = this.TrendValue3
+            });
+
+            if (Value3ChartValues.Count > 20)
+            {
+                Value3ChartValues.RemoveAt(0);
+            }
+
+            Value4ChartValues.Add(new TrendModel()
+            {
+                Index = this.Index,
+                Value = this.TrendValue4
+            });
+
+            if (Value4ChartValues.Count > 20)
+            {
+                Value4ChartValues.RemoveAt(0);
+            }
+        }
+
+        public void TrendStart(object sender, RoutedEventArgs e)
+        {
+            timer.Start();
+        }
+
+        public void TrendStop(object sender, RoutedEventArgs e)
+        {
+            timer.Stop();
         }
     }
 }

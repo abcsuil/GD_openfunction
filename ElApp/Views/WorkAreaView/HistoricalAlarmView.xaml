@@ -67,7 +67,8 @@
                                 FontSize="20"
                                 Width="200"
                                 Margin="0,0,50,0" />
-                    <Button d:Content="查 询"
+                    <Button Name="SearchBtn"
+                            d:Content="查 询"
                             Content="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=Search}"
                             FontSize="25"
                             Width="180"

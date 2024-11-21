@@ -5,10 +5,11 @@ using ElApp.Shared.Events;
 using ElApp.ViewModels;
 using Prism.Dialogs;
 using Prism.Events;
-using System;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Data;
+using System.Windows.Input;
 
 namespace ElApp.Views
 {
@@ -48,10 +49,29 @@ namespace ElApp.Views
             binding.Source = ElApp.Resources.ResourceExtension.Instance;
             binding.Path = new PropertyPath("Info_Production");
             BindingOperations.SetBinding(this, InfoProductionProperty, binding);
+
+            RemoveButtonStylus();
         }
 
 
         // Functions
+        private void RemoveButtonStylus()
+        {
+            ButtonBase[] buttons = new ButtonBase[]
+            {
+                LoginBtn,
+                LanguageBtn,
+                PopupBtn
+            };
+            foreach (var item in buttons)
+            {
+                Stylus.SetIsFlicksEnabled(item, false);
+                Stylus.SetIsPressAndHoldEnabled(item, false);
+                Stylus.SetIsTapFeedbackEnabled(item, false);
+                Stylus.SetIsTouchFeedbackEnabled(item, false);
+            }
+        }
+
         private void AlarmTrigger(string arg1, bool arg2)
         {
             if (!arg2)

@@ -8,6 +8,8 @@ namespace ElApp.PlcService
 {
     public partial interface IPlcService
     {
+        public bool BtnLedElCusMode { get; }
+
         Task WriteReset();
 
         Task WriteTilingPaper(bool value);
@@ -15,5 +17,7 @@ namespace ElApp.PlcService
         Task WriteBackingPaper(bool value);
 
         Task WriteManAutoOpMode(bool value);
+
+        Task WriteElCusMode(bool value);
     }
 }

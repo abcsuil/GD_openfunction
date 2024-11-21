@@ -44,5 +44,6 @@ namespace ElApp.PlcService
         Task WriteOpSidePlateMinus(bool value);
         Task WriteDrSideOffset(float value);
         Task WriteOpSideOffset(float value);
+        Task WriteOneClickCalib(bool value);
     }
 }

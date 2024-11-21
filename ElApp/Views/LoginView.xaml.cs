@@ -1,4 +1,6 @@
 ﻿using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
+using System.Windows.Input;
 
 namespace ElApp.Views
 {
@@ -10,6 +12,24 @@ namespace ElApp.Views
         public LoginView()
         {
             InitializeComponent();
+
+            RemoveButtonStylus();
+        }
+
+        private void RemoveButtonStylus()
+        {
+            ButtonBase[] buttons = new ButtonBase[]
+            {
+                LoginBtn,
+                CancelBtn
+            };
+            foreach (var item in buttons)
+            {
+                Stylus.SetIsFlicksEnabled(item, false);
+                Stylus.SetIsPressAndHoldEnabled(item, false);
+                Stylus.SetIsTapFeedbackEnabled(item, false);
+                Stylus.SetIsTouchFeedbackEnabled(item, false);
+            }
         }
     }
 }

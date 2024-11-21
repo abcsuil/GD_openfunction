@@ -5,11 +5,8 @@ using Prism.Events;
 using System;
 using System.Threading.Tasks;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Controls.Primitives;
 using System.Windows.Forms;
 using System.Windows.Media;
-using MessageBox = System.Windows.MessageBox;
 using UserControl = System.Windows.Controls.UserControl;
 
 namespace ElApp.Views.WorkAreaView
@@ -59,10 +56,34 @@ namespace ElApp.Views.WorkAreaView
             pictureBox1.MouseDoubleClick += PictureBox1_MouseDoubleClick;
             pictureBox2 = pictureHost2.Child as PictureBox;
             pictureBox2.MouseDoubleClick += PictureBox2_MouseDoubleClick;
+
+            RemoveButtonStylus();
         }
 
 
         // Functions
+        private void RemoveButtonStylus()
+        {
+            System.Windows.Controls.Primitives.ButtonBase[] buttons = new System.Windows.Controls.Primitives.ButtonBase[]
+            {
+                DrSidePlatePlusBtn,
+                DrSidePlateMinusBtn,
+                OpSidePlatePlusBtn,
+                OpSidePlateMinusBtn,
+                DrSidePlatePlus2Btn,
+                OpSidePlatePlus2Btn,
+                DrSidePlateMinus2Btn,
+                OpSidePlateMinus2Btn
+            };
+            foreach (var item in buttons)
+            {
+                System.Windows.Input.Stylus.SetIsFlicksEnabled(item, false);
+                System.Windows.Input.Stylus.SetIsPressAndHoldEnabled(item, false);
+                System.Windows.Input.Stylus.SetIsTapFeedbackEnabled(item, false);
+                System.Windows.Input.Stylus.SetIsTouchFeedbackEnabled(item, false);
+            }
+        }
+
         private void GlueDamMonView_Loaded(object sender, RoutedEventArgs e)
         {
             LoadNvrAsync();
@@ -77,12 +98,14 @@ namespace ElApp.Views.WorkAreaView
             pictureBox1.MouseDoubleClick -= PictureBox1_MouseDoubleClick;
             pictureBox1.MouseDoubleClick += PictureBox1_MouseDoubleClick2;
 
-            b11.Visibility = Visibility.Collapsed;
-            b11.Visibility = Visibility.Collapsed;
-            b11.Visibility = Visibility.Collapsed;
-            b11.Visibility = Visibility.Collapsed;
-            left.Visibility = Visibility.Visible;
-            right.Visibility = Visibility.Visible;
+            DrSidePlatePlusBtn.Visibility = Visibility.Collapsed;
+            DrSidePlateMinusBtn.Visibility = Visibility.Collapsed;
+            OpSidePlatePlusBtn.Visibility = Visibility.Collapsed;
+            OpSidePlateMinusBtn.Visibility = Visibility.Collapsed;
+            DrSidePlatePlus2Btn.Visibility = Visibility.Visible;
+            DrSidePlateMinus2Btn.Visibility = Visibility.Visible;
+            OpSidePlatePlus2Btn.Visibility = Visibility.Collapsed;
+            OpSidePlateMinus2Btn.Visibility = Visibility.Collapsed;
         }
 
         private void PictureBox1_MouseDoubleClick2(object? sender, MouseEventArgs e)
@@ -94,12 +117,14 @@ namespace ElApp.Views.WorkAreaView
             pictureBox1.MouseDoubleClick -= PictureBox1_MouseDoubleClick2;
             pictureBox1.MouseDoubleClick += PictureBox1_MouseDoubleClick;
 
-            b11.Visibility = Visibility.Visible;
-            b11.Visibility = Visibility.Visible;
-            b11.Visibility = Visibility.Visible;
-            b11.Visibility = Visibility.Visible;
-            left.Visibility = Visibility.Collapsed;
-            right.Visibility = Visibility.Collapsed;
+            DrSidePlatePlusBtn.Visibility = Visibility.Visible;
+            DrSidePlateMinusBtn.Visibility = Visibility.Visible;
+            OpSidePlatePlusBtn.Visibility = Visibility.Visible;
+            OpSidePlateMinusBtn.Visibility = Visibility.Visible;
+            DrSidePlatePlus2Btn.Visibility = Visibility.Collapsed;
+            DrSidePlateMinus2Btn.Visibility = Visibility.Collapsed;
+            OpSidePlatePlus2Btn.Visibility = Visibility.Collapsed;
+            OpSidePlateMinus2Btn.Visibility = Visibility.Collapsed;
         }
 
         private void PictureBox2_MouseDoubleClick(object? sender, MouseEventArgs e)
@@ -111,12 +136,14 @@ namespace ElApp.Views.WorkAreaView
             pictureBox2.MouseDoubleClick -= PictureBox2_MouseDoubleClick;
             pictureBox2.MouseDoubleClick += PictureBox2_MouseDoubleClick2;
 
-            b11.Visibility = Visibility.Collapsed;
-            b11.Visibility = Visibility.Collapsed;
-            b11.Visibility = Visibility.Collapsed;
-            b11.Visibility = Visibility.Collapsed;
-            left.Visibility = Visibility.Visible;
-            right.Visibility = Visibility.Visible;
+            DrSidePlatePlusBtn.Visibility = Visibility.Collapsed;
+            DrSidePlateMinusBtn.Visibility = Visibility.Collapsed;
+            OpSidePlatePlusBtn.Visibility = Visibility.Collapsed;
+            OpSidePlateMinusBtn.Visibility = Visibility.Collapsed;
+            DrSidePlatePlus2Btn.Visibility = Visibility.Collapsed;
+            DrSidePlateMinus2Btn.Visibility = Visibility.Collapsed;
+            OpSidePlatePlus2Btn.Visibility = Visibility.Visible;
+            OpSidePlateMinus2Btn.Visibility = Visibility.Visible;
         }
 
         private void PictureBox2_MouseDoubleClick2(object? sender, MouseEventArgs e)
@@ -128,12 +155,14 @@ namespace ElApp.Views.WorkAreaView
             pictureBox2.MouseDoubleClick -= PictureBox2_MouseDoubleClick2;
             pictureBox2.MouseDoubleClick += PictureBox2_MouseDoubleClick;
 
-            b11.Visibility = Visibility.Visible;
-            b11.Visibility = Visibility.Visible;
-            b11.Visibility = Visibility.Visible;
-            b11.Visibility = Visibility.Visible;
-            left.Visibility = Visibility.Collapsed;
-            right.Visibility = Visibility.Collapsed;
+            DrSidePlatePlusBtn.Visibility = Visibility.Visible;
+            DrSidePlateMinusBtn.Visibility = Visibility.Visible;
+            OpSidePlatePlusBtn.Visibility = Visibility.Visible;
+            OpSidePlateMinusBtn.Visibility = Visibility.Visible;
+            DrSidePlatePlus2Btn.Visibility = Visibility.Collapsed;
+            DrSidePlateMinus2Btn.Visibility = Visibility.Collapsed;
+            OpSidePlatePlus2Btn.Visibility = Visibility.Collapsed;
+            OpSidePlateMinus2Btn.Visibility = Visibility.Collapsed;
         }
 
         private async void LoadNvrAsync()
@@ -211,14 +240,14 @@ namespace ElApp.Views.WorkAreaView
                             IntPtr pUser = new IntPtr();//用户数据
                             lRealHandle2 = CHCNetSDK.NET_DVR_RealPlay_V40(lUserID, ref lpPreviewInfo2, null/*RealData*/, pUser);
                         }
-
-                        RecEnableMsgModel message = new RecEnableMsgModel()
-                        {
-                            Code = 100
-                        };
-                        this.eventAggregator.GetEvent<RecEnableMsgEvent>().Publish(message);
                     }
                 });
+
+                RecEnableMsgModel message = new RecEnableMsgModel()
+                {
+                    Code = 100
+                };
+                this.eventAggregator.GetEvent<RecEnableMsgEvent>().Publish(message);
             }
         }
     }

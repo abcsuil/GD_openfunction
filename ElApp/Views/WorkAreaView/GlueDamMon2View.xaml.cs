@@ -1,18 +1,10 @@
 ﻿using ElApp.Extensions.NVR;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
+using System.Windows.Forms;
 using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
+using UserControl = System.Windows.Controls.UserControl;
 
 namespace ElApp.Views.WorkAreaView
 {
@@ -24,6 +16,9 @@ namespace ElApp.Views.WorkAreaView
         // Fields
         private Int32 lRealHandle3 = -1;
         private Int32 lRealHandle4 = -1;
+        private PictureBox pictureBox3;
+        private PictureBox pictureBox4;
+
 
         // Ctor
         public GlueDamMon2View()
@@ -31,10 +26,116 @@ namespace ElApp.Views.WorkAreaView
             InitializeComponent();
 
             LoadNVR();
+
+            pictureBox3 = pictureHost3.Child as PictureBox;
+            pictureBox3.MouseDoubleClick += PictureBox3_MouseDoubleClick;
+            pictureBox4 = pictureHost4.Child as PictureBox;
+            pictureBox4.MouseDoubleClick += PictureBox4_MouseDoubleClick;
+
+            RemoveButtonStylus();
         }
 
 
         // Functions
+        private void RemoveButtonStylus()
+        {
+            System.Windows.Controls.Primitives.ButtonBase[] buttons = new System.Windows.Controls.Primitives.ButtonBase[]
+            {
+                DrSidePlatePlusBtn,
+                DrSidePlateMinusBtn,
+                OpSidePlatePlusBtn,
+                OpSidePlateMinusBtn,
+                DrSidePlatePlus2Btn,
+                OpSidePlatePlus2Btn,
+                DrSidePlateMinus2Btn,
+                OpSidePlateMinus2Btn
+            };
+            foreach (var item in buttons)
+            {
+                System.Windows.Input.Stylus.SetIsFlicksEnabled(item, false);
+                System.Windows.Input.Stylus.SetIsPressAndHoldEnabled(item, false);
+                System.Windows.Input.Stylus.SetIsTapFeedbackEnabled(item, false);
+                System.Windows.Input.Stylus.SetIsTouchFeedbackEnabled(item, false);
+            }
+
+        }
+
+        private void PictureBox3_MouseDoubleClick(object? sender, MouseEventArgs e)
+        {
+            viewBox3.Width = 1312;
+            viewBox3.Height = 738;
+            viewBox3.RenderTransform = new TranslateTransform(0, 150);
+            viewBox4.Visibility = Visibility.Collapsed;
+            pictureBox3.MouseDoubleClick -= PictureBox3_MouseDoubleClick;
+            pictureBox3.MouseDoubleClick += PictureBox3_MouseDoubleClick2;
+
+            DrSidePlatePlusBtn.Visibility = Visibility.Collapsed;
+            DrSidePlateMinusBtn.Visibility = Visibility.Collapsed;
+            OpSidePlatePlusBtn.Visibility = Visibility.Collapsed;
+            OpSidePlateMinusBtn.Visibility = Visibility.Collapsed;
+            DrSidePlatePlus2Btn.Visibility = Visibility.Visible;
+            DrSidePlateMinus2Btn.Visibility = Visibility.Visible;
+            OpSidePlatePlus2Btn.Visibility = Visibility.Collapsed;
+            OpSidePlateMinus2Btn.Visibility = Visibility.Collapsed;
+        }
+
+        private void PictureBox3_MouseDoubleClick2(object? sender, MouseEventArgs e)
+        {
+            viewBox3.Width = 848;
+            viewBox3.Height = 477;
+            viewBox3.RenderTransform = new TranslateTransform(-440, -10);
+            viewBox4.Visibility = Visibility.Visible;
+            pictureBox3.MouseDoubleClick -= PictureBox4_MouseDoubleClick2;
+            pictureBox3.MouseDoubleClick += PictureBox4_MouseDoubleClick;
+
+            DrSidePlatePlusBtn.Visibility = Visibility.Visible;
+            DrSidePlateMinusBtn.Visibility = Visibility.Visible;
+            OpSidePlatePlusBtn.Visibility = Visibility.Visible;
+            OpSidePlateMinusBtn.Visibility = Visibility.Visible;
+            DrSidePlatePlus2Btn.Visibility = Visibility.Collapsed;
+            DrSidePlateMinus2Btn.Visibility = Visibility.Collapsed;
+            OpSidePlatePlus2Btn.Visibility = Visibility.Collapsed;
+            OpSidePlateMinus2Btn.Visibility = Visibility.Collapsed;
+        }
+
+        private void PictureBox4_MouseDoubleClick(object? sender, MouseEventArgs e)
+        {
+            viewBox4.Width = 1312;
+            viewBox4.Height = 738;
+            viewBox4.RenderTransform = new TranslateTransform(0, 150);
+            viewBox3.Visibility = Visibility.Collapsed;
+            pictureBox4.MouseDoubleClick -= PictureBox4_MouseDoubleClick;
+            pictureBox4.MouseDoubleClick += PictureBox4_MouseDoubleClick2;
+
+            DrSidePlatePlusBtn.Visibility = Visibility.Collapsed;
+            DrSidePlateMinusBtn.Visibility = Visibility.Collapsed;
+            OpSidePlatePlusBtn.Visibility = Visibility.Collapsed;
+            OpSidePlateMinusBtn.Visibility = Visibility.Collapsed;
+            DrSidePlatePlus2Btn.Visibility = Visibility.Collapsed;
+            DrSidePlateMinus2Btn.Visibility = Visibility.Collapsed;
+            OpSidePlatePlus2Btn.Visibility = Visibility.Visible;
+            OpSidePlateMinus2Btn.Visibility = Visibility.Visible;
+        }
+
+        private void PictureBox4_MouseDoubleClick2(object? sender, MouseEventArgs e)
+        {
+            viewBox4.Width = 848;
+            viewBox4.Height = 477;
+            viewBox4.RenderTransform = new TranslateTransform(440, -10);
+            viewBox3.Visibility = Visibility.Visible;
+            pictureBox4.MouseDoubleClick -= PictureBox4_MouseDoubleClick2;
+            pictureBox4.MouseDoubleClick += PictureBox4_MouseDoubleClick;
+
+            DrSidePlatePlusBtn.Visibility = Visibility.Visible;
+            DrSidePlateMinusBtn.Visibility = Visibility.Visible;
+            OpSidePlatePlusBtn.Visibility = Visibility.Visible;
+            OpSidePlateMinusBtn.Visibility = Visibility.Visible;
+            DrSidePlatePlus2Btn.Visibility = Visibility.Collapsed;
+            DrSidePlateMinus2Btn.Visibility = Visibility.Collapsed;
+            OpSidePlatePlus2Btn.Visibility = Visibility.Collapsed;
+            OpSidePlateMinus2Btn.Visibility = Visibility.Collapsed;
+        }
+
         private void LoadNVR()
         {
             CHCNetSDK.NET_DVR_PREVIEWINFO lpPreviewInfo1 = new CHCNetSDK.NET_DVR_PREVIEWINFO();

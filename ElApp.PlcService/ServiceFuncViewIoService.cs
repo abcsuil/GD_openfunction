@@ -62,7 +62,7 @@ namespace ElApp.PlcService
 
         public bool DQ13 { get; private set; }
 
-        public bool OneClickCalib { get; private set; }
+        public bool OneClickCalibLed { get; private set; }
 
         public float AIW16 { get; private set; }
 
@@ -70,7 +70,7 @@ namespace ElApp.PlcService
 
 
         // Functions
-        partial void ServiceFuncViewRefreshValues(byte[] IB0_IB2, byte[] QB0_QB1, byte[] VB2200_2219, byte[] VB0_VB719, byte[] VB2500_2507)
+        partial void ServiceFuncViewRefreshValues(byte[] IB0_IB2, byte[] QB0_QB1, byte[] VB2200_2219, byte[] VB0_VB719, byte[] VB2400_2407, byte[] VB2500_2507)
         {
             DI00 = Boolean.GetValue(IB0_IB2.Skip(0).Take(1).ToArray()[0], 0);
             DI01 = Boolean.GetValue(IB0_IB2.Skip(0).Take(1).ToArray()[0], 1);
@@ -100,7 +100,7 @@ namespace ElApp.PlcService
             DQ12 = Boolean.GetValue(QB0_QB1.Skip(1).Take(1).ToArray()[0], 2);
             DQ13 = Boolean.GetValue(QB0_QB1.Skip(1).Take(1).ToArray()[0], 3);
 
-            OneClickCalib = Boolean.GetValue(VB0_VB719.Skip(16).Take(1).ToArray()[0], 6);
+            OneClickCalibLed = Boolean.GetValue(VB2400_2407.Skip(1).Take(1).ToArray()[0], 2);
 
             AIW16 = Real.FromByteArray(VB2500_2507.Skip(0).Take(4).ToArray());
             AIW18 = Real.FromByteArray(VB2500_2507.Skip(4).Take(4).ToArray());

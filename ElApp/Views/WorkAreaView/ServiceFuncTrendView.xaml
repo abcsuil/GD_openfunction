@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:lvc="clr-namespace:LiveCharts.Wpf;assembly=LiveCharts.Wpf"
+             xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:local="clr-namespace:ElApp.Views.WorkAreaView"
              mc:Ignorable="d"
@@ -32,40 +33,129 @@
             Service Function Trend
         </TextBlock>
 
-        <lvc:CartesianChart Grid.Row="2"
-                            Grid.Column="1"
-                            Grid.ColumnSpan="2"
-                            AnimationsSpeed="0:0:0.2"
-                            Hoverable="False"
-                            DataTooltip="{x:Null}"
-                            Margin="30">
-            <lvc:CartesianChart.Series>
-                <lvc:LineSeries x:Name="linePhase"
-                                Values="{Binding PhaseChartValues}"
-                                PointGeometry="{x:Static lvc:DefaultGeometries.Circle}"
-                                PointGeometrySize="10"
-                                LineSmoothness="1"
-                                StrokeThickness="3"
-                                Stroke="#00CCFF"
-                                Fill="Transparent" />
-            </lvc:CartesianChart.Series>
+        <Grid Grid.Row="2"
+              Grid.Column="1"
+              Grid.ColumnSpan="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="150" />
+            </Grid.ColumnDefinitions>
 
-            <lvc:CartesianChart.AxisX>
-                <lvc:Axis Title="s">
-                    <lvc:Axis.Separator>
-                        <lvc:Separator IsEnabled="False"
-                                       Step="1" />
-                    </lvc:Axis.Separator>
-                </lvc:Axis>
-            </lvc:CartesianChart.AxisX>
+            <lvc:CartesianChart AnimationsSpeed="0:0:0.2"
+                                Hoverable="False"
+                                DataTooltip="{x:Null}"
+                                Margin="30,50,30,30">
+                <lvc:CartesianChart.Series>
+                    <lvc:LineSeries x:Name="value1Chart"
+                                    Values="{Binding Value1ChartValues}"
+                                    PointGeometry="{x:Static lvc:DefaultGeometries.Circle}"
+                                    PointGeometrySize="10"
+                                    LineSmoothness="1"
+                                    StrokeThickness="3"
+                                    Stroke="#00CCFF"
+                                    Fill="Transparent"
+                                    ScalesYAt="0" />
 
-            <lvc:CartesianChart.AxisY>
-                <lvc:Axis x:Name="axisPhase"
-                          Foreground="DodgerBlue"
-                          Title="mm"
-                          MaxValue="1500"
-                          MinValue="0" />
-            </lvc:CartesianChart.AxisY>
-        </lvc:CartesianChart>
+                    <lvc:LineSeries x:Name="value2Chart"
+                                    Values="{Binding Value2ChartValues}"
+                                    PointGeometry="{x:Static lvc:DefaultGeometries.Circle}"
+                                    PointGeometrySize="10"
+                                    LineSmoothness="1"
+                                    StrokeThickness="3"
+                                    Stroke="#FF3300"
+                                    Fill="Transparent"
+                                    ScalesYAt="1" />
+
+                    <lvc:LineSeries x:Name="value3Chart"
+                                    Values="{Binding Value3ChartValues}"
+                                    PointGeometry="{x:Static lvc:DefaultGeometries.Circle}"
+                                    PointGeometrySize="10"
+                                    LineSmoothness="1"
+                                    StrokeThickness="3"
+                                    Stroke="#e2b536"
+                                    Fill="Transparent"
+                                    ScalesYAt="0" />
+
+                    <lvc:LineSeries x:Name="value4Chart"
+                                    Values="{Binding Value4ChartValues}"
+                                    PointGeometry="{x:Static lvc:DefaultGeometries.Circle}"
+                                    PointGeometrySize="10"
+                                    LineSmoothness="1"
+                                    StrokeThickness="3"
+                                    Stroke="#1a7169"
+                                    Fill="Transparent"
+                                    ScalesYAt="0" />
+                </lvc:CartesianChart.Series>
+
+                <lvc:CartesianChart.AxisX>
+                    <lvc:Axis Title="s">
+                        <lvc:Axis.Separator>
+                            <lvc:Separator IsEnabled="False"
+                                           Step="1" />
+                        </lvc:Axis.Separator>
+                    </lvc:Axis>
+                </lvc:CartesianChart.AxisX>
+
+                <lvc:CartesianChart.AxisY>
+                    <lvc:Axis x:Name="axisY1"
+                              FontSize="20"
+                              FontWeight="Bold"
+                              Foreground="DodgerBlue"
+                              Title="mm"
+                              MaxValue="1500"
+                              MinValue="0" />
+
+                    <lvc:Axis x:Name="axisY2"
+                              FontSize="20"
+                              FontWeight="Bold"
+                              Foreground="IndianRed"
+                              Title="mm"
+                              Position="RightTop"
+                              MaxValue="1500"
+                              MinValue="0" />
+                </lvc:CartesianChart.AxisY>
+            </lvc:CartesianChart>
+
+            <DockPanel Grid.Column="1"
+                       LastChildFill="False">
+                <ToggleButton Name="TrendStartStopBtn"
+                              DockPanel.Dock="Bottom"
+                              Height="110"
+                              Width="110"
+                              Margin="10,10,10,60"
+                              Style="{StaticResource ElToggleButton}">
+                    <Image>
+                        <Image.Style>
+                            <Style TargetType="Image">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Path=IsChecked, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=ToggleButton}}"
+                                                 Value="True">
+                                        <Setter Property="Source"
+                                                Value="/Assets/Button/Stop.png" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding Path=IsChecked, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=ToggleButton}}"
+                                                 Value="False">
+                                        <Setter Property="Source"
+                                                Value="/Assets/Button/Start.png" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Image.Style>
+                    </Image>
+
+                    <i:Interaction.Triggers>
+                        <i:EventTrigger EventName="Checked">
+                            <i:CallMethodAction TargetObject="{Binding}"
+                                                MethodName="TrendStart" />
+                        </i:EventTrigger>
+
+                        <i:EventTrigger EventName="Unchecked">
+                            <i:CallMethodAction TargetObject="{Binding}"
+                                                MethodName="TrendStop" />
+                        </i:EventTrigger>
+                    </i:Interaction.Triggers>
+                </ToggleButton>
+            </DockPanel>
+        </Grid>
     </Grid>
 </UserControl>

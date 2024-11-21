@@ -304,7 +304,7 @@
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
                                TextWrapping="Wrap"
-                               d:Text="DI1.0-操作侧慢速增加输入EL"
+                               d:Text="DI1.0-（备用）"
                                FontSize="22"
                                Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=DI10}" />
                 </Grid>
@@ -331,7 +331,7 @@
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
                                TextWrapping="Wrap"
-                               d:Text="DI1.1-操作侧慢速减少输入EL"
+                               d:Text="DI1.1-（备用）"
                                FontSize="22"
                                Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=DI11}" />
                 </Grid>
@@ -358,7 +358,7 @@
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
                                TextWrapping="Wrap"
-                               d:Text="DI1.2-驱动侧慢速增加输入EL"
+                               d:Text="DI1.2-（备用）"
                                FontSize="22"
                                Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=DI12}" />
                 </Grid>
@@ -387,7 +387,7 @@
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
                                TextWrapping="Wrap"
-                               d:Text="DI1.3-驱动侧慢速减少输入EL"
+                               d:Text="DI1.3-（备用）"
                                FontSize="22"
                                Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=DI13}"
                                Grid.ColumnSpan="2" />
@@ -415,7 +415,7 @@
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
                                TextWrapping="Wrap"
-                               d:Text="DI1.4-CUS/EL 1=auto, 0=off"
+                               d:Text="DI1.4-（备用）"
                                FontSize="22"
                                Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=DI14}" />
                 </Grid>
@@ -442,7 +442,7 @@
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
                                TextWrapping="Wrap"
-                               d:Text="DI1.5-Man/Auto Select"
+                               d:Text="DI1.5-（备用）"
                                FontSize="22"
                                Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=DI15}" />
                 </Grid>
@@ -842,7 +842,7 @@
                              d:Fill="LimeGreen"
                              Stroke="LightGray"
                              StrokeThickness="2"
-                             Fill="{Binding OneClickCalib, Converter={StaticResource BooleanToBrushGGConverter}}">
+                             Fill="{Binding OneClickCalibLed, Converter={StaticResource BooleanToBrushGGConverter}}">
                         <Ellipse.Effect>
                             <DropShadowEffect BlurRadius="20"
                                               ShadowDepth="0"

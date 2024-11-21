@@ -1,13 +1,14 @@
 ﻿using HandyControl.Controls;
 using S7.Net;
 using S7.Net.Types;
+using System.Configuration;
 
 namespace ElApp.PlcService.Extensions
 {
     public class S7Protocol
     {
         private static S7Protocol? uniqueInstance;
-        private static string ip = "127.0.0.1";
+        //private static string ip = "127.0.0.1";
         private static readonly object locker = new();
         private Plc? plc;
 
@@ -19,7 +20,10 @@ namespace ElApp.PlcService.Extensions
                 {
                     if (uniqueInstance == null)
                     {
-                        uniqueInstance = new S7Protocol("S7-200Smart", ip, 0, 1);
+                        var config = ConfigurationManager.OpenExeConfiguration(ConfigurationUserLevel.None);
+                        string plcip = config.AppSettings.Settings["plcip"].Value;
+
+                        uniqueInstance = new S7Protocol("S7-200Smart", plcip, 0, 1);
                     }
                 }
             }
@@ -99,7 +103,7 @@ namespace ElApp.PlcService.Extensions
                 }
                 return false;
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 MessageBox.Show($"写入PLC数据时发生错误：{ex}");
                 return false;

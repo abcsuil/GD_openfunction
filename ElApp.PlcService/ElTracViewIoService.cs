@@ -1,4 +1,5 @@
 ﻿using S7.Net;
+using System.Security.RightsManagement;
 using Boolean = S7.Net.Types.Boolean;
 
 namespace ElApp.PlcService
@@ -25,19 +26,11 @@ namespace ElApp.PlcService
         {
             await Task.Run(() =>
             {
-                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 105, false, 3);
-                Thread.Sleep(30);
                 s7Protocol.WriteToPLC(DataType.DataBlock, 1, 205, false, 3);
-                Thread.Sleep(30);
-                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 105, true, 0);
                 Thread.Sleep(30);
                 s7Protocol.WriteToPLC(DataType.DataBlock, 1, 205, true, 0);
                 Thread.Sleep(30);
-                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 105, false, 1);
-                Thread.Sleep(30);
                 s7Protocol.WriteToPLC(DataType.DataBlock, 1, 205, false, 1);
-                Thread.Sleep(30);
-                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 105, false, 2);
                 Thread.Sleep(30);
                 s7Protocol.WriteToPLC(DataType.DataBlock, 1, 205, false, 2);
             });
@@ -47,8 +40,6 @@ namespace ElApp.PlcService
         {
             await Task.Run(() =>
             {
-                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 105, true, 3);
-                Thread.Sleep(30);
                 s7Protocol.WriteToPLC(DataType.DataBlock, 1, 205, true, 3);
             });
         }
@@ -57,19 +48,11 @@ namespace ElApp.PlcService
         {
             await Task.Run(() =>
             {
-                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 105, false, 3);
-                Thread.Sleep(30);
                 s7Protocol.WriteToPLC(DataType.DataBlock, 1, 205, false, 3);
-                Thread.Sleep(30);
-                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 105, false, 0);
                 Thread.Sleep(30);
                 s7Protocol.WriteToPLC(DataType.DataBlock, 1, 205, false, 0);
                 Thread.Sleep(30);
-                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 105, true, 1);
-                Thread.Sleep(30);
                 s7Protocol.WriteToPLC(DataType.DataBlock, 1, 205, true, 1);
-                Thread.Sleep(30);
-                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 105, false, 2);
                 Thread.Sleep(30);
                 s7Protocol.WriteToPLC(DataType.DataBlock, 1, 205, false, 2);
             });
@@ -79,8 +62,6 @@ namespace ElApp.PlcService
         {
             await Task.Run(() =>
             {
-                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 105, true, 3);
-                Thread.Sleep(30);
                 s7Protocol.WriteToPLC(DataType.DataBlock, 1, 205, true, 3);
             });
         }
@@ -89,19 +70,11 @@ namespace ElApp.PlcService
         {
             await Task.Run(() =>
             {
-                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 105, false, 3);
-                Thread.Sleep(30);
                 s7Protocol.WriteToPLC(DataType.DataBlock, 1, 205, false, 3);
-                Thread.Sleep(30);
-                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 105, false, 0);
                 Thread.Sleep(30);
                 s7Protocol.WriteToPLC(DataType.DataBlock, 1, 205, false, 0);
                 Thread.Sleep(30);
-                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 105, false, 1);
-                Thread.Sleep(30);
                 s7Protocol.WriteToPLC(DataType.DataBlock, 1, 205, false, 1);
-                Thread.Sleep(30);
-                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 105, true, 2);
                 Thread.Sleep(30);
                 s7Protocol.WriteToPLC(DataType.DataBlock, 1, 205, true, 2);
             });
@@ -111,9 +84,47 @@ namespace ElApp.PlcService
         {
             await Task.Run(() =>
             {
-                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 105, true, 3);
-                Thread.Sleep(30);
                 s7Protocol.WriteToPLC(DataType.DataBlock, 1, 205, true, 3);
+            });
+        }
+
+        public async Task WriteUpArrowOn()
+        {
+            await Task.Run(() =>
+            {
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 205, true, 6);
+                Thread.Sleep(30);
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 205, true, 4);
+            });
+        }
+
+        public async Task WriteUpArrowOff()
+        {
+            await Task.Run(() =>
+            {
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 205, false, 6);
+                Thread.Sleep(30);
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 205, false, 4);
+            });
+        }
+
+        public async Task WriteDownArrowOn()
+        {
+            await Task.Run(() =>
+            {
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 205, true, 6);
+                Thread.Sleep(30);
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 205, true, 5);
+            });
+        }
+
+        public async Task WriteDownArrowOff()
+        {
+            await Task.Run(() =>
+            {
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 205, false, 6);
+                Thread.Sleep(30);
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 205, false, 5);
             });
         }
     }

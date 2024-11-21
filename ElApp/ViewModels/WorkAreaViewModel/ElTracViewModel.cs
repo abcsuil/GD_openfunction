@@ -43,6 +43,10 @@ namespace ElApp.ViewModels.WorkAreaViewModel
         public DelegateCommand SetFlutingDrCtrgOffCommand { get; private set; }
         public DelegateCommand SetFlutingDrManOnCommand { get; private set; }
         public DelegateCommand SetFlutingDrManOffCommand { get; private set; }
+        public DelegateCommand UpArrowOnCommand { get; private set; }
+        public DelegateCommand UpArrowOffCommand { get; private set; }
+        public DelegateCommand DownArrowOnCommand { get; private set; }
+        public DelegateCommand DownArrowOffCommand { get; private set; }
 
 
         // Ctor
@@ -59,6 +63,10 @@ namespace ElApp.ViewModels.WorkAreaViewModel
             SetFlutingDrCtrgOffCommand = new DelegateCommand(SetFlutingDrCtrgOff);
             SetFlutingDrManOnCommand = new DelegateCommand(SetFlutingDrManOn);
             SetFlutingDrManOffCommand = new DelegateCommand(SetFlutingDrManOff);
+            UpArrowOnCommand = new DelegateCommand(UpArrowOn);
+            UpArrowOffCommand = new DelegateCommand(UpArrowOff);
+            DownArrowOnCommand = new DelegateCommand(DownArrowOn);
+            DownArrowOffCommand = new DelegateCommand(DownArrowOff);
         }
 
 
@@ -98,6 +106,26 @@ namespace ElApp.ViewModels.WorkAreaViewModel
         private void SetFlutingDrManOff()
         {
             this.plcService.WriteSetLinerDrManOff();
+        }
+
+        private void UpArrowOn()
+        {
+            this.plcService.WriteUpArrowOn();
+        }
+
+        private void UpArrowOff()
+        {
+            this.plcService.WriteUpArrowOff();
+        }
+
+        private void DownArrowOn()
+        {
+            this.plcService.WriteDownArrowOn();
+        }
+
+        private void DownArrowOff()
+        {
+            this.plcService.WriteDownArrowOff();
         }
     }
 }

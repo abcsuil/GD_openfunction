@@ -1,5 +1,6 @@
 ﻿using ElApp.Core;
 using ElApp.PlcService;
+using Prism.Commands;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,17 +12,20 @@ namespace ElApp.ViewModels.DynamicBtnViewModel
     public class DynBtnGlueDamViewModel : NavigationViewModel
     {
         // Fields
-        private bool oneClickCalib;
+        private bool oneClickCalibLed;
 
         private readonly IPlcService plcService;
 
 
         // Properties
-        public bool OneClickCalib
+        public bool OneClickCalibLed
         {
-            get { return oneClickCalib; }
-            set { SetProperty(ref oneClickCalib, value); }
+            get { return oneClickCalibLed; }
+            set { SetProperty(ref oneClickCalibLed, value); }
         }
+
+        public DelegateCommand OneClickCalibOnCommand { get; private set; }
+        public DelegateCommand OneClickCalibOffCommand { get; private set; }
 
 
         // Ctor
@@ -30,11 +34,26 @@ namespace ElApp.ViewModels.DynamicBtnViewModel
             this.plcService = plcService;
             this.plcService.ValuesRefreshed += OnPlcServiceValuesRefreshed;
             OnPlcServiceValuesRefreshed(null, EventArgs.Empty);
+
+            OneClickCalibOnCommand = new DelegateCommand(OneClickCalibOn);
+            OneClickCalibOffCommand = new DelegateCommand(OneClickCalibOff);
         }
 
+
+        // Functions
         private void OnPlcServiceValuesRefreshed(object? sender, EventArgs e)
         {
-            OneClickCalib = plcService.OneClickCalib;
+            OneClickCalibLed = plcService.OneClickCalibLed;
+        }
+
+        private void OneClickCalibOn()
+        {
+            this.plcService.WriteOneClickCalib(true);
+        }
+
+        private void OneClickCalibOff()
+        {
+            this.plcService.WriteOneClickCalib(false);
         }
     }
 }

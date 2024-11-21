@@ -75,7 +75,8 @@
         </Grid>
 
         <DockPanel Grid.Row="1">
-            <Button Height="110"
+            <Button Name="ChineseBtn"
+                    Height="110"
                     Width="110"
                     Margin="45,30,0,30"
                     HorizontalAlignment="Right"
@@ -84,7 +85,9 @@
                     Style="{StaticResource ElStdButton}">
                 <Image Source="\Assets\Button\Chinese.png" />
             </Button>
-            <Button Height="110"
+
+            <Button Name="EnglishBtn"
+                    Height="110"
                     Width="110"
                     Margin="40,30,0,30"
                     HorizontalAlignment="Left"
@@ -97,7 +100,8 @@
 
         <StackPanel Grid.Row="2"
                     Orientation="Horizontal">
-            <Button Width="150"
+            <Button Name="QuitBtn"
+                    Width="150"
                     Height="50"
                     FontSize="25"
                     Foreground="White"

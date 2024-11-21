@@ -1,7 +1,9 @@
 ﻿using ElApp.Shared.Events;
 using Prism.Events;
+using System;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Data;
 using System.Windows.Input;
 
@@ -22,10 +24,27 @@ namespace ElApp.Views.WorkAreaView
             InitializeComponent();
 
             this.eventAggregator = eventAggregator;
+
+            RemoveButtonStylus();
         }
 
 
         // Functions
+        private void RemoveButtonStylus()
+        {
+            ButtonBase[] buttons = new ButtonBase[]
+            {
+                OpenParamSetting2View,
+            };
+            foreach (var item in buttons)
+            {
+                Stylus.SetIsFlicksEnabled(item, false);
+                Stylus.SetIsPressAndHoldEnabled(item, false);
+                Stylus.SetIsTapFeedbackEnabled(item, false);
+                Stylus.SetIsTouchFeedbackEnabled(item, false);
+            }
+        }
+
         private void SpeedVisOff(object sender, RoutedEventArgs e)
         {
             ToggleMsgModel message = new ToggleMsgModel()

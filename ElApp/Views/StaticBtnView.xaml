@@ -25,7 +25,8 @@
             </LinearGradientBrush>
         </DockPanel.Background>
 
-        <ToggleButton DockPanel.Dock="Bottom"
+        <ToggleButton Name="AutoManBtn"
+                      DockPanel.Dock="Bottom"
                       Width="110"
                       Height="110"
                       Margin="10,10,10,10"
@@ -61,7 +62,8 @@
             </i:Interaction.Triggers>
         </ToggleButton>
 
-        <ledtgbtn:ElLedToggleButton DockPanel.Dock="Bottom"
+        <ledtgbtn:ElLedToggleButton Name="PlateFollowLinerBtn"
+                                    DockPanel.Dock="Bottom"
                                     Width="110"
                                     Height="110"
                                     Margin="10,10,10,0"
@@ -97,7 +99,8 @@
             </i:Interaction.Triggers>
         </ledtgbtn:ElLedToggleButton>
 
-        <ledtgbtn:ElLedToggleButton DockPanel.Dock="Bottom"
+        <ledtgbtn:ElLedToggleButton Name="PlateFollowFlutingBtn"
+                                    DockPanel.Dock="Bottom"
                                     Width="110"
                                     Height="110"
                                     Margin="10,10,10,0"
@@ -133,7 +136,8 @@
             </i:Interaction.Triggers>
         </ledtgbtn:ElLedToggleButton>
 
-        <ledtgbtn:ElStdPushButton DockPanel.Dock="Bottom"
+        <ledtgbtn:ElStdPushButton Name="ResetBtn"
+                                  DockPanel.Dock="Bottom"
                                   Width="110"
                                   Height="110"
                                   Margin="10,10,10,0"
