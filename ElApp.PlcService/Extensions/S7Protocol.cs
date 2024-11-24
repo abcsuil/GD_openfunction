@@ -89,6 +89,45 @@ namespace ElApp.PlcService.Extensions
             }
         }
 
+        public bool WriteToPlc(List<DataItem> dataItems)
+        {
+            try
+            {
+                if (null != plc && plc.IsConnected)
+                {
+                    lock (locker)
+                    {
+                        plc.Write(dataItems.ToArray());
+                        return true;
+                    }
+                }
+                return false;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"写入PLC数据时发生错误：{ex}");
+                return false;
+            }
+        }
+
+        //public async Task<bool> WriteToPlcAsync(List<DataItem> dataItems)
+        //{
+        //    try
+        //    {
+        //        if (null != plc && plc.IsConnected)
+        //        {
+        //            await plc.WriteAsync(dataItems.ToArray());
+        //            return true;
+        //        }
+        //        return false;
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        MessageBox.Show($"写入PLC数据时发生错误：{ex}");
+        //        return false;
+        //    }
+        //}
+
         public bool WriteToPLC(DataType dataType, int db, int startByteAdr, object value, int bit)
         {
             try

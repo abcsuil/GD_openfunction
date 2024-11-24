@@ -85,8 +85,8 @@ namespace ElApp.Views.WorkAreaView
             viewBox3.Height = 477;
             viewBox3.RenderTransform = new TranslateTransform(-440, -10);
             viewBox4.Visibility = Visibility.Visible;
-            pictureBox3.MouseDoubleClick -= PictureBox4_MouseDoubleClick2;
-            pictureBox3.MouseDoubleClick += PictureBox4_MouseDoubleClick;
+            pictureBox3.MouseDoubleClick -= PictureBox3_MouseDoubleClick2;
+            pictureBox3.MouseDoubleClick += PictureBox3_MouseDoubleClick;
 
             DrSidePlatePlusBtn.Visibility = Visibility.Visible;
             DrSidePlateMinusBtn.Visibility = Visibility.Visible;

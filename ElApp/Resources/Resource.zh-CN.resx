@@ -648,4 +648,10 @@
   <data name="ClueDamMoveRange" xml:space="preserve">
     <value>挡胶板高速移动范围</value>
   </data>
+  <data name="FlutingValue" xml:space="preserve">
+    <value>瓦纸</value>
+  </data>
+  <data name="LinerValue" xml:space="preserve">
+    <value>里纸</value>
+  </data>
 </root>

@@ -5,8 +5,9 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:hc="https://handyorg.github.io/handycontrol"
              xmlns:ruler="clr-namespace:ElApp.Shared.Controls;assembly=ElApp.Shared"
-             xmlns:local="clr-namespace:ElApp.Views.WorkAreaView"
              xmlns:ledBtn="clr-namespace:ElApp.Shared.Controls.Buttons;assembly=ElApp.Shared"
+             xmlns:res="clr-namespace:ElApp.Resources"
+             xmlns:local="clr-namespace:ElApp.Views.WorkAreaView"
              mc:Ignorable="d"
              d:DesignHeight="750"
              d:DesignWidth="1790">
@@ -51,30 +52,32 @@
                 <ledBtn:ElLedPushButton Name="SetFlutingDrManBtn"
                                         Width="110"
                                         Height="110"
-                                        Margin="0,75,0,0"
-                                        Led="{Binding BtnLedLinerDrAuto}"
-                                        PressChangedOnCommand="{Binding SetFlutingDrManOnCommand}"
-                                        PressChangedOffCommand="{Binding SetFlutingDrManOffCommand}"
+                                        Margin="0,10,0,0"
+                                        Led="{Binding BtnLedDrAuto}"
+                                        PressChangedOnCommand="{Binding SetDrManOnCommand}"
+                                        PressChangedOffCommand="{Binding SetDrManOffCommand}"
                                         ExecuteOnPressAndRelease="True">
                     <Image Source="\Assets\Button\Manual.png" />
                 </ledBtn:ElLedPushButton>
+
                 <ledBtn:ElLedPushButton Name="SetFlutingDrCtrg"
                                         Width="110"
                                         Height="110"
                                         Margin="0,0,0,0"
-                                        Led="{Binding BtnLedLinerDrCtrg}"
-                                        PressChangedOnCommand="{Binding SetFlutingDrCtrgOnCommand}"
-                                        PressChangedOffCommand="{Binding SetFlutingDrCtrgOffCommand}"
+                                        Led="{Binding BtnLedDrCtrg}"
+                                        PressChangedOnCommand="{Binding SetDrCtrgOnCommand}"
+                                        PressChangedOffCommand="{Binding SetDrCtrgOffCommand}"
                                         ExecuteOnPressAndRelease="True">
                     <Image Source="\Assets\Button\Centering.png" />
                 </ledBtn:ElLedPushButton>
+
                 <ledBtn:ElLedPushButton Name="SetFlutingDrAutoBtn"
                                         Width="110"
                                         Height="110"
-                                        Margin="0,0,0,75"
-                                        Led="{Binding BtnLedLinerDrMan}"
-                                        PressChangedOnCommand="{Binding SetFlutingDrAutoOnCommand}"
-                                        PressChangedOffCommand="{Binding SetFlutingDrAutoOffCommand}"
+                                        Margin="0,0,0,10"
+                                        Led="{Binding BtnLedDrMan}"
+                                        PressChangedOnCommand="{Binding SetDrAutoOnCommand}"
+                                        PressChangedOffCommand="{Binding SetDrAutoOffCommand}"
                                         ExecuteOnPressAndRelease="True">
                     <Image Source="\Assets\Button\Automatic.png" />
                 </ledBtn:ElLedPushButton>
@@ -83,32 +86,50 @@
             <Border Grid.Column="3"
                     BorderBrush="#707070"
                     BorderThickness="0"
-                    Height="400"
-                    Width="800"
+                    Height="480"
+                    Width="900"
                     CornerRadius="8"
-                    Background="#c7d6eb"
-                    HorizontalAlignment="Left"
-                    Margin="150,0,0,0">
+                    Background="#c7d6eb">
                 <Border.Effect>
                     <DropShadowEffect BlurRadius="20"
                                       ShadowDepth="0"
                                       Color="Black"
                                       Opacity="0.4" />
                 </Border.Effect>
+
                 <Grid HorizontalAlignment="Stretch"
                       Margin="15"
                       Background="#aebdd2">
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="2*" />
-                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="1*" />
+                        <ColumnDefinition Width="3*" />
+                        <ColumnDefinition Width="1*" />
+                        <ColumnDefinition Width="2*" />
                     </Grid.ColumnDefinitions>
+
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="Group 0"
+                                   FontSize="40"
+                                   Foreground="#605c80"
+                                   FontFamily="Helvetica"
+                                   HorizontalAlignment="Center"
+                                   FontWeight="ExtraBold" />
+
+                        <TextBlock d:Text="瓦纸"
+                                   Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=FlutingValue}"
+                                   FontFamily="Helvetica"
+                                   FontSize="40"
+                                   FontWeight="ExtraBold"
+                                   Foreground="#605c80"
+                                   HorizontalAlignment="Center" />
+                    </StackPanel>
 
                     <Border Grid.Column="1"
                             BorderBrush="Black"
                             BorderThickness="1"
-                            Margin="40,0">
+                            Width="80"
+                            HorizontalAlignment="Center">
                         <Grid>
                             <Grid.Background>
                                 <LinearGradientBrush StartPoint="0,0"
@@ -123,16 +144,63 @@
                             <Path Stroke="Red"
                                   StrokeThickness="1"
                                   Fill="Red"
-                                  Data="{Binding ElementName=PART_Ruler, Path=CurrentGeometry, Mode=TwoWay}" />
+                                  Data="{Binding ElementName=PART_Ruler, Path=CurrentGeometry}" />
                             <ruler:ElTracRuler x:Name="PART_Ruler"
                                                Margin="10,10,25,10"
-                                               Interval="100"
-                                               SpanInterval="10"
-                                               StartValue="-1000"
-                                               EndValue="1000"
-                                               CurrentValue="{Binding ElementName=PART_Slider, Path=Value, Mode=TwoWay}" />
+                                               Interval="10"
+                                               SpanInterval="1"
+                                               StartValue="-100"
+                                               EndValue="100"
+                                               CurrentValue="{Binding ElementName=Part_slider, Path=Value, Mode=TwoWay}" />
                         </Grid>
                     </Border>
+
+                    <Border Grid.Column="3"
+                            BorderBrush="Black"
+                            BorderThickness="1"
+                            Width="80"
+                            HorizontalAlignment="Center">
+                        <Grid>
+                            <Grid.Background>
+                                <LinearGradientBrush StartPoint="0,0"
+                                                     EndPoint="1,0">
+                                    <GradientStop Offset="0"
+                                                  Color="#9B9B9B" />
+                                    <GradientStop Offset="1"
+                                                  Color="#ECECEC" />
+                                </LinearGradientBrush>
+                            </Grid.Background>
+
+                            <Path Stroke="Red"
+                                  StrokeThickness="1"
+                                  Fill="Red"
+                                  Data="{Binding ElementName=PART_RulerFlipX, Path=CurrentGeometry}" />
+                            <ruler:ElTracRulerFlipX x:Name="PART_RulerFlipX"
+                                                    Margin="25,10,10,10"
+                                                    Interval="10"
+                                                    SpanInterval="1"
+                                                    StartValue="-100"
+                                                    EndValue="100"
+                                                    CurrentValue="{Binding ElementName=Part_sliderFlipX, Path=Value, Mode=TwoWay}" />
+                        </Grid>
+                    </Border>
+
+                    <StackPanel Grid.Column="4"
+                                VerticalAlignment="Center">
+                        <TextBlock Text="Group 1"
+                                   FontSize="40"
+                                   Foreground="#605c80"
+                                   FontFamily="Helvetica"
+                                   HorizontalAlignment="Center"
+                                   FontWeight="ExtraBold" />
+                        <TextBlock d:Text="里纸"
+                                   Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=LinerValue}"
+                                   FontFamily="Helvetica"
+                                   FontSize="40"
+                                   FontWeight="ExtraBold"
+                                   Foreground="#605c80"
+                                   HorizontalAlignment="Center" />
+                    </StackPanel>
                 </Grid>
             </Border>
 
@@ -164,19 +232,25 @@
                 </ledBtn:ElStdPushButton>
             </UniformGrid>
 
-            <Slider Grid.Column="5"
-                    x:Name="PART_Slider"
-                    IsSnapToTickEnabled="True"
-                    Minimum="-1000"
-                    Maximum="1000"
-                    Height="400"
-                    Visibility="Collapsed"
-                    HorizontalAlignment="Center"
-                    hc:TipElement.Placement="Left"
-                    hc:TipElement.StringFormat="#00"
-                    Value="0"
-                    TickPlacement="Both"
-                    Orientation="Vertical" />
+            <StackPanel Grid.Column="5"
+                        Orientation="Horizontal">
+                <Slider Name="Part_slider"
+                        Orientation="Vertical"
+                        TickPlacement="Both"
+                        Minimum="-100"
+                        Maximum="100"
+                        Visibility="Collapsed"
+                        Value="{Binding FlutingValue}"
+                        Margin="20" />
+                <Slider Name="Part_sliderFlipX"
+                        Orientation="Vertical"
+                        TickPlacement="Both"
+                        Minimum="-100"
+                        Maximum="100"
+                        Visibility="Collapsed"
+                        Value="{Binding LinerValue}"
+                        Margin="20" />
+            </StackPanel>
         </Grid>
     </Grid>
 </UserControl>

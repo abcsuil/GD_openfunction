@@ -628,4 +628,10 @@
   <data name="ClueDamMoveRange" xml:space="preserve">
     <value></value>
   </data>
+  <data name="FlutingValue" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="LinerValue" xml:space="preserve">
+    <value></value>
+  </data>
 </root>

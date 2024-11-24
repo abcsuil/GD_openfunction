@@ -8,23 +8,27 @@ namespace ElApp.PlcService
 {
     public partial interface IPlcService
     {
-        public bool BtnLedLinerDrAuto { get; }
+        public bool BtnLedDrAuto { get; }
 
-        public bool BtnLedLinerDrCtrg { get; }
+        public bool BtnLedDrCtrg { get; }
 
-        public bool BtnLedLinerDrMan { get; }
+        public bool BtnLedDrMan { get; }
 
-        Task WriteSetFlutingDrAutoOn();
+        public float FlutingValue { get; }
 
-        Task WriteSetFlutingDrAutoOff();
+        public float LinerValue { get; }
 
-        Task WriteSetFlutingDrCtrgOn();
+        Task WriteSetDrAutoOn();
 
-        Task WriteSetFlutingDrCtrgOff();
+        Task WriteSetDrAutoOff();
 
-        Task WriteSetLinerDrManOn();
+        Task WriteSetDrCtrgOn();
 
-        Task WriteSetLinerDrManOff();
+        Task WriteSetDrCtrgOff();
+
+        Task WriteSetDrManOn();
+
+        Task WriteSetDrManOff();
 
         Task WriteUpArrowOn();
 

@@ -12,37 +12,54 @@ namespace ElApp.ViewModels.WorkAreaViewModel
     public class ElTracViewModel : NavigationViewModel
     {
         // Fields
-        private bool btnLedLinerDrAuto;
-        private bool btnLedLinerDrCtrg;
-        private bool btnLedLinerDrMan;
+        private bool btnLedDrAuto;
+        private bool btnLedDrCtrg;
+        private bool btnLedDrMan;
+        private bool btnUpArrow;
+        private bool btnDownArrow;
+        private float flutingValue;
+        private float linerValue;
 
         private readonly IPlcService plcService;
 
+
         // Properties
-        public bool BtnLedLinerDrAuto
+        public bool BtnLedDrAuto
         {
-            get { return btnLedLinerDrAuto; }
-            set { SetProperty(ref btnLedLinerDrAuto, value); }
+            get { return btnLedDrAuto; }
+            set { SetProperty(ref btnLedDrAuto, value); }
         }
 
-        public bool BtnLedLinerDrCtrg
+        public bool BtnLedDrCtrg
         {
-            get { return btnLedLinerDrCtrg; }
-            set { SetProperty(ref btnLedLinerDrCtrg, value); }
+            get { return btnLedDrCtrg; }
+            set { SetProperty(ref btnLedDrCtrg, value); }
         }
 
-        public bool BtnLedLinerDrMan
+        public bool BtnLedDrMan
         {
-            get { return btnLedLinerDrMan; }
-            set { SetProperty(ref btnLedLinerDrMan, value); }
+            get { return btnLedDrMan; }
+            set { SetProperty(ref btnLedDrMan, value); }
         }
 
-        public DelegateCommand SetFlutingDrAutoOnCommand { get; private set; }
-        public DelegateCommand SetFlutingDrAutoOffCommand { get; private set; }
-        public DelegateCommand SetFlutingDrCtrgOnCommand { get; private set; }
-        public DelegateCommand SetFlutingDrCtrgOffCommand { get; private set; }
-        public DelegateCommand SetFlutingDrManOnCommand { get; private set; }
-        public DelegateCommand SetFlutingDrManOffCommand { get; private set; }
+        public float FlutingValue
+        {
+            get { return flutingValue; }
+            set { SetProperty(ref flutingValue, value); }
+        }
+
+        public float LinerValue
+        {
+            get { return linerValue; }
+            set { SetProperty(ref linerValue, value); }
+        }
+
+        public DelegateCommand SetDrAutoOnCommand { get; private set; }
+        public DelegateCommand SetDrAutoOffCommand { get; private set; }
+        public DelegateCommand SetDrCtrgOnCommand { get; private set; }
+        public DelegateCommand SetDrCtrgOffCommand { get; private set; }
+        public DelegateCommand SetDrManOnCommand { get; private set; }
+        public DelegateCommand SetDrManOffCommand { get; private set; }
         public DelegateCommand UpArrowOnCommand { get; private set; }
         public DelegateCommand UpArrowOffCommand { get; private set; }
         public DelegateCommand DownArrowOnCommand { get; private set; }
@@ -57,12 +74,12 @@ namespace ElApp.ViewModels.WorkAreaViewModel
             this.plcService.ValuesRefreshed += OnPlcServiceValuesRefreshed;
             OnPlcServiceValuesRefreshed(null, EventArgs.Empty);
 
-            SetFlutingDrAutoOnCommand = new DelegateCommand(SetFlutingDrAutoOn);
-            SetFlutingDrAutoOffCommand = new DelegateCommand(SetFlutingDrAutoOff);
-            SetFlutingDrCtrgOnCommand = new DelegateCommand(SetFlutingDrCtrgOn);
-            SetFlutingDrCtrgOffCommand = new DelegateCommand(SetFlutingDrCtrgOff);
-            SetFlutingDrManOnCommand = new DelegateCommand(SetFlutingDrManOn);
-            SetFlutingDrManOffCommand = new DelegateCommand(SetFlutingDrManOff);
+            SetDrAutoOnCommand = new DelegateCommand(SetDrAutoOn);
+            SetDrAutoOffCommand = new DelegateCommand(SetDrAutoOff);
+            SetDrCtrgOnCommand = new DelegateCommand(SetDrCtrgOn);
+            SetDrCtrgOffCommand = new DelegateCommand(SetDrCtrgOff);
+            SetDrManOnCommand = new DelegateCommand(SetDrManOn);
+            SetDrManOffCommand = new DelegateCommand(SetDrManOff);
             UpArrowOnCommand = new DelegateCommand(UpArrowOn);
             UpArrowOffCommand = new DelegateCommand(UpArrowOff);
             DownArrowOnCommand = new DelegateCommand(DownArrowOn);
@@ -73,39 +90,41 @@ namespace ElApp.ViewModels.WorkAreaViewModel
         // Functions
         private void OnPlcServiceValuesRefreshed(object? sender, EventArgs e)
         {
-            BtnLedLinerDrAuto = this.plcService.BtnLedLinerDrAuto;
-            BtnLedLinerDrCtrg = this.plcService.BtnLedLinerDrCtrg;
-            BtnLedLinerDrMan = this.plcService.BtnLedLinerDrMan;
+            BtnLedDrAuto = this.plcService.BtnLedDrAuto;
+            BtnLedDrCtrg = this.plcService.BtnLedDrCtrg;
+            BtnLedDrMan = this.plcService.BtnLedDrMan;
+            FlutingValue = this.plcService.FlutingValue;
+            LinerValue = this.plcService.LinerValue;
         }
 
-        private void SetFlutingDrAutoOn()
+        private void SetDrAutoOn()
         {
-            this.plcService.WriteSetFlutingDrAutoOn();
+            this.plcService.WriteSetDrAutoOn();
         }
 
-        private void SetFlutingDrAutoOff()
+        private void SetDrAutoOff()
         {
-            this.plcService.WriteSetFlutingDrAutoOff();
+            this.plcService.WriteSetDrAutoOff();
         }
 
-        private void SetFlutingDrCtrgOn()
+        private void SetDrCtrgOn()
         {
-            this.plcService.WriteSetFlutingDrCtrgOn();
+            this.plcService.WriteSetDrCtrgOn();
         }
 
-        private void SetFlutingDrCtrgOff()
+        private void SetDrCtrgOff()
         {
-            this.plcService.WriteSetFlutingDrCtrgOff();
+            this.plcService.WriteSetDrCtrgOff();
         }
 
-        private void SetFlutingDrManOn()
+        private void SetDrManOn()
         {
-            this.plcService.WriteSetLinerDrManOn();
+            this.plcService.WriteSetDrManOn();
         }
 
-        private void SetFlutingDrManOff()
+        private void SetDrManOff()
         {
-            this.plcService.WriteSetLinerDrManOff();
+            this.plcService.WriteSetDrManOff();
         }
 
         private void UpArrowOn()

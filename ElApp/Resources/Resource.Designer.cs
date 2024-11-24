@@ -621,6 +621,15 @@ namespace ElApp.Resources {
         /// <summary>
         ///   查找类似  的本地化字符串。
         /// </summary>
+        public static string FlutingValue {
+            get {
+                return ResourceManager.GetString("FlutingValue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
         public static string FlutingWidth {
             get {
                 return ResourceManager.GetString("FlutingWidth", resourceCulture);
@@ -822,6 +831,15 @@ namespace ElApp.Resources {
         public static string LinerRvsDirection {
             get {
                 return ResourceManager.GetString("LinerRvsDirection", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
+        public static string LinerValue {
+            get {
+                return ResourceManager.GetString("LinerValue", resourceCulture);
             }
         }
         

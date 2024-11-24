@@ -654,4 +654,10 @@ Alarm</value>
   <data name="ClueDamMoveRange" xml:space="preserve">
     <value>High speed move range</value>
   </data>
+  <data name="FlutingValue" xml:space="preserve">
+    <value>Fluting</value>
+  </data>
+  <data name="LinerValue" xml:space="preserve">
+    <value>Liner</value>
+  </data>
 </root>

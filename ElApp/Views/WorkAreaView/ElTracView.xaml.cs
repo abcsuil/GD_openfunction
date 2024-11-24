@@ -38,12 +38,12 @@ namespace ElApp.Views.WorkAreaView
 
         private void Increase(object sender, RoutedEventArgs e)
         {
-            PART_Slider.Value++;
+            //PART_Slider.Value++;
         }
 
         private void Decrease(object sender, RoutedEventArgs e)
         {
-            PART_Slider.Value--;
+            //PART_Slider.Value--;
         }
     }
 }

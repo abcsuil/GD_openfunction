@@ -255,9 +255,9 @@
                                     Width="110"
                                     Height="110"
                                     Margin="30,10,10,10"
-                                    Led="{Binding BtnLedLinerDrAuto}"
-                                    PressChangedOnCommand="{Binding SetFlutingDrManOnCommand}"
-                                    PressChangedOffCommand="{Binding SetFlutingDrManOffCommand}"
+                                    Led="{Binding BtnLedDrMan}"
+                                    PressChangedOnCommand="{Binding SetDrManOnCommand}"
+                                    PressChangedOffCommand="{Binding SetDrManOffCommand}"
                                     ExecuteOnPressAndRelease="True">
                 <Image Source="\Assets\Button\Manual.png" />
             </ledbtn:ElLedPushButton>
@@ -266,9 +266,9 @@
                                     Width="110"
                                     Height="110"
                                     Margin="10"
-                                    Led="{Binding BtnLedLinerDrCtrg}"
-                                    PressChangedOnCommand="{Binding SetFlutingDrCtrgOnCommand}"
-                                    PressChangedOffCommand="{Binding SetFlutingDrCtrgOffCommand}"
+                                    Led="{Binding BtnLedDrCtrg}"
+                                    PressChangedOnCommand="{Binding SetDrCtrgOnCommand}"
+                                    PressChangedOffCommand="{Binding SetDrCtrgOffCommand}"
                                     ExecuteOnPressAndRelease="True">
                 <Image Source="\Assets\Button\Centering.png" />
             </ledbtn:ElLedPushButton>
@@ -277,9 +277,9 @@
                                     Width="110"
                                     Height="110"
                                     Margin="10,10,30,10"
-                                    Led="{Binding BtnLedLinerDrMan}"
-                                    PressChangedOnCommand="{Binding SetFlutingDrAutoOnCommand}"
-                                    PressChangedOffCommand="{Binding SetFlutingDrAutoOffCommand}"
+                                    Led="{Binding BtnLedDrAuto}"
+                                    PressChangedOnCommand="{Binding SetDrAutoOnCommand}"
+                                    PressChangedOffCommand="{Binding SetDrAutoOffCommand}"
                                     ExecuteOnPressAndRelease="True">
                 <Image Source="\Assets\Button\Automatic.png" />
             </ledbtn:ElLedPushButton>
