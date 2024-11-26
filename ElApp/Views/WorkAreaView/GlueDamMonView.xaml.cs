@@ -194,7 +194,7 @@ namespace ElApp.Views.WorkAreaView
                     struLogInfo = new CHCNetSDK.NET_DVR_USER_LOGIN_INFO();
 
                     // IP
-                    byte[] byIP = System.Text.Encoding.Default.GetBytes("192.168.1.200");
+                    byte[] byIP = System.Text.Encoding.Default.GetBytes("192.168.80.200");
                     struLogInfo.sDeviceAddress = new byte[129];
                     byIP.CopyTo(struLogInfo.sDeviceAddress, 0);
 

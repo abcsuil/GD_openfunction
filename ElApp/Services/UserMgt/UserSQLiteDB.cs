@@ -11,7 +11,7 @@ namespace ElApp.Services.UserMgt
     public class UserSQLiteDB : IUserDB
     {
         // Fields
-        string connString = "Data Source=ElApp.db";
+        string connString = "Data Source=./ElApp.db";
 
 
         // Functions
