@@ -10,7 +10,9 @@ namespace ElApp.PlcService
     {
         public bool BtnLedElCusMode { get; }
 
-        Task WriteReset();
+        Task WriteResetOn();
+
+        Task WriteResetOff();
 
         Task WriteTilingPaper(bool value);
 

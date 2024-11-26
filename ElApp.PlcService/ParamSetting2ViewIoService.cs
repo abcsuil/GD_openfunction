@@ -24,16 +24,16 @@ namespace ElApp.PlcService
 
 
         // Ctor
-        partial void ParamSetting2ViewRefreshValues(byte[] VB0_VB719)
+        partial void ParamSetting2ViewRefreshValues(byte[] VW100_VW102, byte[] VW120_VW122, byte[] VDF302_VDF322)
         {
-            FlutingSensorSendToPlc = Word.FromByteArray(VB0_VB719.Skip(100).Take(2).ToArray());
-            LinearSensorSendToPlc = Word.FromByteArray(VB0_VB719.Skip(200).Take(2).ToArray());
-            FlutingSensorRecvFromPlc = Word.FromByteArray(VB0_VB719.Skip(50).Take(2).ToArray());
-            LinearSensorRecvFromPlc = Word.FromByteArray(VB0_VB719.Skip(150).Take(2).ToArray());
-            FlutingOpSensorPos = Real.FromByteArray(VB0_VB719.Skip(302).Take(4).ToArray());
-            FlutingDrSensorPos = Real.FromByteArray(VB0_VB719.Skip(306).Take(4).ToArray());
-            LinearOpSensorPos = Real.FromByteArray(VB0_VB719.Skip(310).Take(4).ToArray());
-            LinearDrSensorPos = Real.FromByteArray(VB0_VB719.Skip(314).Take(4).ToArray());
+            FlutingSensorSendToPlc = Word.FromByteArray(VW100_VW102.Skip(0).Take(2).ToArray());
+            LinearSensorSendToPlc = Word.FromByteArray(VW100_VW102.Skip(2).Take(2).ToArray());
+            FlutingSensorRecvFromPlc = Word.FromByteArray(VW120_VW122.Skip(0).Take(2).ToArray());
+            LinearSensorRecvFromPlc = Word.FromByteArray(VW120_VW122.Skip(2).Take(2).ToArray());
+            FlutingOpSensorPos = Real.FromByteArray(VDF302_VDF322.Skip(0).Take(4).ToArray());
+            FlutingDrSensorPos = Real.FromByteArray(VDF302_VDF322.Skip(4).Take(4).ToArray());
+            LinearOpSensorPos = Real.FromByteArray(VDF302_VDF322.Skip(8).Take(4).ToArray());
+            LinearDrSensorPos = Real.FromByteArray(VDF302_VDF322.Skip(12).Take(4).ToArray());
         }
 
 

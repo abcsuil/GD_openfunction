@@ -25,12 +25,12 @@
             </LinearGradientBrush>
         </DockPanel.Background>
 
-        <ToggleButton Name="AutoManBtn"
-                      DockPanel.Dock="Bottom"
-                      Width="110"
-                      Height="110"
-                      Margin="10,10,10,10"
-                      Style="{StaticResource ElToggleButton}">
+        <ledtgbtn:ElLedToggleButton Name="AutoManBtn"
+                                    DockPanel.Dock="Bottom"
+                                    Width="110"
+                                    Height="110"
+                                    Margin="10,10,10,10"
+                                    Led="{Binding ManAutoLed}">
             <Image>
                 <Image.Style>
                     <Style TargetType="Image">
@@ -60,7 +60,7 @@
                                         MethodName="Manual" />
                 </i:EventTrigger>
             </i:Interaction.Triggers>
-        </ToggleButton>
+        </ledtgbtn:ElLedToggleButton>
 
         <ledtgbtn:ElLedToggleButton Name="PlateFollowLinerBtn"
                                     DockPanel.Dock="Bottom"
@@ -142,7 +142,8 @@
                                   Height="110"
                                   Margin="10,10,10,0"
                                   Style="{StaticResource ElStdButton}"
-                                  PressChangedOnCommand="{Binding ResetCommand}"
+                                  PressChangedOnCommand="{Binding ResetOnCommand}"
+                                  PressChangedOffCommand="{Binding ResetOffCommand}"
                                   ExecuteOnPressAndRelease="True">
             <Image Source="/Assets/Button/Ok.png" />
         </ledtgbtn:ElStdPushButton>

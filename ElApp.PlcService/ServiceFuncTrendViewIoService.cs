@@ -20,12 +20,12 @@ namespace ElApp.PlcService
 
 
         // Functions
-        partial void SensorSettingTrendViewRefreshValues(byte[] VB2200_2219)
+        partial void ServiceFuncTrendViewRefreshValues(byte[] VB2200_VW2214)
         {
-            TrendValue1 = Word.FromByteArray(VB2200_2219.Skip(4).Take(2).ToArray());
-            TrendValue2 = Word.FromByteArray(VB2200_2219.Skip(6).Take(2).ToArray());
-            TrendValue3 = Word.FromByteArray(VB2200_2219.Skip(8).Take(2).ToArray());
-            TrendValue4 = Word.FromByteArray(VB2200_2219.Skip(10).Take(2).ToArray());
+            TrendValue1 = Word.FromByteArray(VB2200_VW2214.Skip(4).Take(2).ToArray());
+            TrendValue2 = Word.FromByteArray(VB2200_VW2214.Skip(6).Take(2).ToArray());
+            TrendValue3 = Word.FromByteArray(VB2200_VW2214.Skip(8).Take(2).ToArray());
+            TrendValue4 = Word.FromByteArray(VB2200_VW2214.Skip(10).Take(2).ToArray());
         }
     }
 }

@@ -46,24 +46,24 @@ namespace ElApp.PlcService
 
 
         // Functions
-        partial void ParamSettingViewRefreshValues(byte[] VB0_VB719, byte[] VB2200_2219, byte[] VB2250_2251, byte[] VB2300_2307)
+        partial void ParamSettingViewRefreshValues(byte[] VDF000_VDF046, byte[] VDF500_VDF524, byte[] VW650_VW652, byte[] VB2200_VW2214, byte[] VB2250, byte[] VDF2300_VDF2304)
         {
-            MechLimitBlock = Boolean.GetValue(VB0_VB719.Skip(16).Take(1).ToArray()[0], 4);
-            SoftLimitBlock = Boolean.GetValue(VB0_VB719.Skip(17).Take(1).ToArray()[0], 5);
-            BreakDetectEnable = Boolean.GetValue(VB2250_2251.Skip(0).Take(1).ToArray()[0], 0);
-            SoftLimitExt31 = Real.FromByteArray(VB0_VB719.Skip(500).Take(4).ToArray());
-            SoftLimitInt31 = Real.FromByteArray(VB0_VB719.Skip(504).Take(4).ToArray());
-            SoftLimitExt32 = Real.FromByteArray(VB0_VB719.Skip(508).Take(4).ToArray());
-            SoftLimitInt32 = Real.FromByteArray(VB0_VB719.Skip(512).Take(4).ToArray());
-            FlutingActDelay = Word.FromByteArray(VB2200_2219.Skip(12).Take(2).ToArray());
-            LinerActDelay = Word.FromByteArray(VB2200_2219.Skip(14).Take(2).ToArray());
-            FlutLinerBreakWidth = Real.FromByteArray(VB2300_2307.Skip(4).Take(4).ToArray());
-            ObjectWidthFilterValue = Real.FromByteArray(VB0_VB719.Skip(524).Take(4).ToArray());
-            SamplingFreq = Word.FromByteArray(VB0_VB719.Skip(650).Take(2).ToArray());
-            SamplingTime = Word.FromByteArray(VB0_VB719.Skip(652).Take(2).ToArray());
-            FlutingRvsDirection = Boolean.GetValue(VB2250_2251.Skip(0).Take(1).ToArray()[0], 1);
-            LinerRvsDirection = Boolean.GetValue(VB2250_2251.Skip(0).Take(1).ToArray()[0], 2);
-            GlueDamHsMoveRange = Real.FromByteArray(VB2300_2307.Skip(0).Take(4).ToArray());
+            MechLimitBlock = Boolean.GetValue(VDF000_VDF046.Skip(16).Take(1).ToArray()[0], 4);
+            SoftLimitBlock = Boolean.GetValue(VDF000_VDF046.Skip(17).Take(1).ToArray()[0], 5);
+            BreakDetectEnable = Boolean.GetValue(VB2250.Skip(0).Take(1).ToArray()[0], 0);
+            SoftLimitExt31 = Real.FromByteArray(VDF500_VDF524.Skip(0).Take(4).ToArray());
+            SoftLimitInt31 = Real.FromByteArray(VDF500_VDF524.Skip(4).Take(4).ToArray());
+            SoftLimitExt32 = Real.FromByteArray(VDF500_VDF524.Skip(8).Take(4).ToArray());
+            SoftLimitInt32 = Real.FromByteArray(VDF500_VDF524.Skip(12).Take(4).ToArray());
+            FlutingActDelay = Word.FromByteArray(VB2200_VW2214.Skip(12).Take(2).ToArray());
+            LinerActDelay = Word.FromByteArray(VB2200_VW2214.Skip(14).Take(2).ToArray());
+            FlutLinerBreakWidth = Real.FromByteArray(VDF2300_VDF2304.Skip(4).Take(4).ToArray());
+            ObjectWidthFilterValue = Real.FromByteArray(VDF500_VDF524.Skip(24).Take(4).ToArray());
+            SamplingFreq = Word.FromByteArray(VW650_VW652.Skip(2).Take(2).ToArray());
+            SamplingTime = Word.FromByteArray(VW650_VW652.Skip(2).Take(2).ToArray());
+            FlutingRvsDirection = Boolean.GetValue(VB2250.Skip(0).Take(1).ToArray()[0], 1);
+            LinerRvsDirection = Boolean.GetValue(VB2250.Skip(0).Take(1).ToArray()[0], 2);
+            GlueDamHsMoveRange = Real.FromByteArray(VDF2300_VDF2304.Skip(0).Take(4).ToArray());
         }
 
 

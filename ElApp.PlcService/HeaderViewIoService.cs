@@ -16,12 +16,12 @@ namespace ElApp.PlcService
 
 
         // Functions
-        partial void HeaderViewRefreshValues(byte[] VB0_VB719, byte[] QB0_QB1)
+        partial void HeaderViewRefreshValues(byte[] VDF000_VDF046, byte[] VW662, byte[] VB2403_VB2404)
         {
-            ManAutoLed = Boolean.GetValue(QB0_QB1.Skip(1).Take(1).ToArray()[0], 1);
-            PlateFollowFluting = Boolean.GetValue(VB0_VB719.Skip(16).Take(1).ToArray()[0], 2);
-            PlateFollowLiner = Boolean.GetValue(VB0_VB719.Skip(16).Take(1).ToArray()[0], 3);
-            CustomPopup = Word.FromByteArray(VB0_VB719.Skip(662).Take(2).ToArray());
+            ManAutoLed = Boolean.GetValue(VB2403_VB2404.Skip(1).Take(1).ToArray()[0], 1);
+            PlateFollowFluting = Boolean.GetValue(VDF000_VDF046.Skip(16).Take(1).ToArray()[0], 2);
+            PlateFollowLiner = Boolean.GetValue(VDF000_VDF046.Skip(16).Take(1).ToArray()[0], 3);
+            CustomPopup = Word.FromByteArray(VW662.Skip(0).Take(2).ToArray());
         }
     }
 }

@@ -70,7 +70,7 @@ namespace ElApp.PlcService
 
 
         // Functions
-        partial void ServiceFuncViewRefreshValues(byte[] IB0_IB2, byte[] QB0_QB1, byte[] VB2200_2219, byte[] VB0_VB719, byte[] VB2400_2407, byte[] VB2500_2507)
+        partial void ServiceFuncViewRefreshValues(byte[] IB0_IB2, byte[] QB0_QB1, byte[] VB2403_VB2404, byte[] VDF2500_VDF2514)
         {
             DI00 = Boolean.GetValue(IB0_IB2.Skip(0).Take(1).ToArray()[0], 0);
             DI01 = Boolean.GetValue(IB0_IB2.Skip(0).Take(1).ToArray()[0], 1);
@@ -100,10 +100,10 @@ namespace ElApp.PlcService
             DQ12 = Boolean.GetValue(QB0_QB1.Skip(1).Take(1).ToArray()[0], 2);
             DQ13 = Boolean.GetValue(QB0_QB1.Skip(1).Take(1).ToArray()[0], 3);
 
-            OneClickCalibLed = Boolean.GetValue(VB2400_2407.Skip(1).Take(1).ToArray()[0], 2);
+            OneClickCalibLed = Boolean.GetValue(VB2403_VB2404.Skip(0).Take(1).ToArray()[0], 2);
 
-            AIW16 = Real.FromByteArray(VB2500_2507.Skip(0).Take(4).ToArray());
-            AIW18 = Real.FromByteArray(VB2500_2507.Skip(4).Take(4).ToArray());
+            AIW16 = Real.FromByteArray(VDF2500_VDF2514.Skip(0).Take(4).ToArray());
+            AIW18 = Real.FromByteArray(VDF2500_VDF2514.Skip(4).Take(4).ToArray());
         }
     }
 }

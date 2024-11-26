@@ -132,8 +132,8 @@ namespace ElApp.ViewModels.WorkAreaViewModel
 
         public float ContactPlateOpPos
         {
-            get { return contactPlateDrPos; }
-            set { SetProperty(ref contactPlateDrPos, value); }
+            get { return contactPlateOpPos; }
+            set { SetProperty(ref contactPlateOpPos, value); }
         }
 
         public bool PlateFuncSimulation

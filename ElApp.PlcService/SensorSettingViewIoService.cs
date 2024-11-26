@@ -28,18 +28,18 @@ namespace ElApp.PlcService
 
 
         // Functions
-        partial void SensorSettingViewRefreshValues(byte[] VB0_VB719)
+        partial void SensorSettingViewRefreshValues(byte[] VDF000_VDF046, byte[] VDF500_VDF524)
         {
-            Range32 = Real.FromByteArray(VB0_VB719.Skip(4).Take(4).ToArray());
-            Range31 = Real.FromByteArray(VB0_VB719.Skip(0).Take(4).ToArray());
-            SystemOffset31 = Real.FromByteArray(VB0_VB719.Skip(516).Take(4).ToArray());
-            SystemOffset32 = Real.FromByteArray(VB0_VB719.Skip(520).Take(4).ToArray());
-            FixedLength31 = Real.FromByteArray(VB0_VB719.Skip(18).Take(4).ToArray());
-            FixedLength32 = Real.FromByteArray(VB0_VB719.Skip(22).Take(4).ToArray());
-            SlowInterval31 = Real.FromByteArray(VB0_VB719.Skip(34).Take(4).ToArray());
-            NeuInter31 = Real.FromByteArray(VB0_VB719.Skip(38).Take(4).ToArray());
-            SlowInterval32 = Real.FromByteArray(VB0_VB719.Skip(42).Take(4).ToArray());
-            NeuInter32 = Real.FromByteArray(VB0_VB719.Skip(46).Take(4).ToArray());
+            Range32 = Real.FromByteArray(VDF000_VDF046.Skip(4).Take(4).ToArray());
+            Range31 = Real.FromByteArray(VDF000_VDF046.Skip(0).Take(4).ToArray());
+            SystemOffset31 = Real.FromByteArray(VDF500_VDF524.Skip(16).Take(4).ToArray());
+            SystemOffset32 = Real.FromByteArray(VDF500_VDF524.Skip(20).Take(4).ToArray());
+            FixedLength31 = Real.FromByteArray(VDF000_VDF046.Skip(18).Take(4).ToArray());
+            FixedLength32 = Real.FromByteArray(VDF000_VDF046.Skip(22).Take(4).ToArray());
+            SlowInterval31 = Real.FromByteArray(VDF000_VDF046.Skip(34).Take(4).ToArray());
+            NeuInter31 = Real.FromByteArray(VDF000_VDF046.Skip(38).Take(4).ToArray());
+            SlowInterval32 = Real.FromByteArray(VDF000_VDF046.Skip(42).Take(4).ToArray());
+            NeuInter32 = Real.FromByteArray(VDF000_VDF046.Skip(46).Take(4).ToArray());
         }
 
         public Task WriteRange32(float value)

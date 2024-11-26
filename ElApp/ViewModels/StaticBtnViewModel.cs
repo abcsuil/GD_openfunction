@@ -42,7 +42,8 @@ namespace ElApp.ViewModels
 
         //public DelegateCommand NextCommand { get; private set; }
         //public DelegateCommand BackCommand { get; private set; }
-        public DelegateCommand ResetCommand { get; private set; }
+        public DelegateCommand ResetOnCommand { get; private set; }
+        public DelegateCommand ResetOffCommand { get; private set; }
         public DelegateCommand TilingPaperCommand { get; private set; }
         public DelegateCommand BackingPaperCommand { get; private set; }
 
@@ -52,7 +53,8 @@ namespace ElApp.ViewModels
         {
             //NextCommand = new DelegateCommand(Next);
             //BackCommand = new DelegateCommand(Back);
-            ResetCommand = new DelegateCommand(Reset);
+            ResetOnCommand = new DelegateCommand(ResetOn);
+            ResetOffCommand = new DelegateCommand(ResetOff);
 
             this.aggregator = aggregator;
             this.plcService = plcService;
@@ -92,9 +94,13 @@ namespace ElApp.ViewModels
             aggregator.GetEvent<MessageEvent>().Publish(message);
         }
 
-        private void Reset()
+        private void ResetOn()
         {
-            this.plcService.WriteReset();
+            this.plcService.WriteResetOn();
+        }
+        private void ResetOff()
+        {
+            this.plcService.WriteResetOff();
         }
 
         public void Automatic(object sender, RoutedEventArgs e)

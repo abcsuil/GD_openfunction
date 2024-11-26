@@ -29,13 +29,13 @@ namespace ElApp.PlcService
 
 
         // Functions
-        partial void ElTracViewRefreshValues(byte[] VB0_VB719, byte[] VB2500_2519)
+        partial void ElTracViewRefreshValues(byte[] VB155, byte[] VDF2500_VDF2514)
         {
-            BtnLedDrAuto = Boolean.GetValue(VB0_VB719.Skip(155).Take(1).ToArray()[0], 0);
-            BtnLedDrCtrg = Boolean.GetValue(VB0_VB719.Skip(155).Take(1).ToArray()[0], 1);
-            BtnLedDrMan = Boolean.GetValue(VB0_VB719.Skip(155).Take(1).ToArray()[0], 2);
-            FlutingValue = Real.FromByteArray(VB2500_2519.Skip(10).Take(4).ToArray());
-            LinerValue = Real.FromByteArray(VB2500_2519.Skip(14).Take(4).ToArray());
+            BtnLedDrAuto = Boolean.GetValue(VB155.Skip(0).Take(1).ToArray()[0], 0);
+            BtnLedDrCtrg = Boolean.GetValue(VB155.Skip(0).Take(1).ToArray()[0], 1);
+            BtnLedDrMan = Boolean.GetValue(VB155.Skip(0).Take(1).ToArray()[0], 2);
+            FlutingValue = Real.FromByteArray(VDF2500_VDF2514.Skip(0).Take(4).ToArray());
+            LinerValue = Real.FromByteArray(VDF2500_VDF2514.Skip(4).Take(4).ToArray());
         }
 
         public async Task WriteSetDrAutoOn()
@@ -96,21 +96,16 @@ namespace ElApp.PlcService
 
         public async Task WriteSetDrAutoOff()
         {
-            if (!setDrAutoOffFlag)
+            setDrAutoOffFlag = true;
+
+            await Task.Run(() =>
             {
-                setDrAutoOffFlag = true;
+                Thread.Sleep(100);
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 205, true, 3);
+                Thread.Sleep(100);
+            });
 
-                await Task.Run(() =>
-                {
-                    Thread.Sleep(100);
-
-                    s7Protocol.WriteToPLC(DataType.DataBlock, 1, 205, true, 3);
-
-                    Thread.Sleep(100);
-                });
-
-                setDrAutoOffFlag = false;
-            }
+            setDrAutoOffFlag = false;
         }
 
         public async Task WriteSetDrCtrgOn()
@@ -171,21 +166,16 @@ namespace ElApp.PlcService
 
         public async Task WriteSetDrCtrgOff()
         {
-            if (!setDrCtrgOffFlag)
+            setDrCtrgOffFlag = true;
+
+            await Task.Run(() =>
             {
-                setDrCtrgOffFlag = true;
+                Thread.Sleep(100);
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 205, true, 3);
+                Thread.Sleep(100);
+            });
 
-                await Task.Run(() =>
-                {
-                    Thread.Sleep(100);
-
-                    s7Protocol.WriteToPLC(DataType.DataBlock, 1, 205, true, 3);
-
-                    Thread.Sleep(100);
-                });
-
-                setDrCtrgOffFlag = false;
-            }
+            setDrCtrgOffFlag = false;
         }
 
         public async Task WriteSetDrManOn()
@@ -246,21 +236,16 @@ namespace ElApp.PlcService
 
         public async Task WriteSetDrManOff()
         {
-            if (!setDrManOffFlag)
+            setDrManOffFlag = true;
+
+            await Task.Run(() =>
             {
-                setDrManOffFlag = true;
+                Thread.Sleep(100);
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 205, true, 3);
+                Thread.Sleep(100);
+            });
 
-                await Task.Run(() =>
-                {
-                    Thread.Sleep(100);
-
-                    s7Protocol.WriteToPLC(DataType.DataBlock, 1, 205, true, 3);
-
-                    Thread.Sleep(100);
-                });
-
-                setDrManOffFlag = false;
-            }
+            setDrManOffFlag = false;
         }
 
         public async Task WriteUpArrowOn()
@@ -329,44 +314,39 @@ namespace ElApp.PlcService
 
         public async Task WriteUpArrowOff()
         {
-            if (!upArrowOffFlag)
+            upArrowOffFlag = true;
+
+            await Task.Run(() =>
             {
-                upArrowOffFlag = true;
-
-                await Task.Run(() =>
+                Thread.Sleep(100);
+                List<DataItem> dataItems = new List<DataItem>();
+                dataItems.Add(new DataItem
                 {
-                    Thread.Sleep(100);
-
-                    List<DataItem> dataItems = new List<DataItem>();
-                    dataItems.Add(new DataItem
-                    {
-                        DataType = DataType.DataBlock,
-                        VarType = VarType.Bit,
-                        DB = 1,
-                        BitAdr = 6,
-                        Count = 1,
-                        StartByteAdr = 205,
-                        Value = false
-                    });
-
-                    dataItems.Add(new DataItem
-                    {
-                        DataType = DataType.DataBlock,
-                        VarType = VarType.Bit,
-                        DB = 1,
-                        BitAdr = 4,
-                        Count = 1,
-                        StartByteAdr = 205,
-                        Value = false
-                    });
-
-                    s7Protocol.WriteToPlc(dataItems);
-
-                    Thread.Sleep(100);
+                    DataType = DataType.DataBlock,
+                    VarType = VarType.Bit,
+                    DB = 1,
+                    BitAdr = 6,
+                    Count = 1,
+                    StartByteAdr = 205,
+                    Value = false
                 });
 
-                upArrowOffFlag = false;
-            }
+                dataItems.Add(new DataItem
+                {
+                    DataType = DataType.DataBlock,
+                    VarType = VarType.Bit,
+                    DB = 1,
+                    BitAdr = 4,
+                    Count = 1,
+                    StartByteAdr = 205,
+                    Value = false
+                });
+
+                s7Protocol.WriteToPlc(dataItems);
+                Thread.Sleep(100);
+            });
+
+            upArrowOffFlag = false;
         }
 
         public async Task WriteDownArrowOn()
@@ -405,44 +385,39 @@ namespace ElApp.PlcService
 
         public async Task WriteDownArrowOff()
         {
-            if (!downArrowOffFlag)
+            downArrowOffFlag = true;
+
+            await Task.Run(() =>
             {
-                downArrowOffFlag = true;
-
-                await Task.Run(() =>
+                Thread.Sleep(100);
+                List<DataItem> dataItems = new List<DataItem>();
+                dataItems.Add(new DataItem
                 {
-                    Thread.Sleep(100);
-
-                    List<DataItem> dataItems = new List<DataItem>();
-                    dataItems.Add(new DataItem
-                    {
-                        DataType = DataType.DataBlock,
-                        VarType = VarType.Bit,
-                        DB = 1,
-                        BitAdr = 6,
-                        Count = 1,
-                        StartByteAdr = 205,
-                        Value = false
-                    });
-
-                    dataItems.Add(new DataItem
-                    {
-                        DataType = DataType.DataBlock,
-                        VarType = VarType.Bit,
-                        DB = 1,
-                        BitAdr = 5,
-                        Count = 1,
-                        StartByteAdr = 205,
-                        Value = false
-                    });
-
-                    s7Protocol.WriteToPlc(dataItems);
-
-                    Thread.Sleep(100);
+                    DataType = DataType.DataBlock,
+                    VarType = VarType.Bit,
+                    DB = 1,
+                    BitAdr = 6,
+                    Count = 1,
+                    StartByteAdr = 205,
+                    Value = false
                 });
 
-                downArrowOffFlag = false;
-            }
+                dataItems.Add(new DataItem
+                {
+                    DataType = DataType.DataBlock,
+                    VarType = VarType.Bit,
+                    DB = 1,
+                    BitAdr = 5,
+                    Count = 1,
+                    StartByteAdr = 205,
+                    Value = false
+                });
+
+                s7Protocol.WriteToPlc(dataItems);
+                Thread.Sleep(100);
+            });
+
+            downArrowOffFlag = false;
         }
     }
 }

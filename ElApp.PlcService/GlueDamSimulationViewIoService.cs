@@ -21,11 +21,11 @@ namespace ElApp.PlcService
 
 
         // Functions
-        partial void GlueDamSimulationViewRefreshValues(byte[] VB0_VB719)
+        partial void GlueDamSimulationViewRefreshValues(byte[] VDF000_VDF046, byte[] VW640_VW642)
         {
-            OpSidePlatePosSim = Word.FromByteArray(VB0_VB719.Skip(640).Take(2).ToArray());
-            DrSidePlatePosSim = Word.FromByteArray(VB0_VB719.Skip(642).Take(2).ToArray());
-            PlateFuncSimulation = Boolean.GetValue(VB0_VB719.Skip(17).Take(1).ToArray()[0], 4);
+            OpSidePlatePosSim = Word.FromByteArray(VW640_VW642.Skip(0).Take(2).ToArray());
+            DrSidePlatePosSim = Word.FromByteArray(VW640_VW642.Skip(2).Take(2).ToArray());
+            PlateFuncSimulation = Boolean.GetValue(VDF000_VDF046.Skip(17).Take(1).ToArray()[0], 4);
         }
 
         public Task WriteOpSidePlatePosSim(ushort value)

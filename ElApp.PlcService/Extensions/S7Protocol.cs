@@ -71,13 +71,14 @@ namespace ElApp.PlcService.Extensions
             }
         }
 
-        public bool ReadFromPlc(List<DataItem> dataItems)
+        public bool ReadFromPlc(List<DataItem> dataItems, List<DataItem> dataItems2)
         {
             try
             {
                 if (null != plc && plc.IsConnected)
                 {
                     plc.ReadMultipleVars(dataItems);
+                    plc.ReadMultipleVars(dataItems2);
                     return true;
                 }
                 return false;
