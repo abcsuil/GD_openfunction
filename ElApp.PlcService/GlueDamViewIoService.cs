@@ -47,8 +47,8 @@ namespace ElApp.PlcService
             FlutingDrSideSensor = Real.FromByteArray(VDF302_VDF322.Skip(4).Take(4).ToArray());
             LinerOpSideSensor = Real.FromByteArray(VDF302_VDF322.Skip(8).Take(4).ToArray());
             LinerDrSideSensor = Real.FromByteArray(VDF302_VDF322.Skip(12).Take(4).ToArray());
-            ContactPlateDrPos = Real.FromByteArray(VDF302_VDF322.Skip(16).Take(4).ToArray());
-            ContactPlateOpPos = Real.FromByteArray(VDF302_VDF322.Skip(20).Take(4).ToArray());
+            ContactPlateOpPos = Real.FromByteArray(VDF302_VDF322.Skip(16).Take(4).ToArray());
+            ContactPlateDrPos = Real.FromByteArray(VDF302_VDF322.Skip(20).Take(4).ToArray());
             FlutingWidth = Real.FromByteArray(VDF388.Skip(0).Take(4).ToArray());
             LinerWidth = Real.FromByteArray(VDF424.Skip(0).Take(4).ToArray());
             OpSideOffset = Real.FromByteArray(VDF000_VDF046.Skip(12).Take(4).ToArray());
@@ -62,7 +62,7 @@ namespace ElApp.PlcService
         {
             return Task.Run(() =>
             {
-                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 429, value, 0);
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 429, value, 2);
             });
         }
 
@@ -70,7 +70,7 @@ namespace ElApp.PlcService
         {
             return Task.Run(() =>
             {
-                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 429, value, 1);
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 429, value, 3);
             });
         }
 
@@ -78,7 +78,7 @@ namespace ElApp.PlcService
         {
             return Task.Run(() =>
             {
-                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 429, value, 2);
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 429, value, 0);
             });
         }
 
@@ -86,7 +86,7 @@ namespace ElApp.PlcService
         {
             return Task.Run(() =>
             {
-                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 429, value, 3);
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 429, value, 1);
             });
         }
 
@@ -110,7 +110,7 @@ namespace ElApp.PlcService
         {
             return Task.Run(() =>
             {
-                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 2201, value, 0);
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 2401, value, 2);
             });
         }
     }

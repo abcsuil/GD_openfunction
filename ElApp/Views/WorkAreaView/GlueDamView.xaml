@@ -361,15 +361,15 @@
 
                 <UniformGrid Grid.Column="2"
                              Columns="3">
-                    <tfpb:ElStdPushButton Name="OpSidePlatePlusBtn"
+                    <tfpb:ElStdPushButton Name="OpSidePlateMinusBtn"
                                           Width="110"
                                           Height="110"
                                           HorizontalAlignment="Center"
                                           VerticalAlignment="Center"
                                           Margin="80,0,30,0"
                                           Style="{StaticResource ElStdButton}"
-                                          PressChangedOnCommand="{Binding OpSidePlatePlusOnCommand}"
-                                          PressChangedOffCommand="{Binding OpSidePlatePlusOffCommand}"
+                                          PressChangedOnCommand="{Binding OpSidePlateMinusOnCommand}"
+                                          PressChangedOffCommand="{Binding OpSidePlateMinusOffCommand}"
                                           ExecuteOnPressAndRelease="True">
                         <Image Source="\Assets\Button\Arrow_Left.png" />
                     </tfpb:ElStdPushButton>
@@ -422,15 +422,15 @@
                                    Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=ContactPlateOpPos}" />
                     </StackPanel>
 
-                    <tfpb:ElStdPushButton Name="OpSidePlateMinusBtn"
+                    <tfpb:ElStdPushButton Name="OpSidePlatePlusBtn"
                                           Width="110"
                                           Height="110"
                                           HorizontalAlignment="Center"
                                           VerticalAlignment="Center"
                                           Margin="30,0,80,0"
                                           Style="{StaticResource ElStdButton}"
-                                          PressChangedOnCommand="{Binding OpSidePlateMinusOnCommand}"
-                                          PressChangedOffCommand="{Binding OpSidePlateMinusOffCommand}"
+                                          PressChangedOnCommand="{Binding OpSidePlatePlusOnCommand}"
+                                          PressChangedOffCommand="{Binding OpSidePlatePlusOffCommand}"
                                           ExecuteOnPressAndRelease="True">
                         <Image Source="\Assets\Button\Arrow_Right.png" />
                     </tfpb:ElStdPushButton>
@@ -547,7 +547,7 @@
 
                 <UniformGrid Grid.Column="2"
                              Columns="3">
-                    <Button Name="OpSideOffsetPlusOneBtn"
+                    <Button Name="OpSideOffsetMinusOneBtn"
                             Width="110"
                             Height="110"
                             HorizontalAlignment="Center"
@@ -557,7 +557,7 @@
                         <i:Interaction.Triggers>
                             <i:EventTrigger EventName="Click">
                                 <i:CallMethodAction TargetObject="{Binding}"
-                                                    MethodName="OpSideOffsetPlusOne" />
+                                                    MethodName="OpSideOffsetMinusOne" />
                             </i:EventTrigger>
                         </i:Interaction.Triggers>
                         <Image Source="\Assets\Button\Arrow_SXS_Left.png" />
@@ -628,7 +628,7 @@
                                    Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=OpSideOffset}" />
                     </StackPanel>
 
-                    <Button Name="OpSideOffsetMinusOneBtn"
+                    <Button Name="OpSideOffsetPlusOneBtn"
                             Width="110"
                             Height="110"
                             HorizontalAlignment="Center"
@@ -638,7 +638,7 @@
                         <i:Interaction.Triggers>
                             <i:EventTrigger EventName="Click">
                                 <i:CallMethodAction TargetObject="{Binding}"
-                                                    MethodName="OpSideOffsetMinusOne" />
+                                                    MethodName="OpSideOffsetPlusOne" />
                             </i:EventTrigger>
                         </i:Interaction.Triggers>
                         <Image Source="\Assets\Button\Arrow_SXS_Right.png" />

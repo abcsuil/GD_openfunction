@@ -13,8 +13,8 @@ namespace ElApp.Settings
         public static List<AlarmConfigItem> AlarmItemsChinese { get; } = new List<AlarmConfigItem>()
         {
             new AlarmConfigItem(()=>{return HeaderViewModel.AlarmData.PlcCommInterrupted; }, "1", "通讯状态", "上位机与PLC通讯故障"),
-            new AlarmConfigItem(()=>{return HeaderViewModel.AlarmData.Group0CommStatus; }, "2", "GROUP0通讯故障", "GROUP0瓦纸通讯故障"),
-            new AlarmConfigItem(()=>{return HeaderViewModel.AlarmData.Group1CommStatus; }, "3", "GROUP1通讯故障", "GROUP1底纸通讯故障"),
+            new AlarmConfigItem(()=>{return HeaderViewModel.AlarmData.Group0CommStatus; }, "2", "GROUP0通讯故障", "GROUP0 瓦纸通讯故障"),
+            new AlarmConfigItem(()=>{return HeaderViewModel.AlarmData.Group1CommStatus; }, "3", "GROUP1通讯故障", "GROUP1 里纸通讯故障"),
             new AlarmConfigItem(()=>{return HeaderViewModel.AlarmData.DrSideSensorError; }, "4", "sensor_lost32", "驱动侧传感器故障"),
             new AlarmConfigItem(()=>{return HeaderViewModel.AlarmData.OpSideSensorError; }, "5", "sensor_lost31", "操作侧传感器故障"),
             new AlarmConfigItem(()=>{return HeaderViewModel.AlarmData.DrSideExMechLimit; }, "6", "外机械限位32", "驱动侧外机械限位触发"),

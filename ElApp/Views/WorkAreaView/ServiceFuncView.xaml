@@ -253,8 +253,9 @@
 
                 <Grid>
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="4*" />
+                        <ColumnDefinition Width="48*" />
+                        <ColumnDefinition Width="29*" />
+                        <ColumnDefinition Width="310*" />
                     </Grid.ColumnDefinitions>
 
                     <Ellipse Width="40"
@@ -262,7 +263,9 @@
                              d:Fill="LimeGreen"
                              Stroke="LightGray"
                              StrokeThickness="2"
-                             Fill="{Binding DI06, Converter={StaticResource BooleanToBrushGGConverter}}">
+                             Fill="{Binding DI07, Converter={StaticResource BooleanToBrushGGConverter}}"
+                             Grid.ColumnSpan="2"
+                             Margin="19,14,18,13">
                         <Ellipse.Effect>
                             <DropShadowEffect BlurRadius="20"
                                               ShadowDepth="0"
@@ -270,7 +273,7 @@
                                               Opacity="0.3" />
                         </Ellipse.Effect>
                     </Ellipse>
-                    <TextBlock Grid.Column="1"
+                    <TextBlock Grid.Column="2"
                                VerticalAlignment="Center"
                                TextWrapping="Wrap"
                                d:Text="DI0.7-（备用）"
@@ -662,7 +665,7 @@
                                TextWrapping="Wrap"
                                d:Text="DQ0.5-操作侧慢速减"
                                FontSize="22"
-                               Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=DQ00}" />
+                               Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=DQ05}" />
                 </Grid>
 
                 <Grid>

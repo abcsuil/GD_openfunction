@@ -53,7 +53,7 @@
                                         Width="110"
                                         Height="110"
                                         Margin="0,10,0,0"
-                                        Led="{Binding BtnLedDrAuto}"
+                                        Led="{Binding BtnLedDrMan}"
                                         PressChangedOnCommand="{Binding SetDrManOnCommand}"
                                         PressChangedOffCommand="{Binding SetDrManOffCommand}"
                                         ExecuteOnPressAndRelease="True">
@@ -75,7 +75,7 @@
                                         Width="110"
                                         Height="110"
                                         Margin="0,0,0,10"
-                                        Led="{Binding BtnLedDrMan}"
+                                        Led="{Binding BtnLedDrAuto}"
                                         PressChangedOnCommand="{Binding SetDrAutoOnCommand}"
                                         PressChangedOffCommand="{Binding SetDrAutoOffCommand}"
                                         ExecuteOnPressAndRelease="True">
@@ -103,7 +103,7 @@
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="2*" />
                         <ColumnDefinition Width="1*" />
-                        <ColumnDefinition Width="3*" />
+                        <ColumnDefinition Width="1.6*" />
                         <ColumnDefinition Width="1*" />
                         <ColumnDefinition Width="2*" />
                     </Grid.ColumnDefinitions>

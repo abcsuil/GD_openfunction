@@ -89,30 +89,30 @@
 
                 <UniformGrid Grid.Column="2"
                              Columns="2">
-                    <tfpb:ElStdPushButton Name="OpSideSimPlusBtn"
+                    <tfpb:ElStdPushButton Name="OpSideSimMinusBtn"
                                           Width="110"
                                           Height="110"
                                           HorizontalAlignment="Right"
                                           VerticalAlignment="Center"
                                           Margin="80,0,100,0"
                                           Style="{StaticResource ElStdButton}"
-                                          PressChangedOnCommand="{Binding OpSideSimPlusOnCommand}"
-                                          PressChangedOffCommand="{Binding OpSideSimPlusOffCommand}"
+                                          PressChangedOnCommand="{Binding OpSideSimMinusOnCommand}"
+                                          PressChangedOffCommand="{Binding OpSideSimMinusOffCommand}"
                                           ExecuteOnPressAndRelease="True">
                         <Image Source="\Assets\Button\Arrow_Left.png" />
                     </tfpb:ElStdPushButton>
 
                     <!--<StackPanel />-->
 
-                    <tfpb:ElStdPushButton Name="OpSideSimMinusBtn"
+                    <tfpb:ElStdPushButton Name="OpSideSimPlusBtn"
                                           Width="110"
                                           Height="110"
                                           HorizontalAlignment="Left"
                                           VerticalAlignment="Center"
                                           Margin="100,0,80,0"
                                           Style="{StaticResource ElStdButton}"
-                                          PressChangedOnCommand="{Binding OpSideSimMinusOnCommand}"
-                                          PressChangedOffCommand="{Binding OpSideSimMinusOffCommand}"
+                                          PressChangedOnCommand="{Binding OpSideSimPlusOnCommand}"
+                                          PressChangedOffCommand="{Binding OpSideSimPlusOffCommand}"
                                           ExecuteOnPressAndRelease="True">
                         <Image Source="\Assets\Button\Arrow_Right.png" />
                     </tfpb:ElStdPushButton>

@@ -59,7 +59,7 @@ namespace ElApp.PlcService
             LinerActDelay = Word.FromByteArray(VB2200_VW2214.Skip(14).Take(2).ToArray());
             FlutLinerBreakWidth = Real.FromByteArray(VDF2300_VDF2304.Skip(4).Take(4).ToArray());
             ObjectWidthFilterValue = Real.FromByteArray(VDF500_VDF524.Skip(24).Take(4).ToArray());
-            SamplingFreq = Word.FromByteArray(VW650_VW652.Skip(2).Take(2).ToArray());
+            SamplingFreq = Word.FromByteArray(VW650_VW652.Skip(0).Take(2).ToArray());
             SamplingTime = Word.FromByteArray(VW650_VW652.Skip(2).Take(2).ToArray());
             FlutingRvsDirection = Boolean.GetValue(VB2250.Skip(0).Take(1).ToArray()[0], 1);
             LinerRvsDirection = Boolean.GetValue(VB2250.Skip(0).Take(1).ToArray()[0], 2);

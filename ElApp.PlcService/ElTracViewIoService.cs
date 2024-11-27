@@ -34,8 +34,8 @@ namespace ElApp.PlcService
             BtnLedDrAuto = Boolean.GetValue(VB155.Skip(0).Take(1).ToArray()[0], 0);
             BtnLedDrCtrg = Boolean.GetValue(VB155.Skip(0).Take(1).ToArray()[0], 1);
             BtnLedDrMan = Boolean.GetValue(VB155.Skip(0).Take(1).ToArray()[0], 2);
-            FlutingValue = Real.FromByteArray(VDF2500_VDF2514.Skip(0).Take(4).ToArray());
-            LinerValue = Real.FromByteArray(VDF2500_VDF2514.Skip(4).Take(4).ToArray());
+            FlutingValue = Real.FromByteArray(VDF2500_VDF2514.Skip(10).Take(4).ToArray());
+            LinerValue = Real.FromByteArray(VDF2500_VDF2514.Skip(14).Take(4).ToArray());
         }
 
         public async Task WriteSetDrAutoOn()

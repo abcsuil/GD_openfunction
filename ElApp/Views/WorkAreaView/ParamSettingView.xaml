@@ -943,7 +943,7 @@
                                  KeyUp="TextBox_Float_KeyUp"
                                  HorizontalContentAlignment="Center"
                                  VerticalContentAlignment="Center"
-                                 Text="{Binding GlueDamHsMoveRange, Converter={StaticResource InputNullFloatConverter}, ConverterParameter='s'}"
+                                 Text="{Binding GlueDamHsMoveRange, Converter={StaticResource InputNullFloatConverter}, ConverterParameter=1}"
                                  range:TextBoxFloatExtensions.FloatRange="True"
                                  range:TextBoxFloatExtensions.FloatMaximum="10000.0"
                                  range:TextBoxFloatExtensions.FloatMinimum="1.0">

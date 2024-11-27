@@ -197,42 +197,50 @@ namespace ElApp.ViewModels.WorkAreaViewModel
 
         private void DrSideSimPlusOn()
         {
-            this.plcService.WriteDrSideSimPlus(true);
+            //this.plcService.WriteDrSideSimPlus(true);
+            this.plcService.WriteDrSidePlatePlus(true);
         }
 
         private void DrSideSimPlusOff()
         {
-            this.plcService.WriteDrSideSimPlus(false);
+            //this.plcService.WriteDrSideSimPlus(false);
+            this.plcService.WriteDrSidePlatePlus(false);
         }
 
         private void DrSideSimMinusOn()
         {
-            this.plcService.WriteDrSideSimMinus(true);
+            //this.plcService.WriteDrSideSimMinus(true);
+            this.plcService.WriteDrSidePlateMinus(true);
         }
 
         private void DrSideSimMinusOff()
         {
-            this.plcService.WriteDrSideSimMinus(false);
+            //this.plcService.WriteDrSideSimMinus(false);
+            this.plcService.WriteDrSidePlateMinus(false);
         }
 
         private void OpSideSimPlusOn()
         {
-            this.plcService.WriteOpSideSimPlus(true);
+            //this.plcService.WriteOpSideSimPlus(true);
+            this.plcService.WriteOpSidePlatePlus(true);
         }
 
         private void OpSideSimPlusOff()
         {
-            this.plcService.WriteOpSideSimPlus(false);
+            //this.plcService.WriteOpSideSimPlus(false);
+            this.plcService.WriteOpSidePlatePlus(false);
         }
 
         private void OpSideSimMinusOn()
         {
-            this.plcService.WriteOpSideSimMinus(true);
+            //this.plcService.WriteOpSideSimMinus(true);
+            this.plcService.WriteOpSidePlateMinus(true);
         }
 
         private void OpSideSimMinusOff()
         {
-            this.plcService.WriteOpSideSimMinus(false);
+            //this.plcService.WriteOpSideSimMinus(false);
+            this.plcService.WriteOpSidePlateMinus(false);
         }
 
 
