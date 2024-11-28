@@ -38,9 +38,9 @@
         <TextBlock Grid.Column="1"
                    Margin="10"
                    FontSize="30"
-                   FontWeight="Bold">
-            Parameters Setting
-        </TextBlock>
+                   FontWeight="Bold"
+                   d:Text="Parameters Setting"
+                   Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=ParamSettingView}" />
 
         <Grid Grid.Column="1"
               Grid.Row="2"

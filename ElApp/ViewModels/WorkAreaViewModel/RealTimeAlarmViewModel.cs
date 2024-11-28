@@ -27,7 +27,7 @@ namespace ElApp.ViewModels.WorkAreaViewModel
         public RealTimeAlarmViewModel(AlarmService alarmService)
         {
             this.alarmService = alarmService;
-            this.realTimeAlarmItems = this.alarmService.RealTimeAlarmItems;
+            RealTimeAlarmItems = this.alarmService.RealTimeAlarmItems;
         }
 
 

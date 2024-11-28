@@ -31,9 +31,9 @@
         <TextBlock Grid.Column="1"
                    Margin="10"
                    FontSize="30"
-                   FontWeight="Bold">
-               Alarm History
-        </TextBlock>
+                   FontWeight="Bold"
+                   d:Text="Alarm History"
+                   Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=AlarmHistoryView}" />
 
         <Grid Grid.Row="2"
               Grid.Column="1"

@@ -83,10 +83,10 @@ namespace ElApp.Extensions
             string fullText = tb.SelectionLength > 0
                 ? tb.Text.Remove(tb.SelectionStart, tb.SelectionLength).Insert(tb.SelectionStart, e.Text)
                 : tb.Text.Insert(tb.SelectionStart, e.Text);
-            float value;
-            float minimum = GetUshortMinimum(tb);
-            float maximum = GetUshortMaximum(tb);
-            if ((!float.TryParse(fullText, out value) && "-" != fullText) || value < minimum || value > maximum)
+            ushort value;
+            ushort minimum = GetUshortMinimum(tb);
+            ushort maximum = GetUshortMaximum(tb);
+            if ((!ushort.TryParse(fullText, out value) && "-" != fullText) || value < minimum || value > maximum)
             {
                 e.Handled = true;
             }
@@ -99,10 +99,10 @@ namespace ElApp.Extensions
             string fullText = tb.SelectionLength > 0
                 ? tb.Text.Remove(tb.SelectionStart, tb.SelectionLength).Insert(tb.SelectionStart, pasteText)
                 : tb.Text.Insert(tb.SelectionStart, pasteText);
-            float value;
-            float minimum = GetUshortMinimum(tb);
-            float maximum = GetUshortMaximum(tb);
-            if (!float.TryParse(fullText, out value) || value < minimum || value > maximum)
+            ushort value;
+            ushort minimum = GetUshortMinimum(tb);
+            ushort maximum = GetUshortMaximum(tb);
+            if (!ushort.TryParse(fullText, out value) || value < minimum || value > maximum)
             {
                 e.CancelCommand();
             }

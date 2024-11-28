@@ -29,9 +29,9 @@
         <TextBlock Grid.Column="1"
                    Margin="10"
                    FontSize="30"
-                   FontWeight="Bold">
-               Alarm Information
-        </TextBlock>
+                   FontWeight="Bold"
+                   d:Text="Alarm Information"
+                   Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=AlarmInfoView}" />
 
         <DataGrid Margin="0,10,0,0"
                   Grid.Row="2"

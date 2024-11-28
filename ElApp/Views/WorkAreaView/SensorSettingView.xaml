@@ -36,9 +36,9 @@
         <TextBlock Grid.Column="1"
                    Margin="10"
                    FontSize="30"
-                   FontWeight="Bold">
-            Sensors Setting
-        </TextBlock>
+                   FontWeight="Bold"
+                   d:Text="Sensors Setting"
+                   Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=SensorSettingView}" />
 
         <Grid Grid.Column="1"
               Grid.Row="2"
@@ -727,7 +727,7 @@
                                                    RadiusY="8" />
                             </Rectangle.Clip>
                         </Rectangle>
-                        
+
                         <TextBox Width="250"
                                  Height="50"
                                  BorderThickness="0"

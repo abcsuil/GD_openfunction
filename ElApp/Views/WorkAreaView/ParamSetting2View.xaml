@@ -4,6 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:tfpb="clr-namespace:ElApp.Shared.Controls.Buttons;assembly=ElApp.Shared"
+             xmlns:res="clr-namespace:ElApp.Resources"
              xmlns:local="clr-namespace:ElApp.Views.WorkAreaView"
              mc:Ignorable="d"
              d:DesignHeight="750"
@@ -29,9 +30,9 @@
         <TextBlock Grid.Column="1"
                    Margin="10"
                    FontSize="30"
-                   FontWeight="Bold">
-            Parameters Setting 2
-        </TextBlock>
+                   FontWeight="Bold"
+                   d:Text="Parameters Setting 2"
+                   Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=ParamSetting2View}" />
 
         <Grid Grid.Column="1"
               Grid.Row="2"

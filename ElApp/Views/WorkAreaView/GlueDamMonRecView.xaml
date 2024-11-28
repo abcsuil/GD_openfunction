@@ -30,9 +30,9 @@
         <TextBlock Grid.Column="1"
                    Margin="10"
                    FontSize="30"
-                   FontWeight="Bold">
-           Glue Dam Monitoring Record
-        </TextBlock>
+                   FontWeight="Bold"
+                   d:Text="Glue Dam Monitoring Record"
+                   Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=GlueDamMonRecView}" />
 
         <Grid Grid.Row="2"
               Grid.Column="1"

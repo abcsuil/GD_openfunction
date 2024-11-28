@@ -108,6 +108,24 @@ namespace ElApp.Resources {
         /// <summary>
         ///   查找类似  的本地化字符串。
         /// </summary>
+        public static string AlarmHistoryView {
+            get {
+                return ResourceManager.GetString("AlarmHistoryView", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
+        public static string AlarmInfoView {
+            get {
+                return ResourceManager.GetString("AlarmInfoView", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
         public static string AlarmObj {
             get {
                 return ResourceManager.GetString("AlarmObj", resourceCulture);
@@ -675,9 +693,54 @@ namespace ElApp.Resources {
         /// <summary>
         ///   查找类似  的本地化字符串。
         /// </summary>
+        public static string GlueDamMon2View {
+            get {
+                return ResourceManager.GetString("GlueDamMon2View", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
         public static string GlueDamMonBtn {
             get {
                 return ResourceManager.GetString("GlueDamMonBtn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
+        public static string GlueDamMonRecView {
+            get {
+                return ResourceManager.GetString("GlueDamMonRecView", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
+        public static string GlueDamMonView {
+            get {
+                return ResourceManager.GetString("GlueDamMonView", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
+        public static string GlueDamSimView {
+            get {
+                return ResourceManager.GetString("GlueDamSimView", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
+        public static string GlueDamView {
+            get {
+                return ResourceManager.GetString("GlueDamView", resourceCulture);
             }
         }
         
@@ -1287,9 +1350,27 @@ namespace ElApp.Resources {
         /// <summary>
         ///   查找类似  的本地化字符串。
         /// </summary>
+        public static string ParamSetting2View {
+            get {
+                return ResourceManager.GetString("ParamSetting2View", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
         public static string ParamSettingBtn {
             get {
                 return ResourceManager.GetString("ParamSettingBtn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
+        public static string ParamSettingView {
+            get {
+                return ResourceManager.GetString("ParamSettingView", resourceCulture);
             }
         }
         
@@ -1467,9 +1548,36 @@ namespace ElApp.Resources {
         /// <summary>
         ///   查找类似  的本地化字符串。
         /// </summary>
+        public static string SensorSettingView {
+            get {
+                return ResourceManager.GetString("SensorSettingView", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
         public static string ServiceFuncBtn {
             get {
                 return ResourceManager.GetString("ServiceFuncBtn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
+        public static string ServiceFuncTrendView {
+            get {
+                return ResourceManager.GetString("ServiceFuncTrendView", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
+        public static string ServiceFuncView {
+            get {
+                return ResourceManager.GetString("ServiceFuncView", resourceCulture);
             }
         }
         
@@ -1659,6 +1767,15 @@ namespace ElApp.Resources {
         public static string UserMgmtBtn {
             get {
                 return ResourceManager.GetString("UserMgmtBtn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
+        public static string UserMgmtView {
+            get {
+                return ResourceManager.GetString("UserMgmtView", resourceCulture);
             }
         }
         

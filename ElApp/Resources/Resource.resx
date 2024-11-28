@@ -634,4 +634,43 @@
   <data name="LinerValue" xml:space="preserve">
     <value></value>
   </data>
+  <data name="GlueDamView" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="AlarmHistoryView" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="GlueDamMon2View" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="GlueDamMonRecView" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="GlueDamMonView" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="GlueDamSimView" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="ParamSetting2View" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="ParamSettingView" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="AlarmInfoView" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="ServiceFuncTrendView" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="ServiceFuncView" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="UserMgmtView" xml:space="preserve">
+    <value></value>
+  </data>
+  <data name="SensorSettingView" xml:space="preserve">
+    <value></value>
+  </data>
 </root>

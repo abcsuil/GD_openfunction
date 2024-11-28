@@ -4,6 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:lvc="clr-namespace:LiveCharts.Wpf;assembly=LiveCharts.Wpf"
              xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+             xmlns:res="clr-namespace:ElApp.Resources"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:local="clr-namespace:ElApp.Views.WorkAreaView"
              mc:Ignorable="d"
@@ -29,9 +30,9 @@
         <TextBlock Grid.Column="1"
                    Margin="10"
                    FontSize="30"
-                   FontWeight="Bold">
-            Service Function Trend
-        </TextBlock>
+                   FontWeight="Bold"
+                   d:Text="Service Function Trend"
+                   Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=ServiceFuncTrendView}" />
 
         <Grid Grid.Row="2"
               Grid.Column="1"

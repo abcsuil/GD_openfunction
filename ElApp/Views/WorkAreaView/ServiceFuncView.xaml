@@ -34,9 +34,9 @@
         <TextBlock Grid.Column="1"
                    Margin="10"
                    FontSize="30"
-                   FontWeight="Bold">
-               Service Function
-        </TextBlock>
+                   FontWeight="Bold"
+                   d:Text="Service Function"
+                   Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=ServiceFuncView}" />
 
         <Grid Grid.Row="2"
               Grid.Column="1"

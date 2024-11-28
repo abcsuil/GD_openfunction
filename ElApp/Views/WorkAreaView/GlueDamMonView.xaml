@@ -6,6 +6,7 @@
              xmlns:wfc="clr-namespace:System.Windows.Forms;assembly=System.Windows.Forms"
              xmlns:hc="https://handyorg.github.io/handycontrol"
              xmlns:tfpb="clr-namespace:ElApp.Shared.Controls.Buttons;assembly=ElApp.Shared"
+             xmlns:res="clr-namespace:ElApp.Resources"
              xmlns:local="clr-namespace:ElApp.Views.WorkAreaView"
              mc:Ignorable="d"
              d:DesignHeight="750"
@@ -30,9 +31,9 @@
         <TextBlock Grid.Column="1"
                    Margin="10"
                    FontSize="30"
-                   FontWeight="Bold">
-               Glue Dam Monitoring
-        </TextBlock>
+                   FontWeight="Bold"
+                   d:Text="Glue Dam Monitoring"
+                   Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=GlueDamMonView}" />
 
         <Grid Grid.Row="2"
               Grid.Column="1"

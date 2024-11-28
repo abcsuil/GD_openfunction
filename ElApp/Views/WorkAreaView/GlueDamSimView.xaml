@@ -33,7 +33,8 @@
                    Margin="10"
                    FontSize="30"
                    FontWeight="Bold"
-                   Text="Glue Dam Simulation" />
+                   d:Text="Glue Dam Simulation"
+                   Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=GlueDamSimView}" />
 
         <Grid Grid.Row="2"
               Grid.Column="1"

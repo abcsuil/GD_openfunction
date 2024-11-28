@@ -75,7 +75,7 @@ namespace ElApp.Services.Alarm
                     try
                     {
                         AlarmProcess();
-                        Thread.Sleep(10);
+                        Thread.Sleep(200);
                     }
                     catch (Exception)
                     {
@@ -83,7 +83,6 @@ namespace ElApp.Services.Alarm
                     }
                 }
             }, TaskCreationOptions.LongRunning);
-
         }
 
         private void AlarmProcess()
@@ -93,11 +92,15 @@ namespace ElApp.Services.Alarm
                 if (item.Condition.Invoke())
                 {
                     //if (null == RealTimeAlarmItems.FirstOrDefault(i => i.Number == item.Number && i.AlarmObject == item.AlarmObject && i.Msg == item.Msg))
-                    if (null == RealTimeAlarmItems.FirstOrDefault(i => i.Number == item.Number))
+                    if (false == RealTimeAlarmItems.Any<AlarmTextItem>(i => i.Number == item.Number))
                     {
                         var it = new AlarmTextItem(item.Number, DateTime.Now.Date.ToString("yyyy/MM/dd"), DateTime.Now.ToString("HH:mm:ss"), item.AlarmObject, item.Msg);
 
-                        dispatcher.BeginInvoke(() =>
+                        //dispatcher.BeginInvoke(() =>
+                        //{
+                        //    RealTimeAlarmItems.Add(it);
+                        //});
+                        dispatcher.Invoke(() =>
                         {
                             RealTimeAlarmItems.Add(it);
                         });
@@ -122,7 +125,11 @@ namespace ElApp.Services.Alarm
                     var it = RealTimeAlarmItems.FirstOrDefault(i => i.Number == item.Number);
                     if (null != it)
                     {
-                        dispatcher.BeginInvoke(() =>
+                        //dispatcher.BeginInvoke(() =>
+                        //{
+                        //    RealTimeAlarmItems.Remove(it);
+                        //});
+                        dispatcher.Invoke(() =>
                         {
                             RealTimeAlarmItems.Remove(it);
                         });

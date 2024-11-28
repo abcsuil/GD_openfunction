@@ -654,4 +654,43 @@
   <data name="LinerValue" xml:space="preserve">
     <value>里纸</value>
   </data>
+  <data name="GlueDamView" xml:space="preserve">
+    <value>挡胶板控制</value>
+  </data>
+  <data name="AlarmHistoryView" xml:space="preserve">
+    <value>历史报警</value>
+  </data>
+  <data name="GlueDamMon2View" xml:space="preserve">
+    <value>挡胶板监控2</value>
+  </data>
+  <data name="GlueDamMonRecView" xml:space="preserve">
+    <value>挡胶板监控录像</value>
+  </data>
+  <data name="GlueDamMonView" xml:space="preserve">
+    <value>挡胶板监控</value>
+  </data>
+  <data name="GlueDamSimView" xml:space="preserve">
+    <value>挡胶板模拟</value>
+  </data>
+  <data name="ParamSetting2View" xml:space="preserve">
+    <value>参数设置2</value>
+  </data>
+  <data name="ParamSettingView" xml:space="preserve">
+    <value>参数设置</value>
+  </data>
+  <data name="AlarmInfoView" xml:space="preserve">
+    <value>实时报警</value>
+  </data>
+  <data name="ServiceFuncTrendView" xml:space="preserve">
+    <value>历史趋势</value>
+  </data>
+  <data name="ServiceFuncView" xml:space="preserve">
+    <value>服务功能</value>
+  </data>
+  <data name="UserMgmtView" xml:space="preserve">
+    <value>用户管理</value>
+  </data>
+  <data name="SensorSettingView" xml:space="preserve">
+    <value>传感器设定</value>
+  </data>
 </root>
