@@ -9,6 +9,7 @@
              xmlns:prism="http://prismlibrary.com/"
              prism:ViewModelLocator.AutoWireViewModel="True"
              xmlns:ledtgbtn="clr-namespace:ElApp.Shared.Controls.Buttons;assembly=ElApp.Shared"
+             xmlns:calc="clr-namespace:CalcBinding;assembly=CalcBinding"
              mc:Ignorable="d"
              d:DesignHeight="500"
              d:DesignWidth="140">
@@ -38,12 +39,12 @@
                             <DataTrigger Binding="{Binding Path=IsChecked, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=ToggleButton}}"
                                          Value="True">
                                 <Setter Property="Source"
-                                        Value="/Assets/Button/Automatic.png" />
+                                        Value="/Assets/Button/Auto.png" />
                             </DataTrigger>
                             <DataTrigger Binding="{Binding Path=IsChecked, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=ToggleButton}}"
                                          Value="False">
                                 <Setter Property="Source"
-                                        Value="/Assets/Button/Manual.png" />
+                                        Value="/Assets/Button/Man.png" />
                             </DataTrigger>
                         </Style.Triggers>
                     </Style>
@@ -62,12 +63,15 @@
             </i:Interaction.Triggers>
         </ledtgbtn:ElLedToggleButton>
 
-        <ledtgbtn:ElLedToggleButton Name="PlateFollowLinerBtn"
-                                    DockPanel.Dock="Bottom"
-                                    Width="110"
-                                    Height="110"
-                                    Margin="10,10,10,0"
-                                    Led="{Binding PlateFollowLiner}">
+        <ledtgbtn:ElLedBkToggleButton Name="PlateFollowLinerBtn"
+                                      DockPanel.Dock="Bottom"
+                                      Width="110"
+                                      Height="110"
+                                      Margin="10,10,10,0"
+                                      IsChecked="{Binding FlBtnIsChecked, Mode=OneWayToSource}"
+                                      Command="{Binding BackingPaperCommand}"
+                                      LockToggle="{calc:Binding !FfBtnIsChecked and FlBtnIsChecked}"
+                                      Led="{Binding PlateFollowLiner}">
             <Image>
                 <Image.Style>
                     <Style TargetType="Image">
@@ -86,7 +90,7 @@
                     </Style>
                 </Image.Style>
             </Image>
-            <i:Interaction.Triggers>
+            <!--<i:Interaction.Triggers>
                 <i:EventTrigger EventName="Checked">
                     <i:CallMethodAction TargetObject="{Binding}"
                                         MethodName="BackingPaperOn" />
@@ -96,15 +100,18 @@
                     <i:CallMethodAction TargetObject="{Binding}"
                                         MethodName="BackingPaperOff" />
                 </i:EventTrigger>
-            </i:Interaction.Triggers>
-        </ledtgbtn:ElLedToggleButton>
+            </i:Interaction.Triggers>-->
+        </ledtgbtn:ElLedBkToggleButton>
 
-        <ledtgbtn:ElLedToggleButton Name="PlateFollowFlutingBtn"
-                                    DockPanel.Dock="Bottom"
-                                    Width="110"
-                                    Height="110"
-                                    Margin="10,10,10,0"
-                                    Led="{Binding PlateFollowFluting}">
+        <ledtgbtn:ElLedBkToggleButton Name="PlateFollowFlutingBtn"
+                                      DockPanel.Dock="Bottom"
+                                      Width="110"
+                                      Height="110"
+                                      Margin="10,10,10,0"
+                                      IsChecked="{Binding FfBtnIsChecked, Mode=OneWayToSource}"
+                                      Command="{Binding TilingPaperCommand}"
+                                      LockToggle="{calc:Binding FfBtnIsChecked and !FlBtnIsChecked}"
+                                      Led="{Binding PlateFollowFluting}">
             <Image>
                 <Image.Style>
                     <Style TargetType="Image">
@@ -123,7 +130,7 @@
                     </Style>
                 </Image.Style>
             </Image>
-            <i:Interaction.Triggers>
+            <!--<i:Interaction.Triggers>
                 <i:EventTrigger EventName="Checked">
                     <i:CallMethodAction TargetObject="{Binding}"
                                         MethodName="TilingPaperOn" />
@@ -133,8 +140,8 @@
                     <i:CallMethodAction TargetObject="{Binding}"
                                         MethodName="TilingPaperOff" />
                 </i:EventTrigger>
-            </i:Interaction.Triggers>
-        </ledtgbtn:ElLedToggleButton>
+            </i:Interaction.Triggers>-->
+        </ledtgbtn:ElLedBkToggleButton>
 
         <ledtgbtn:ElStdPushButton Name="ResetBtn"
                                   DockPanel.Dock="Bottom"
@@ -145,7 +152,7 @@
                                   PressChangedOnCommand="{Binding ResetOnCommand}"
                                   PressChangedOffCommand="{Binding ResetOffCommand}"
                                   ExecuteOnPressAndRelease="True">
-            <Image Source="/Assets/Button/Ok.png" />
+            <Image Source="/Assets/Button/Reset.png" />
         </ledtgbtn:ElStdPushButton>
     </DockPanel>
 </UserControl>

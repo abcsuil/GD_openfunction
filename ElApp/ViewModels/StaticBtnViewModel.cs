@@ -16,6 +16,8 @@ namespace ElApp.ViewModels
         private bool manAutoLed;
         private bool plateFollowFluting;
         private bool plateFollowLiner;
+        private bool ffBtnIsChecked;
+        private bool flBtnIsChecked;
 
         private readonly IEventAggregator aggregator;
         private readonly IPlcService plcService;
@@ -40,6 +42,18 @@ namespace ElApp.ViewModels
             set { SetProperty(ref plateFollowLiner, value); }
         }
 
+        public bool FfBtnIsChecked
+        {
+            get { return ffBtnIsChecked; }
+            set { SetProperty(ref ffBtnIsChecked, value); }
+        }
+
+        public bool FlBtnIsChecked
+        {
+            get { return flBtnIsChecked; }
+            set { SetProperty(ref flBtnIsChecked, value); }
+        }
+
         //public DelegateCommand NextCommand { get; private set; }
         //public DelegateCommand BackCommand { get; private set; }
         public DelegateCommand ResetOnCommand { get; private set; }
@@ -55,6 +69,8 @@ namespace ElApp.ViewModels
             //BackCommand = new DelegateCommand(Back);
             ResetOnCommand = new DelegateCommand(ResetOn);
             ResetOffCommand = new DelegateCommand(ResetOff);
+            TilingPaperCommand = new DelegateCommand(TilingPaper);
+            BackingPaperCommand = new DelegateCommand(BackingPaper);
 
             this.aggregator = aggregator;
             this.plcService = plcService;
@@ -62,6 +78,31 @@ namespace ElApp.ViewModels
             this.plcService.ValuesRefreshed += OnPlcServiceValuesRefreshed;
             OnPlcServiceValuesRefreshed(null, EventArgs.Empty);
         }
+
+        private void TilingPaper()
+        {
+            if (FfBtnIsChecked)
+            {
+                this.plcService.WriteTilingPaper(true);
+            }
+            else
+            {
+                this.plcService.WriteTilingPaper(false);
+            }
+        }
+
+        private void BackingPaper()
+        {
+            if (FlBtnIsChecked)
+            {
+                this.plcService.WriteBackingPaper(true);
+            }
+            else
+            {
+                this.plcService.WriteBackingPaper(false);
+            }
+        }
+
 
 
         // Functions
@@ -115,28 +156,28 @@ namespace ElApp.ViewModels
             this.plcService.WriteManAutoOpMode(false);
         }
 
-        public void TilingPaperOn(object sender, RoutedEventArgs e)
-        {
-            var btn = sender as ToggleBlock;
-            this.plcService.WriteTilingPaper(true);
-        }
+        //public void TilingPaperOn(object sender, RoutedEventArgs e)
+        //{
+        //    var btn = sender as ToggleBlock;
+        //    this.plcService.WriteTilingPaper(true);
+        //}
 
-        public void TilingPaperOff(object sender, RoutedEventArgs e)
-        {
-            var btn = sender as ToggleBlock;
-            this.plcService.WriteTilingPaper(false);
-        }
+        //public void TilingPaperOff(object sender, RoutedEventArgs e)
+        //{
+        //    var btn = sender as ToggleBlock;
+        //    this.plcService.WriteTilingPaper(false);
+        //}
 
-        public void BackingPaperOn(object sender, RoutedEventArgs e)
-        {
-            var btn = sender as ToggleBlock;
-            this.plcService.WriteBackingPaper(true);
-        }
+        //public void BackingPaperOn(object sender, RoutedEventArgs e)
+        //{
+        //    var btn = sender as ToggleBlock;
+        //    this.plcService.WriteBackingPaper(true);
+        //}
 
-        public void BackingPaperOff(object sender, RoutedEventArgs e)
-        {
-            var btn = sender as ToggleBlock;
-            this.plcService.WriteBackingPaper(false);
-        }
+        //public void BackingPaperOff(object sender, RoutedEventArgs e)
+        //{
+        //    var btn = sender as ToggleBlock;
+        //    this.plcService.WriteBackingPaper(false);
+        //}
     }
 }

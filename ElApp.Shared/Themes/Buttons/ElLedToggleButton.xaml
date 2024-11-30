@@ -22,7 +22,8 @@
                             </LinearGradientBrush>
                         </Border.Background>
 
-                        <Border RenderTransformOrigin=".5,.5"
+                        <Border x:Name="background"
+                                RenderTransformOrigin=".5,.5"
                                 CornerRadius="{Binding RelativeSource={RelativeSource AncestorType=Border},Path=CornerRadius}">
                             <Border.RenderTransform>
                                 <ScaleTransform ScaleX=".92"
@@ -51,7 +52,6 @@
                                                       Content="{TemplateBinding Content}" />
                                 </Viewbox>
                             </Grid>
-
                         </Border>
                     </Border>
 

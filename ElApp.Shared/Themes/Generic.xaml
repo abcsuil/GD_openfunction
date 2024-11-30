@@ -17,6 +17,7 @@
         <ResourceDictionary Source="pack://application:,,,/ElApp.Shared;component/Themes/Buttons/ElToggleButton.xaml" />
         <ResourceDictionary Source="pack://application:,,,/ElApp.Shared;component/Themes/Buttons/ElLedToggleButton.xaml" />
         <ResourceDictionary Source="pack://application:,,,/ElApp.Shared;component/Themes/Buttons/ElLedPushButton.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/ElApp.Shared;component/Themes/Buttons/ElLedBkToggleButton.xaml" />
 
         <!--AlarmColors Style-->
         <ResourceDictionary Source="pack://application:,,,/Elapp.Shared;component/Themes/AlarmColors.xaml" />
