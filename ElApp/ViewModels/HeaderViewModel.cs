@@ -306,7 +306,7 @@ namespace ElApp.ViewModels
             {
                 FlutingTxt = "瓦纸";
                 LinerTxt = "里纸";
-                ErrorTxt = "错误";
+                ErrorTxt = "N.A.";
                 ManualTxt = "手动";
                 AutomaticTxt = "自动";
             }
@@ -314,7 +314,7 @@ namespace ElApp.ViewModels
             {
                 FlutingTxt = "Fluting";
                 LinerTxt = "Liner";
-                ErrorTxt = "Error";
+                ErrorTxt = "N.A.";
                 ManualTxt = "Manual";
                 AutomaticTxt = "Automatic";
             }
@@ -413,7 +413,7 @@ namespace ElApp.ViewModels
         {
             FlutingTxt = "瓦纸";
             LinerTxt = "里纸";
-            ErrorTxt = "错误";
+            ErrorTxt = "N.A.";
             ManualTxt = "手动";
             AutomaticTxt = "自动";
         }
@@ -422,7 +422,7 @@ namespace ElApp.ViewModels
         {
             FlutingTxt = "Fluting";
             LinerTxt = "Liner";
-            ErrorTxt = "Error";
+            ErrorTxt = "N.A.";
             ManualTxt = "Manual";
             AutomaticTxt = "Automatic";
         }

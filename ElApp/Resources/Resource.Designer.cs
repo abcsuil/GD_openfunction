@@ -1557,6 +1557,15 @@ namespace ElApp.Resources {
         /// <summary>
         ///   查找类似  的本地化字符串。
         /// </summary>
+        public static string SensorValueSwitch {
+            get {
+                return ResourceManager.GetString("SensorValueSwitch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
         public static string ServiceFuncBtn {
             get {
                 return ResourceManager.GetString("ServiceFuncBtn", resourceCulture);

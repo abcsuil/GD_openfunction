@@ -26,9 +26,9 @@ namespace ElApp.PlcService
 
         public float SoftLimitInt32 { get; private set; }
 
-        public ushort FlutingActDelay { get; private set; }
+        public float FlutingActDelay { get; private set; }
 
-        public ushort LinerActDelay { get; private set; }
+        public float LinerActDelay { get; private set; }
 
         public float FlutLinerBreakWidth { get; private set; }
 
@@ -36,7 +36,7 @@ namespace ElApp.PlcService
 
         public ushort SamplingFreq { get; private set; }
 
-        public ushort SamplingTime { get; private set; }
+        public float SamplingTime { get; private set; }
 
         public bool FlutingRvsDirection { get; private set; }
 
@@ -46,7 +46,7 @@ namespace ElApp.PlcService
 
 
         // Functions
-        partial void ParamSettingViewRefreshValues(byte[] VDF000_VDF046, byte[] VDF500_VDF524, byte[] VW650_VW652, byte[] VB2200_VW2214, byte[] VB2250, byte[] VDF2300_VDF2304)
+        partial void ParamSettingViewRefreshValues(byte[] VDF000_VDF046, byte[] VDF500_VDF524, byte[] VW650_VW652, byte[] VB2200_VW2224, byte[] VB2250, byte[] VDF2300_VDF2304)
         {
             MechLimitBlock = Boolean.GetValue(VDF000_VDF046.Skip(16).Take(1).ToArray()[0], 4);
             SoftLimitBlock = Boolean.GetValue(VDF000_VDF046.Skip(17).Take(1).ToArray()[0], 5);
@@ -55,12 +55,12 @@ namespace ElApp.PlcService
             SoftLimitInt31 = Real.FromByteArray(VDF500_VDF524.Skip(4).Take(4).ToArray());
             SoftLimitExt32 = Real.FromByteArray(VDF500_VDF524.Skip(8).Take(4).ToArray());
             SoftLimitInt32 = Real.FromByteArray(VDF500_VDF524.Skip(12).Take(4).ToArray());
-            FlutingActDelay = Word.FromByteArray(VB2200_VW2214.Skip(12).Take(2).ToArray());
-            LinerActDelay = Word.FromByteArray(VB2200_VW2214.Skip(14).Take(2).ToArray());
+            FlutingActDelay = Real.FromByteArray(VB2200_VW2224.Skip(12).Take(4).ToArray());
+            LinerActDelay = Real.FromByteArray(VB2200_VW2224.Skip(16).Take(4).ToArray());
             FlutLinerBreakWidth = Real.FromByteArray(VDF2300_VDF2304.Skip(4).Take(4).ToArray());
             ObjectWidthFilterValue = Real.FromByteArray(VDF500_VDF524.Skip(24).Take(4).ToArray());
             SamplingFreq = Word.FromByteArray(VW650_VW652.Skip(0).Take(2).ToArray());
-            SamplingTime = Word.FromByteArray(VW650_VW652.Skip(2).Take(2).ToArray());
+            SamplingTime = Real.FromByteArray(VB2200_VW2224.Skip(24).Take(4).ToArray());
             FlutingRvsDirection = Boolean.GetValue(VB2250.Skip(0).Take(1).ToArray()[0], 1);
             LinerRvsDirection = Boolean.GetValue(VB2250.Skip(0).Take(1).ToArray()[0], 2);
             GlueDamHsMoveRange = Real.FromByteArray(VDF2300_VDF2304.Skip(0).Take(4).ToArray());
@@ -124,7 +124,7 @@ namespace ElApp.PlcService
             });
         }
 
-        public Task WriteFlutingActDelay(ushort value)
+        public Task WriteFlutingActDelay(float value)
         {
             return Task.Run(() =>
             {
@@ -132,11 +132,11 @@ namespace ElApp.PlcService
             });
         }
 
-        public Task WriteLinerActDelay(ushort value)
+        public Task WriteLinerActDelay(float value)
         {
             return Task.Run(() =>
             {
-                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 2214, value, -1);
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 2216, value, -1);
             });
         }
 
@@ -164,11 +164,11 @@ namespace ElApp.PlcService
             });
         }
 
-        public Task WriteSamplingTime(ushort value)
+        public Task WriteSamplingTime(float value)
         {
             return Task.Run(() =>
             {
-                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 652, value, -1);
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 2224, value, -1);
             });
         }
 

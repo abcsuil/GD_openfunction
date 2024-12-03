@@ -9,11 +9,7 @@ namespace ElApp.PlcService
     public partial class S7PlcService : IPlcService
     {
         // Fields
-        private bool upArrowOffFlag;
-        private bool downArrowOffFlag;
-        private bool setDrAutoOffFlag;
-        private bool setDrCtrgOffFlag;
-        private bool setDrManOffFlag;
+        //private bool upArrowOffFlag;
 
 
         // Properties
@@ -40,246 +36,252 @@ namespace ElApp.PlcService
 
         public async Task WriteSetDrAutoOn()
         {
-            if (!setDrAutoOffFlag)
+            await Task.Run(() =>
             {
-                await Task.Run(() =>
+                List<DataItem> dataItems = new List<DataItem>();
+                dataItems.Add(new DataItem
                 {
-                    List<DataItem> dataItems = new List<DataItem>();
-                    dataItems.Add(new DataItem
-                    {
-                        DataType = DataType.DataBlock,
-                        VarType = VarType.Bit,
-                        DB = 1,
-                        BitAdr = 3,
-                        Count = 1,
-                        StartByteAdr = 205,
-                        Value = false
-                    });
-
-                    dataItems.Add(new DataItem
-                    {
-                        DataType = DataType.DataBlock,
-                        VarType = VarType.Bit,
-                        DB = 1,
-                        BitAdr = 0,
-                        Count = 1,
-                        StartByteAdr = 205,
-                        Value = true
-                    });
-
-                    dataItems.Add(new DataItem
-                    {
-                        DataType = DataType.DataBlock,
-                        VarType = VarType.Bit,
-                        DB = 1,
-                        BitAdr = 1,
-                        Count = 1,
-                        StartByteAdr = 205,
-                        Value = false
-                    });
-
-                    dataItems.Add(new DataItem
-                    {
-                        DataType = DataType.DataBlock,
-                        VarType = VarType.Bit,
-                        DB = 1,
-                        BitAdr = 2,
-                        Count = 1,
-                        StartByteAdr = 205,
-                        Value = false
-                    });
-
-                    s7Protocol.WriteToPlc(dataItems);
+                    DataType = DataType.DataBlock,
+                    VarType = VarType.Bit,
+                    DB = 1,
+                    BitAdr = 3,
+                    Count = 1,
+                    StartByteAdr = 205,
+                    Value = false
                 });
-            }
+
+                dataItems.Add(new DataItem
+                {
+                    DataType = DataType.DataBlock,
+                    VarType = VarType.Bit,
+                    DB = 1,
+                    BitAdr = 0,
+                    Count = 1,
+                    StartByteAdr = 205,
+                    Value = true
+                });
+
+                dataItems.Add(new DataItem
+                {
+                    DataType = DataType.DataBlock,
+                    VarType = VarType.Bit,
+                    DB = 1,
+                    BitAdr = 1,
+                    Count = 1,
+                    StartByteAdr = 205,
+                    Value = false
+                });
+
+                dataItems.Add(new DataItem
+                {
+                    DataType = DataType.DataBlock,
+                    VarType = VarType.Bit,
+                    DB = 1,
+                    BitAdr = 2,
+                    Count = 1,
+                    StartByteAdr = 205,
+                    Value = false
+                });
+
+                s7Protocol.WriteToPlc(dataItems);
+            });
         }
 
         public async Task WriteSetDrAutoOff()
         {
-            setDrAutoOffFlag = true;
-
             await Task.Run(() =>
             {
-                Thread.Sleep(100);
+                Thread.Sleep(200);
                 s7Protocol.WriteToPLC(DataType.DataBlock, 1, 205, true, 3);
-                Thread.Sleep(100);
+                //Thread.Sleep(100);
             });
-
-            setDrAutoOffFlag = false;
         }
 
         public async Task WriteSetDrCtrgOn()
         {
-            if (!setDrCtrgOffFlag)
+            await Task.Run(() =>
             {
-                await Task.Run(() =>
+                List<DataItem> dataItems = new List<DataItem>();
+                dataItems.Add(new DataItem
                 {
-                    List<DataItem> dataItems = new List<DataItem>();
-                    dataItems.Add(new DataItem
-                    {
-                        DataType = DataType.DataBlock,
-                        VarType = VarType.Bit,
-                        DB = 1,
-                        BitAdr = 3,
-                        Count = 1,
-                        StartByteAdr = 205,
-                        Value = false
-                    });
-
-                    dataItems.Add(new DataItem
-                    {
-                        DataType = DataType.DataBlock,
-                        VarType = VarType.Bit,
-                        DB = 1,
-                        BitAdr = 0,
-                        Count = 1,
-                        StartByteAdr = 205,
-                        Value = false
-                    });
-
-                    dataItems.Add(new DataItem
-                    {
-                        DataType = DataType.DataBlock,
-                        VarType = VarType.Bit,
-                        DB = 1,
-                        BitAdr = 1,
-                        Count = 1,
-                        StartByteAdr = 205,
-                        Value = true
-                    });
-
-                    dataItems.Add(new DataItem
-                    {
-                        DataType = DataType.DataBlock,
-                        VarType = VarType.Bit,
-                        DB = 1,
-                        BitAdr = 2,
-                        Count = 1,
-                        StartByteAdr = 205,
-                        Value = false
-                    });
-
-                    s7Protocol.WriteToPlc(dataItems);
+                    DataType = DataType.DataBlock,
+                    VarType = VarType.Bit,
+                    DB = 1,
+                    BitAdr = 3,
+                    Count = 1,
+                    StartByteAdr = 205,
+                    Value = false
                 });
-            }
+
+                dataItems.Add(new DataItem
+                {
+                    DataType = DataType.DataBlock,
+                    VarType = VarType.Bit,
+                    DB = 1,
+                    BitAdr = 0,
+                    Count = 1,
+                    StartByteAdr = 205,
+                    Value = false
+                });
+
+                dataItems.Add(new DataItem
+                {
+                    DataType = DataType.DataBlock,
+                    VarType = VarType.Bit,
+                    DB = 1,
+                    BitAdr = 1,
+                    Count = 1,
+                    StartByteAdr = 205,
+                    Value = true
+                });
+
+                dataItems.Add(new DataItem
+                {
+                    DataType = DataType.DataBlock,
+                    VarType = VarType.Bit,
+                    DB = 1,
+                    BitAdr = 2,
+                    Count = 1,
+                    StartByteAdr = 205,
+                    Value = false
+                });
+
+                s7Protocol.WriteToPlc(dataItems);
+            });
         }
 
         public async Task WriteSetDrCtrgOff()
         {
-            setDrCtrgOffFlag = true;
-
             await Task.Run(() =>
             {
-                Thread.Sleep(100);
+                Thread.Sleep(200);
                 s7Protocol.WriteToPLC(DataType.DataBlock, 1, 205, true, 3);
-                Thread.Sleep(100);
+                //Thread.Sleep(100);
             });
-
-            setDrCtrgOffFlag = false;
         }
 
         public async Task WriteSetDrManOn()
         {
-            if (!setDrManOffFlag)
+            await Task.Run(() =>
             {
-                await Task.Run(() =>
+                List<DataItem> dataItems = new List<DataItem>();
+                dataItems.Add(new DataItem
                 {
-                    List<DataItem> dataItems = new List<DataItem>();
-                    dataItems.Add(new DataItem
-                    {
-                        DataType = DataType.DataBlock,
-                        VarType = VarType.Bit,
-                        DB = 1,
-                        BitAdr = 3,
-                        Count = 1,
-                        StartByteAdr = 205,
-                        Value = false
-                    });
-
-                    dataItems.Add(new DataItem
-                    {
-                        DataType = DataType.DataBlock,
-                        VarType = VarType.Bit,
-                        DB = 1,
-                        BitAdr = 0,
-                        Count = 1,
-                        StartByteAdr = 205,
-                        Value = false
-                    });
-
-                    dataItems.Add(new DataItem
-                    {
-                        DataType = DataType.DataBlock,
-                        VarType = VarType.Bit,
-                        DB = 1,
-                        BitAdr = 1,
-                        Count = 1,
-                        StartByteAdr = 205,
-                        Value = false
-                    });
-
-                    dataItems.Add(new DataItem
-                    {
-                        DataType = DataType.DataBlock,
-                        VarType = VarType.Bit,
-                        DB = 1,
-                        BitAdr = 2,
-                        Count = 1,
-                        StartByteAdr = 205,
-                        Value = true
-                    });
-
-                    s7Protocol.WriteToPlc(dataItems);
+                    DataType = DataType.DataBlock,
+                    VarType = VarType.Bit,
+                    DB = 1,
+                    BitAdr = 3,
+                    Count = 1,
+                    StartByteAdr = 205,
+                    Value = false
                 });
-            }
+
+                dataItems.Add(new DataItem
+                {
+                    DataType = DataType.DataBlock,
+                    VarType = VarType.Bit,
+                    DB = 1,
+                    BitAdr = 0,
+                    Count = 1,
+                    StartByteAdr = 205,
+                    Value = false
+                });
+
+                dataItems.Add(new DataItem
+                {
+                    DataType = DataType.DataBlock,
+                    VarType = VarType.Bit,
+                    DB = 1,
+                    BitAdr = 1,
+                    Count = 1,
+                    StartByteAdr = 205,
+                    Value = false
+                });
+
+                dataItems.Add(new DataItem
+                {
+                    DataType = DataType.DataBlock,
+                    VarType = VarType.Bit,
+                    DB = 1,
+                    BitAdr = 2,
+                    Count = 1,
+                    StartByteAdr = 205,
+                    Value = true
+                });
+
+                s7Protocol.WriteToPlc(dataItems);
+            });
         }
 
         public async Task WriteSetDrManOff()
         {
-            setDrManOffFlag = true;
-
             await Task.Run(() =>
             {
-                Thread.Sleep(100);
+                Thread.Sleep(200);
                 s7Protocol.WriteToPLC(DataType.DataBlock, 1, 205, true, 3);
-                Thread.Sleep(100);
+                //Thread.Sleep(100);
             });
-
-            setDrManOffFlag = false;
         }
 
         public async Task WriteUpArrowOn()
         {
-            if (!upArrowOffFlag)
+            //if (!upArrowOffFlag)
+            //{
+            //    await Task.Run(() =>
+            //    {
+            //        List<DataItem> dataItems = new List<DataItem>();
+            //        dataItems.Add(new DataItem
+            //        {
+            //            DataType = DataType.DataBlock,
+            //            VarType = VarType.Bit,
+            //            DB = 1,
+            //            BitAdr = 6,
+            //            Count = 1,
+            //            StartByteAdr = 205,
+            //            Value = true
+            //        });
+
+            //        dataItems.Add(new DataItem
+            //        {
+            //            DataType = DataType.DataBlock,
+            //            VarType = VarType.Bit,
+            //            DB = 1,
+            //            BitAdr = 4,
+            //            Count = 1,
+            //            StartByteAdr = 205,
+            //            Value = true
+            //        });
+
+            //        s7Protocol.WriteToPlc(dataItems);
+            //    });
+            //}
+            await Task.Run(() =>
             {
-                await Task.Run(() =>
+                List<DataItem> dataItems = new List<DataItem>();
+                dataItems.Add(new DataItem
                 {
-                    List<DataItem> dataItems = new List<DataItem>();
-                    dataItems.Add(new DataItem
-                    {
-                        DataType = DataType.DataBlock,
-                        VarType = VarType.Bit,
-                        DB = 1,
-                        BitAdr = 6,
-                        Count = 1,
-                        StartByteAdr = 205,
-                        Value = true
-                    });
-
-                    dataItems.Add(new DataItem
-                    {
-                        DataType = DataType.DataBlock,
-                        VarType = VarType.Bit,
-                        DB = 1,
-                        BitAdr = 4,
-                        Count = 1,
-                        StartByteAdr = 205,
-                        Value = true
-                    });
-
-                    s7Protocol.WriteToPlc(dataItems);
+                    DataType = DataType.DataBlock,
+                    VarType = VarType.Bit,
+                    DB = 1,
+                    BitAdr = 6,
+                    Count = 1,
+                    StartByteAdr = 205,
+                    Value = true
                 });
-            }
+
+                dataItems.Add(new DataItem
+                {
+                    DataType = DataType.DataBlock,
+                    VarType = VarType.Bit,
+                    DB = 1,
+                    BitAdr = 4,
+                    Count = 1,
+                    StartByteAdr = 205,
+                    Value = true
+                });
+
+                s7Protocol.WriteToPlc(dataItems);
+            });
         }
 
         //public async void WriteUpArrowOffAsync()
@@ -314,11 +316,11 @@ namespace ElApp.PlcService
 
         public async Task WriteUpArrowOff()
         {
-            upArrowOffFlag = true;
+            //upArrowOffFlag = true;
 
             await Task.Run(() =>
             {
-                Thread.Sleep(100);
+                Thread.Sleep(200);
                 List<DataItem> dataItems = new List<DataItem>();
                 dataItems.Add(new DataItem
                 {
@@ -343,53 +345,48 @@ namespace ElApp.PlcService
                 });
 
                 s7Protocol.WriteToPlc(dataItems);
-                Thread.Sleep(100);
+                //Thread.Sleep(100);
             });
 
-            upArrowOffFlag = false;
+            //upArrowOffFlag = false;
         }
 
         public async Task WriteDownArrowOn()
         {
-            if (!downArrowOffFlag)
+            await Task.Run(() =>
             {
-                await Task.Run(() =>
+                List<DataItem> dataItems = new List<DataItem>();
+                dataItems.Add(new DataItem
                 {
-                    List<DataItem> dataItems = new List<DataItem>();
-                    dataItems.Add(new DataItem
-                    {
-                        DataType = DataType.DataBlock,
-                        VarType = VarType.Bit,
-                        DB = 1,
-                        BitAdr = 6,
-                        Count = 1,
-                        StartByteAdr = 205,
-                        Value = true
-                    });
-
-                    dataItems.Add(new DataItem
-                    {
-                        DataType = DataType.DataBlock,
-                        VarType = VarType.Bit,
-                        DB = 1,
-                        BitAdr = 5,
-                        Count = 1,
-                        StartByteAdr = 205,
-                        Value = true
-                    });
-
-                    s7Protocol.WriteToPlc(dataItems);
+                    DataType = DataType.DataBlock,
+                    VarType = VarType.Bit,
+                    DB = 1,
+                    BitAdr = 6,
+                    Count = 1,
+                    StartByteAdr = 205,
+                    Value = true
                 });
-            }
+
+                dataItems.Add(new DataItem
+                {
+                    DataType = DataType.DataBlock,
+                    VarType = VarType.Bit,
+                    DB = 1,
+                    BitAdr = 5,
+                    Count = 1,
+                    StartByteAdr = 205,
+                    Value = true
+                });
+
+                s7Protocol.WriteToPlc(dataItems);
+            });
         }
 
         public async Task WriteDownArrowOff()
         {
-            downArrowOffFlag = true;
-
             await Task.Run(() =>
             {
-                Thread.Sleep(100);
+                Thread.Sleep(200);
                 List<DataItem> dataItems = new List<DataItem>();
                 dataItems.Add(new DataItem
                 {
@@ -414,10 +411,8 @@ namespace ElApp.PlcService
                 });
 
                 s7Protocol.WriteToPlc(dataItems);
-                Thread.Sleep(100);
+                //Thread.Sleep(100);
             });
-
-            downArrowOffFlag = false;
         }
     }
 }

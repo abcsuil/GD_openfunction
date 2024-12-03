@@ -1,7 +1,9 @@
-﻿using System;
+﻿using ElApp.Extensions;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
@@ -23,6 +25,14 @@ namespace ElApp.Views.DynamicBtnView
         public DynBtnGlueDamView()
         {
             InitializeComponent();
+        }
+
+        private void OneClickCalibBtn_Click(object sender, RoutedEventArgs e)
+        {
+            OneClickCalibBtn.IsEnabled = false;
+            DispatcherHelper.DoEvents();
+            Thread.Sleep(500);
+            OneClickCalibBtn.IsEnabled = true;
         }
     }
 }

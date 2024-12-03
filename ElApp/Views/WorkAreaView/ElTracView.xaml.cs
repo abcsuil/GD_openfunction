@@ -1,4 +1,7 @@
-﻿using System.Windows;
+﻿using ElApp.Extensions;
+using System;
+using System.Threading;
+using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
@@ -10,6 +13,7 @@ namespace ElApp.Views.WorkAreaView
     /// </summary>
     public partial class ElTracView : UserControl
     {
+        // Ctor
         public ElTracView()
         {
             InitializeComponent();
@@ -17,6 +21,8 @@ namespace ElApp.Views.WorkAreaView
             RemoveButtonStylus();
         }
 
+
+        // Functions
         private void RemoveButtonStylus()
         {
             ButtonBase[] buttons = new ButtonBase[]
@@ -36,14 +42,52 @@ namespace ElApp.Views.WorkAreaView
             }
         }
 
-        private void Increase(object sender, RoutedEventArgs e)
+        //DateTime lastClickTime = DateTime.Now;
+        //object obj = new object();
+        //int i = 0;
+
+        private void UpBtn_Click(object sender, RoutedEventArgs e)
         {
-            //PART_Slider.Value++;
+            ElTracUpBtn.IsEnabled = false;
+            DispatcherHelper.DoEvents();
+            //var t = (DateTime.Now - lastClickTime).TotalMilliseconds;
+            //i++;
+            //lastClickTime = DateTime.Now;
+            //System.Diagnostics.Debug.Print(t + "," + i + ";" + DateTime.Now);
+            Thread.Sleep(500);
+            ElTracUpBtn.IsEnabled = true;
         }
 
-        private void Decrease(object sender, RoutedEventArgs e)
+        private void DownBtn_Click(object sender, RoutedEventArgs e)
         {
-            //PART_Slider.Value--;
+            ElTracDownBtn.IsEnabled = false;
+            DispatcherHelper.DoEvents();
+            Thread.Sleep(500);
+            ElTracDownBtn.IsEnabled = true;
+        }
+
+        private void SetFlutingDrManBtn_Click(object sender, RoutedEventArgs e)
+        {
+            SetFlutingDrManBtn.IsEnabled = false;
+            DispatcherHelper.DoEvents();
+            Thread.Sleep(500);
+            SetFlutingDrManBtn.IsEnabled = true;
+        }
+
+        private void SetFlutingDrCtrg_Click(object sender, RoutedEventArgs e)
+        {
+            SetFlutingDrCtrg.IsEnabled = false;
+            DispatcherHelper.DoEvents();
+            Thread.Sleep(500);
+            SetFlutingDrCtrg.IsEnabled = true;
+        }
+
+        private void SetFlutingDrAutoBtn_Click(object sender, RoutedEventArgs e)
+        {
+            SetFlutingDrAutoBtn.IsEnabled = false;
+            DispatcherHelper.DoEvents();
+            Thread.Sleep(500);
+            SetFlutingDrAutoBtn.IsEnabled= true;
         }
     }
 }

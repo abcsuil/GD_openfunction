@@ -24,9 +24,9 @@ namespace ElApp.PlcService
 
         public float SoftLimitInt32 { get; }
 
-        public ushort FlutingActDelay { get; }
+        public float FlutingActDelay { get; }
 
-        public ushort LinerActDelay { get; }
+        public float LinerActDelay { get; }
 
         public float FlutLinerBreakWidth { get; }
 
@@ -34,7 +34,7 @@ namespace ElApp.PlcService
 
         public ushort SamplingFreq { get; }
 
-        public ushort SamplingTime { get; }
+        public float SamplingTime { get; }
 
         public bool FlutingRvsDirection { get; }
 
@@ -56,9 +56,9 @@ namespace ElApp.PlcService
 
         Task WriteSoftLimitInt32(float value);
 
-        Task WriteFlutingActDelay(ushort value);
+        Task WriteFlutingActDelay(float value);
 
-        Task WriteLinerActDelay(ushort value);
+        Task WriteLinerActDelay(float value);
 
         Task WriteFlutLinerBreakWidth(float value);
 
@@ -66,7 +66,7 @@ namespace ElApp.PlcService
 
         Task WriteSamplingFreq(ushort value);
 
-        Task WriteSamplingTime(ushort value);
+        Task WriteSamplingTime(float value);
 
         Task WriteFlutingRvsDirection(bool value);
 

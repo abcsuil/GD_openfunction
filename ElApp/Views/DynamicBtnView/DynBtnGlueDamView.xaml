@@ -11,10 +11,12 @@
              d:DesignWidth="140">
     <DockPanel LastChildFill="False"
                Background="#9B9B9B">
-        <elbtn:ElLedPushButton DockPanel.Dock="Top"
+        <elbtn:ElLedPushButton Name="OneClickCalibBtn"
+                               DockPanel.Dock="Top"
                                Height="110"
                                Width="110"
                                Margin="10"
+                               Click="OneClickCalibBtn_Click"
                                Led="{Binding OneClickCalibLed}"
                                PressChangedOnCommand="{Binding OneClickCalibOnCommand}"
                                PressChangedOffCommand="{Binding OneClickCalibOffCommand}"

@@ -693,4 +693,7 @@
   <data name="SensorSettingView" xml:space="preserve">
     <value>传感器设定</value>
   </data>
+  <data name="SensorValueSwitch" xml:space="preserve">
+    <value>主页传感器值显示</value>
+  </data>
 </root>

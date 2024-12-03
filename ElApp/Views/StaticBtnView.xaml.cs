@@ -1,4 +1,6 @@
-﻿using System.Windows.Controls;
+﻿using ElApp.Extensions;
+using System.Threading;
+using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 
@@ -32,6 +34,14 @@ namespace ElApp.Views
                 Stylus.SetIsTapFeedbackEnabled(item, false);
                 Stylus.SetIsTouchFeedbackEnabled(item, false);
             }
+        }
+
+        private void ResetBtn_Click(object sender, System.Windows.RoutedEventArgs e)
+        {
+            ResetBtn.IsEnabled = false;
+            DispatcherHelper.DoEvents();
+            Thread.Sleep(500);
+            ResetBtn.IsEnabled = true;
         }
     }
 }

@@ -699,4 +699,7 @@ Alarm</value>
   <data name="SensorSettingView" xml:space="preserve">
     <value>Sensor Setting</value>
   </data>
+  <data name="SensorValueSwitch" xml:space="preserve">
+    <value>Sensor value switch</value>
+  </data>
 </root>

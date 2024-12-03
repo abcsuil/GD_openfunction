@@ -7,7 +7,7 @@ namespace ElApp.PlcService
     public partial class S7PlcService : IPlcService
     {
         // Fields
-        private bool resetOffFlag;
+        //private bool resetOffFlag;
 
         // Properties
         public bool BtnLedElCusMode { get; private set; }
@@ -21,27 +21,20 @@ namespace ElApp.PlcService
 
         public async Task WriteResetOn()
         {
-            if (!resetOffFlag)
+            await Task.Run(() =>
             {
-                await Task.Run(() =>
-                {
-                    s7Protocol.WriteToPLC(DataType.DataBlock, 1, 2405, true, 2);
-                });
-            }
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 2405, true, 2);
+            });
         }
 
         public async Task WriteResetOff()
         {
-            setDrAutoOffFlag = true;
-
             await Task.Run(() =>
             {
-                Thread.Sleep(100);
+                Thread.Sleep(200);
                 s7Protocol.WriteToPLC(DataType.DataBlock, 1, 2405, false, 2);
-                Thread.Sleep(100);
+                //Thread.Sleep(100);
             });
-
-            setDrAutoOffFlag = false;
         }
 
         public Task WriteTilingPaper(bool value)

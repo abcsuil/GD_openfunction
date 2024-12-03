@@ -19,9 +19,9 @@ namespace ElApp.PlcService
         partial void ElTracViewRefreshValues(byte[] VB155, byte[] VDF2500_VDF2514);
         partial void GlueDamViewRefreshValues(byte[] VDF000_VDF046, byte[] VDF250_VDF254, byte[] VDF302_VDF322, byte[] VDF388, byte[] VDF424, byte[] VDF438);
 
-        partial void AlarmDataRefreshValues(byte[] VDF000_VDF046, byte[] VB2200_VW2214, byte[] VB2403_VB2404, byte[] IB0_IB2);
+        partial void AlarmDataRefreshValues(byte[] VDF000_VDF046, byte[] VB2200_VW2224, byte[] VB2403_VB2404, byte[] IB0_IB2);
 
-        partial void ParamSettingViewRefreshValues(byte[] VDF000_VDF046, byte[] VDF500_VDF524, byte[] VW650_VW652, byte[] VB2200_VW2214, byte[] VB2250, byte[] VDF2300_VDF2304);
+        partial void ParamSettingViewRefreshValues(byte[] VDF000_VDF046, byte[] VDF500_VDF524, byte[] VW650_VW652, byte[] VB2200_VW2224, byte[] VB2250, byte[] VDF2300_VDF2304);
 
         partial void ParamSetting2ViewRefreshValues(byte[] VW100_VW102, byte[] VW200_VW202, byte[] VDF302_VDF322);
 
@@ -31,7 +31,7 @@ namespace ElApp.PlcService
 
         partial void ServiceFuncViewRefreshValues(byte[] IB0_IB2, byte[] QB0_QB1, byte[] VB2403_VB2404, byte[] VDF2500_VDF2514);
 
-        partial void ServiceFuncTrendViewRefreshValues(byte[] VB2200_VW2214);
+        partial void ServiceFuncTrendViewRefreshValues(byte[] VB2200_VW2224);
 
         partial void HeaderViewRefreshValues(byte[] VDF000_VDF046, byte[] VW662, byte[] VB2403_VB2404);
 
@@ -50,7 +50,7 @@ namespace ElApp.PlcService
         public S7PlcService()
         {
             timer = new System.Timers.Timer();
-            timer.Interval = 200;
+            timer.Interval = 500;
             timer.Elapsed += OnTimerElapsed;
         }
 
@@ -129,7 +129,7 @@ namespace ElApp.PlcService
                     var VW640_VW642 = DataItemsHelper.dataItems2[1].Value as byte[];
                     var VW650_VW652 = DataItemsHelper.dataItems2[2].Value as byte[];
                     var VW662 = DataItemsHelper.dataItems2[3].Value as byte[];
-                    var VB2200_VW2214 = DataItemsHelper.dataItems2[4].Value as byte[];
+                    var VB2200_VW2224 = DataItemsHelper.dataItems2[4].Value as byte[];
                     var VB2250 = DataItemsHelper.dataItems2[5].Value as byte[];
                     var VDF2300_VDF2304 = DataItemsHelper.dataItems2[6].Value as byte[];
                     var VB2403_VB2404 = DataItemsHelper.dataItems2[7].Value as byte[];
@@ -139,13 +139,13 @@ namespace ElApp.PlcService
 
                     ElTracViewRefreshValues(VB155, VDF2500_VDF2514);
                     GlueDamViewRefreshValues(VDF000_VDF046, VDF250_VDF254, VDF302_VDF322, VDF388, VDF424, VDF438);
-                    AlarmDataRefreshValues(VDF000_VDF046, VB2200_VW2214, VB2403_VB2404, IB0_IB2);
-                    ParamSettingViewRefreshValues(VDF000_VDF046, VDF500_VDF524, VW650_VW652, VB2200_VW2214, VB2250, VDF2300_VDF2304);
+                    AlarmDataRefreshValues(VDF000_VDF046, VB2200_VW2224, VB2403_VB2404, IB0_IB2);
+                    ParamSettingViewRefreshValues(VDF000_VDF046, VDF500_VDF524, VW650_VW652, VB2200_VW2224, VB2250, VDF2300_VDF2304);
                     ParamSetting2ViewRefreshValues(VW100_VW102, VW120_VW122, VDF302_VDF322);
                     SensorSettingViewRefreshValues(VDF000_VDF046, VDF500_VDF524);
                     GlueDamSimulationViewRefreshValues(VDF000_VDF046, VW640_VW642);
                     ServiceFuncViewRefreshValues(IB0_IB2, QB0_QB1, VB2403_VB2404, VDF2500_VDF2514);
-                    ServiceFuncTrendViewRefreshValues(VB2200_VW2214);
+                    ServiceFuncTrendViewRefreshValues(VB2200_VW2224);
                     HeaderViewRefreshValues(VDF000_VDF046, VW662, VB2403_VB2404);
                     StaticBtnViewRefreshValues(VB2403_VB2404);
                 }

@@ -48,12 +48,12 @@ namespace ElApp.ViewModels.DynamicBtnViewModel
 
         private void OneClickCalibOn()
         {
-            this.plcService.WriteOneClickCalib(true);
+            this.plcService.WriteOneClickCalibOn();
         }
 
         private void OneClickCalibOff()
         {
-            this.plcService.WriteOneClickCalib(false);
+            this.plcService.WriteOneClickCalibOff();
         }
     }
 }

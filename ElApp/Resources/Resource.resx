@@ -673,4 +673,7 @@
   <data name="SensorSettingView" xml:space="preserve">
     <value></value>
   </data>
+  <data name="SensorValueSwitch" xml:space="preserve">
+    <value></value>
+  </data>
 </root>

@@ -1,4 +1,8 @@
-﻿using System.Windows;
+﻿using ElApp.Extensions;
+using ElApp.Shared.Events;
+using Prism.Events;
+using System.Threading;
+using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Data;
@@ -11,10 +15,18 @@ namespace ElApp.Views.WorkAreaView
     /// </summary>
     public partial class GlueDamView : UserControl
     {
+        // Fields
+        private IEventAggregator eventAggregator;
+
+
         // Ctor
-        public GlueDamView()
+        public GlueDamView(IEventAggregator eventAggregator)
         {
             InitializeComponent();
+
+            this.eventAggregator = eventAggregator;
+            this.eventAggregator.GetEvent<ToggleMsgEvent>().Subscribe(SensorValueVisOn, arg => arg.Code == 200);
+            this.eventAggregator.GetEvent<ToggleMsgEvent>().Subscribe(SensorValueVisOff, arg => arg.Code == 201);
 
             RemoveButtonStylus();
         }
@@ -105,6 +117,54 @@ namespace ElApp.Views.WorkAreaView
                 Keyboard.ClearFocus();
                 Keyboard.Focus((IInputElement)tb.Parent);
             }
+        }
+
+        private void SensorValueVisOn(ToggleMsgModel model)
+        {
+            CpDrSideSensorValue.Visibility = Visibility.Visible;
+            CpOpSideSensorValue.Visibility = Visibility.Visible;
+            DrImg.Visibility = Visibility.Collapsed;
+            OpImg.Visibility = Visibility.Collapsed;
+        }
+
+        private void SensorValueVisOff(ToggleMsgModel model)
+        {
+            CpDrSideSensorValue.Visibility = Visibility.Collapsed;
+            CpOpSideSensorValue.Visibility = Visibility.Collapsed;
+            DrImg.Visibility = Visibility.Visible;
+            OpImg.Visibility = Visibility.Visible;
+        }
+
+        private void DrSidePlatePlusBtn_Click(object sender, RoutedEventArgs e)
+        {
+            DrSidePlatePlusBtn.IsEnabled = false;
+            DispatcherHelper.DoEvents();
+            Thread.Sleep(500);
+            DrSidePlatePlusBtn.IsEnabled = true;
+        }
+
+        private void DrSidePlateMinusBtn_Click(object sender, RoutedEventArgs e)
+        {
+            DrSidePlateMinusBtn.IsEnabled = false;
+            DispatcherHelper.DoEvents();
+            Thread.Sleep(500);
+            DrSidePlateMinusBtn.IsEnabled = true;
+        }
+
+        private void OpSidePlateMinusBtn_Click(object sender, RoutedEventArgs e)
+        {
+            OpSidePlateMinusBtn.IsEnabled = false;
+            DispatcherHelper.DoEvents();
+            Thread.Sleep(500);
+            OpSidePlateMinusBtn.IsEnabled = true;
+        }
+
+        private void OpSidePlatePlusBtn_Click(object sender, RoutedEventArgs e)
+        {
+            OpSidePlatePlusBtn.IsEnabled = false;
+            DispatcherHelper.DoEvents();
+            Thread.Sleep(500);
+            OpSidePlatePlusBtn.IsEnabled = true;
         }
     }
 }

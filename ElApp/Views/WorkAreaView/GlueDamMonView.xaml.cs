@@ -3,6 +3,7 @@ using ElApp.Services.MsgBox;
 using ElApp.Shared.Events;
 using Prism.Events;
 using System;
+using System.Configuration;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Forms;
@@ -193,8 +194,11 @@ namespace ElApp.Views.WorkAreaView
                 {
                     struLogInfo = new CHCNetSDK.NET_DVR_USER_LOGIN_INFO();
 
+                    var config = ConfigurationManager.OpenExeConfiguration(ConfigurationUserLevel.None);
+                    string nvrip = config.AppSettings.Settings["nvrip"].Value;
+
                     // IP
-                    byte[] byIP = System.Text.Encoding.Default.GetBytes("192.168.80.200");
+                    byte[] byIP = System.Text.Encoding.Default.GetBytes(nvrip);
                     struLogInfo.sDeviceAddress = new byte[129];
                     byIP.CopyTo(struLogInfo.sDeviceAddress, 0);
 

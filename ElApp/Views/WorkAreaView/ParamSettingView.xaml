@@ -15,6 +15,7 @@
 
     <UserControl.Resources>
         <converter:InputNullFloatConverter x:Key="InputNullFloatConverter" />
+        <converter:InputNullFloatSecConverter x:Key="InputNullFloatSecConverter" />
         <converter:InputNullUshortConverter x:Key="InputNullUshortConverter" />
     </UserControl.Resources>
 
@@ -452,15 +453,16 @@
                                  Width="200"
                                  Height="45"
                                  hc:BorderElement.CornerRadius="8"
-                                 GotFocus="TextBox_Ushort_Sec_OnGotFocus"
-                                 LostFocus="TextBox_Ushort_Sec_OnLostFocus"
-                                 KeyUp="TextBox_UShort_Sec_KeyUp"
+                                 GotFocus="TextBox_Float_Sec_OnGotFocus"
+                                 LostFocus="TextBox_Float_Sec_OnLostFocus"
+                                 KeyUp="TextBox_Float_Sec_KeyUp"
                                  HorizontalContentAlignment="Center"
                                  VerticalContentAlignment="Center"
-                                 Text="{Binding FlutingActDelay, Converter={StaticResource InputNullUshortConverter}}"
-                                 range:TextBoxUshortExtensions.UshortRange="True"
-                                 range:TextBoxUshortExtensions.UshortMaximum="500"
-                                 range:TextBoxUshortExtensions.UshortMinimum="0">
+                                 Text="{Binding FlutingActDelay, Converter={StaticResource InputNullFloatSecConverter}, ConverterParameter=1}"
+                                 range:TextBoxFloatExtensions.FloatRange="True"
+                                 range:TextBoxFloatExtensions.FloatMaximum="500.0"
+                                 range:TextBoxFloatExtensions.FloatMinimum="0.0"
+                                 VerticalAlignment="Top">
                             <TextBox.InputBindings>
                                 <KeyBinding Command="{Binding FlutingActDelayEnterCommand}"
                                             CommandParameter="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=TextBox}}"
@@ -469,10 +471,10 @@
                         </TextBox>
                     </Grid>
 
-                    <TextBlock Grid.Column="1"
+                    <!--<TextBlock Grid.Column="1"
                                Text="0.1s"
                                VerticalAlignment="Center"
-                               HorizontalAlignment="Right" />
+                               HorizontalAlignment="Right" />-->
                 </Grid>
 
                 <Grid Margin="0,5"
@@ -524,15 +526,15 @@
                                  Width="200"
                                  Height="45"
                                  hc:BorderElement.CornerRadius="8"
-                                 GotFocus="TextBox_Ushort_Sec_OnGotFocus"
-                                 LostFocus="TextBox_Ushort_Sec_OnLostFocus"
-                                 KeyUp="TextBox_UShort_Sec_KeyUp"
+                                 GotFocus="TextBox_Float_Sec_OnGotFocus"
+                                 LostFocus="TextBox_Float_Sec_OnLostFocus"
+                                 KeyUp="TextBox_Float_Sec_KeyUp"
                                  HorizontalContentAlignment="Center"
                                  VerticalContentAlignment="Center"
-                                 Text="{Binding LinerActDelay, Converter={StaticResource InputNullUshortConverter}}"
-                                 range:TextBoxUshortExtensions.UshortRange="True"
-                                 range:TextBoxUshortExtensions.UshortMaximum="500"
-                                 range:TextBoxUshortExtensions.UshortMinimum="0">
+                                 Text="{Binding LinerActDelay, Converter={StaticResource InputNullFloatSecConverter}, ConverterParameter=1}"
+                                 range:TextBoxFloatExtensions.FloatRange="True"
+                                 range:TextBoxFloatExtensions.FloatMaximum="500.0"
+                                 range:TextBoxFloatExtensions.FloatMinimum="0.0">
                             <TextBox.InputBindings>
                                 <KeyBinding Command="{Binding LinerActDelayEnterCommand}"
                                             CommandParameter="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=TextBox}}"
@@ -541,10 +543,10 @@
                         </TextBox>
                     </Grid>
 
-                    <TextBlock Grid.Column="1"
+                    <!--<TextBlock Grid.Column="1"
                                Text="0.1s"
                                VerticalAlignment="Center"
-                               HorizontalAlignment="Right" />
+                               HorizontalAlignment="Right" />-->
                 </Grid>
 
                 <Grid Margin="0,5"
@@ -810,15 +812,15 @@
                                  BorderThickness="0"
                                  Background="Transparent"
                                  hc:BorderElement.CornerRadius="8"
-                                 GotFocus="TextBox_Ushort_Sec_OnGotFocus"
-                                 LostFocus="TextBox_Ushort_Sec_OnLostFocus"
-                                 KeyUp="TextBox_UShort_Sec_KeyUp"
+                                 GotFocus="TextBox_Float_Sec_OnGotFocus"
+                                 LostFocus="TextBox_Float_Sec_OnLostFocus"
+                                 KeyUp="TextBox_Float_Sec_KeyUp"
                                  HorizontalContentAlignment="Center"
                                  VerticalContentAlignment="Center"
-                                 Text="{Binding SamplingTime, Converter={StaticResource InputNullUshortConverter}}"
-                                 range:TextBoxUshortExtensions.UshortRange="True"
-                                 range:TextBoxUshortExtensions.UshortMaximum="100"
-                                 range:TextBoxUshortExtensions.UshortMinimum="1">
+                                 Text="{Binding SamplingTime, Converter={StaticResource InputNullFloatSecConverter}, ConverterParameter=s}"
+                                 range:TextBoxFloatExtensions.FloatRange="True"
+                                 range:TextBoxFloatExtensions.FloatMaximum="100.0"
+                                 range:TextBoxFloatExtensions.FloatMinimum="1.0">
                             <TextBox.InputBindings>
                                 <KeyBinding Command="{Binding SamplingTimeEnterCommand}"
                                             CommandParameter="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=TextBox}}"
@@ -827,10 +829,10 @@
                         </TextBox>
                     </Grid>
 
-                    <TextBlock Grid.Column="1"
+                    <!--<TextBlock Grid.Column="1"
                                Text="0.1s"
                                VerticalAlignment="Center"
-                               HorizontalAlignment="Right" />
+                               HorizontalAlignment="Right" />-->
                 </Grid>
 
                 <Grid Margin="0,5">
@@ -851,6 +853,26 @@
                                               Style="{StaticResource ElSliderButtonRect}"
                                               Checked="SpeedVisOn"
                                               Unchecked="SpeedVisOff" />
+                </Grid>
+
+                <Grid Margin="0,5">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition />
+                        <ColumnDefinition />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock d:Text="主页传感器值显示"
+                               Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=SensorValueSwitch}"
+                               FontSize="25"
+                               HorizontalAlignment="Left"
+                               VerticalAlignment="Center" />
+                    <sliderBtn:ElSliderButton Grid.Column="1"
+                                              OnLabel="On"
+                                              OffLabel="Off"
+                                              Width="200"
+                                              FontSize="25"
+                                              Style="{StaticResource ElSliderButtonRect}"
+                                              Checked="SensorValueVisOn"
+                                              Unchecked="SensorValueVisOff" />
                 </Grid>
 
                 <Grid Margin="0,5">
@@ -995,18 +1017,6 @@
                              Visibility="Hidden" />
                 </Grid>
 
-                <Grid Margin="0,5">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition />
-                        <ColumnDefinition />
-                    </Grid.ColumnDefinitions>
-                    <TextBlock Text=""
-                               FontSize="25"
-                               HorizontalAlignment="Center"
-                               VerticalAlignment="Center" />
-                    <TextBox Grid.Column="1"
-                             Visibility="Hidden" />
-                </Grid>
             </UniformGrid>
 
             <DockPanel Grid.Column="3"

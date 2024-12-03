@@ -92,7 +92,7 @@ namespace ElApp.Services.Alarm
                 if (item.Condition.Invoke())
                 {
                     //if (null == RealTimeAlarmItems.FirstOrDefault(i => i.Number == item.Number && i.AlarmObject == item.AlarmObject && i.Msg == item.Msg))
-                    if (false == RealTimeAlarmItems.Any<AlarmTextItem>(i => i.Number == item.Number))
+                    if (null == RealTimeAlarmItems.FirstOrDefault(i => i.Number == item.Number))
                     {
                         var it = new AlarmTextItem(item.Number, DateTime.Now.Date.ToString("yyyy/MM/dd"), DateTime.Now.ToString("HH:mm:ss"), item.AlarmObject, item.Msg);
 

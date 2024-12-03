@@ -79,31 +79,6 @@ namespace ElApp.ViewModels
             OnPlcServiceValuesRefreshed(null, EventArgs.Empty);
         }
 
-        private void TilingPaper()
-        {
-            if (FfBtnIsChecked)
-            {
-                this.plcService.WriteTilingPaper(true);
-            }
-            else
-            {
-                this.plcService.WriteTilingPaper(false);
-            }
-        }
-
-        private void BackingPaper()
-        {
-            if (FlBtnIsChecked)
-            {
-                this.plcService.WriteBackingPaper(true);
-            }
-            else
-            {
-                this.plcService.WriteBackingPaper(false);
-            }
-        }
-
-
 
         // Functions
         private void OnPlcServiceValuesRefreshed(object? sender, EventArgs e)
@@ -179,5 +154,29 @@ namespace ElApp.ViewModels
         //    var btn = sender as ToggleBlock;
         //    this.plcService.WriteBackingPaper(false);
         //}
+
+        private void TilingPaper()
+        {
+            if (FfBtnIsChecked)
+            {
+                this.plcService.WriteTilingPaper(true);
+            }
+            else
+            {
+                this.plcService.WriteTilingPaper(false);
+            }
+        }
+
+        private void BackingPaper()
+        {
+            if (FlBtnIsChecked)
+            {
+                this.plcService.WriteBackingPaper(true);
+            }
+            else
+            {
+                this.plcService.WriteBackingPaper(false);
+            }
+        }
     }
 }

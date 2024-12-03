@@ -57,10 +57,12 @@
     <None Remove="Assets\Button\Stop.png" />
     <None Remove="Assets\Button\trend.png" />
     <None Remove="Assets\Button\User_Mgt.png" />
+    <None Remove="Assets\Dr.png" />
     <None Remove="Assets\Language.png" />
     <None Remove="Assets\Login\Password.png" />
     <None Remove="Assets\Login\User.png" />
     <None Remove="Assets\Logo\EL_Logo.png" />
+    <None Remove="Assets\Op.png" />
     <None Remove="Assets\Question.png" />
     <None Remove="Assets\User.png" />
   </ItemGroup>
@@ -135,12 +137,14 @@
     <Resource Include="Assets\Button\Stop.png" />
     <Resource Include="Assets\Button\Trend.png" />
     <Resource Include="Assets\Button\User_Mgt.png" />
+    <Resource Include="Assets\Dr.png" />
     <Resource Include="Assets\Header\Language.png" />
     <Resource Include="Assets\Login\Password.png" />
     <Resource Include="Assets\Login\User.png" />
     <Resource Include="Assets\Logo\EL_Logo.png" />
     <Resource Include="Assets\Header\Question.png" />
     <Resource Include="Assets\Header\User.png" />
+    <Resource Include="Assets\Op.png" />
   </ItemGroup>
 
   <ItemGroup>

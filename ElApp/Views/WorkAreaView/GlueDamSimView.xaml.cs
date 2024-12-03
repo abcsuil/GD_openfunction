@@ -1,4 +1,6 @@
-﻿using System;
+﻿using ElApp.Extensions;
+using System;
+using System.Threading;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
@@ -33,6 +35,38 @@ namespace ElApp.Views.WorkAreaView
                 Stylus.SetIsTapFeedbackEnabled(item, false);
                 Stylus.SetIsTouchFeedbackEnabled(item, false);
             }
+        }
+
+        private void DrSideSimPlusBtn_Click(object sender, System.Windows.RoutedEventArgs e)
+        {
+            DrSideSimPlusBtn.IsEnabled = false;
+            DispatcherHelper.DoEvents();
+            Thread.Sleep(500);
+            DrSideSimPlusBtn.IsEnabled = true;
+        }
+
+        private void DrSideSimMinusBtn_Click(object sender, System.Windows.RoutedEventArgs e)
+        {
+            DrSideSimMinusBtn.IsEnabled = false;
+            DispatcherHelper.DoEvents();
+            Thread.Sleep(500);
+            DrSideSimMinusBtn.IsEnabled = true;
+        }
+
+        private void OpSideSimMinusBtn_Click(object sender, System.Windows.RoutedEventArgs e)
+        {
+            OpSideSimMinusBtn.IsEnabled = false;
+            DispatcherHelper.DoEvents();
+            Thread.Sleep(500);
+            OpSideSimMinusBtn.IsEnabled = true;
+        }
+
+        private void OpSideSimPlusBtn_Click(object sender, System.Windows.RoutedEventArgs e)
+        {
+            OpSideSimPlusBtn.IsEnabled = false;
+            DispatcherHelper.DoEvents();
+            Thread.Sleep(500);
+            OpSideSimPlusBtn.IsEnabled = true;
         }
     }
 }

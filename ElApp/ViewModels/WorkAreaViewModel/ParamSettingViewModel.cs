@@ -26,12 +26,12 @@ namespace ElApp.ViewModels.WorkAreaViewModel
         private float softLimitInt31;
         private float softLimitExt32;
         private float softLimitInt32;
-        private ushort flutingActDelay;
-        private ushort linerActDelay;
+        private float flutingActDelay;
+        private float linerActDelay;
         private float flutLinerBreakWidth;
         private float objectWidthFilterValue;
         private ushort samplingFreq;
-        private ushort samplingTime;
+        private float samplingTime;
         private bool flutingRvsDirection;
         private bool linerRvsDirection;
         private float glueDamHsMoveRange;
@@ -83,13 +83,13 @@ namespace ElApp.ViewModels.WorkAreaViewModel
             set { SetProperty(ref softLimitInt32, value); }
         }
 
-        public ushort FlutingActDelay
+        public float FlutingActDelay
         {
             get { return flutingActDelay; }
             set { SetProperty(ref flutingActDelay, value); }
         }
 
-        public ushort LinerActDelay
+        public float LinerActDelay
         {
             get { return linerActDelay; }
             set { SetProperty(ref linerActDelay, value); }
@@ -113,7 +113,7 @@ namespace ElApp.ViewModels.WorkAreaViewModel
             set { SetProperty(ref samplingFreq, value); }
         }
 
-        public ushort SamplingTime
+        public float SamplingTime
         {
             get { return samplingTime; }
             set { SetProperty(ref samplingTime, value); }
@@ -268,7 +268,7 @@ namespace ElApp.ViewModels.WorkAreaViewModel
             var tbx = obj as TextBox;
             if ("" != tbx.Text)
             {
-                this.plcService.WriteFlutingActDelay(ushort.Parse(tbx.Text));
+                this.plcService.WriteFlutingActDelay(float.Parse(tbx.Text));
             }
         }
 
@@ -277,7 +277,7 @@ namespace ElApp.ViewModels.WorkAreaViewModel
             var tbx = obj as TextBox;
             if ("" != tbx.Text)
             {
-                this.plcService.WriteLinerActDelay(ushort.Parse(tbx.Text));
+                this.plcService.WriteLinerActDelay(float.Parse(tbx.Text));
             }
         }
 
@@ -313,7 +313,7 @@ namespace ElApp.ViewModels.WorkAreaViewModel
             var tbx = obj as TextBox;
             if ("" != tbx.Text)
             {
-                this.plcService.WriteSamplingTime(ushort.Parse(tbx.Text));
+                this.plcService.WriteSamplingTime(float.Parse(tbx.Text));
             }
         }
 

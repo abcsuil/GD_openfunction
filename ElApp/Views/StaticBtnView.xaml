@@ -148,6 +148,7 @@
                                   Width="110"
                                   Height="110"
                                   Margin="10,10,10,0"
+                                  Click="ResetBtn_Click"
                                   Style="{StaticResource ElStdButton}"
                                   PressChangedOnCommand="{Binding ResetOnCommand}"
                                   PressChangedOffCommand="{Binding ResetOffCommand}"

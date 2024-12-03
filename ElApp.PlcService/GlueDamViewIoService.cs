@@ -1,5 +1,6 @@
 ﻿using S7.Net;
 using S7.Net.Types;
+using System.Runtime.InteropServices;
 using Boolean = S7.Net.Types.Boolean;
 
 namespace ElApp.PlcService
@@ -58,35 +59,71 @@ namespace ElApp.PlcService
             CpDrSideSensor = Real.FromByteArray(VDF250_VDF254.Skip(4).Take(4).ToArray());
         }
 
-        public Task WriteDrSidePlatePlus(bool value)
+        public async Task WriteDrSidePlatePlusOn()
         {
-            return Task.Run(() =>
+            await Task.Run(() =>
             {
-                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 429, value, 2);
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 429, true, 2);
             });
         }
 
-        public Task WriteDrSidePlateMinus(bool value)
+        public async Task WriteDrSidePlatePlusOff()
         {
-            return Task.Run(() =>
+            await Task.Run(() =>
             {
-                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 429, value, 3);
+                Thread.Sleep(200);
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 429, false, 2);
             });
         }
 
-        public Task WriteOpSidePlatePlus(bool value)
+        public async Task WriteDrSidePlateMinusOn()
         {
-            return Task.Run(() =>
+            await Task.Run(() =>
             {
-                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 429, value, 0);
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 429, true, 3);
             });
         }
 
-        public Task WriteOpSidePlateMinus(bool value)
+        public async Task WriteDrSidePlateMinusOff()
+        {
+            await Task.Run(() =>
+            {
+                Thread.Sleep(200);
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 429, false, 3);
+            });
+        }
+
+        public async Task WriteOpSidePlatePlusOn()
+        {
+            await Task.Run(() =>
+            {
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 429, true, 0);
+            });
+        }
+
+        public async Task WriteOpSidePlatePlusOff()
+        {
+            await Task.Run(() =>
+            {
+                Thread.Sleep(200);
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 429, false, 0);
+            });
+        }
+
+        public async Task WriteOpSidePlateMinusOn()
+        {
+            await Task.Run(() =>
+            {
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 429, true, 1);
+            });
+        }
+
+        public Task WriteOpSidePlateMinusOff()
         {
             return Task.Run(() =>
             {
-                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 429, value, 1);
+                Thread.Sleep(200);
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 429, false, 1);
             });
         }
 
@@ -106,11 +143,20 @@ namespace ElApp.PlcService
             });
         }
 
-        public Task WriteOneClickCalib(bool value)
+        public Task WriteOneClickCalibOn()
         {
             return Task.Run(() =>
             {
-                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 2401, value, 2);
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 2401, true, 2);
+            });
+        }
+
+        public Task WriteOneClickCalibOff()
+        {
+            return Task.Run(() =>
+            {
+                Thread.Sleep(200);
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 2401, false, 2);
             });
         }
     }

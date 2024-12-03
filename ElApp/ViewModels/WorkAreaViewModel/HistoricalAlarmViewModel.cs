@@ -71,8 +71,8 @@ namespace ElApp.ViewModels.WorkAreaViewModel
 
         public void OnNavigatedTo(NavigationContext navigationContext)
         {
-            var config = ConfigurationManager.OpenExeConfiguration(ConfigurationUserLevel.None);
-            CultrueString = config.AppSettings.Settings["language"].Value;
+            //var config = ConfigurationManager.OpenExeConfiguration(ConfigurationUserLevel.None);
+            //CultrueString = config.AppSettings.Settings["language"].Value;
 
             StartDate = DateTime.Now.Date;
             EndDate = DateTime.Now.Date;

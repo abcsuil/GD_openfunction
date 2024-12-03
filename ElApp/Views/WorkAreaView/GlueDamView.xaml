@@ -62,7 +62,8 @@
                     <ColumnDefinition Width="2.5*" />
                 </Grid.ColumnDefinitions>
 
-                <Border Grid.Column="0"
+                <Border Name="CpDrSideSensorValue"
+                        Grid.Column="0"
                         Width="540"
                         Height="70"
                         BorderBrush="Black"
@@ -71,6 +72,7 @@
                         VerticalAlignment="Center"
                         HorizontalAlignment="Center"
                         UseLayoutRounding="True"
+                        Visibility="Collapsed"
                         Background="#96B5D0">
                     <Border.Effect>
                         <DropShadowEffect BlurRadius="20"
@@ -98,8 +100,14 @@
                                    d:Text="1234mm" />
                     </StackPanel>
                 </Border>
+                <Image Name="DrImg"
+                       Grid.Column="0"
+                       HorizontalAlignment="Left"
+                       Source="\Assets\Dr.png"
+                       Margin="160,10,0,15" />
 
-                <Border Grid.Column="2"
+                <Border Name="CpOpSideSensorValue"
+                        Grid.Column="2"
                         Width="540"
                         Height="70"
                         BorderBrush="Black"
@@ -108,6 +116,7 @@
                         VerticalAlignment="Center"
                         HorizontalAlignment="Center"
                         UseLayoutRounding="True"
+                        Visibility="Collapsed"
                         Background="#96B5D0">
                     <Border.Effect>
                         <DropShadowEffect BlurRadius="20"
@@ -135,7 +144,11 @@
                                    d:Text="1234mm" />
                     </StackPanel>
                 </Border>
-
+                <Image Name="OpImg"
+                       Grid.Column="2"
+                       HorizontalAlignment="Right"
+                       Source="\Assets\Op.png"
+                       Margin="0,0,160,15" />
             </Grid>
 
             <StackPanel Grid.Row="1">
@@ -241,6 +254,7 @@
                                           HorizontalAlignment="Center"
                                           VerticalAlignment="Center"
                                           Margin="80,0,30,0"
+                                          Click="DrSidePlatePlusBtn_Click"
                                           Style="{StaticResource ElStdButton}"
                                           PressChangedOnCommand="{Binding DrSidePlatePlusOnCommand}"
                                           PressChangedOffCommand="{Binding DrSidePlatePlusOffCommand}"
@@ -303,6 +317,7 @@
                                           HorizontalAlignment="Center"
                                           VerticalAlignment="Center"
                                           Margin="30,0,80,0"
+                                          Click="DrSidePlateMinusBtn_Click"
                                           Style="{StaticResource ElStdButton}"
                                           PressChangedOnCommand="{Binding DrSidePlateMinusOnCommand}"
                                           PressChangedOffCommand="{Binding DrSidePlateMinusOffCommand}"
@@ -368,6 +383,7 @@
                                           HorizontalAlignment="Center"
                                           VerticalAlignment="Center"
                                           Margin="80,0,30,0"
+                                          Click="OpSidePlateMinusBtn_Click"
                                           Style="{StaticResource ElStdButton}"
                                           PressChangedOnCommand="{Binding OpSidePlateMinusOnCommand}"
                                           PressChangedOffCommand="{Binding OpSidePlateMinusOffCommand}"
@@ -429,6 +445,7 @@
                                           HorizontalAlignment="Center"
                                           VerticalAlignment="Center"
                                           Margin="30,0,80,0"
+                                          Click="OpSidePlatePlusBtn_Click"
                                           Style="{StaticResource ElStdButton}"
                                           PressChangedOnCommand="{Binding OpSidePlatePlusOnCommand}"
                                           PressChangedOffCommand="{Binding OpSidePlatePlusOffCommand}"

@@ -191,22 +191,22 @@ namespace ElApp.ViewModels.WorkAreaViewModel
 
         private void DrSidePlatePlusOn()
         {
-            this.plcService.WriteDrSidePlatePlus(true);
+            this.plcService.WriteDrSidePlatePlusOn();
         }
 
         private void DrSidePlatePlusOff()
         {
-            this.plcService.WriteDrSidePlatePlus(false);
+            this.plcService.WriteDrSidePlatePlusOff();
         }
 
         private void DrSidePlateMinusOn()
         {
-            this.plcService.WriteDrSidePlateMinus(true);
+            this.plcService.WriteDrSidePlateMinusOn();
         }
 
         private void DrSidePlateMinusOff()
         {
-            this.plcService.WriteDrSidePlateMinus(false);
+            this.plcService.WriteDrSidePlateMinusOff();
         }
 
         private void DrSideOffsetEnter(object obj)
@@ -232,22 +232,22 @@ namespace ElApp.ViewModels.WorkAreaViewModel
 
         private void OpSidePlatePlusOn()
         {
-            this.plcService.WriteOpSidePlatePlus(true);
+            this.plcService.WriteOpSidePlatePlusOn();
         }
 
         private void OpSidePlatePlusOff()
         {
-            this.plcService.WriteOpSidePlatePlus(false);
+            this.plcService.WriteOpSidePlatePlusOff();
         }
 
         private void OpSidePlateMinusOn()
         {
-            this.plcService.WriteOpSidePlateMinus(true);
+            this.plcService.WriteOpSidePlateMinusOn();
         }
 
         private void OpSidePlateMinusOff()
         {
-            this.plcService.WriteOpSidePlateMinus(false);
+            this.plcService.WriteOpSidePlateMinusOff();
         }
 
         private void OpSideOffsetEnter(object obj)
