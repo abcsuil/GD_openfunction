@@ -100,15 +100,36 @@
 
         <StackPanel Grid.Row="2"
                     Orientation="Horizontal">
-            <Button Name="QuitBtn"
+            <Button Name="ConfirmBtn"
                     Width="150"
                     Height="50"
                     FontSize="25"
                     Foreground="White"
-                    d:Content="退 出"
-                    Content="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=QuitBtn}"
-                    Command="{Binding QuitCommand}"
-                    Margin="175,0,0,45"
+                    d:Content="确 定"
+                    Content="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=ConfirmBtn}"
+                    Command="{Binding ConfirmCommand}"
+                    Margin="95,0,0,45"
+                    hc:BorderElement.CornerRadius="6">
+                <Button.Background>
+                    <LinearGradientBrush StartPoint="0,0"
+                                         EndPoint="0,1">
+                        <GradientStop Offset="0"
+                                      Color="#878787" />
+                        <GradientStop Offset="1"
+                                      Color="#505050" />
+                    </LinearGradientBrush>
+                </Button.Background>
+            </Button>
+
+            <Button Name="QuitHmiBtn"
+                    Width="150"
+                    Height="50"
+                    FontSize="25"
+                    Foreground="White"
+                    d:Content="退出 HMI"
+                    Content="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=QuitHmiBtn}"
+                    Command="{Binding QuitHmiCommand}"
+                    Margin="10,0,0,45"
                     hc:BorderElement.CornerRadius="6">
                 <Button.Background>
                     <LinearGradientBrush StartPoint="0,0"

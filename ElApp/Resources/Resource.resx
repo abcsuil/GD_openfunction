@@ -406,7 +406,7 @@
   <data name="LangChange" xml:space="preserve">
     <value></value>
   </data>
-  <data name="QuitBtn" xml:space="preserve">
+  <data name="QuitHmiBtn" xml:space="preserve">
     <value></value>
   </data>
   <data name="StartTimeColon" xml:space="preserve">

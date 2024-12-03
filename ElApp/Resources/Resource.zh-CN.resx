@@ -426,8 +426,8 @@
   <data name="LangChange" xml:space="preserve">
     <value>语言切换</value>
   </data>
-  <data name="QuitBtn" xml:space="preserve">
-    <value>退 出</value>
+  <data name="QuitHmiBtn" xml:space="preserve">
+    <value>退出 HMI</value>
   </data>
   <data name="StartTimeColon" xml:space="preserve">
     <value>开始时间：</value>

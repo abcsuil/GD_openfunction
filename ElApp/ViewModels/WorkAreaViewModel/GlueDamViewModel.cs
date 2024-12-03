@@ -234,7 +234,7 @@ namespace ElApp.ViewModels.WorkAreaViewModel
         {
             this.plcService.WriteOpSidePlatePlusOn();
         }
-
+         
         private void OpSidePlatePlusOff()
         {
             this.plcService.WriteOpSidePlatePlusOff();

@@ -22,7 +22,8 @@ namespace ElApp.Views
             {
                 ChineseBtn,
                 EnglishBtn,
-                QuitBtn
+                QuitHmiBtn,
+                ConfirmBtn
             };
             foreach (var item in buttons)
             {

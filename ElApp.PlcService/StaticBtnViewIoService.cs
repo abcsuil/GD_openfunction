@@ -31,9 +31,8 @@ namespace ElApp.PlcService
         {
             await Task.Run(() =>
             {
-                Thread.Sleep(200);
+                Thread.Sleep(30);
                 s7Protocol.WriteToPLC(DataType.DataBlock, 1, 2405, false, 2);
-                //Thread.Sleep(100);
             });
         }
 

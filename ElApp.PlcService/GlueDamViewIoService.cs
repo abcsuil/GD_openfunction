@@ -71,7 +71,7 @@ namespace ElApp.PlcService
         {
             await Task.Run(() =>
             {
-                Thread.Sleep(200);
+                Thread.Sleep(30);
                 s7Protocol.WriteToPLC(DataType.DataBlock, 1, 429, false, 2);
             });
         }
@@ -88,7 +88,7 @@ namespace ElApp.PlcService
         {
             await Task.Run(() =>
             {
-                Thread.Sleep(200);
+                Thread.Sleep(30);
                 s7Protocol.WriteToPLC(DataType.DataBlock, 1, 429, false, 3);
             });
         }
@@ -105,7 +105,7 @@ namespace ElApp.PlcService
         {
             await Task.Run(() =>
             {
-                Thread.Sleep(200);
+                Thread.Sleep(30);
                 s7Protocol.WriteToPLC(DataType.DataBlock, 1, 429, false, 0);
             });
         }
@@ -122,7 +122,7 @@ namespace ElApp.PlcService
         {
             return Task.Run(() =>
             {
-                Thread.Sleep(200);
+                Thread.Sleep(30);
                 s7Protocol.WriteToPLC(DataType.DataBlock, 1, 429, false, 1);
             });
         }
@@ -155,7 +155,7 @@ namespace ElApp.PlcService
         {
             return Task.Run(() =>
             {
-                Thread.Sleep(200);
+                Thread.Sleep(30);
                 s7Protocol.WriteToPLC(DataType.DataBlock, 1, 2401, false, 2);
             });
         }

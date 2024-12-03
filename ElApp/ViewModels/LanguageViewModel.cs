@@ -24,7 +24,8 @@ namespace ElApp.ViewModels
         private readonly IEventAggregator eventAggregator;
         public DialogCloseListener RequestClose { get; }
 
-        public DelegateCommand QuitCommand { get; private set; }
+        public DelegateCommand ConfirmCommand { get; private set; }
+        public DelegateCommand QuitHmiCommand { get; private set; }
         public DelegateCommand ChineseCommand { get; private set; }
         public DelegateCommand EnglishCommand { get; private set; }
 
@@ -35,7 +36,8 @@ namespace ElApp.ViewModels
             this.alarmService = alarmService;
             this.eventAggregator = eventAggregator;
 
-            QuitCommand = new DelegateCommand(Quit);
+            ConfirmCommand = new DelegateCommand(Confirm);
+            QuitHmiCommand = new DelegateCommand(QuitHMI);
             ChineseCommand = new DelegateCommand(SwitchToChinese);
             EnglishCommand = new DelegateCommand(SwitchToEnglish);
         }
@@ -55,9 +57,14 @@ namespace ElApp.ViewModels
         {
         }
 
-        private void Quit()
+        private void Confirm()
         {
             RequestClose.Invoke(new DialogResult(ButtonResult.No));
+        }
+
+        private void QuitHMI()
+        {
+            Environment.Exit(0);
         }
 
         private void SwitchToChinese()

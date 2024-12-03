@@ -432,8 +432,8 @@ Alarm</value>
   <data name="LangChange" xml:space="preserve">
     <value>Language</value>
   </data>
-  <data name="QuitBtn" xml:space="preserve">
-    <value>Quit</value>
+  <data name="QuitHmiBtn" xml:space="preserve">
+    <value>Quit HMI</value>
   </data>
   <data name="StartTimeColon" xml:space="preserve">
     <value>Start time: </value>
