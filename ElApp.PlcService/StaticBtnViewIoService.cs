@@ -29,9 +29,9 @@ namespace ElApp.PlcService
 
         public async Task WriteResetOff()
         {
-            await Task.Run(() =>
+            await Task.Run(async () =>
             {
-                Thread.Sleep(30);
+                await Task.Delay(100);
                 s7Protocol.WriteToPLC(DataType.DataBlock, 1, 2405, false, 2);
             });
         }

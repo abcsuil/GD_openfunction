@@ -68,14 +68,15 @@ namespace ElApp.Services.Alarm
             if (firstTimeFlag) return;
             firstTimeFlag = true;
 
-            Task.Factory.StartNew(() =>
+            Task.Factory.StartNew(async () =>
             {
                 while (true)
                 {
                     try
                     {
+                        await Task.Delay(200);
                         AlarmProcess();
-                        Thread.Sleep(200);
+                        //Thread.Sleep(200);
                     }
                     catch (Exception)
                     {

@@ -59,7 +59,7 @@
                                     Value=".5,.5" />
                         </Trigger>
 
-                        <!--<Trigger Property="Button.IsEnabled"
+                        <Trigger Property="Button.IsEnabled"
                                  Value="False">
                             <Setter TargetName="innerBorder"
                                     Property="Background">
@@ -75,7 +75,7 @@
 
                             <Setter Property="RenderTransformOrigin"
                                     Value=".5,.5" />
-                        </Trigger>-->
+                        </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>

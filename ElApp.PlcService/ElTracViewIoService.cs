@@ -89,9 +89,9 @@ namespace ElApp.PlcService
 
         public async Task WriteSetDrAutoOff()
         {
-            await Task.Run(() =>
+            await Task.Run(async () =>
             {
-                Thread.Sleep(30);
+                await Task.Delay(100);
                 s7Protocol.WriteToPLC(DataType.DataBlock, 1, 205, true, 3);
             });
         }
@@ -151,9 +151,9 @@ namespace ElApp.PlcService
 
         public async Task WriteSetDrCtrgOff()
         {
-            await Task.Run(() =>
+            await Task.Run(async () =>
             {
-                Thread.Sleep(30);
+                await Task.Delay(100);
                 s7Protocol.WriteToPLC(DataType.DataBlock, 1, 205, true, 3);
             });
         }
@@ -213,9 +213,9 @@ namespace ElApp.PlcService
 
         public async Task WriteSetDrManOff()
         {
-            await Task.Run(() =>
+            await Task.Run(async () =>
             {
-                Thread.Sleep(30);
+                await Task.Delay(100);
                 s7Protocol.WriteToPLC(DataType.DataBlock, 1, 205, true, 3);
             });
         }
@@ -315,9 +315,10 @@ namespace ElApp.PlcService
         {
             //upArrowOffFlag = true;
 
-            await Task.Run(() =>
+            await Task.Run(async () =>
             {
-                Thread.Sleep(30);
+                await Task.Delay(100);
+
                 List<DataItem> dataItems = new List<DataItem>();
                 dataItems.Add(new DataItem
                 {
@@ -380,9 +381,10 @@ namespace ElApp.PlcService
 
         public async Task WriteDownArrowOff()
         {
-            await Task.Run(() =>
+            await Task.Run(async () =>
             {
-                Thread.Sleep(30);
+                await Task.Delay(100);
+
                 List<DataItem> dataItems = new List<DataItem>();
                 dataItems.Add(new DataItem
                 {

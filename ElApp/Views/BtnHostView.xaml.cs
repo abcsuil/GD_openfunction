@@ -1,5 +1,6 @@
 ﻿using ElApp.Extensions;
 using System.Threading;
+using System.Threading.Tasks;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
@@ -44,27 +45,27 @@ namespace ElApp.Views
             }
         }
 
-        private void SetFlutingDrManBtn_Click(object sender, System.Windows.RoutedEventArgs e)
+        private async void SetFlutingDrManBtn_Click(object sender, System.Windows.RoutedEventArgs e)
         {
             SetFlutingDrManBtn.IsEnabled = false;
             DispatcherHelper.DoEvents();
-            Thread.Sleep(500);
+            await Task.Delay(500);
             SetFlutingDrManBtn.IsEnabled = true;
         }
 
-        private void SetFlutingDrCtrgBtn_Click(object sender, System.Windows.RoutedEventArgs e)
+        private async void SetFlutingDrCtrgBtn_Click(object sender, System.Windows.RoutedEventArgs e)
         {
             SetFlutingDrCtrgBtn.IsEnabled = false;
             DispatcherHelper.DoEvents();
-            Thread.Sleep(500);
+            await Task.Delay(500);
             SetFlutingDrCtrgBtn.IsEnabled = true;
         }
 
-        private void SetFlutingDrAutoBtn_Click(object sender, System.Windows.RoutedEventArgs e)
+        private async void SetFlutingDrAutoBtn_Click(object sender, System.Windows.RoutedEventArgs e)
         {
             SetFlutingDrAutoBtn.IsEnabled = false;
             DispatcherHelper.DoEvents();
-            Thread.Sleep(500);
+            await Task.Delay(500);
             SetFlutingDrAutoBtn.IsEnabled = true;
         }
     }

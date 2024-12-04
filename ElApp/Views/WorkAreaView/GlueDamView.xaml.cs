@@ -2,6 +2,7 @@
 using ElApp.Shared.Events;
 using Prism.Events;
 using System.Threading;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
@@ -135,35 +136,35 @@ namespace ElApp.Views.WorkAreaView
             OpImg.Visibility = Visibility.Visible;
         }
 
-        private void DrSidePlatePlusBtn_Click(object sender, RoutedEventArgs e)
+        private async void DrSidePlatePlusBtn_Click(object sender, RoutedEventArgs e)
         {
             DrSidePlatePlusBtn.IsEnabled = false;
             DispatcherHelper.DoEvents();
-            Thread.Sleep(500);
+            await Task.Delay(500);
             DrSidePlatePlusBtn.IsEnabled = true;
         }
 
-        private void DrSidePlateMinusBtn_Click(object sender, RoutedEventArgs e)
+        private async void DrSidePlateMinusBtn_Click(object sender, RoutedEventArgs e)
         {
             DrSidePlateMinusBtn.IsEnabled = false;
             DispatcherHelper.DoEvents();
-            Thread.Sleep(500);
+            await Task.Delay(500);
             DrSidePlateMinusBtn.IsEnabled = true;
         }
 
-        private void OpSidePlateMinusBtn_Click(object sender, RoutedEventArgs e)
+        private async void OpSidePlateMinusBtn_Click(object sender, RoutedEventArgs e)
         {
             OpSidePlateMinusBtn.IsEnabled = false;
             DispatcherHelper.DoEvents();
-            Thread.Sleep(500);
+            await Task.Delay(500);
             OpSidePlateMinusBtn.IsEnabled = true;
         }
 
-        private void OpSidePlatePlusBtn_Click(object sender, RoutedEventArgs e)
+        private async void OpSidePlatePlusBtn_Click(object sender, RoutedEventArgs e)
         {
             OpSidePlatePlusBtn.IsEnabled = false;
             DispatcherHelper.DoEvents();
-            Thread.Sleep(500);
+            await Task.Delay(500);
             OpSidePlatePlusBtn.IsEnabled = true;
         }
     }

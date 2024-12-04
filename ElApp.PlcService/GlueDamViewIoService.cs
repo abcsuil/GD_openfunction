@@ -69,9 +69,9 @@ namespace ElApp.PlcService
 
         public async Task WriteDrSidePlatePlusOff()
         {
-            await Task.Run(() =>
+            await Task.Run(async () =>
             {
-                Thread.Sleep(30);
+                await Task.Delay(100);
                 s7Protocol.WriteToPLC(DataType.DataBlock, 1, 429, false, 2);
             });
         }
@@ -86,9 +86,9 @@ namespace ElApp.PlcService
 
         public async Task WriteDrSidePlateMinusOff()
         {
-            await Task.Run(() =>
+            await Task.Run(async () =>
             {
-                Thread.Sleep(30);
+                await Task.Delay(100);
                 s7Protocol.WriteToPLC(DataType.DataBlock, 1, 429, false, 3);
             });
         }
@@ -103,9 +103,9 @@ namespace ElApp.PlcService
 
         public async Task WriteOpSidePlatePlusOff()
         {
-            await Task.Run(() =>
+            await Task.Run(async () =>
             {
-                Thread.Sleep(30);
+                await Task.Delay(100);
                 s7Protocol.WriteToPLC(DataType.DataBlock, 1, 429, false, 0);
             });
         }
@@ -120,9 +120,9 @@ namespace ElApp.PlcService
 
         public Task WriteOpSidePlateMinusOff()
         {
-            return Task.Run(() =>
+            return Task.Run(async () =>
             {
-                Thread.Sleep(30);
+                await Task.Delay(100);
                 s7Protocol.WriteToPLC(DataType.DataBlock, 1, 429, false, 1);
             });
         }
@@ -153,9 +153,9 @@ namespace ElApp.PlcService
 
         public Task WriteOneClickCalibOff()
         {
-            return Task.Run(() =>
+            return Task.Run(async () =>
             {
-                Thread.Sleep(30);
+                await Task.Delay(100);
                 s7Protocol.WriteToPLC(DataType.DataBlock, 1, 2401, false, 2);
             });
         }

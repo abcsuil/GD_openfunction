@@ -27,11 +27,11 @@ namespace ElApp.Views.DynamicBtnView
             InitializeComponent();
         }
 
-        private void OneClickCalibBtn_Click(object sender, RoutedEventArgs e)
+        private async void OneClickCalibBtn_Click(object sender, RoutedEventArgs e)
         {
             OneClickCalibBtn.IsEnabled = false;
             DispatcherHelper.DoEvents();
-            Thread.Sleep(500);
+            await Task.Delay(500);
             OneClickCalibBtn.IsEnabled = true;
         }
     }

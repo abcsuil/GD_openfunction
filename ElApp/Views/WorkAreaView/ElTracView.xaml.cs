@@ -1,6 +1,7 @@
 ﻿using ElApp.Extensions;
 using System;
 using System.Threading;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
@@ -46,7 +47,7 @@ namespace ElApp.Views.WorkAreaView
         //object obj = new object();
         //int i = 0;
 
-        private void UpBtn_Click(object sender, RoutedEventArgs e)
+        private async void UpBtn_Click(object sender, RoutedEventArgs e)
         {
             ElTracUpBtn.IsEnabled = false;
             DispatcherHelper.DoEvents();
@@ -54,40 +55,40 @@ namespace ElApp.Views.WorkAreaView
             //i++;
             //lastClickTime = DateTime.Now;
             //System.Diagnostics.Debug.Print(t + "," + i + ";" + DateTime.Now);
-            Thread.Sleep(500);
+            await Task.Delay(500);
             ElTracUpBtn.IsEnabled = true;
         }
 
-        private void DownBtn_Click(object sender, RoutedEventArgs e)
+        private async void DownBtn_Click(object sender, RoutedEventArgs e)
         {
             ElTracDownBtn.IsEnabled = false;
             DispatcherHelper.DoEvents();
-            Thread.Sleep(500);
+            await Task.Delay(500);
             ElTracDownBtn.IsEnabled = true;
         }
 
-        private void SetFlutingDrManBtn_Click(object sender, RoutedEventArgs e)
+        private async void SetFlutingDrManBtn_Click(object sender, RoutedEventArgs e)
         {
             SetFlutingDrManBtn.IsEnabled = false;
             DispatcherHelper.DoEvents();
-            Thread.Sleep(500);
+            await Task.Delay(500);
             SetFlutingDrManBtn.IsEnabled = true;
         }
 
-        private void SetFlutingDrCtrg_Click(object sender, RoutedEventArgs e)
+        private async void SetFlutingDrCtrg_Click(object sender, RoutedEventArgs e)
         {
             SetFlutingDrCtrg.IsEnabled = false;
             DispatcherHelper.DoEvents();
-            Thread.Sleep(500);
+            await Task.Delay(500);
             SetFlutingDrCtrg.IsEnabled = true;
         }
 
-        private void SetFlutingDrAutoBtn_Click(object sender, RoutedEventArgs e)
+        private async void SetFlutingDrAutoBtn_Click(object sender, RoutedEventArgs e)
         {
             SetFlutingDrAutoBtn.IsEnabled = false;
             DispatcherHelper.DoEvents();
-            Thread.Sleep(500);
-            SetFlutingDrAutoBtn.IsEnabled= true;
+            await Task.Delay(500);
+            SetFlutingDrAutoBtn.IsEnabled = true;
         }
     }
 }
