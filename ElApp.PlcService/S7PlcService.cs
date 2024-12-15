@@ -35,7 +35,7 @@ namespace ElApp.PlcService
 
         partial void HeaderViewRefreshValues(byte[] VDF000_VDF046, byte[] VW662, byte[] VB2403_VB2404);
 
-        partial void StaticBtnViewRefreshValues(byte[] VB2403_VB2404);
+        partial void StaticBtnViewRefreshValues(byte[] VDF000_VDF046, byte[] VB2403_VB2404);
 
         public event EventHandler? ValuesRefreshed = null;
 
@@ -147,7 +147,7 @@ namespace ElApp.PlcService
                     ServiceFuncViewRefreshValues(IB0_IB2, QB0_QB1, VB2403_VB2404, VDF2500_VDF2514);
                     ServiceFuncTrendViewRefreshValues(VB2200_VW2224);
                     HeaderViewRefreshValues(VDF000_VDF046, VW662, VB2403_VB2404);
-                    StaticBtnViewRefreshValues(VB2403_VB2404);
+                    StaticBtnViewRefreshValues(VDF000_VDF046, VB2403_VB2404);
                 }
                 else
                 {

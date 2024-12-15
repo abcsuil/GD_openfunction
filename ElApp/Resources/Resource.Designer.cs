@@ -1404,6 +1404,15 @@ namespace ElApp.Resources {
         /// <summary>
         ///   查找类似  的本地化字符串。
         /// </summary>
+        public static string QuitQuestion {
+            get {
+                return ResourceManager.GetString("QuitQuestion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
         public static string Range31 {
             get {
                 return ResourceManager.GetString("Range31", resourceCulture);

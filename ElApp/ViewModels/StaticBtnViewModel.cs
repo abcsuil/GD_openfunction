@@ -1,10 +1,8 @@
 ﻿using ElApp.Core;
 using ElApp.PlcService;
-using ElApp.Shared.Events;
 using HandyControl.Controls;
 using Prism.Commands;
 using Prism.Events;
-using Prism.Navigation.Regions;
 using System;
 using System.Windows;
 
@@ -85,30 +83,32 @@ namespace ElApp.ViewModels
         {
             ManAutoLed = this.plcService.ManAutoLed;
             PlateFollowFluting = this.plcService.PlateFollowFluting;
+            FfBtnIsChecked = this.plcService.FfBtnIsChecked;
             PlateFollowLiner = this.plcService.PlateFollowLiner;
+            FlBtnIsChecked = this.plcService.FlBtnIsChecked;
         }
 
-        private void Next()
-        {
-            MessageModel message = new MessageModel()
-            {
-                Code = 200,
-                Message = "前进",
-                Data = "{}"
-            };
-            aggregator.GetEvent<MessageEvent>().Publish(message);
-        }
+        //private void Next()
+        //{
+        //    MessageModel message = new MessageModel()
+        //    {
+        //        Code = 200,
+        //        Message = "前进",
+        //        Data = "{}"
+        //    };
+        //    aggregator.GetEvent<MessageEvent>().Publish(message);
+        //}
 
-        private void Back()
-        {
-            MessageModel message = new MessageModel()
-            {
-                Code = 201,
-                Message = "返回",
-                Data = "{}"
-            };
-            aggregator.GetEvent<MessageEvent>().Publish(message);
-        }
+        //private void Back()
+        //{
+        //    MessageModel message = new MessageModel()
+        //    {
+        //        Code = 201,
+        //        Message = "返回",
+        //        Data = "{}"
+        //    };
+        //    aggregator.GetEvent<MessageEvent>().Publish(message);
+        //}
 
         private void ResetOn()
         {
@@ -130,30 +130,6 @@ namespace ElApp.ViewModels
             var btn = sender as ToggleBlock;
             this.plcService.WriteManAutoOpMode(false);
         }
-
-        //public void TilingPaperOn(object sender, RoutedEventArgs e)
-        //{
-        //    var btn = sender as ToggleBlock;
-        //    this.plcService.WriteTilingPaper(true);
-        //}
-
-        //public void TilingPaperOff(object sender, RoutedEventArgs e)
-        //{
-        //    var btn = sender as ToggleBlock;
-        //    this.plcService.WriteTilingPaper(false);
-        //}
-
-        //public void BackingPaperOn(object sender, RoutedEventArgs e)
-        //{
-        //    var btn = sender as ToggleBlock;
-        //    this.plcService.WriteBackingPaper(true);
-        //}
-
-        //public void BackingPaperOff(object sender, RoutedEventArgs e)
-        //{
-        //    var btn = sender as ToggleBlock;
-        //    this.plcService.WriteBackingPaper(false);
-        //}
 
         private void TilingPaper()
         {

@@ -5,6 +5,8 @@ using ElApp.Shared.Events;
 using ElApp.ViewModels;
 using Prism.Dialogs;
 using Prism.Events;
+using System;
+using System.Configuration;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
@@ -41,6 +43,7 @@ namespace ElApp.Views
             HeaderViewModel headerViewModel = new HeaderViewModel(plcService, alarmService, AlarmTrigger, dialogService, eventAggregator, messageBox);
             this.DataContext = headerViewModel;
 
+            InitializeHeaderSpeedVis();
             this.eventAggregator = eventAggregator;
             this.eventAggregator.GetEvent<ToggleMsgEvent>().Subscribe(SpeedVisOn, arg => arg.Code == 100);
             this.eventAggregator.GetEvent<ToggleMsgEvent>().Subscribe(SpeedVisOff, arg => arg.Code == 101);
@@ -55,6 +58,23 @@ namespace ElApp.Views
 
 
         // Functions
+        private void InitializeHeaderSpeedVis()
+        {
+            var config = ConfigurationManager.OpenExeConfiguration(ConfigurationUserLevel.None);
+            string hdrspd = config.AppSettings.Settings["hdrspd"].Value;
+
+            if ("1" == hdrspd)
+            {
+                txbSpeedTxt.Visibility = Visibility.Visible;
+                txbSpeedValue.Visibility = Visibility.Visible;
+            }
+            else
+            {
+                txbSpeedTxt.Visibility = Visibility.Collapsed;
+                txbSpeedValue.Visibility = Visibility.Collapsed;
+            }
+        }
+
         private void RemoveButtonStylus()
         {
             ButtonBase[] buttons = new ButtonBase[]
@@ -92,13 +112,13 @@ namespace ElApp.Views
 
         //    alarmBar.Display(alarmType, txtMessage.Text, alarmCb.IsChecked);
         //}
-        private void SpeedVisOff(ToggleMsgModel model)
+        private void SpeedVisOn(ToggleMsgModel model)
         {
             txbSpeedTxt.Visibility = Visibility.Visible;
             txbSpeedValue.Visibility = Visibility.Visible;
         }
 
-        private void SpeedVisOn(ToggleMsgModel model)
+        private void SpeedVisOff(ToggleMsgModel model)
         {
             txbSpeedTxt.Visibility = Visibility.Collapsed;
             txbSpeedValue.Visibility = Visibility.Collapsed;

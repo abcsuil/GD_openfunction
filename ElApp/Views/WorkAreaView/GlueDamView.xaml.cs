@@ -1,6 +1,8 @@
 ﻿using ElApp.Extensions;
 using ElApp.Shared.Events;
 using Prism.Events;
+using System;
+using System.Configuration;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
@@ -25,6 +27,7 @@ namespace ElApp.Views.WorkAreaView
         {
             InitializeComponent();
 
+            InitializeMainSensorVis();
             this.eventAggregator = eventAggregator;
             this.eventAggregator.GetEvent<ToggleMsgEvent>().Subscribe(SensorValueVisOn, arg => arg.Code == 200);
             this.eventAggregator.GetEvent<ToggleMsgEvent>().Subscribe(SensorValueVisOff, arg => arg.Code == 201);
@@ -34,6 +37,27 @@ namespace ElApp.Views.WorkAreaView
 
 
         // Functions
+        private void InitializeMainSensorVis()
+        {
+            var config = ConfigurationManager.OpenExeConfiguration(ConfigurationUserLevel.None);
+            string mainsensor = config.AppSettings.Settings["mainsensor"].Value;
+
+            if ("1" == mainsensor)
+            {
+                CpDrSideSensorValue.Visibility = Visibility.Visible;
+                CpOpSideSensorValue.Visibility = Visibility.Visible;
+                DrImg.Visibility = Visibility.Collapsed;
+                OpImg.Visibility = Visibility.Collapsed;
+            }
+            else
+            {
+                CpDrSideSensorValue.Visibility = Visibility.Collapsed;
+                CpOpSideSensorValue.Visibility = Visibility.Collapsed;
+                DrImg.Visibility = Visibility.Visible;
+                OpImg.Visibility = Visibility.Visible;
+            }
+        }
+
         private void RemoveButtonStylus()
         {
             ButtonBase[] buttons = new ButtonBase[]

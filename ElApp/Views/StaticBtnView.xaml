@@ -68,7 +68,7 @@
                                       Width="110"
                                       Height="110"
                                       Margin="10,10,10,0"
-                                      IsChecked="{Binding FlBtnIsChecked, Mode=OneWayToSource}"
+                                      IsChecked="{Binding FlBtnIsChecked}"
                                       Command="{Binding BackingPaperCommand}"
                                       LockToggle="{calc:Binding !FfBtnIsChecked and FlBtnIsChecked}"
                                       Led="{Binding PlateFollowLiner}">
@@ -108,7 +108,7 @@
                                       Width="110"
                                       Height="110"
                                       Margin="10,10,10,0"
-                                      IsChecked="{Binding FfBtnIsChecked, Mode=OneWayToSource}"
+                                      IsChecked="{Binding FfBtnIsChecked}"
                                       Command="{Binding TilingPaperCommand}"
                                       LockToggle="{calc:Binding FfBtnIsChecked and !FlBtnIsChecked}"
                                       Led="{Binding PlateFollowFluting}">

@@ -12,10 +12,16 @@ namespace ElApp.PlcService
         // Properties
         public bool BtnLedElCusMode { get; private set; }
 
+        public bool FfBtnIsChecked { get; private set; }
+
+        public bool FlBtnIsChecked { get; private set; }
+
 
         // Functions
-        partial void StaticBtnViewRefreshValues(byte[] VB2403_VB2404)
+        partial void StaticBtnViewRefreshValues(byte[] VDF000_VDF046, byte[] VB2403_VB2404)
         {
+            FfBtnIsChecked = Boolean.GetValue(VDF000_VDF046.Skip(16).Take(1).ToArray()[0], 0);
+            FlBtnIsChecked = Boolean.GetValue(VDF000_VDF046.Skip(16).Take(1).ToArray()[0], 1);
             BtnLedElCusMode = Boolean.GetValue(VB2403_VB2404.Skip(1).Take(1).ToArray()[0], 0);
         }
 

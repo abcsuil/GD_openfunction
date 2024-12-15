@@ -676,4 +676,7 @@
   <data name="SensorValueSwitch" xml:space="preserve">
     <value></value>
   </data>
+  <data name="QuitQuestion" xml:space="preserve">
+    <value></value>
+  </data>
 </root>

@@ -852,7 +852,8 @@
                                               FontSize="25"
                                               Style="{StaticResource ElSliderButtonRect}"
                                               Checked="SpeedVisOn"
-                                              Unchecked="SpeedVisOff" />
+                                              Unchecked="SpeedVisOff"
+                                              IsChecked="{Binding HeaderSpeedVis}" />
                 </Grid>
 
                 <Grid Margin="0,5">
@@ -872,7 +873,8 @@
                                               FontSize="25"
                                               Style="{StaticResource ElSliderButtonRect}"
                                               Checked="SensorValueVisOn"
-                                              Unchecked="SensorValueVisOff" />
+                                              Unchecked="SensorValueVisOff"
+                                              IsChecked="{Binding MainSensorVis}" />
                 </Grid>
 
                 <Grid Margin="0,5">

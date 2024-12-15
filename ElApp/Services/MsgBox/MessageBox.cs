@@ -9,6 +9,11 @@ namespace ElApp.Services.MsgBox
 {
     public class MessageBox : IMessageBox
     {
+        public MessageBoxResult Show(string messageBoxText, string caption, MessageBoxButton boxButton, MessageBoxImage boxImage)
+        {
+            return HandyControl.Controls.MessageBox.Show(messageBoxText, caption, boxButton, boxImage);
+        }
+
         public MessageBoxResult Ask(string messageBoxText, string caption = null)
         {
             return HandyControl.Controls.MessageBox.Ask(messageBoxText, caption);

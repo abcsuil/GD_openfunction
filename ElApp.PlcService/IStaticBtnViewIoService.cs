@@ -10,6 +10,10 @@ namespace ElApp.PlcService
     {
         public bool BtnLedElCusMode { get; }
 
+        public bool FfBtnIsChecked { get; }
+
+        public bool FlBtnIsChecked { get; }
+
         Task WriteResetOn();
 
         Task WriteResetOff();

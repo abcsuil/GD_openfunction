@@ -1,6 +1,7 @@
 ﻿using DryIoc.FastExpressionCompiler.LightExpression;
 using ElApp.Core;
 using ElApp.PlcService;
+using ElApp.Shared.Events;
 using Prism.Commands;
 using Prism.Events;
 using Prism.Mvvm;
@@ -8,6 +9,7 @@ using Prism.Navigation.Regions;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Configuration;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -32,12 +34,15 @@ namespace ElApp.ViewModels.WorkAreaViewModel
         private float objectWidthFilterValue;
         private ushort samplingFreq;
         private float samplingTime;
+        private bool headerSpeedVis;
+        private bool mainSensorVis;
         private bool flutingRvsDirection;
         private bool linerRvsDirection;
         private float glueDamHsMoveRange;
 
         private readonly IRegionManager regionManager;
         private readonly IPlcService plcService;
+        private readonly IEventAggregator eventAggregator;
 
 
         // Properties
@@ -119,6 +124,18 @@ namespace ElApp.ViewModels.WorkAreaViewModel
             set { SetProperty(ref samplingTime, value); }
         }
 
+        public bool HeaderSpeedVis
+        {
+            get { return headerSpeedVis; }
+            set { SetProperty(ref headerSpeedVis, value); }
+        }
+
+        public bool MainSensorVis
+        {
+            get { return mainSensorVis; }
+            set { SetProperty(ref mainSensorVis, value); }
+        }
+
         public bool FlutingRvsDirection
         {
             get { return flutingRvsDirection; }
@@ -154,12 +171,13 @@ namespace ElApp.ViewModels.WorkAreaViewModel
 
 
         // Ctor
-        public ParamSettingViewModel(IRegionManager regionManager, IPlcService plcService)
+        public ParamSettingViewModel(IRegionManager regionManager, IPlcService plcService, IEventAggregator eventAggregator)
         {
             this.regionManager = regionManager;
             this.plcService = plcService;
             this.plcService.ValuesRefreshed += OnPlcServiceValuesRefreshed;
             OnPlcServiceValuesRefreshed(null, EventArgs.Empty);
+            this.eventAggregator = eventAggregator;
 
             this.PropertyChanged += OnPropertyChanged;
 
@@ -210,6 +228,29 @@ namespace ElApp.ViewModels.WorkAreaViewModel
             BreakDetectEnable = this.plcService.BreakDetectEnable;
             FlutingRvsDirection = this.plcService.FlutingRvsDirection;
             LinerRvsDirection = this.plcService.LinerRvsDirection;
+
+            var config = ConfigurationManager.OpenExeConfiguration(ConfigurationUserLevel.None);
+            string hdrspd = config.AppSettings.Settings["hdrspd"].Value;
+            string mainsensor = config.AppSettings.Settings["mainsensor"].Value;
+
+            if ("1" == hdrspd)
+            {
+                HeaderSpeedVis = true;
+            }
+            else
+            {
+                HeaderSpeedVis = false;
+            }
+
+            if ("1" == mainsensor)
+            {
+                MainSensorVis = true;
+            }
+            else
+            {
+                MainSensorVis = false;
+            }
+
         }
 
         private void OnPlcServiceValuesRefreshed(object? sender, EventArgs e)

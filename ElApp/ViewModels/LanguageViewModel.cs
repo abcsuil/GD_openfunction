@@ -1,4 +1,5 @@
 ﻿using ElApp.Services.Alarm;
+using ElApp.Services.MsgBox;
 using ElApp.Settings;
 using ElApp.Shared.Events;
 using HandyControl.Tools;
@@ -22,6 +23,8 @@ namespace ElApp.ViewModels
         // Fields
         private readonly AlarmService alarmService;
         private readonly IEventAggregator eventAggregator;
+        private readonly IMessageBox messageBox;
+
         public DialogCloseListener RequestClose { get; }
 
         public DelegateCommand ConfirmCommand { get; private set; }
@@ -31,10 +34,11 @@ namespace ElApp.ViewModels
 
 
         // Ctor
-        public LanguageViewModel(AlarmService alarmService, IEventAggregator eventAggregator)
+        public LanguageViewModel(AlarmService alarmService, IEventAggregator eventAggregator, IMessageBox messageBox)
         {
             this.alarmService = alarmService;
             this.eventAggregator = eventAggregator;
+            this.messageBox = messageBox;
 
             ConfirmCommand = new DelegateCommand(Confirm);
             QuitHmiCommand = new DelegateCommand(QuitHMI);
@@ -64,7 +68,11 @@ namespace ElApp.ViewModels
 
         private void QuitHMI()
         {
-            Environment.Exit(0);
+            string qq = ElApp.Resources.ResourceExtension.Instance.QuitQuestion;
+            if (MessageBoxResult.Yes == messageBox.Show(qq, "", MessageBoxButton.YesNo, MessageBoxImage.Question))
+            {
+                Environment.Exit(0);
+            }
         }
 
         private void SwitchToChinese()

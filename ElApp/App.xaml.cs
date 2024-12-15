@@ -2,6 +2,7 @@
 using ElApp.Services.Alarm;
 using ElApp.Services.MsgBox;
 using ElApp.Services.UserMgt;
+using ElApp.Shared.Events;
 using ElApp.ViewModels;
 using ElApp.ViewModels.DynamicBtnViewModel;
 using ElApp.ViewModels.WorkAreaViewModel;

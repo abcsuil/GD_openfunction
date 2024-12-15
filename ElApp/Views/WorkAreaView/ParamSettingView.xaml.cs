@@ -1,6 +1,7 @@
 ﻿using ElApp.Shared.Events;
 using Prism.Events;
 using System;
+using System.Configuration;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
@@ -45,8 +46,19 @@ namespace ElApp.Views.WorkAreaView
             }
         }
 
-        private void SpeedVisOff(object sender, RoutedEventArgs e)
+        private void SpeedVisOn(object sender, RoutedEventArgs e)
         {
+            Configuration config = ConfigurationManager.OpenExeConfiguration(ConfigurationUserLevel.None);
+            if (null == config.AppSettings.Settings["hdrspd"])
+            {
+                config.AppSettings.Settings.Add("hdrspd", "1");
+            }
+            else
+            {
+                config.AppSettings.Settings["hdrspd"].Value = "1";
+                config.Save(ConfigurationSaveMode.Modified);
+            }
+
             ToggleMsgModel message = new ToggleMsgModel()
             {
                 Code = 100,
@@ -54,8 +66,19 @@ namespace ElApp.Views.WorkAreaView
             this.eventAggregator.GetEvent<ToggleMsgEvent>().Publish(message);
         }
 
-        private void SpeedVisOn(object sender, RoutedEventArgs e)
+        private void SpeedVisOff(object sender, RoutedEventArgs e)
         {
+            Configuration config = ConfigurationManager.OpenExeConfiguration(ConfigurationUserLevel.None);
+            if (null == config.AppSettings.Settings["hdrspd"])
+            {
+                config.AppSettings.Settings.Add("hdrspd", "0");
+            }
+            else
+            {
+                config.AppSettings.Settings["hdrspd"].Value = "0";
+                config.Save(ConfigurationSaveMode.Modified);
+            }
+
             ToggleMsgModel message = new ToggleMsgModel()
             {
                 Code = 101,
@@ -65,6 +88,17 @@ namespace ElApp.Views.WorkAreaView
 
         private void SensorValueVisOn(object sender, RoutedEventArgs e)
         {
+            Configuration config = ConfigurationManager.OpenExeConfiguration(ConfigurationUserLevel.None);
+            if (null == config.AppSettings.Settings["mainsensor"])
+            {
+                config.AppSettings.Settings.Add("mainsensor", "1");
+            }
+            else
+            {
+                config.AppSettings.Settings["mainsensor"].Value = "1";
+                config.Save(ConfigurationSaveMode.Modified);
+            }
+
             ToggleMsgModel message = new ToggleMsgModel()
             {
                 Code = 200,
@@ -74,6 +108,17 @@ namespace ElApp.Views.WorkAreaView
 
         private void SensorValueVisOff(object sender, RoutedEventArgs e)
         {
+            Configuration config = ConfigurationManager.OpenExeConfiguration(ConfigurationUserLevel.None);
+            if (null == config.AppSettings.Settings["mainsensor"])
+            {
+                config.AppSettings.Settings.Add("mainsensor", "0");
+            }
+            else
+            {
+                config.AppSettings.Settings["mainsensor"].Value = "0";
+                config.Save(ConfigurationSaveMode.Modified);
+            }
+
             ToggleMsgModel message = new ToggleMsgModel()
             {
                 Code = 201,

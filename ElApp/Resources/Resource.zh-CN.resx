@@ -696,4 +696,7 @@
   <data name="SensorValueSwitch" xml:space="preserve">
     <value>主页传感器值显示</value>
   </data>
+  <data name="QuitQuestion" xml:space="preserve">
+    <value>真的要退出HMI？</value>
+  </data>
 </root>

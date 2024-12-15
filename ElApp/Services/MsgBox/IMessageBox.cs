@@ -9,6 +9,8 @@ namespace ElApp.Services.MsgBox
 {
     public interface IMessageBox
     {
+        MessageBoxResult Show(string messageBoxText, string caption, MessageBoxButton boxButton, MessageBoxImage boxImage);
+
         MessageBoxResult Ask(string messageBoxText, string caption = null);
 
         MessageBoxResult Error(string messageBoxText, string caption = null);

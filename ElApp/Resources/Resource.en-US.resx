@@ -702,4 +702,7 @@ Alarm</value>
   <data name="SensorValueSwitch" xml:space="preserve">
     <value>Sensor value switch</value>
   </data>
+  <data name="QuitQuestion" xml:space="preserve">
+    <value>Do you really want to quit HMI?</value>
+  </data>
 </root>
