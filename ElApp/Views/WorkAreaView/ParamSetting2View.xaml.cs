@@ -1,4 +1,6 @@
-﻿using System.Windows.Controls;
+﻿using ElApp.Extensions;
+using System.Threading.Tasks;
+using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 
@@ -30,6 +32,14 @@ namespace ElApp.Views.WorkAreaView
                 Stylus.SetIsTapFeedbackEnabled(item, false);
                 Stylus.SetIsTouchFeedbackEnabled(item, false);
             }
+        }
+
+        private async void CommResetBtn_Click(object sender, System.Windows.RoutedEventArgs e)
+        {
+            CommResetBtn.IsEnabled = false;
+            DispatcherHelper.DoEvents();
+            await Task.Delay(500);
+            CommResetBtn.IsEnabled = true;
         }
     }
 }

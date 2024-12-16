@@ -110,12 +110,12 @@ namespace ElApp.ViewModels.WorkAreaViewModel
 
         private void CommResetOn()
         {
-            this.plcService.WriteCommReset(true);
+            this.plcService.WriteCommResetOn();
         }
 
         private void CommResetOff()
         {
-            this.plcService.WriteCommReset(false);
+            this.plcService.WriteCommResetOff();
         }
 
         private void OpenParamSettingView()

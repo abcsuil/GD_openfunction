@@ -155,6 +155,7 @@
                                       DockPanel.Dock="Bottom"
                                       Margin="0,0,0,10"
                                       Style="{StaticResource ElStdButton}"
+                                      Click="CommResetBtn_Click"
                                       PressChangedOnCommand="{Binding CommResetOnCommand}"
                                       PressChangedOffCommand="{Binding CommResetOffCommand}"
                                       ExecuteOnPressAndRelease="True">

@@ -24,6 +24,8 @@ namespace ElApp.PlcService
 
         public float LinearDrSensorPos { get; }
 
-        Task WriteCommReset(bool value);
+        Task WriteCommResetOn();
+
+        Task WriteCommResetOff();
     }
 }

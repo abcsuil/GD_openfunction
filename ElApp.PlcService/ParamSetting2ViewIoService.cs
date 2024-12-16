@@ -38,11 +38,20 @@ namespace ElApp.PlcService
 
 
         // Functions
-        public Task WriteCommReset(bool value)
+        public Task WriteCommResetOn()
         {
             return Task.Run(() =>
             {
-                s7Protocol.WriteToPLC(DataType.Memory, 0, 28, value, 1);
+                s7Protocol.WriteToPLC(DataType.Memory, 0, 28, true, 1);
+            });
+        }
+
+        public Task WriteCommResetOff()
+        {
+            return Task.Run(async () =>
+            {
+                await Task.Delay(100);
+                s7Protocol.WriteToPLC(DataType.Memory, 0, 28, false, 1);
             });
         }
     }
