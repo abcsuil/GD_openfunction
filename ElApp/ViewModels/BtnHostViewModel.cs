@@ -9,6 +9,7 @@ using Prism.Events;
 using Prism.Mvvm;
 using Prism.Navigation.Regions;
 using System;
+using System.Configuration;
 using System.Windows;
 
 namespace ElApp.ViewModels
@@ -165,14 +166,31 @@ namespace ElApp.ViewModels
             SetDrManOnCommand = new DelegateCommand(SetDrManOn);
             SetDrManOffCommand = new DelegateCommand(SetDrManOff);
 
-            IsVisElTracView = true;
-            IsVisGlueDamView = true;
-            IsVisParamSettingView = false;
-            IsVisServiceFuncView = false;
-            IsVisUserMgtView = false;
-            IsVisGlueDamMonView = true;
-            IsVisRealTimeAlarmView = true;
-            IsVisHistoricalAlarmView = false;
+            var config = ConfigurationManager.OpenExeConfiguration(ConfigurationUserLevel.None);
+            var loginRequired = config.AppSettings.Settings["loginreqd"]?.Value;
+
+            if (int.TryParse(loginRequired, out int result) && result > 0)
+            {
+                IsVisElTracView = true;
+                IsVisGlueDamView = true;
+                IsVisParamSettingView = false;
+                IsVisServiceFuncView = false;
+                IsVisUserMgtView = false;
+                IsVisGlueDamMonView = true;
+                IsVisRealTimeAlarmView = true;
+                IsVisHistoricalAlarmView = false;
+            }
+            else
+            {
+                IsVisElTracView = true;
+                IsVisGlueDamView = true;
+                IsVisParamSettingView = true;
+                IsVisServiceFuncView = true;
+                IsVisUserMgtView = true;
+                IsVisGlueDamMonView = true;
+                IsVisRealTimeAlarmView = true;
+                IsVisHistoricalAlarmView = true;
+            }
         }
 
 
