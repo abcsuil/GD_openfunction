@@ -3,6 +3,8 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:lvc="clr-namespace:LiveCharts.Wpf;assembly=LiveCharts.Wpf"
+             xmlns:hc="https://handyorg.github.io/handycontrol"
+             xmlns:calc="clr-namespace:CalcBinding;assembly=CalcBinding"
              xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
              xmlns:res="clr-namespace:ElApp.Resources"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -39,18 +41,17 @@
               Grid.ColumnSpan="2">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="150" />
+                <ColumnDefinition Width="220" />
             </Grid.ColumnDefinitions>
 
             <lvc:CartesianChart AnimationsSpeed="0:0:0.2"
                                 Hoverable="False"
                                 DataTooltip="{x:Null}"
-                                Margin="30,50,30,30">
+                                Margin="28,50,28,28">
                 <lvc:CartesianChart.Series>
                     <lvc:LineSeries x:Name="value1Chart"
                                     Values="{Binding Value1ChartValues}"
-                                    PointGeometry="{x:Static lvc:DefaultGeometries.Circle}"
-                                    PointGeometrySize="10"
+                                    PointGeometrySize="0"
                                     LineSmoothness="1"
                                     StrokeThickness="3"
                                     Stroke="#00CCFF"
@@ -59,8 +60,7 @@
 
                     <lvc:LineSeries x:Name="value2Chart"
                                     Values="{Binding Value2ChartValues}"
-                                    PointGeometry="{x:Static lvc:DefaultGeometries.Circle}"
-                                    PointGeometrySize="10"
+                                    PointGeometrySize="0"
                                     LineSmoothness="1"
                                     StrokeThickness="3"
                                     Stroke="#FF3300"
@@ -69,8 +69,7 @@
 
                     <lvc:LineSeries x:Name="value3Chart"
                                     Values="{Binding Value3ChartValues}"
-                                    PointGeometry="{x:Static lvc:DefaultGeometries.Circle}"
-                                    PointGeometrySize="10"
+                                    PointGeometrySize="0"
                                     LineSmoothness="1"
                                     StrokeThickness="3"
                                     Stroke="#e2b536"
@@ -79,8 +78,7 @@
 
                     <lvc:LineSeries x:Name="value4Chart"
                                     Values="{Binding Value4ChartValues}"
-                                    PointGeometry="{x:Static lvc:DefaultGeometries.Circle}"
-                                    PointGeometrySize="10"
+                                    PointGeometrySize="0"
                                     LineSmoothness="1"
                                     StrokeThickness="3"
                                     Stroke="#1a7169"
@@ -89,12 +87,12 @@
                 </lvc:CartesianChart.Series>
 
                 <lvc:CartesianChart.AxisX>
-                    <lvc:Axis Title="s">
-                        <lvc:Axis.Separator>
-                            <lvc:Separator IsEnabled="False"
-                                           Step="1" />
-                        </lvc:Axis.Separator>
-                    </lvc:Axis>
+                    <lvc:Axis FontSize="20"
+                              FontWeight="Bold"
+                              Foreground="WhiteSmoke"
+                              LabelFormatter="{Binding DateTimeFormatter}"
+                              MinValue="{Binding XAxisMin}"
+                              MaxValue="{Binding XAxisMax}" />
                 </lvc:CartesianChart.AxisX>
 
                 <lvc:CartesianChart.AxisY>
@@ -117,13 +115,72 @@
                 </lvc:CartesianChart.AxisY>
             </lvc:CartesianChart>
 
-            <DockPanel Grid.Column="1"
-                       LastChildFill="False">
+            <StackPanel Grid.Column="1"
+                        Margin="10">
+                <TextBlock FontSize="25"
+                           FontFamily="Bold"
+                           VerticalAlignment="Center"
+                           HorizontalAlignment="Center"
+                           Margin="0,30,0,5"
+                           Text="开始时间" />
+                <hc:TimePicker Width="160"
+                               Height="50"
+                               IsEnabled="{calc:Binding !IsChecked, ElementName=TrendStartStopBtn}"
+                               hc:BorderElement.CornerRadius="8"
+                               hc:InfoElement.ShowClearButton="False"
+                               Style="{StaticResource TimePickerPlus}"
+                               SelectedTime="{Binding StartTime}">
+                    <hc:TimePicker.Clock>
+                        <hc:ListClock />
+                    </hc:TimePicker.Clock>
+                </hc:TimePicker>
+
+                <TextBlock FontSize="25"
+                           FontFamily="Bold"
+                           VerticalAlignment="Center"
+                           HorizontalAlignment="Center"
+                           Margin="0,30,0,5"
+                           Text="结束时间" />
+                <hc:TimePicker Width="160"
+                               Height="50"
+                               IsEnabled="{calc:Binding !IsChecked, ElementName=TrendStartStopBtn}"
+                               hc:BorderElement.CornerRadius="8"
+                               hc:InfoElement.ShowClearButton="False"
+                               Style="{StaticResource TimePickerPlus}"
+                               SelectedTime="{Binding EndTime}">
+                    <hc:TimePicker.Clock>
+                        <hc:ListClock />
+                    </hc:TimePicker.Clock>
+                </hc:TimePicker>
+
+                <TextBlock FontSize="25"
+                           FontFamily="Bold"
+                           VerticalAlignment="Center"
+                           HorizontalAlignment="Center"
+                           Margin="0,30,0,5"
+                           Text="加载历史" />
+                <Button Name="LoadHistoryBtn"
+                        Height="110"
+                        Width="110"
+                        IsEnabled="{calc:Binding !IsChecked, ElementName=TrendStartStopBtn}"
+                        Command="{Binding LoadHistoryCommand}"
+                        Margin="10,5,10,10"
+                        Style="{StaticResource ElBkStdButton}">
+                    <Image Source="\Assets\Button\Load_History.png" />
+                </Button>
+
+                <TextBlock FontSize="25"
+                           FontFamily="Bold"
+                           VerticalAlignment="Center"
+                           HorizontalAlignment="Center"
+                           Margin="0,20,0,5"
+                           Text="实时采样" />
                 <ToggleButton Name="TrendStartStopBtn"
                               DockPanel.Dock="Bottom"
                               Height="110"
                               Width="110"
-                              Margin="10,10,10,60"
+                              IsThreeState="False"
+                              Margin="10,5,10,60"
                               Style="{StaticResource ElToggleButton}">
                     <Image>
                         <Image.Style>
@@ -156,7 +213,7 @@
                         </i:EventTrigger>
                     </i:Interaction.Triggers>
                 </ToggleButton>
-            </DockPanel>
+            </StackPanel>
         </Grid>
     </Grid>
 </UserControl>

@@ -26,6 +26,7 @@ namespace ElApp.Shared.Controls.Buttons
             set { SetValue(LockToggleProperty, value); }
         }
 
+
         // Fields
         protected override void OnToggle()
         {

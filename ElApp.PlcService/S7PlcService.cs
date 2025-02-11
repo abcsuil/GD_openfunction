@@ -37,6 +37,8 @@ namespace ElApp.PlcService
 
         partial void StaticBtnViewRefreshValues(byte[] VDF000_VDF046, byte[] VB2403_VB2404);
 
+        partial void StartDataCollection();
+
         public event EventHandler? ValuesRefreshed = null;
 
 
@@ -52,6 +54,15 @@ namespace ElApp.PlcService
             timer = new System.Timers.Timer();
             timer.Interval = 500;
             timer.Elapsed += OnTimerElapsed;
+
+            // Trend
+            historyQueues = new Queue<TrendModel>[4];
+            for (int i = 0; i < 4; i++)
+            {
+                historyQueues[i] = new Queue<TrendModel>(MaxHistoryPoints);
+            }
+
+            StartDataCollection();
         }
 
 
