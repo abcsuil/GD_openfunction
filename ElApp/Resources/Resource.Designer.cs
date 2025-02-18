@@ -1395,6 +1395,15 @@ namespace ElApp.Resources {
         /// <summary>
         ///   查找类似  的本地化字符串。
         /// </summary>
+        public static string QuitBtn {
+            get {
+                return ResourceManager.GetString("QuitBtn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
         public static string QuitHmiBtn {
             get {
                 return ResourceManager.GetString("QuitHmiBtn", resourceCulture);

@@ -705,4 +705,7 @@ Alarm</value>
   <data name="QuitQuestion" xml:space="preserve">
     <value>Do you really want to quit HMI?</value>
   </data>
+  <data name="QuitBtn" xml:space="preserve">
+    <value>Quit</value>
+  </data>
 </root>

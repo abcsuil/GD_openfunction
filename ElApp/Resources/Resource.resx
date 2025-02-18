@@ -1,76 +1,96 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
-		Microsoft ResX Schema
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
 
-		Version 1.3
-
-		The primary goals of this format is to allow a simple XML format 
-		that is mostly human readable. The generation and parsing of the 
-		various data types are done through the TypeConverter classes 
-		associated with the data types.
-
-		Example:
-
-		... ado.net/XML headers & schema ...
-		<resheader name="resmimetype">text/microsoft-resx</resheader>
-		<resheader name="version">1.3</resheader>
-		<resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
-		<resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
-		<data name="Name1">this is my long string</data>
-		<data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
-		<data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
-			[base64 mime encoded serialized .NET Framework object]
-		</data>
-		<data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-			[base64 mime encoded string representing a byte array form of the .NET Framework object]
-		</data>
-
-		There are any number of "resheader" rows that contain simple 
-		name/value pairs.
-
-		Each data row contains a name, and value. The row also contains a 
-		type or mimetype. Type corresponds to a .NET class that support 
-		text/value conversion through the TypeConverter architecture. 
-		Classes that don't support this are serialized and stored with the 
-		mimetype set.
-
-		The mimetype is used for serialized objects, and tells the 
-		ResXResourceReader how to depersist the object. This is currently not 
-		extensible. For a given mimetype the value must be set accordingly:
-
-		Note - application/x-microsoft.net.object.binary.base64 is the format 
-		that the ResXResourceWriter will generate, however the reader can 
-		read any of the formats listed below.
-
-		mimetype: application/x-microsoft.net.object.binary.base64
-		value   : The object must be serialized with 
-			: System.Serialization.Formatters.Binary.BinaryFormatter
-			: and then encoded with base64 encoding.
-
-		mimetype: application/x-microsoft.net.object.soap.base64
-		value   : The object must be serialized with 
-			: System.Runtime.Serialization.Formatters.Soap.SoapFormatter
-			: and then encoded with base64 encoding.
-
-		mimetype: application/x-microsoft.net.object.bytearray.base64
-		value   : The object must be serialized into a byte array 
-			: using a System.ComponentModel.TypeConverter
-			: and then encoded with base64 encoding.
-	-->
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
   <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
     <xsd:element name="root" msdata:IsDataSet="true">
       <xsd:complexType>
         <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
           <xsd:element name="data">
             <xsd:complexType>
               <xsd:sequence>
                 <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
                 <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
               </xsd:sequence>
-              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
               <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
               <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
             </xsd:complexType>
           </xsd:element>
           <xsd:element name="resheader">
@@ -89,594 +109,597 @@
     <value>text/microsoft-resx</value>
   </resheader>
   <resheader name="version">
-    <value>1.3</value>
+    <value>2.0</value>
   </resheader>
   <resheader name="reader">
-    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.3500.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <resheader name="writer">
-    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.3500.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="OpMode" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="Info_Production" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="PlateFlwObject" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="MachSpeed" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="CpDrSideSensor" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="CpOpSideSensor" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="FlutingDrSideSensor" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="FlutingOpSideSensor" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="FlutingWidth" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="FlutingDifference" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="LinerDrSideSensor" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="LinerOpSideSensor" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="LinerWidth" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="LinerDifference" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="ContactPlateDrPos" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="DrSideOffset" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="ContactPlateOpPos" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="OpSideOffset" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="GlueGrooveWidth" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="MechLimitBlock" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="SoftLimitBlock" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="BreakDetectEnable" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="SoftLimitExt31" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="SoftLimitInt31" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="SoftLimitExt32" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="SoftLimitInt32" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="FlutingActDelay" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="LinerActDelay" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="FlutLinerBreakWidth" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="ObjectWidthFilterValue" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="SamplingFreq" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="SamplingTime" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="HeaderSpdSwitch" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="FlutingRvsDirection" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="LinerRvsDirection" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="Range32" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="Range31" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="SystemOffset31" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="SystemOffset32" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="FixedLength31" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="FixedLength32" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="Speed311" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="Speed312" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="Speed321" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="Speed322" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="SlowInterval31" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="NeuInter31" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="SlowInterval32" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="NeuInter32" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="OpPos31" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="OpPos32" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="FlutingOpSensor" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="LinerOpSensor" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="CpDrSide" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="FlutingDrSensor" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="LinerDrSensor" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="DI00" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="DI01" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="DI02" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="DI03" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="DI04" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="DI05" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="DI06" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="DI07" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="DI10" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="DI11" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="DI12" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="DI13" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="DI14" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="DI15" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="DQb6" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="DQb7" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="DQ00" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="DQ01" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="DQ02" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="DQ03" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="DQ04" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="DQ05" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="DQ06" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="DQ07" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="DQ10" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="DQ11" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="DQ12" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="DQ13" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="OneClickCalib" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="AIW16" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="AIW18" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="ElTracBtn" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="GlueDamBtn" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="ParamSettingBtn" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="ServiceFuncBtn" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="UserMgmtBtn" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="GlueDamMonBtn" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="RealTimeAlarmBtn" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="HistAlarmBtn" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="PlateFuncSimulation" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="CpOpSide" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="UserLogin" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="Login" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="Cancel" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="InputUserName" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="InputPassword" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="LangChange" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="QuitHmiBtn" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="StartTimeColon" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="EndTimeColon" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="Search" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="Id" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="Date" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="Time" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="AlarmObj" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="Info" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="NameColon" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="InputLoginName" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="StatusColon" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="RoleColon" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="AddBtn" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="UserName" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="Status" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="Role" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="Operate" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="AccountChange" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="FreezeUser" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="ModifyRole" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="ChangePasswprd" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="OldPassColon" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="NewPassColon" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="ConfirmBtn" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="Normal" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="Freeze" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="Administrator" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="Technician" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="Operator" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="Modify" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="Delete" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="Msg_UserNameNoEmpty" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="Msg_NeedSelectRoleStatus" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="Msg_NeedSelectRole" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="Msg_InsufficientAuthority" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="Msg_InsufficientAuthorityExt" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="Msg_FailToAdd" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="Msg_OldPassNoEmpty" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="Msg_NewPassNoEmpty" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="Msg_OldPassIncorrect" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="Msg_UserNoEmpty" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="Msg_PassNoEmpty" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="Msg_UserFrozen" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="Msg_WrongPass" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="Msg_UserNotExist" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="Msg_NvrInitFailed" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="Msg_NvrLoginFailed" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="Msg_ReLoginRequired" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="Msg_PlaybackSearchFail" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="Msg_SelectPbFileFirst" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="Msg_PlaybackStopFail" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="Msg_PlaybackFail" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="Msg_PlaybackCtrlFail" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="Msg_PlaybackFailNetwork" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="Msg_PlaybackPauseFail" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="Msg_PlaybackResumFail" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="Msg_MinSpdReached" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="Msg_MaxSpdReached" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="Msg_SglFramePlaybackFail" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="Msg_NormalPlaybackFail" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="RecPauseBtn" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="RecSlowBtn" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="RecFastBtn" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="RecFrameBtn" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="RecNormalBtn" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="RecSearchBtn" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="RecPlayBtn" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="RecStopBtn" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="Channel" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="File" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="StartDate" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="EndDate" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="ClueDamMoveRange" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="FlutingValue" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="LinerValue" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="GlueDamView" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="AlarmHistoryView" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="GlueDamMon2View" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="GlueDamMonRecView" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="GlueDamMonView" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="GlueDamSimView" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="ParamSetting2View" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="ParamSettingView" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="AlarmInfoView" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="ServiceFuncTrendView" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="ServiceFuncView" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="UserMgmtView" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="SensorSettingView" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="SensorValueSwitch" xml:space="preserve">
-    <value></value>
+    <value />
   </data>
   <data name="QuitQuestion" xml:space="preserve">
-    <value></value>
+    <value />
+  </data>
+  <data name="QuitBtn" xml:space="preserve">
+    <value />
   </data>
 </root>

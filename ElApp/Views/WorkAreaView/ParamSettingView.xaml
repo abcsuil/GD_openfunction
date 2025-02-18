@@ -820,7 +820,7 @@
                                  Text="{Binding SamplingTime, Converter={StaticResource InputNullFloatSecConverter}, ConverterParameter=s}"
                                  range:TextBoxFloatExtensions.FloatRange="True"
                                  range:TextBoxFloatExtensions.FloatMaximum="100.0"
-                                 range:TextBoxFloatExtensions.FloatMinimum="1.0">
+                                 range:TextBoxFloatExtensions.FloatMinimum="0.0">
                             <TextBox.InputBindings>
                                 <KeyBinding Command="{Binding SamplingTimeEnterCommand}"
                                             CommandParameter="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=TextBox}}"

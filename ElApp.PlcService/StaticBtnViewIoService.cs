@@ -62,7 +62,7 @@ namespace ElApp.PlcService
         {
             return Task.Run(() =>
             {
-                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 2405, value, 1);
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 2251, value, 1);
             });
         }
 
@@ -70,7 +70,7 @@ namespace ElApp.PlcService
         {
             return Task.Run(() =>
             {
-                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 2405, value, 0);
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 2251, value, 0);
             });
         }
     }

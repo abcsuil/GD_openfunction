@@ -699,4 +699,7 @@
   <data name="QuitQuestion" xml:space="preserve">
     <value>真的要退出HMI？</value>
   </data>
+  <data name="QuitBtn" xml:space="preserve">
+    <value>退出</value>
+  </data>
 </root>

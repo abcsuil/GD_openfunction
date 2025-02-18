@@ -135,16 +135,16 @@ namespace ElApp.ViewModels.WorkAreaViewModel
         public DelegateCommand<object> OpSideOffsetEnterCommand { get; private set; }
 
         // only for test
-        public DelegateCommand<object> ChangeTbCommand { get; private set; }
+        //public DelegateCommand<object> ChangeTbCommand { get; private set; }
 
-        private string tb = "0";
-        public string TB
-        {
-            get { return tb; }
-            set { SetProperty(ref tb, value); }
-        }
+        //private string tb = "0";
+        //public string TB
+        //{
+        //    get { return tb; }
+        //    set { SetProperty(ref tb, value); }
+        //}
 
-        System.Timers.Timer tf;
+        //System.Timers.Timer tf;
 
 
         // Ctor
