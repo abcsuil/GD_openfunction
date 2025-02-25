@@ -1,10 +1,12 @@
 ﻿using ElApp.Core;
 using ElApp.PlcService;
+using ElApp.Shared.Events;
 using HandyControl.Controls;
 using Prism.Commands;
 using Prism.Events;
 using System;
 using System.Windows;
+using System.Windows.Controls.Primitives;
 
 namespace ElApp.ViewModels
 {
@@ -16,6 +18,7 @@ namespace ElApp.ViewModels
         private bool plateFollowLiner;
         private bool ffBtnIsChecked;
         private bool flBtnIsChecked;
+        private bool popUp;
 
         private readonly IEventAggregator aggregator;
         private readonly IPlcService plcService;
@@ -52,6 +55,12 @@ namespace ElApp.ViewModels
             set { SetProperty(ref flBtnIsChecked, value); }
         }
 
+        public bool PopUp
+        {
+            get { return popUp; }
+            set { SetProperty(ref popUp, value); }
+        }
+
         //public DelegateCommand NextCommand { get; private set; }
         //public DelegateCommand BackCommand { get; private set; }
         public DelegateCommand ResetOnCommand { get; private set; }
@@ -61,7 +70,7 @@ namespace ElApp.ViewModels
 
 
         // Ctor
-        public StaticBtnViewModel(IEventAggregator aggregator, IPlcService plcService)
+        public StaticBtnViewModel(IEventAggregator aggregator, IPlcService plcService, IEventAggregator eventAggregator)
         {
             //NextCommand = new DelegateCommand(Next);
             //BackCommand = new DelegateCommand(Back);
@@ -71,6 +80,9 @@ namespace ElApp.ViewModels
             BackingPaperCommand = new DelegateCommand(BackingPaper);
 
             this.aggregator = aggregator;
+            this.aggregator.GetEvent<PopUpEvent>().Subscribe(PopUpOn, arg => arg.Code == 100);
+            this.aggregator.GetEvent<PopUpEvent>().Subscribe(PopUpOff, arg => arg.Code == 101);
+
             this.plcService = plcService;
 
             this.plcService.ValuesRefreshed += OnPlcServiceValuesRefreshed;
@@ -153,6 +165,16 @@ namespace ElApp.ViewModels
             {
                 this.plcService.WriteBackingPaper(false);
             }
+        }
+
+        private void PopUpOn(PopUpModel model)
+        {
+            PopUp = true;
+        }
+
+        private void PopUpOff(PopUpModel model)
+        {
+            PopUp = false;
         }
     }
 }

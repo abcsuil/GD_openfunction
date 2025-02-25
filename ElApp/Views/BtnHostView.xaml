@@ -302,7 +302,22 @@
                                     PressChangedOnCommand="{Binding SetDrManOnCommand}"
                                     PressChangedOffCommand="{Binding SetDrManOffCommand}"
                                     ExecuteOnPressAndRelease="True">
-                <Image Source="\Assets\Button\Manual.png" />
+                <StackPanel>
+                    <Image Source="\Assets\Button\Manual.png" />
+                    <Popup IsOpen="{Binding PopUp}"
+                           AllowsTransparency="True"
+                           Placement="Top"
+                           HorizontalOffset="10">
+                        <Border BorderThickness="1"
+                                BorderBrush="Black"
+                                Background="LightYellow"
+                                CornerRadius="3">
+                            <TextBlock Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=ElTracManualBtn}"
+                                       Background="Transparent"
+                                       Padding="3" />
+                        </Border>
+                    </Popup>
+                </StackPanel>
             </ledbtn:ElLedPushButton>
 
             <ledbtn:ElLedPushButton Name="SetFlutingDrCtrgBtn"
@@ -314,7 +329,22 @@
                                     PressChangedOnCommand="{Binding SetDrCtrgOnCommand}"
                                     PressChangedOffCommand="{Binding SetDrCtrgOffCommand}"
                                     ExecuteOnPressAndRelease="True">
-                <Image Source="\Assets\Button\Centering.png" />
+                <StackPanel>
+                    <Image Source="\Assets\Button\Centering.png" />
+                    <Popup IsOpen="{Binding PopUp}"
+                           AllowsTransparency="True"
+                           Placement="Top"
+                           HorizontalOffset="10">
+                        <Border BorderThickness="1"
+                                BorderBrush="Black"
+                                Background="LightYellow"
+                                CornerRadius="3">
+                            <TextBlock Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=ElTracCentringBtn}"
+                                       Background="Transparent"
+                                       Padding="3" />
+                        </Border>
+                    </Popup>
+                </StackPanel>
             </ledbtn:ElLedPushButton>
 
             <ledbtn:ElLedPushButton Name="SetFlutingDrAutoBtn"
@@ -326,7 +356,22 @@
                                     PressChangedOnCommand="{Binding SetDrAutoOnCommand}"
                                     PressChangedOffCommand="{Binding SetDrAutoOffCommand}"
                                     ExecuteOnPressAndRelease="True">
-                <Image Source="\Assets\Button\Automatic.png" />
+                <StackPanel>
+                    <Image Source="\Assets\Button\Automatic.png" />
+                    <Popup IsOpen="{Binding PopUp}"
+                           AllowsTransparency="True"
+                           Placement="Top"
+                           HorizontalOffset="10">
+                        <Border BorderThickness="1"
+                                BorderBrush="Black"
+                                Background="LightYellow"
+                                CornerRadius="3">
+                            <TextBlock Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=ElTracAutomaticBtn}"
+                                       Background="Transparent"
+                                       Padding="3" />
+                        </Border>
+                    </Popup>
+                </StackPanel>
             </ledbtn:ElLedPushButton>
         </DockPanel>
 
@@ -352,24 +397,39 @@
                                       Height="110"
                                       Margin="10,10,20,10"
                                       Led="{Binding BtnLedElCusMode}">
-                <Image>
-                    <Image.Style>
-                        <Style TargetType="Image">
-                            <Style.Triggers>
-                                <DataTrigger Binding="{Binding Path=IsChecked, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=ToggleButton}}"
-                                             Value="True">
-                                    <Setter Property="Source"
-                                            Value="/Assets/Button/EL.png" />
-                                </DataTrigger>
-                                <DataTrigger Binding="{Binding Path=IsChecked, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=ToggleButton}}"
-                                             Value="False">
-                                    <Setter Property="Source"
-                                            Value="/Assets/Button/CUS.png" />
-                                </DataTrigger>
-                            </Style.Triggers>
-                        </Style>
-                    </Image.Style>
-                </Image>
+                <StackPanel>
+                    <Image>
+                        <Image.Style>
+                            <Style TargetType="Image">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Path=IsChecked, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=ToggleButton}}"
+                                                 Value="True">
+                                        <Setter Property="Source"
+                                                Value="/Assets/Button/EL.png" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding Path=IsChecked, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=ToggleButton}}"
+                                                 Value="False">
+                                        <Setter Property="Source"
+                                                Value="/Assets/Button/CUS.png" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Image.Style>
+                    </Image>
+                    <Popup IsOpen="{Binding PopUp}"
+                           AllowsTransparency="True"
+                           Placement="Top"
+                           HorizontalOffset="10">
+                        <Border BorderThickness="1"
+                                BorderBrush="Black"
+                                Background="LightYellow"
+                                CornerRadius="3">
+                            <TextBlock Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=OpModeBtn}"
+                                       Background="Transparent"
+                                       Padding="3" />
+                        </Border>
+                    </Popup>
+                </StackPanel>
 
                 <i:Interaction.Triggers>
                     <i:EventTrigger EventName="Checked">

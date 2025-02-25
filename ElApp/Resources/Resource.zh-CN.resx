@@ -702,4 +702,37 @@
   <data name="QuitBtn" xml:space="preserve">
     <value>退出</value>
   </data>
+  <data name="DrSideTxt" xml:space="preserve">
+    <value>驱动侧位置</value>
+  </data>
+  <data name="OpSideTxt" xml:space="preserve">
+    <value>操作侧位置</value>
+  </data>
+  <data name="ElTracManualBtn" xml:space="preserve">
+    <value>EL TRAC</value>
+  </data>
+  <data name="ElTracCentringBtn" xml:space="preserve">
+    <value>EL TRAC</value>
+  </data>
+  <data name="ElTracAutomaticBtn" xml:space="preserve">
+    <value>EL TRAC</value>
+  </data>
+  <data name="ManualAutoBtn" xml:space="preserve">
+    <value>手/自动</value>
+  </data>
+  <data name="OpModeBtn" xml:space="preserve">
+    <value>运行模式</value>
+  </data>
+  <data name="LinerBtn" xml:space="preserve">
+    <value>里纸</value>
+  </data>
+  <data name="FluteBtn" xml:space="preserve">
+    <value>瓦纸</value>
+  </data>
+  <data name="AlarmResetBtn" xml:space="preserve">
+    <value>报警复位</value>
+  </data>
+  <data name="CalibrateBtn" xml:space="preserve">
+    <value>一键校准</value>
+  </data>
 </root>

@@ -4,6 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+             xmlns:res="clr-namespace:ElApp.Resources"
              xmlns:elbtn="clr-namespace:ElApp.Shared.Controls.Buttons;assembly=ElApp.Shared"
              xmlns:local="clr-namespace:ElApp.Views.DynamicBtnView"
              mc:Ignorable="d"
@@ -21,7 +22,22 @@
                                PressChangedOnCommand="{Binding OneClickCalibOnCommand}"
                                PressChangedOffCommand="{Binding OneClickCalibOffCommand}"
                                ExecuteOnPressAndRelease="True">
-            <Image Source="\Assets\Button\One_Click_Calib.png" />
+            <StackPanel>
+                <Image Source="\Assets\Button\One_Click_Calib.png" />
+                <Popup IsOpen="{Binding PopUp}"
+                       AllowsTransparency="True"
+                       Placement="Top"
+                       HorizontalOffset="10">
+                    <Border BorderThickness="1"
+                            BorderBrush="Black"
+                            Background="LightYellow"
+                            CornerRadius="3">
+                        <TextBlock Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=CalibrateBtn}"
+                                   Background="Transparent"
+                                   Padding="3" />
+                    </Border>
+                </Popup>
+            </StackPanel>
         </elbtn:ElLedPushButton>
 
     </DockPanel>

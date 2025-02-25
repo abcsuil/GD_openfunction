@@ -135,9 +135,27 @@ namespace ElApp.Resources {
         /// <summary>
         ///   查找类似  的本地化字符串。
         /// </summary>
+        public static string AlarmResetBtn {
+            get {
+                return ResourceManager.GetString("AlarmResetBtn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
         public static string BreakDetectEnable {
             get {
                 return ResourceManager.GetString("BreakDetectEnable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
+        public static string CalibrateBtn {
+            get {
+                return ResourceManager.GetString("CalibrateBtn", resourceCulture);
             }
         }
         
@@ -522,9 +540,45 @@ namespace ElApp.Resources {
         /// <summary>
         ///   查找类似  的本地化字符串。
         /// </summary>
+        public static string DrSideTxt {
+            get {
+                return ResourceManager.GetString("DrSideTxt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
+        public static string ElTracAutomaticBtn {
+            get {
+                return ResourceManager.GetString("ElTracAutomaticBtn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
         public static string ElTracBtn {
             get {
                 return ResourceManager.GetString("ElTracBtn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
+        public static string ElTracCentringBtn {
+            get {
+                return ResourceManager.GetString("ElTracCentringBtn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
+        public static string ElTracManualBtn {
+            get {
+                return ResourceManager.GetString("ElTracManualBtn", resourceCulture);
             }
         }
         
@@ -570,6 +624,15 @@ namespace ElApp.Resources {
         public static string FixedLength32 {
             get {
                 return ResourceManager.GetString("FixedLength32", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
+        public static string FluteBtn {
+            get {
+                return ResourceManager.GetString("FluteBtn", resourceCulture);
             }
         }
         
@@ -846,6 +909,15 @@ namespace ElApp.Resources {
         /// <summary>
         ///   查找类似  的本地化字符串。
         /// </summary>
+        public static string LinerBtn {
+            get {
+                return ResourceManager.GetString("LinerBtn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
         public static string LinerDifference {
             get {
                 return ResourceManager.GetString("LinerDifference", resourceCulture);
@@ -930,6 +1002,15 @@ namespace ElApp.Resources {
         public static string MachSpeed {
             get {
                 return ResourceManager.GetString("MachSpeed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
+        public static string ManualAutoBtn {
+            get {
+                return ResourceManager.GetString("ManualAutoBtn", resourceCulture);
             }
         }
         
@@ -1323,6 +1404,15 @@ namespace ElApp.Resources {
         /// <summary>
         ///   查找类似  的本地化字符串。
         /// </summary>
+        public static string OpModeBtn {
+            get {
+                return ResourceManager.GetString("OpModeBtn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
         public static string OpPos31 {
             get {
                 return ResourceManager.GetString("OpPos31", resourceCulture);
@@ -1344,6 +1434,15 @@ namespace ElApp.Resources {
         public static string OpSideOffset {
             get {
                 return ResourceManager.GetString("OpSideOffset", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
+        public static string OpSideTxt {
+            get {
+                return ResourceManager.GetString("OpSideTxt", resourceCulture);
             }
         }
         

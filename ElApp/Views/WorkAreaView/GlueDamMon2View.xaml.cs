@@ -77,6 +77,8 @@ namespace ElApp.Views.WorkAreaView
             DrSidePlateMinus2Btn.Visibility = Visibility.Visible;
             OpSidePlatePlus2Btn.Visibility = Visibility.Collapsed;
             OpSidePlateMinus2Btn.Visibility = Visibility.Collapsed;
+            DrSideTxt.Visibility = Visibility.Collapsed;
+            OpSideTxt.Visibility = Visibility.Collapsed;
         }
 
         private void PictureBox3_MouseDoubleClick2(object? sender, MouseEventArgs e)
@@ -96,6 +98,8 @@ namespace ElApp.Views.WorkAreaView
             DrSidePlateMinus2Btn.Visibility = Visibility.Collapsed;
             OpSidePlatePlus2Btn.Visibility = Visibility.Collapsed;
             OpSidePlateMinus2Btn.Visibility = Visibility.Collapsed;
+            DrSideTxt.Visibility = Visibility.Visible;
+            OpSideTxt.Visibility = Visibility.Visible;
         }
 
         private void PictureBox4_MouseDoubleClick(object? sender, MouseEventArgs e)
@@ -115,6 +119,8 @@ namespace ElApp.Views.WorkAreaView
             DrSidePlateMinus2Btn.Visibility = Visibility.Collapsed;
             OpSidePlatePlus2Btn.Visibility = Visibility.Visible;
             OpSidePlateMinus2Btn.Visibility = Visibility.Visible;
+            DrSideTxt.Visibility = Visibility.Collapsed;
+            OpSideTxt.Visibility = Visibility.Collapsed;
         }
 
         private void PictureBox4_MouseDoubleClick2(object? sender, MouseEventArgs e)
@@ -134,6 +140,8 @@ namespace ElApp.Views.WorkAreaView
             DrSidePlateMinus2Btn.Visibility = Visibility.Collapsed;
             OpSidePlatePlus2Btn.Visibility = Visibility.Collapsed;
             OpSidePlateMinus2Btn.Visibility = Visibility.Collapsed;
+            DrSideTxt.Visibility = Visibility.Visible;
+            OpSideTxt.Visibility = Visibility.Visible;
         }
 
         private void LoadNVR()

@@ -39,7 +39,7 @@
               Grid.ColumnSpan="2">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="10*" />
+                <ColumnDefinition Width="11*" />
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
 
@@ -91,8 +91,8 @@
                     </Viewbox.RenderTransform>
                 </Viewbox>
 
-                <UniformGrid Grid.Row="1"
-                             Columns="4">
+                <StackPanel Grid.Row="1"
+                            Orientation="Horizontal">
                     <tfpb:ElStdPushButton Name="DrSidePlatePlusBtn"
                                           Width="110"
                                           Height="110"
@@ -102,9 +102,20 @@
                                           PressChangedOnCommand="{Binding DrSidePlatePlusOnCommand}"
                                           PressChangedOffCommand="{Binding DrSidePlatePlusOffCommand}"
                                           ExecuteOnPressAndRelease="True"
-                                          Margin="20,0">
+                                          Margin="15,0">
                         <Image Source="\Assets\Button\Arrow_Left.png" />
                     </tfpb:ElStdPushButton>
+
+                    <TextBlock Name="DrSideTxt"
+                               TextWrapping="NoWrap"
+                               FontSize="25"
+                               FontWeight="Bold"
+                               TextTrimming="CharacterEllipsis"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               d:Text="驱动侧位置"
+                               Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=DrSideTxt}"
+                               Margin="60,0" />
 
                     <tfpb:ElStdPushButton Name="DrSidePlateMinusBtn"
                                           Width="110"
@@ -115,7 +126,7 @@
                                           PressChangedOnCommand="{Binding DrSidePlateMinusOnCommand}"
                                           PressChangedOffCommand="{Binding DrSidePlateMinusOffCommand}"
                                           ExecuteOnPressAndRelease="True"
-                                          Margin="50,0">
+                                          Margin="20,0,130,0">
                         <Image Source="\Assets\Button\Arrow_Right.png" />
                     </tfpb:ElStdPushButton>
 
@@ -128,9 +139,20 @@
                                           PressChangedOnCommand="{Binding OpSidePlateMinusOnCommand}"
                                           PressChangedOffCommand="{Binding OpSidePlateMinusOffCommand}"
                                           ExecuteOnPressAndRelease="True"
-                                          Margin="50,0">
+                                          Margin="250,0,20,0">
                         <Image Source="\Assets\Button\Arrow_Left.png" />
                     </tfpb:ElStdPushButton>
+
+                    <TextBlock Name="OpSideTxt"
+                               TextWrapping="NoWrap"
+                               FontSize="25"
+                               FontWeight="Bold"
+                               TextTrimming="CharacterEllipsis"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               d:Text="操作侧位置"
+                               Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=OpSideTxt}"
+                               Margin="60,0" />
 
                     <tfpb:ElStdPushButton Name="OpSidePlatePlusBtn"
                                           Width="110"
@@ -144,7 +166,7 @@
                                           Margin="20,0">
                         <Image Source="\Assets\Button\Arrow_Right.png" />
                     </tfpb:ElStdPushButton>
-                </UniformGrid>
+                </StackPanel>
             </Grid>
 
             <tfpb:ElStdPushButton Name="DrSidePlatePlus2Btn"

@@ -708,4 +708,38 @@ Alarm</value>
   <data name="QuitBtn" xml:space="preserve">
     <value>Quit</value>
   </data>
+  <data name="DrSideTxt" xml:space="preserve">
+    <value>Dr side pos</value>
+  </data>
+  <data name="OpSideTxt" xml:space="preserve">
+    <value>Op side pos</value>
+  </data>
+  <data name="ElTracManualBtn" xml:space="preserve">
+    <value>EL TRAC</value>
+  </data>
+  <data name="ElTracCentringBtn" xml:space="preserve">
+    <value>EL TRAC</value>
+  </data>
+  <data name="ElTracAutomaticBtn" xml:space="preserve">
+    <value>EL TRAC</value>
+  </data>
+  <data name="ManualAutoBtn" xml:space="preserve">
+    <value>Man/Auto</value>
+  </data>
+  <data name="OpModeBtn" xml:space="preserve">
+    <value>Operating 
+mode</value>
+  </data>
+  <data name="LinerBtn" xml:space="preserve">
+    <value>Liner paper</value>
+  </data>
+  <data name="FluteBtn" xml:space="preserve">
+    <value>Flute paper</value>
+  </data>
+  <data name="AlarmResetBtn" xml:space="preserve">
+    <value>Alarm reset</value>
+  </data>
+  <data name="CalibrateBtn" xml:space="preserve">
+    <value>Calibrate</value>
+  </data>
 </root>
