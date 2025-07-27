@@ -162,18 +162,20 @@ namespace ElApp.ViewModels
         private bool manAutoLed;
         private string manualTxt;
         private string automaticTxt;
+        private bool isLoggedIn;
 
         private readonly IPlcService plcService;
         private readonly AlarmService alarmService;
         private readonly IDialogService dialogService;
         private readonly IEventAggregator eventAggregator;
         private readonly IMessageBox messageBox;
+        private readonly LoginService loginService;
 
         Action<string, bool> action;
         private Dispatcher dispatcher = Application.Current.Dispatcher;
 
         public static AlarmData AlarmData { get; set; } = new AlarmData();
-        public DelegateCommand LoginCommand { get; private set; }
+        public DelegateCommand LoginLogoutCommand { get; private set; }
         public DelegateCommand LanguageCommand { get; private set; }
 
 
@@ -270,10 +272,26 @@ namespace ElApp.ViewModels
             set { SetProperty(ref automaticTxt, value); }
         }
 
+        public bool IsLoggedIn
+        {
+            get => isLoggedIn;
+            set
+            {
+                if (SetProperty(ref isLoggedIn, value))
+                {
+                    RaisePropertyChanged(nameof(UserImage));
+                }
+            }
+        }
+
+        public string UserImage => IsLoggedIn
+            ? @"\Assets\Header\Logout.png"
+            : @"\Assets\Header\Login.png";
+
 
         // Ctor
         public HeaderViewModel(IPlcService plcservice, AlarmService alarmService, Action<string, bool> alarmTrig,
-            IDialogService dialogService, IEventAggregator eventAggregator, IMessageBox messageBox)
+            IDialogService dialogService, IEventAggregator eventAggregator, IMessageBox messageBox, LoginService loginService)
         {
             timer = new DispatcherTimer();
             timer.Interval = TimeSpan.FromSeconds(1);
@@ -294,12 +312,14 @@ namespace ElApp.ViewModels
             this.dialogService = dialogService;
             this.eventAggregator = eventAggregator;
             this.eventAggregator.GetEvent<LoginMsgEvent>().Subscribe(LoginEvent, arg => arg.Code == 300);
+            this.eventAggregator.GetEvent<LoginMsgEvent>().Subscribe(LogoutEvent, arg => arg.Code == 301);
             this.eventAggregator.GetEvent<ChangeLangEvent>().Subscribe(SwitchToChinese, arg => arg.Code == 100);
             this.eventAggregator.GetEvent<ChangeLangEvent>().Subscribe(SwitchToEnglish, arg => arg.Code == 101);
 
             this.messageBox = messageBox;
 
-            LoginCommand = new DelegateCommand(Login);
+            this.loginService = loginService;
+            LoginLogoutCommand = new DelegateCommand(LoginLogout);
             LanguageCommand = new DelegateCommand(Language);
 
             if ("zh-CN" == ElApp.Resources.ResourceExtension.Instance.CurrentCulture)
@@ -319,7 +339,6 @@ namespace ElApp.ViewModels
                 AutomaticTxt = "Automatic";
             }
         }
-
 
         // Functions
         private void OnPropertyChanged(object? sender, PropertyChangedEventArgs e)
@@ -390,13 +409,20 @@ namespace ElApp.ViewModels
             dispatcher.BeginInvoke(action, "", false);
         }
 
-        private void Login()
+        private void LoginLogout()
         {
-            this.dialogService.ShowDialog("Login", callback =>
+            if (IsLoggedIn)
             {
-                if (ButtonResult.OK == callback.Result) { }
-                else { }
-            });
+                string logout = ElApp.Resources.ResourceExtension.Instance.LogoutQuestion;
+                if (MessageBoxResult.Yes == messageBox.Show(logout, "", MessageBoxButton.YesNo, MessageBoxImage.Question))
+                {
+                    this.loginService.Logout();
+                }
+            }
+            else
+            {
+                this.dialogService.ShowDialog("Login");
+            }
         }
 
         private void Language()
@@ -407,6 +433,13 @@ namespace ElApp.ViewModels
         private void LoginEvent(LoginMsgModel model)
         {
             UserInfo = model.Name + "-" + ((Role)model.Role).DescToText();
+            IsLoggedIn = true;
+        }
+
+        private void LogoutEvent(LoginMsgModel model)
+        {
+            UserInfo = "";
+            IsLoggedIn = false;
         }
 
         private void SwitchToChinese(ChangeLangModel model)

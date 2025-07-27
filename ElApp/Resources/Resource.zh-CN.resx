@@ -295,7 +295,7 @@
     <value>DI0.2-驱动侧快慢速增加输入CS</value>
   </data>
   <data name="DI03" xml:space="preserve">
-    <value>DI0.3-操作侧快慢速减小输入CS</value>
+    <value>DI0.3-驱动侧快慢速减小输入CS</value>
   </data>
   <data name="DI04" xml:space="preserve">
     <value>DI0.4-（备用）</value>
@@ -373,13 +373,13 @@
     <value>一键校准中</value>
   </data>
   <data name="AIW16" xml:space="preserve">
-    <value>AIW16-驱动侧挡胶板位置</value>
+    <value>AIW16-操作侧挡胶板位置</value>
   </data>
   <data name="AIW18" xml:space="preserve">
-    <value>AIW18-操作侧挡胶板位置</value>
+    <value>AIW18-驱动侧挡胶板位置</value>
   </data>
   <data name="ElTracBtn" xml:space="preserve">
-    <value>EL TRAC模块</value>
+    <value>EL Trac模块</value>
   </data>
   <data name="GlueDamBtn" xml:space="preserve">
     <value>挡胶板控制</value>
@@ -709,13 +709,13 @@
     <value>操作侧位置</value>
   </data>
   <data name="ElTracManualBtn" xml:space="preserve">
-    <value>EL TRAC</value>
+    <value>EL Trac</value>
   </data>
   <data name="ElTracCentringBtn" xml:space="preserve">
-    <value>EL TRAC</value>
+    <value>EL Trac</value>
   </data>
   <data name="ElTracAutomaticBtn" xml:space="preserve">
-    <value>EL TRAC</value>
+    <value>EL Trac</value>
   </data>
   <data name="ManualAutoBtn" xml:space="preserve">
     <value>手/自动</value>
@@ -734,5 +734,41 @@
   </data>
   <data name="CalibrateBtn" xml:space="preserve">
     <value>一键校准</value>
+  </data>
+  <data name="DI16" xml:space="preserve">
+    <value>DI1.6-操作侧外机械限位</value>
+  </data>
+  <data name="DI17" xml:space="preserve">
+    <value>DI1.7-操作侧内机械限位</value>
+  </data>
+  <data name="DI20" xml:space="preserve">
+    <value>DI2.0-驱动侧外机械限位</value>
+  </data>
+  <data name="DI21" xml:space="preserve">
+    <value>DI2.1-驱动侧内机械限位</value>
+  </data>
+  <data name="HydraulicMotorSwitch" xml:space="preserve">
+    <value>油压/电机模式切换</value>
+  </data>
+  <data name="LogoutQuestion" xml:space="preserve">
+    <value>确定登出？</value>
+  </data>
+  <data name="Msg_UserLogout" xml:space="preserve">
+    <value>用户已登出</value>
+  </data>
+  <data name="Msg_UserLogoutFailed" xml:space="preserve">
+    <value>用户登出失败</value>
+  </data>
+  <data name="StartTime" xml:space="preserve">
+    <value>开始时间</value>
+  </data>
+  <data name="StopTime" xml:space="preserve">
+    <value>结束时间</value>
+  </data>
+  <data name="LoadHistory" xml:space="preserve">
+    <value>加载历史</value>
+  </data>
+  <data name="RealTimeSampling" xml:space="preserve">
+    <value>实时采样</value>
   </data>
 </root>

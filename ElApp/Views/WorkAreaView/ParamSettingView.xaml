@@ -817,7 +817,7 @@
                                  KeyUp="TextBox_Float_Sec_KeyUp"
                                  HorizontalContentAlignment="Center"
                                  VerticalContentAlignment="Center"
-                                 Text="{Binding SamplingTime, Converter={StaticResource InputNullFloatSecConverter}, ConverterParameter=s}"
+                                 Text="{Binding SamplingTime, Converter={StaticResource InputNullFloatSecConverter}, ConverterParameter=1}"
                                  range:TextBoxFloatExtensions.FloatRange="True"
                                  range:TextBoxFloatExtensions.FloatMaximum="100.0"
                                  range:TextBoxFloatExtensions.FloatMinimum="0.0">
@@ -920,6 +920,25 @@
                         <ColumnDefinition />
                         <ColumnDefinition />
                     </Grid.ColumnDefinitions>
+                    <TextBlock d:Text="油压/电机模式切换"
+                               Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=HydraulicMotorSwitch}"
+                               FontSize="25"
+                               HorizontalAlignment="Left"
+                               VerticalAlignment="Center" />
+                    <sliderBtn:ElSliderButton Grid.Column="1"
+                                              OnLabel="On"
+                                              OffLabel="Off"
+                                              Width="200"
+                                              FontSize="25"
+                                              Style="{StaticResource ElSliderButtonRect}"
+                                              IsChecked="{Binding HydraulicMotorSwitch}" />
+                </Grid>
+
+                <Grid Margin="0,5">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition />
+                        <ColumnDefinition />
+                    </Grid.ColumnDefinitions>
                     <TextBlock d:Text="挡胶板高速移动范围"
                                Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=ClueDamMoveRange}"
                                FontSize="25"
@@ -980,7 +999,7 @@
                     </Grid>
                 </Grid>
 
-                <Grid Margin="0,5">
+                <!--<Grid Margin="0,5">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition />
                         <ColumnDefinition />
@@ -991,7 +1010,7 @@
                                VerticalAlignment="Center" />
                     <TextBox Grid.Column="1"
                              Visibility="Hidden" />
-                </Grid>
+                </Grid>-->
 
                 <Grid Margin="0,5">
                     <Grid.ColumnDefinitions>

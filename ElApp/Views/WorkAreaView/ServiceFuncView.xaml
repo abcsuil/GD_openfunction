@@ -165,7 +165,7 @@
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
                                TextWrapping="Wrap"
-                               d:Text="DI0.3-操作侧快慢速减小输入CS"
+                               d:Text="DI0.3-驱动侧快慢速减小输入CS"
                                FontSize="22"
                                Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=DI03}" />
                 </Grid>
@@ -450,7 +450,7 @@
                                Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=DI15}" />
                 </Grid>
 
-                <Grid Visibility="Collapsed">
+                <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="4*" />
@@ -460,7 +460,8 @@
                              Height="40"
                              d:Fill="LimeGreen"
                              Stroke="LightGray"
-                             StrokeThickness="2">
+                             StrokeThickness="2"
+                             Fill="{Binding DI16, Converter={StaticResource BooleanToBrushGGConverter}}">
                         <Ellipse.Effect>
                             <DropShadowEffect BlurRadius="20"
                                               ShadowDepth="0"
@@ -471,12 +472,12 @@
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
                                TextWrapping="Wrap"
-                               d:Text="DQb.6-备用"
+                               d:Text="DI1.6-操作侧外机械限位"
                                FontSize="22"
-                               Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=DQb6}" />
+                               Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=DI16}" />
                 </Grid>
 
-                <Grid Visibility="Collapsed">
+                <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="4*" />
@@ -486,7 +487,8 @@
                              Height="40"
                              d:Fill="LimeGreen"
                              Stroke="LightGray"
-                             StrokeThickness="2">
+                             StrokeThickness="2"
+                             Fill="{Binding DI17, Converter={StaticResource BooleanToBrushGGConverter}}">
                         <Ellipse.Effect>
                             <DropShadowEffect BlurRadius="20"
                                               ShadowDepth="0"
@@ -497,15 +499,82 @@
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
                                TextWrapping="Wrap"
-                               d:Text="DQb.7-备用"
+                               d:Text="DI1.7-操作侧内机械限位"
                                FontSize="22"
-                               Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=DQb7}" />
+                               Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=DI17}" />
                 </Grid>
             </UniformGrid>
 
             <UniformGrid Grid.Column="2"
                          Rows="8"
                          Margin="0,0,20,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="4*" />
+                    </Grid.ColumnDefinitions>
+
+                    <Ellipse Width="40"
+                             Height="40"
+                             d:Fill="LimeGreen"
+                             Stroke="LightGray"
+                             StrokeThickness="2"
+                             Fill="{Binding DI20, Converter={StaticResource BooleanToBrushGGConverter}}">
+                        <Ellipse.Effect>
+                            <DropShadowEffect BlurRadius="20"
+                                              ShadowDepth="0"
+                                              Color="Black"
+                                              Opacity="0.3" />
+                        </Ellipse.Effect>
+                    </Ellipse>
+                    <TextBlock Grid.Column="1"
+                               VerticalAlignment="Center"
+                               TextWrapping="Wrap"
+                               d:Text="DI2.0-驱动侧外机械限位"
+                               FontSize="22"
+                               Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=DI20}" />
+                </Grid>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="4*" />
+                    </Grid.ColumnDefinitions>
+
+                    <Ellipse Width="40"
+                             Height="40"
+                             d:Fill="LimeGreen"
+                             Stroke="LightGray"
+                             StrokeThickness="2"
+                             Fill="{Binding DI21, Converter={StaticResource BooleanToBrushGGConverter}}">
+                        <Ellipse.Effect>
+                            <DropShadowEffect BlurRadius="20"
+                                              ShadowDepth="0"
+                                              Color="Black"
+                                              Opacity="0.3" />
+                        </Ellipse.Effect>
+                    </Ellipse>
+                    <TextBlock Grid.Column="1"
+                               VerticalAlignment="Center"
+                               TextWrapping="Wrap"
+                               d:Text="DI2.1-驱动侧内机械限位"
+                               FontSize="22"
+                               Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=DI21}" />
+                </Grid>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="4*" />
+                    </Grid.ColumnDefinitions>
+
+                    <Ellipse Width="40"
+                             Height="40" />
+                    <TextBlock Grid.Column="1"
+                               VerticalAlignment="Center"
+                               Text="" />
+                </Grid>
+
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />
@@ -641,6 +710,12 @@
                                Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=DQ04}" />
                 </Grid>
 
+
+            </UniformGrid>
+
+            <UniformGrid Grid.Column="3"
+                         Rows="8"
+                         Margin="0,0,20,0">
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />
@@ -721,11 +796,7 @@
                                FontSize="22"
                                Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=DQ07}" />
                 </Grid>
-            </UniformGrid>
 
-            <UniformGrid Grid.Column="3"
-                         Rows="8"
-                         Margin="0,0,20,0">
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />
@@ -861,7 +932,7 @@
                                Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=OneClickCalib}" />
                 </Grid>
 
-                <Grid>
+                <!--<Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="4*" />
@@ -898,7 +969,7 @@
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
                                Text="" />
-                </Grid>
+                </Grid>-->
             </UniformGrid>
 
             <Border Grid.Row="1"
@@ -929,7 +1000,7 @@
                            BorderThickness="0"
                            Background="Transparent"
                            VerticalAlignment="Center"
-                           d:Content="AIW16-驱动侧传感器模拟量"
+                           d:Content="AIW16-操作侧传感器模拟量"
                            Content="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=AIW16}" />
                     <TextBlock FontSize="25"
                                FontWeight="Bold"
@@ -969,7 +1040,7 @@
                            BorderThickness="0"
                            Background="Transparent"
                            VerticalAlignment="Center"
-                           d:Content="AIW18-操作侧传感器模拟量"
+                           d:Content="AIW18-驱动侧传感器模拟量"
                            Content="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=AIW18}" />
                     <TextBlock FontSize="25"
                                FontWeight="Bold"

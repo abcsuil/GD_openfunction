@@ -1,13 +1,7 @@
-﻿using DryIoc;
-using DryIoc.Messages;
-using ElApp.Services.MsgBox;
+﻿using ElApp.Services.MsgBox;
 using ElApp.Shared.Events;
 using Prism.Events;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace ElApp.Services.UserMgt
 {
@@ -26,7 +20,7 @@ namespace ElApp.Services.UserMgt
             this.userMgt = userMgt;
             this.eventAggregator = eventAggregator;
         }
-
+        
 
         // Functions
         public bool Login(string? name, string? password)
@@ -78,6 +72,28 @@ namespace ElApp.Services.UserMgt
             eventAggregator.GetEvent<LoginMsgEvent>().Publish(message);
 
             return true;
+        }
+
+        public bool Logout()
+        {
+            try
+            {
+                LoginMsgModel message = new LoginMsgModel()
+                {
+                    Code = 301,
+                    Name = "",
+                    Role = (int)Role.None
+                };
+                eventAggregator.GetEvent<LoginMsgEvent>().Publish(message);
+
+                messageBox.Info(ElApp.Resources.ResourceExtension.Instance.Msg_UserLogout);
+                return true;
+            }
+            catch (Exception ex)
+            {
+                messageBox.Error(ElApp.Resources.ResourceExtension.Instance.Msg_UserLogoutFailed + ex.Message);
+                return false;
+            }
         }
     }
 }

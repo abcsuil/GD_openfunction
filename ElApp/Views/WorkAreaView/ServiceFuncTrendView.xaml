@@ -122,7 +122,8 @@
                            VerticalAlignment="Center"
                            HorizontalAlignment="Center"
                            Margin="0,30,0,5"
-                           Text="开始时间" />
+                           d:Text="开始时间"
+                           Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=StartTime}" />
                 <hc:TimePicker Width="160"
                                Height="50"
                                IsEnabled="{calc:Binding !IsChecked, ElementName=TrendStartStopBtn}"
@@ -140,7 +141,8 @@
                            VerticalAlignment="Center"
                            HorizontalAlignment="Center"
                            Margin="0,30,0,5"
-                           Text="结束时间" />
+                           d:Text="结束时间"
+                           Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=StopTime}" />
                 <hc:TimePicker Width="160"
                                Height="50"
                                IsEnabled="{calc:Binding !IsChecked, ElementName=TrendStartStopBtn}"
@@ -158,7 +160,8 @@
                            VerticalAlignment="Center"
                            HorizontalAlignment="Center"
                            Margin="0,30,0,5"
-                           Text="加载历史" />
+                           d:Text="加载历史"
+                           Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=LoadHistory}" />
                 <Button Name="LoadHistoryBtn"
                         Height="110"
                         Width="110"
@@ -174,7 +177,8 @@
                            VerticalAlignment="Center"
                            HorizontalAlignment="Center"
                            Margin="0,20,0,5"
-                           Text="实时采样" />
+                           d:Text="实时采样" 
+                           Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=RealTimeSampling}"/>
                 <ToggleButton Name="TrendStartStopBtn"
                               DockPanel.Dock="Bottom"
                               Height="110"

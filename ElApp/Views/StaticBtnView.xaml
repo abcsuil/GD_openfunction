@@ -32,7 +32,8 @@
                                     Width="110"
                                     Height="110"
                                     Margin="10,10,10,10"
-                                    Led="{Binding ManAutoLed}">
+                                    Led="{Binding ManAutoLed}"
+                                    IsChecked="{Binding ManAutoLed, Mode=TwoWay}">
             <StackPanel>
                 <Image>
                     <Image.Style>

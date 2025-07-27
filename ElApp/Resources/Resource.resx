@@ -735,4 +735,40 @@
   <data name="CalibrateBtn" xml:space="preserve">
     <value />
   </data>
+  <data name="DI16" xml:space="preserve">
+    <value />
+  </data>
+  <data name="DI17" xml:space="preserve">
+    <value />
+  </data>
+  <data name="DI20" xml:space="preserve">
+    <value />
+  </data>
+  <data name="DI21" xml:space="preserve">
+    <value />
+  </data>
+  <data name="HydraulicMotorSwitch" xml:space="preserve">
+    <value />
+  </data>
+  <data name="LogoutQuestion" xml:space="preserve">
+    <value />
+  </data>
+  <data name="Msg_UserLogout" xml:space="preserve">
+    <value />
+  </data>
+  <data name="Msg_UserLogoutFailed" xml:space="preserve">
+    <value />
+  </data>
+  <data name="StartTime" xml:space="preserve">
+    <value />
+  </data>
+  <data name="StopTime" xml:space="preserve">
+    <value />
+  </data>
+  <data name="LoadHistory" xml:space="preserve">
+    <value />
+  </data>
+  <data name="RealTimeSampling" xml:space="preserve">
+    <value />
+  </data>
 </root>

@@ -3,8 +3,6 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
-using System.Security.RightsManagement;
-using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Threading;
@@ -67,6 +65,7 @@ namespace ElApp.Services.Alarm
         {
             if (firstTimeFlag) return;
             firstTimeFlag = true;
+            anyAlmOn = true;
 
             Task.Factory.StartNew(async () =>
             {

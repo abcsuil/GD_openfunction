@@ -286,16 +286,16 @@
     <value>Liner Dr sensor</value>
   </data>
   <data name="DI00" xml:space="preserve">
-    <value>DI0.0-Op side ext movement button EL</value>
+    <value>DI0.0-Op side f/s speed to inc input CS.</value>
   </data>
   <data name="DI01" xml:space="preserve">
-    <value>DI0.1-Op side inner movement button EL</value>
+    <value>DI0.1-Op side f/s speed to dec input CS.</value>
   </data>
   <data name="DI02" xml:space="preserve">
-    <value>DI0.2-Dr side inner movement button EL</value>
+    <value>DI0.2-Dr side f/s speed to inc input CS.</value>
   </data>
   <data name="DI03" xml:space="preserve">
-    <value>DI0.3-Dr side ext shift button EL</value>
+    <value>DI0.3-Dr side f/s speed to dec input CS.</value>
   </data>
   <data name="DI04" xml:space="preserve">
     <value>DI0.4- (Spare)</value>
@@ -334,31 +334,31 @@
     <value>DQb.7- (Spare)</value>
   </data>
   <data name="DQ00" xml:space="preserve">
-    <value>DQ0.0- (Spare)</value>
+    <value>DQ0.0-Op side fast speed to inc</value>
   </data>
   <data name="DQ01" xml:space="preserve">
-    <value>DQ0.1- (Spare)</value>
+    <value>DQ0.1-Op side fast speed to dec</value>
   </data>
   <data name="DQ02" xml:space="preserve">
-    <value>DQ0.2- (Spare)</value>
+    <value>DQ0.2-Dr side fast speed to inc</value>
   </data>
   <data name="DQ03" xml:space="preserve">
-    <value>DQ0.3-operating side plus</value>
+    <value>DQ0.3-Dr side fast speed to dec</value>
   </data>
   <data name="DQ04" xml:space="preserve">
-    <value>DQ0.4-Operating side minus</value>
+    <value>DQ0.4-Op side slow speed to inc</value>
   </data>
   <data name="DQ05" xml:space="preserve">
-    <value>DQ0.5-Drive side minus</value>
+    <value>DQ0.5-Dr side slow speed to dec</value>
   </data>
   <data name="DQ06" xml:space="preserve">
-    <value>DQ0.6-drive side plus</value>
+    <value>DQ0.6-Dr side slow speed to inc</value>
   </data>
   <data name="DQ07" xml:space="preserve">
-    <value>DQ0.7-standby</value>
+    <value>DQ0.7-Dr side slow speed to dec</value>
   </data>
   <data name="DQ10" xml:space="preserve">
-    <value>DQ1.0-Enable</value>
+    <value>DQ1.0-Water spray value</value>
   </data>
   <data name="DQ11" xml:space="preserve">
     <value>DQ1.1- (Spare)</value>
@@ -379,7 +379,7 @@
     <value>AIW18 - Op glue dam postion</value>
   </data>
   <data name="ElTracBtn" xml:space="preserve">
-    <value>EL TRAC</value>
+    <value>EL Trac</value>
   </data>
   <data name="GlueDamBtn" xml:space="preserve">
     <value>Glue Dam</value>
@@ -709,19 +709,19 @@ Alarm</value>
     <value>Quit</value>
   </data>
   <data name="DrSideTxt" xml:space="preserve">
-    <value>Dr side pos</value>
+    <value>Dr side position</value>
   </data>
   <data name="OpSideTxt" xml:space="preserve">
     <value>Op side pos</value>
   </data>
   <data name="ElTracManualBtn" xml:space="preserve">
-    <value>EL TRAC</value>
+    <value>EL Trac</value>
   </data>
   <data name="ElTracCentringBtn" xml:space="preserve">
-    <value>EL TRAC</value>
+    <value>EL Trac</value>
   </data>
   <data name="ElTracAutomaticBtn" xml:space="preserve">
-    <value>EL TRAC</value>
+    <value>EL Trac</value>
   </data>
   <data name="ManualAutoBtn" xml:space="preserve">
     <value>Man/Auto</value>
@@ -741,5 +741,41 @@ mode</value>
   </data>
   <data name="CalibrateBtn" xml:space="preserve">
     <value>Calibrate</value>
+  </data>
+  <data name="DI16" xml:space="preserve">
+    <value>DI1.6-Op side outer mech limit</value>
+  </data>
+  <data name="DI17" xml:space="preserve">
+    <value>DI1.7-Op side inner mech limit</value>
+  </data>
+  <data name="DI20" xml:space="preserve">
+    <value>DI2.0-Drive side outer mech limit</value>
+  </data>
+  <data name="DI21" xml:space="preserve">
+    <value>DI2.1-Drive side inner mech limit</value>
+  </data>
+  <data name="HydraulicMotorSwitch" xml:space="preserve">
+    <value>Hydraulic motor mode</value>
+  </data>
+  <data name="LogoutQuestion" xml:space="preserve">
+    <value>Confirmed to log out?</value>
+  </data>
+  <data name="Msg_UserLogout" xml:space="preserve">
+    <value>User has logged out</value>
+  </data>
+  <data name="Msg_UserLogoutFailed" xml:space="preserve">
+    <value>User logout failed</value>
+  </data>
+  <data name="StartTime" xml:space="preserve">
+    <value>Start Time</value>
+  </data>
+  <data name="StopTime" xml:space="preserve">
+    <value>StopTime</value>
+  </data>
+  <data name="LoadHistory" xml:space="preserve">
+    <value>Load History</value>
+  </data>
+  <data name="RealTimeSampling" xml:space="preserve">
+    <value>RT Sampling</value>
   </data>
 </root>

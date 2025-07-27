@@ -52,8 +52,8 @@ namespace ElApp.PlcService
             ContactPlateDrPos = Real.FromByteArray(VDF302_VDF322.Skip(20).Take(4).ToArray());
             FlutingWidth = Real.FromByteArray(VDF388.Skip(0).Take(4).ToArray());
             LinerWidth = Real.FromByteArray(VDF424.Skip(0).Take(4).ToArray());
-            OpSideOffset = Real.FromByteArray(VDF000_VDF046.Skip(12).Take(4).ToArray());
-            DrSideOffset = Real.FromByteArray(VDF000_VDF046.Skip(8).Take(4).ToArray());
+            OpSideOffset = Real.FromByteArray(VDF000_VDF046.Skip(8).Take(4).ToArray());
+            DrSideOffset = Real.FromByteArray(VDF000_VDF046.Skip(12).Take(4).ToArray());
             GlueGrooveWidth = Real.FromByteArray(VDF438.Skip(0).Take(4).ToArray());
             CpOpSideSensor = Real.FromByteArray(VDF250_VDF254.Skip(0).Take(4).ToArray());
             CpDrSideSensor = Real.FromByteArray(VDF250_VDF254.Skip(4).Take(4).ToArray());
@@ -131,7 +131,7 @@ namespace ElApp.PlcService
         {
             return Task.Run(() =>
             {
-                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 8, value, -1);
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 12, value, -1);
             });
         }
 
@@ -139,7 +139,7 @@ namespace ElApp.PlcService
         {
             return Task.Run(() =>
             {
-                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 12, value, -1);
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 8, value, -1);
             });
         }
 

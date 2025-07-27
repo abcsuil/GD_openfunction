@@ -289,9 +289,9 @@
                         BorderThickness="0"
                         Padding="18"
                         hc:BorderElement.CornerRadius="15"
-                        Command="{Binding LoginCommand}">
+                        Command="{Binding LoginLogoutCommand}">
                     <Image Margin="10"
-                           Source="\Assets\Header\User.png" />
+                           Source="{Binding UserImage}" />
                     <Button.Background>
                         <LinearGradientBrush>
                             <GradientStop Offset="0"

@@ -36,6 +36,14 @@ namespace ElApp.PlcService
 
         public bool DI15 { get; }
 
+        public bool DI16 { get; }
+
+        public bool DI17 { get; }
+
+        public bool DI20 { get; }
+
+        public bool DI21 { get; }
+
         public bool DQb6 { get; }
 
         public bool DQb7 { get; }

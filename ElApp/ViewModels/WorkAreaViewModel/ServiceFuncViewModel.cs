@@ -21,6 +21,10 @@ namespace ElApp.ViewModels.WorkAreaViewModel
         private bool dI13;
         private bool dI14;
         private bool dI15;
+        private bool dI16;
+        private bool dI17;
+        private bool dI20;
+        private bool dI21;
         private bool dQb6;
         private bool dQb7;
         private bool dQ00;
@@ -125,6 +129,30 @@ namespace ElApp.ViewModels.WorkAreaViewModel
         {
             get { return dI15; }
             set { SetProperty(ref dI15, value); }
+        }
+
+        public bool DI16
+        {
+            get { return dI16; }
+            set { SetProperty(ref dI16, value); }
+        }
+
+        public bool DI17
+        {
+            get { return dI17; }
+            set { SetProperty(ref dI17, value); }
+        }
+
+        public bool DI20
+        {
+            get { return dI20; }
+            set { SetProperty(ref dI20, value); }
+        }
+
+        public bool DI21
+        {
+            get { return dI21; }
+            set { SetProperty(ref dI21, value); }
         }
 
         public bool DQb6
@@ -257,7 +285,11 @@ namespace ElApp.ViewModels.WorkAreaViewModel
             DI13 = this.plcService.DI13;
             DI14 = this.plcService.DI14;
             DI15 = this.plcService.DI15;
-            
+            DI16 = this.plcService.DI16;
+            DI17 = this.plcService.DI17;
+            DI20 = this.plcService.DI20;
+            DI21 = this.plcService.DI21;
+
             DQ00 = this.plcService.DQ00;
             DQ01 = this.plcService.DQ01;
             DQ02 = this.plcService.DQ02;
@@ -270,7 +302,7 @@ namespace ElApp.ViewModels.WorkAreaViewModel
             DQ11 = this.plcService.DQ11;
             DQ12 = this.plcService.DQ12;
             DQ13 = this.plcService.DQ13;
-            
+
             OneClickCalibLed = this.plcService.OneClickCalibLed;
 
             AIW16 = this.plcService.AIW16;

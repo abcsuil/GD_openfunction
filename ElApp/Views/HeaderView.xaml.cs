@@ -1,11 +1,11 @@
 ﻿using ElApp.PlcService;
 using ElApp.Services.Alarm;
 using ElApp.Services.MsgBox;
+using ElApp.Services.UserMgt;
 using ElApp.Shared.Events;
 using ElApp.ViewModels;
 using Prism.Dialogs;
 using Prism.Events;
-using System;
 using System.Configuration;
 using System.Windows;
 using System.Windows.Controls;
@@ -36,11 +36,11 @@ namespace ElApp.Views
 
 
         // Ctor
-        public HeaderView(IPlcService plcService, AlarmService alarmService, IDialogService dialogService, IEventAggregator eventAggregator, IMessageBox messageBox)
+        public HeaderView(IPlcService plcService, AlarmService alarmService, IDialogService dialogService, IEventAggregator eventAggregator, IMessageBox messageBox, LoginService loginService)
         {
             InitializeComponent();
 
-            HeaderViewModel headerViewModel = new HeaderViewModel(plcService, alarmService, AlarmTrigger, dialogService, eventAggregator, messageBox);
+            HeaderViewModel headerViewModel = new HeaderViewModel(plcService, alarmService, AlarmTrigger, dialogService, eventAggregator, messageBox, loginService);
             this.DataContext = headerViewModel;
 
             InitializeHeaderSpeedVis();

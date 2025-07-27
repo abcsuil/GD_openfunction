@@ -34,6 +34,14 @@ namespace ElApp.PlcService
 
         public bool DI15 { get; private set; }
 
+        public bool DI16 { get; private set; }
+
+        public bool DI17 { get; private set; }
+
+        public bool DI20 { get; private set; }
+
+        public bool DI21 { get; private set; }
+
         public bool DQb6 { get; private set; }
 
         public bool DQb7 { get; private set; }
@@ -86,6 +94,10 @@ namespace ElApp.PlcService
             DI13 = Boolean.GetValue(IB0_IB2.Skip(1).Take(1).ToArray()[0], 3);
             DI14 = Boolean.GetValue(IB0_IB2.Skip(1).Take(1).ToArray()[0], 4);
             DI15 = Boolean.GetValue(IB0_IB2.Skip(1).Take(1).ToArray()[0], 5);
+            DI16 = Boolean.GetValue(IB0_IB2.Skip(1).Take(1).ToArray()[0], 6);
+            DI17 = Boolean.GetValue(IB0_IB2.Skip(1).Take(1).ToArray()[0], 7);
+            DI20 = Boolean.GetValue(IB0_IB2.Skip(2).Take(1).ToArray()[0], 0);
+            DI21 = Boolean.GetValue(IB0_IB2.Skip(2).Take(1).ToArray()[0], 1);
 
             DQ00 = Boolean.GetValue(QB0_QB1.Skip(0).Take(1).ToArray()[0], 0);
             DQ01 = Boolean.GetValue(QB0_QB1.Skip(0).Take(1).ToArray()[0], 1);

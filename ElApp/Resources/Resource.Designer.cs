@@ -405,6 +405,42 @@ namespace ElApp.Resources {
         /// <summary>
         ///   查找类似  的本地化字符串。
         /// </summary>
+        public static string DI16 {
+            get {
+                return ResourceManager.GetString("DI16", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
+        public static string DI17 {
+            get {
+                return ResourceManager.GetString("DI17", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
+        public static string DI20 {
+            get {
+                return ResourceManager.GetString("DI20", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
+        public static string DI21 {
+            get {
+                return ResourceManager.GetString("DI21", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
         public static string DQ00 {
             get {
                 return ResourceManager.GetString("DQ00", resourceCulture);
@@ -837,6 +873,15 @@ namespace ElApp.Resources {
         /// <summary>
         ///   查找类似  的本地化字符串。
         /// </summary>
+        public static string HydraulicMotorSwitch {
+            get {
+                return ResourceManager.GetString("HydraulicMotorSwitch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
         public static string Id {
             get {
                 return ResourceManager.GetString("Id", resourceCulture);
@@ -990,9 +1035,27 @@ namespace ElApp.Resources {
         /// <summary>
         ///   查找类似  的本地化字符串。
         /// </summary>
+        public static string LoadHistory {
+            get {
+                return ResourceManager.GetString("LoadHistory", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
         public static string Login {
             get {
                 return ResourceManager.GetString("Login", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
+        public static string LogoutQuestion {
+            get {
+                return ResourceManager.GetString("LogoutQuestion", resourceCulture);
             }
         }
         
@@ -1263,6 +1326,24 @@ namespace ElApp.Resources {
         public static string Msg_UserFrozen {
             get {
                 return ResourceManager.GetString("Msg_UserFrozen", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
+        public static string Msg_UserLogout {
+            get {
+                return ResourceManager.GetString("Msg_UserLogout", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
+        public static string Msg_UserLogoutFailed {
+            get {
+                return ResourceManager.GetString("Msg_UserLogoutFailed", resourceCulture);
             }
         }
         
@@ -1548,6 +1629,15 @@ namespace ElApp.Resources {
         /// <summary>
         ///   查找类似  的本地化字符串。
         /// </summary>
+        public static string RealTimeSampling {
+            get {
+                return ResourceManager.GetString("RealTimeSampling", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
         public static string RecFastBtn {
             get {
                 return ResourceManager.GetString("RecFastBtn", resourceCulture);
@@ -1818,6 +1908,15 @@ namespace ElApp.Resources {
         /// <summary>
         ///   查找类似  的本地化字符串。
         /// </summary>
+        public static string StartTime {
+            get {
+                return ResourceManager.GetString("StartTime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
         public static string StartTimeColon {
             get {
                 return ResourceManager.GetString("StartTimeColon", resourceCulture);
@@ -1839,6 +1938,15 @@ namespace ElApp.Resources {
         public static string StatusColon {
             get {
                 return ResourceManager.GetString("StatusColon", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似  的本地化字符串。
+        /// </summary>
+        public static string StopTime {
+            get {
+                return ResourceManager.GetString("StopTime", resourceCulture);
             }
         }
         

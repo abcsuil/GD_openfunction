@@ -13,7 +13,9 @@ namespace ElApp.Services.UserMgt
         [Description("Technician")]
         Technician,
         [Description("Operator")]
-        Operator
+        Operator,
+        [Description("None")]
+        None
     }
 
     public enum ErrInfo

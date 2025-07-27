@@ -2,11 +2,8 @@
 using ElApp.PlcService;
 using ElApp.Services.UserMgt;
 using ElApp.Shared.Events;
-using ElApp.Views;
-using HandyControl.Controls;
 using Prism.Commands;
 using Prism.Events;
-using Prism.Mvvm;
 using Prism.Navigation.Regions;
 using System;
 using System.Configuration;
@@ -148,6 +145,7 @@ namespace ElApp.ViewModels
             this.eventAggregator.GetEvent<MessageEvent>().Subscribe(Next, arg => arg.Code == 200);
             this.eventAggregator.GetEvent<MessageEvent>().Subscribe(Back, arg => arg.Code == 201);
             this.eventAggregator.GetEvent<LoginMsgEvent>().Subscribe(LoginEvent, arg => arg.Code == 300);
+            this.eventAggregator.GetEvent<LoginMsgEvent>().Subscribe(LogoutEvent, arg => arg.Code == 301);
             this.eventAggregator.GetEvent<PopUpEvent>().Subscribe(PopUpOn, arg => arg.Code == 100);
             this.eventAggregator.GetEvent<PopUpEvent>().Subscribe(PopUpOff, arg => arg.Code == 101);
 
@@ -416,6 +414,35 @@ namespace ElApp.ViewModels
                     IsVisRealTimeAlarmView = true;
                     IsVisHistoricalAlarmView = false;
                     break;
+            }
+        }
+
+        private void LogoutEvent(LoginMsgModel model)
+        {
+            var config = ConfigurationManager.OpenExeConfiguration(ConfigurationUserLevel.None);
+            var loginRequired = config.AppSettings.Settings["loginreqd"]?.Value;
+
+            if (int.TryParse(loginRequired, out int result) && result > 0)
+            {
+                IsVisElTracView = true;
+                IsVisGlueDamView = true;
+                IsVisParamSettingView = false;
+                IsVisServiceFuncView = false;
+                IsVisUserMgtView = false;
+                IsVisGlueDamMonView = true;
+                IsVisRealTimeAlarmView = true;
+                IsVisHistoricalAlarmView = false;
+            }
+            else
+            {
+                IsVisElTracView = true;
+                IsVisGlueDamView = true;
+                IsVisParamSettingView = true;
+                IsVisServiceFuncView = true;
+                IsVisUserMgtView = true;
+                IsVisGlueDamMonView = true;
+                IsVisRealTimeAlarmView = true;
+                IsVisHistoricalAlarmView = true;
             }
         }
 

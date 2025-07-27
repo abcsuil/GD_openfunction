@@ -38,6 +38,7 @@ namespace ElApp.ViewModels.WorkAreaViewModel
         private bool mainSensorVis;
         private bool flutingRvsDirection;
         private bool linerRvsDirection;
+        private bool hydraulicMotorSwitch;
         private float glueDamHsMoveRange;
 
         private readonly IRegionManager regionManager;
@@ -148,6 +149,12 @@ namespace ElApp.ViewModels.WorkAreaViewModel
             set { SetProperty(ref linerRvsDirection, value); }
         }
 
+        public bool HydraulicMotorSwitch
+        {
+            get { return hydraulicMotorSwitch; }
+            set { SetProperty(ref hydraulicMotorSwitch, value); }
+        }
+
         public float GlueDamHsMoveRange
         {
             get { return glueDamHsMoveRange; }
@@ -219,6 +226,10 @@ namespace ElApp.ViewModels.WorkAreaViewModel
             {
                 await this.plcService.WriteLinerRvsDirection(LinerRvsDirection);
             }
+            else if (nameof(HydraulicMotorSwitch) == e.PropertyName)
+            {
+                await this.plcService.WriteHydraulicMotorSwitch(HydraulicMotorSwitch);
+            }
         }
 
         public void OnNavigatedTo(NavigationContext navigationContext)
@@ -228,6 +239,7 @@ namespace ElApp.ViewModels.WorkAreaViewModel
             BreakDetectEnable = this.plcService.BreakDetectEnable;
             FlutingRvsDirection = this.plcService.FlutingRvsDirection;
             LinerRvsDirection = this.plcService.LinerRvsDirection;
+            HydraulicMotorSwitch = this.plcService.HydraulicMotorSwitch;
 
             var config = ConfigurationManager.OpenExeConfiguration(ConfigurationUserLevel.None);
             string hdrspd = config.AppSettings.Settings["hdrspd"].Value;

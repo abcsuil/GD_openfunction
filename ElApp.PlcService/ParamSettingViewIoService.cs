@@ -42,6 +42,8 @@ namespace ElApp.PlcService
 
         public bool LinerRvsDirection { get; private set; }
 
+        public bool HydraulicMotorSwitch { get; private set; }
+
         public float GlueDamHsMoveRange { get; private set; }
 
 
@@ -63,6 +65,7 @@ namespace ElApp.PlcService
             SamplingTime = Real.FromByteArray(VB2200_VW2224.Skip(24).Take(4).ToArray());
             FlutingRvsDirection = Boolean.GetValue(VB2250.Skip(0).Take(1).ToArray()[0], 1);
             LinerRvsDirection = Boolean.GetValue(VB2250.Skip(0).Take(1).ToArray()[0], 2);
+            HydraulicMotorSwitch = Boolean.GetValue(VB2250.Skip(0).Take(1).ToArray()[0], 3);
             GlueDamHsMoveRange = Real.FromByteArray(VDF2300_VDF2304.Skip(0).Take(4).ToArray());
         }
 
@@ -185,6 +188,14 @@ namespace ElApp.PlcService
             return Task.Run(() =>
             {
                 s7Protocol.WriteToPLC(DataType.DataBlock, 1, 2250, value, 2);
+            });
+        }
+
+        public Task WriteHydraulicMotorSwitch(bool value)
+        {
+            return Task.Run(() =>
+            {
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 2250, value, 3);
             });
         }
 

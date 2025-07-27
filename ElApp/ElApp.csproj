@@ -8,8 +8,8 @@
     <UseWPF>true</UseWPF>
     <UseWindowsForms>True</UseWindowsForms>
     <ApplicationIcon>ElApp_48x48.ico</ApplicationIcon>
-    <AssemblyVersion>0.0.4.0226</AssemblyVersion>
-    <FileVersion>0.0.4.0226</FileVersion>
+    <AssemblyVersion>0.0.5.0710</AssemblyVersion>
+    <FileVersion>0.0.5.0710</FileVersion>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
@@ -69,6 +69,8 @@
     <None Remove="Assets\Button\trend.png" />
     <None Remove="Assets\Button\User_Mgt.png" />
     <None Remove="Assets\Dr.png" />
+    <None Remove="Assets\Header\Login.png" />
+    <None Remove="Assets\Header\Logout.png" />
     <None Remove="Assets\Language.png" />
     <None Remove="Assets\Login\Password.png" />
     <None Remove="Assets\Login\User.png" />
@@ -151,6 +153,8 @@
     <Resource Include="Assets\Button\User_Mgt.png" />
     <Resource Include="Assets\Dr.png" />
     <Resource Include="Assets\Header\Language.png" />
+    <Resource Include="Assets\Header\Login.png" />
+    <Resource Include="Assets\Header\Logout.png" />
     <Resource Include="Assets\Login\Password.png" />
     <Resource Include="Assets\Login\User.png" />
     <Resource Include="Assets\Logo\EL_Logo.png" />

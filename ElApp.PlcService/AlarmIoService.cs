@@ -30,12 +30,21 @@ namespace ElApp.PlcService
 
         partial void AlarmDataRefreshValues(byte[] VDF000_VDF046, byte[] VB2200_VW2224, byte[] VB2403_VB2404, byte[] IB0_IB2)
         {
-            OpSideSensorError = Boolean.GetValue(VDF000_VDF046.Skip(17).Take(1).ToArray()[0], 2);
-            DrSideSensorError = Boolean.GetValue(VDF000_VDF046.Skip(17).Take(1).ToArray()[0], 1);
+            OpSideSensorError = Boolean.GetValue(VDF000_VDF046.Skip(17).Take(1).ToArray()[0], 1);
+            DrSideSensorError = Boolean.GetValue(VDF000_VDF046.Skip(17).Take(1).ToArray()[0], 2);
+
+/*
             OpSideExMechLimit = Boolean.GetValue(IB0_IB2.Skip(2).Take(1).ToArray()[0], 3);
-            DrSideExMechLimit = Boolean.GetValue(IB0_IB2.Skip(2).Take(1).ToArray()[0], 1);
             OpSideInMechLimit = Boolean.GetValue(IB0_IB2.Skip(2).Take(1).ToArray()[0], 2);
+            DrSideExMechLimit = Boolean.GetValue(IB0_IB2.Skip(2).Take(1).ToArray()[0], 1);
             DrSideInMechLimit = Boolean.GetValue(IB0_IB2.Skip(2).Take(1).ToArray()[0], 0);
+*/
+
+
+            OpSideExMechLimit = Boolean.GetValue(IB0_IB2.Skip(1).Take(1).ToArray()[0], 6);
+            OpSideInMechLimit = Boolean.GetValue(IB0_IB2.Skip(1).Take(1).ToArray()[0], 7);
+            DrSideExMechLimit = Boolean.GetValue(IB0_IB2.Skip(2).Take(1).ToArray()[0], 0);
+            DrSideInMechLimit = Boolean.GetValue(IB0_IB2.Skip(2).Take(1).ToArray()[0], 1);
             OpSideMaxLimit = Boolean.GetValue(VB2200_VW2224.Skip(0).Take(1).ToArray()[0], 0);
             OpSideMinLimit = Boolean.GetValue(VB2200_VW2224.Skip(0).Take(1).ToArray()[0], 1);
             DrSideMaxLimit = Boolean.GetValue(VB2200_VW2224.Skip(0).Take(1).ToArray()[0], 2);
