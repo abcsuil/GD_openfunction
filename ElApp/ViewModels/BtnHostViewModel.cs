@@ -7,6 +7,7 @@ using Prism.Events;
 using Prism.Navigation.Regions;
 using System;
 using System.Configuration;
+using System.Timers;
 using System.Windows;
 
 namespace ElApp.ViewModels
@@ -34,6 +35,8 @@ namespace ElApp.ViewModels
 
         private IRegionNavigationJournal workAreaRegionJournal = default!;
         private IRegionNavigationJournal dynamicBtnRegionJounal = default!;
+
+        private readonly System.Timers.Timer monitorBtnTimer;
 
 
         // Properties
@@ -164,7 +167,31 @@ namespace ElApp.ViewModels
             SetDrManOnCommand = new DelegateCommand(SetDrManOn);
             SetDrManOffCommand = new DelegateCommand(SetDrManOff);
 
-            var config = ConfigurationManager.OpenExeConfiguration(ConfigurationUserLevel.None);
+            monitorBtnTimer = new System.Timers.Timer();
+            monitorBtnTimer.Elapsed += MonitorBtnTimerElapsed;
+            monitorBtnTimer.AutoReset = false;
+
+            InitializeButtonVisibility();
+        }
+
+
+        // Functions
+        private void InitializeButtonVisibility()
+        {
+            var delayStr = ConfigurationManager.AppSettings["monitorbtndelay"];
+            if (int.TryParse(delayStr, out int delaySeconds) && delaySeconds > 0)
+            {
+                IsVisGlueDamMonView = false;
+
+                monitorBtnTimer.Interval = delaySeconds * 1000;
+                monitorBtnTimer.Start();
+            }
+            else
+            {
+                IsVisGlueDamMonView = true;
+            }
+
+                var config = ConfigurationManager.OpenExeConfiguration(ConfigurationUserLevel.None);
             var loginRequired = config.AppSettings.Settings["loginreqd"]?.Value;
 
             if (int.TryParse(loginRequired, out int result) && result > 0)
@@ -174,7 +201,7 @@ namespace ElApp.ViewModels
                 IsVisParamSettingView = false;
                 IsVisServiceFuncView = false;
                 IsVisUserMgtView = false;
-                IsVisGlueDamMonView = true;
+                //IsVisGlueDamMonView = true;
                 IsVisRealTimeAlarmView = true;
                 IsVisHistoricalAlarmView = false;
             }
@@ -185,14 +212,20 @@ namespace ElApp.ViewModels
                 IsVisParamSettingView = true;
                 IsVisServiceFuncView = true;
                 IsVisUserMgtView = true;
-                IsVisGlueDamMonView = true;
+                //IsVisGlueDamMonView = true;
                 IsVisRealTimeAlarmView = true;
                 IsVisHistoricalAlarmView = true;
             }
         }
 
+        private void MonitorBtnTimerElapsed(object? sender, ElapsedEventArgs e)
+        {
+            Application.Current.Dispatcher.Invoke(() =>
+            {
+                IsVisGlueDamMonView = true;
+            });
+        }
 
-        // Functions
         private void OnPlcServiceValuesRefreshed(object? sender, EventArgs e)
         {
             BtnLedDrAuto = this.plcService.BtnLedDrAuto;
@@ -377,7 +410,7 @@ namespace ElApp.ViewModels
                     IsVisParamSettingView = true;
                     IsVisServiceFuncView = true;
                     IsVisUserMgtView = true;
-                    IsVisGlueDamMonView = true;
+                    //IsVisGlueDamMonView = true;
                     IsVisRealTimeAlarmView = true;
                     IsVisHistoricalAlarmView = true;
                     break;
@@ -388,7 +421,7 @@ namespace ElApp.ViewModels
                     IsVisParamSettingView = true;
                     IsVisServiceFuncView = false;
                     IsVisUserMgtView = false;
-                    IsVisGlueDamMonView = true;
+                    //IsVisGlueDamMonView = true;
                     IsVisRealTimeAlarmView = true;
                     IsVisHistoricalAlarmView = true;
                     break;
@@ -399,7 +432,7 @@ namespace ElApp.ViewModels
                     IsVisParamSettingView = false;
                     IsVisServiceFuncView = false;
                     IsVisUserMgtView = false;
-                    IsVisGlueDamMonView = true;
+                    //IsVisGlueDamMonView = true;
                     IsVisRealTimeAlarmView = true;
                     IsVisHistoricalAlarmView = false;
                     break;
@@ -410,7 +443,7 @@ namespace ElApp.ViewModels
                     IsVisParamSettingView = false;
                     IsVisServiceFuncView = false;
                     IsVisUserMgtView = false;
-                    IsVisGlueDamMonView = true;
+                    //IsVisGlueDamMonView = true;
                     IsVisRealTimeAlarmView = true;
                     IsVisHistoricalAlarmView = false;
                     break;
@@ -429,7 +462,7 @@ namespace ElApp.ViewModels
                 IsVisParamSettingView = false;
                 IsVisServiceFuncView = false;
                 IsVisUserMgtView = false;
-                IsVisGlueDamMonView = true;
+                //IsVisGlueDamMonView = true;
                 IsVisRealTimeAlarmView = true;
                 IsVisHistoricalAlarmView = false;
             }
@@ -440,7 +473,7 @@ namespace ElApp.ViewModels
                 IsVisParamSettingView = true;
                 IsVisServiceFuncView = true;
                 IsVisUserMgtView = true;
-                IsVisGlueDamMonView = true;
+                //IsVisGlueDamMonView = true;
                 IsVisRealTimeAlarmView = true;
                 IsVisHistoricalAlarmView = true;
             }

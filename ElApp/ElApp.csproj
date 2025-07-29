@@ -8,8 +8,8 @@
     <UseWPF>true</UseWPF>
     <UseWindowsForms>True</UseWindowsForms>
     <ApplicationIcon>ElApp_48x48.ico</ApplicationIcon>
-    <AssemblyVersion>1.0.0.0727</AssemblyVersion>
-    <FileVersion>1.0.0.0727</FileVersion>
+    <AssemblyVersion>1.0.1.0729</AssemblyVersion>
+    <FileVersion>1.0.1.0729</FileVersion>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
