@@ -8,8 +8,8 @@
     <UseWPF>true</UseWPF>
     <UseWindowsForms>True</UseWindowsForms>
     <ApplicationIcon>ElApp_48x48.ico</ApplicationIcon>
-    <AssemblyVersion>1.0.1.0729</AssemblyVersion>
-    <FileVersion>1.0.1.0729</FileVersion>
+    <AssemblyVersion>1.0.2.0804</AssemblyVersion>
+    <FileVersion>1.0.2.0804</FileVersion>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
@@ -55,6 +55,7 @@
     <None Remove="Assets\Button\Monitors.png" />
     <None Remove="Assets\Button\Next_View.png" />
     <None Remove="Assets\Button\NVR.png" />
+    <None Remove="Assets\Button\NVR_Reconnect.png" />
     <None Remove="Assets\Button\One_Click_Calib.png" />
     <None Remove="Assets\Button\Para_Setting.png" />
     <None Remove="Assets\Button\Previous_View.png" />
@@ -138,6 +139,7 @@
     <Resource Include="Assets\Button\Monitors.png" />
     <Resource Include="Assets\Button\Next_View.png" />
     <Resource Include="Assets\Button\NVR.png" />
+    <Resource Include="Assets\Button\NVR_Reconnect.png" />
     <Resource Include="Assets\Button\One_Click_Calib.png" />
     <Resource Include="Assets\Button\Para_Setting.png" />
     <Resource Include="Assets\Button\Previous_View.png" />

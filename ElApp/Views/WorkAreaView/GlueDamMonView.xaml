@@ -50,8 +50,7 @@
                     <RowDefinition Height="*" />
                 </Grid.RowDefinitions>
 
-                <Viewbox Grid.Column="1"
-                         Name="viewBox1"
+                <Viewbox Name="viewBox1"
                          Stretch="Uniform"
                          Width="848"
                          Height="477"
@@ -71,8 +70,7 @@
                     </Viewbox.RenderTransform>
                 </Viewbox>
 
-                <Viewbox Grid.Column="1"
-                         Name="viewBox2"
+                <Viewbox Name="viewBox2"
                          Stretch="Uniform"
                          Width="848"
                          Height="477"

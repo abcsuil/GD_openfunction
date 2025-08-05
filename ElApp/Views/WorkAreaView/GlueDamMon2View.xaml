@@ -10,7 +10,8 @@
              xmlns:local="clr-namespace:ElApp.Views.WorkAreaView"
              mc:Ignorable="d"
              d:DesignHeight="750"
-             d:DesignWidth="1790">
+             d:DesignWidth="1790"
+             Loaded="GlueDamMon2View_Loaded">
 
     <Grid Style="{StaticResource WorkAreaStyle}">
         <Grid.RowDefinitions>

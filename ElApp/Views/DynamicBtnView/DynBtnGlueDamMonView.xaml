@@ -29,5 +29,15 @@
                 Style="{StaticResource ElStdButton}">
             <Image Source="\Assets\Button\NVR.png" />
         </Button>
+
+        <Button Name="NvrReconnectBtn"
+                DockPanel.Dock="Top"
+                Height="110"
+                Width="110"
+                Margin="10,0,10,10"
+                Command="{Binding NvrReconnectCommand}"
+                Style="{StaticResource ElStdButton}">
+            <Image Source="\Assets\Button\NVR_Reconnect.png" />
+        </Button>
     </DockPanel>
 </UserControl>

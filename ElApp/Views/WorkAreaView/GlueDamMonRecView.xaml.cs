@@ -59,11 +59,7 @@ namespace ElApp.Views.WorkAreaView
         public GlueDamMonRecView(IMessageBox messageBox)
         {
             InitializeComponent();
-            btnPause.Content = "暂 停";
-            //btnSlow.Content = "慢 放";
-            //btnFast.Content = "快 放";
-            //btnFrame.Content = "单 帧";
-            //btnResume.Content = "常 速";
+
             btnStopPlayback.IsEnabled = false;
 
             this.messageBox = messageBox;
@@ -274,7 +270,14 @@ namespace ElApp.Views.WorkAreaView
                 }
 
                 m_bPause = false;
-                btnPause.Content = "暂 停";
+                if ("zh-CN" == ElApp.Resources.ResourceExtension.Instance.CurrentCulture)
+                {
+                    btnPause.Content = "暂 停";
+                }
+                else if ("en-US" == ElApp.Resources.ResourceExtension.Instance.CurrentCulture)
+                {
+                    btnPause.Content = "Pause";
+                }
 
                 m_lPlayHandle = -1;
                 PlaybackprogressBar.Value = 0;
@@ -366,7 +369,15 @@ namespace ElApp.Views.WorkAreaView
             timerPlayback.Stop();
 
             m_bPause = false;
-            btnPause.Content = "暂 停";
+
+            if ("zh-CN" == ElApp.Resources.ResourceExtension.Instance.CurrentCulture)
+            {
+                btnPause.Content = "暂 停";
+            }
+            else if ("en-US" == ElApp.Resources.ResourceExtension.Instance.CurrentCulture)
+            {
+                btnPause.Content = "Pause";
+            }
 
             m_lPlayHandle = -1;
             VideoPlayWnd.Invalidate();
@@ -387,7 +398,14 @@ namespace ElApp.Views.WorkAreaView
                     return;
                 }
                 m_bPause = true;
-                btnPause.Content = "播 放";
+                if ("zh-CN" == ElApp.Resources.ResourceExtension.Instance.CurrentCulture)
+                {
+                    btnPause.Content = "播 放";
+                }
+                else if ("en-US" == ElApp.Resources.ResourceExtension.Instance.CurrentCulture)
+                {
+                    btnPause.Content = "Play";
+                }
             }
             else
             {
@@ -400,7 +418,14 @@ namespace ElApp.Views.WorkAreaView
                 }
 
                 m_bPause = false;
-                btnPause.Content = "暂 停";
+                if ("zh-CN" == ElApp.Resources.ResourceExtension.Instance.CurrentCulture)
+                {
+                    btnPause.Content = "暂 停";
+                }
+                else if ("en-US" == ElApp.Resources.ResourceExtension.Instance.CurrentCulture)
+                {
+                    btnPause.Content = "Pause";
+                }
             }
             return;
         }

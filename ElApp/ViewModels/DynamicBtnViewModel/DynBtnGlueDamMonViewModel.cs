@@ -15,20 +15,24 @@ namespace ElApp.ViewModels.DynamicBtnViewModel
     {
         // Fields
         private readonly IRegionManager regionManager;
+        private readonly IEventAggregator eventAggregator;
 
 
         // Properties
         public DelegateCommand OpenGlueDamMon2ViewCommand { get; private set; }
         public DelegateCommand OpenGlueDamMonRecViewCommand { get; private set; }
+        public DelegateCommand NvrReconnectCommand { get; private set; }
 
 
         // Ctor
-        public DynBtnGlueDamMonViewModel(IRegionManager regionManager)
+        public DynBtnGlueDamMonViewModel(IRegionManager regionManager, IEventAggregator eventAggregator)
         {
             this.regionManager = regionManager;
+            this.eventAggregator = eventAggregator;
 
             OpenGlueDamMon2ViewCommand = new DelegateCommand(OpenGlueDamMon2View);
             OpenGlueDamMonRecViewCommand = new DelegateCommand(OpenGlueDamMonRecView);
+            NvrReconnectCommand = new DelegateCommand(NvrReconnect);
         }
 
 
@@ -43,6 +47,15 @@ namespace ElApp.ViewModels.DynamicBtnViewModel
         {
             this.regionManager.RequestNavigate("WorkAreaViewRegion", "GlueDamMonRecView");
             //this.regionManager.RequestNavigate("DynamicBtnViewRegion", "DynBtnGlueDamMonView");
+        }
+
+        private void NvrReconnect()
+        {
+            NvrReconnectMsgModel message = new NvrReconnectMsgModel()
+            {
+                Code = 100,
+            };
+            this.eventAggregator.GetEvent<NvrReconnectMsgEvent>().Publish(message);
         }
     }
 }

@@ -202,7 +202,7 @@
     <value>Liner action delay</value>
   </data>
   <data name="FlutLinerBreakWidth" xml:space="preserve">
-    <value>FL break width</value>
+    <value>F/L break width</value>
   </data>
   <data name="ObjectWidthFilterValue" xml:space="preserve">
     <value>Flute if F-L is less than this value, othterwise liner</value>
@@ -349,7 +349,7 @@
     <value>DQ0.4-Op side slow speed to inc</value>
   </data>
   <data name="DQ05" xml:space="preserve">
-    <value>DQ0.5-Dr side slow speed to dec</value>
+    <value>DQ0.5-Op side slow speed to dec</value>
   </data>
   <data name="DQ06" xml:space="preserve">
     <value>DQ0.6-Dr side slow speed to inc</value>
@@ -373,10 +373,10 @@
     <value>One-touch calibration</value>
   </data>
   <data name="AIW16" xml:space="preserve">
-    <value>AIW16 - Dr glue dam postion</value>
+    <value>AIW16 - Op glue dam postion</value>
   </data>
   <data name="AIW18" xml:space="preserve">
-    <value>AIW18 - Op glue dam postion</value>
+    <value>AIW18 - Dr glue dam postion</value>
   </data>
   <data name="ElTracBtn" xml:space="preserve">
     <value>EL Trac</value>
@@ -709,10 +709,10 @@ Alarm</value>
     <value>Quit</value>
   </data>
   <data name="DrSideTxt" xml:space="preserve">
-    <value>Dr side position</value>
+    <value>Dr sd pos</value>
   </data>
   <data name="OpSideTxt" xml:space="preserve">
-    <value>Op side pos</value>
+    <value>Op sd pos</value>
   </data>
   <data name="ElTracManualBtn" xml:space="preserve">
     <value>EL Trac</value>
@@ -755,7 +755,7 @@ mode</value>
     <value>DI2.1-Drive side inner mech limit</value>
   </data>
   <data name="HydraulicMotorSwitch" xml:space="preserve">
-    <value>Hydraulic motor mode</value>
+    <value>Hydraulic/motor mode</value>
   </data>
   <data name="LogoutQuestion" xml:space="preserve">
     <value>Confirmed to log out?</value>

@@ -902,7 +902,7 @@
                                TextWrapping="Wrap"
                                d:Text="DQ1.3-备用"
                                FontSize="22"
-                               Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=DQ12}" />
+                               Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=DQ13}" />
                 </Grid>
 
                 <Grid>

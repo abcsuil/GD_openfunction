@@ -41,7 +41,9 @@ namespace ElApp.Views.WorkAreaView
             InitializeComponent();
 
             this.messageBox = messageBox;
+
             this.eventAggregator = eventAggregator;
+            this.eventAggregator.GetEvent<NvrReconnectMsgEvent>().Subscribe(NvrReconnetAsync, arg => arg.Code == 100);
 
             // NVR initialization
             initResult = CHCNetSDK.NET_DVR_Init();
@@ -235,7 +237,7 @@ namespace ElApp.Views.WorkAreaView
                         iLastErr = CHCNetSDK.NET_DVR_GetLastError();
                         str = "NET_DVR_Login_V40 failed, error code= " + iLastErr; //登录失败，输出错误号
                         this.messageBox.Error(ElApp.Resources.ResourceExtension.Instance.Msg_NvrLoginFailed + $"{str}");
-                        CHCNetSDK.NET_DVR_Cleanup();
+                        //CHCNetSDK.NET_DVR_Cleanup();
 
                         return;
                     }
@@ -261,6 +263,50 @@ namespace ElApp.Views.WorkAreaView
                 };
                 this.eventAggregator.GetEvent<RecEnableMsgEvent>().Publish(message);
             }
+        }
+
+        private async void NvrReconnetAsync(NvrReconnectMsgModel model)
+        {
+            await ClearNvr();
+
+            // NVR initialization
+            initResult = CHCNetSDK.NET_DVR_Init();
+            if (false == initResult)
+            {
+                this.messageBox.Error(ElApp.Resources.ResourceExtension.Instance.Msg_NvrInitFailed);
+                return;
+            }
+
+            LoadNvrAsync();
+        }
+
+        private async Task ClearNvr()
+        {
+            await Task.Run(() =>
+            {
+                if (lRealHandle1 >= 0)
+                {
+                    CHCNetSDK.NET_DVR_StopRealPlay(lRealHandle1);
+                    lRealHandle1 = -1;
+                }
+
+                if (lRealHandle2 >= 0)
+                {
+                    CHCNetSDK.NET_DVR_StopRealPlay(lRealHandle2);
+                    lRealHandle2 = -1;
+                }
+
+                if (lUserID >= 0)
+                {
+                    CHCNetSDK.NET_DVR_Logout(lUserID);
+                    lUserID = -1;
+                }
+
+                if (initResult == true)
+                {
+                    CHCNetSDK.NET_DVR_Cleanup();
+                }
+            });
         }
     }
 }

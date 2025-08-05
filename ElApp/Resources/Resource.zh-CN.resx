@@ -202,7 +202,7 @@
     <value>里纸动作延迟</value>
   </data>
   <data name="FlutLinerBreakWidth" xml:space="preserve">
-    <value>瓦纸里纸断纸宽度</value>
+    <value>瓦纸/里纸断纸宽度</value>
   </data>
   <data name="ObjectWidthFilterValue" xml:space="preserve">
     <value>瓦纸宽度-里纸宽度&lt;=该值，则对瓦纸，否则对里纸</value>
