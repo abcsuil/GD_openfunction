@@ -43,6 +43,7 @@ namespace ElApp.PlcService
         public bool HydraulicMotorSwitch { get; }
 
         public float GlueDamHsMoveRange { get; }
+        public bool EncoderSwitch { get; }
 
         Task WriteMechLimitBlock(bool value);
 
@@ -77,5 +78,6 @@ namespace ElApp.PlcService
         Task WriteHydraulicMotorSwitch(bool value);
 
         Task WriteGlueDamHsMoveRange(float value);
+        Task WriteEncoderSwitch(bool value);
     }
 }

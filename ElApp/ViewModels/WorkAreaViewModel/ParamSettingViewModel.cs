@@ -161,6 +161,14 @@ namespace ElApp.ViewModels.WorkAreaViewModel
             set { SetProperty(ref glueDamHsMoveRange, value); }
         }
 
+        private bool encoderSwitch;
+        public bool EncoderSwitch
+        {
+            get { return encoderSwitch; }
+            set { SetProperty(ref encoderSwitch, value); }
+        }
+
+
 
         //private bool speedVis;
         public DelegateCommand<object> SoftLimitExt31EnterCommand { get; private set; }
@@ -230,6 +238,11 @@ namespace ElApp.ViewModels.WorkAreaViewModel
             {
                 await this.plcService.WriteHydraulicMotorSwitch(HydraulicMotorSwitch);
             }
+            else if (nameof(EncoderSwitch) == e.PropertyName)
+            {
+                await this.plcService.WriteEncoderSwitch(EncoderSwitch);
+            }
+
         }
 
         public void OnNavigatedTo(NavigationContext navigationContext)

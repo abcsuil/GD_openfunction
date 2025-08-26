@@ -21,7 +21,7 @@ namespace ElApp.PlcService
 
         partial void AlarmDataRefreshValues(byte[] VDF000_VDF046, byte[] VB2200_VW2224, byte[] VB2403_VB2404, byte[] IB0_IB2);
 
-        partial void ParamSettingViewRefreshValues(byte[] VDF000_VDF046, byte[] VDF500_VDF524, byte[] VW650_VW652, byte[] VB2200_VW2224, byte[] VB2250, byte[] VDF2300_VDF2304);
+        partial void ParamSettingViewRefreshValues(byte[] VDF000_VDF046, byte[] VDF500_VDF524, byte[] VW650_VW652, byte[] VB2200_VW2224, byte[] VB2250, byte[] VDF2300_VDF2304, byte[] VDF3900);
 
         partial void ParamSetting2ViewRefreshValues(byte[] VW100_VW102, byte[] VW200_VW202, byte[] VDF302_VDF322);
 
@@ -135,6 +135,7 @@ namespace ElApp.PlcService
                     var VDF388 = DataItemsHelper.dataItems[6].Value as byte[];
                     var VDF424 = DataItemsHelper.dataItems[7].Value as byte[];
                     var VDF438 = DataItemsHelper.dataItems[8].Value as byte[];
+                    var VDF3900 = DataItemsHelper.dataItems[9].Value as byte[];
 
                     var VDF500_VDF524 = DataItemsHelper.dataItems2[0].Value as byte[];
                     var VW640_VW642 = DataItemsHelper.dataItems2[1].Value as byte[];
@@ -147,11 +148,11 @@ namespace ElApp.PlcService
                     var VDF2500_VDF2514 = DataItemsHelper.dataItems2[8].Value as byte[];
                     var IB0_IB2 = DataItemsHelper.dataItems2[9].Value as byte[];
                     var QB0_QB1 = DataItemsHelper.dataItems2[10].Value as byte[];
-
+                    
                     ElTracViewRefreshValues(VB155, VDF2500_VDF2514);
                     GlueDamViewRefreshValues(VDF000_VDF046, VDF250_VDF254, VDF302_VDF322, VDF388, VDF424, VDF438);
                     AlarmDataRefreshValues(VDF000_VDF046, VB2200_VW2224, VB2403_VB2404, IB0_IB2);
-                    ParamSettingViewRefreshValues(VDF000_VDF046, VDF500_VDF524, VW650_VW652, VB2200_VW2224, VB2250, VDF2300_VDF2304);
+                    ParamSettingViewRefreshValues(VDF000_VDF046, VDF500_VDF524, VW650_VW652, VB2200_VW2224, VB2250, VDF2300_VDF2304,VDF3900);
                     ParamSetting2ViewRefreshValues(VW100_VW102, VW120_VW122, VDF302_VDF322);
                     SensorSettingViewRefreshValues(VDF000_VDF046, VDF500_VDF524);
                     GlueDamSimulationViewRefreshValues(VDF000_VDF046, VW640_VW642);

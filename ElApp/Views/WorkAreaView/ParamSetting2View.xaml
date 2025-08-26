@@ -6,9 +6,17 @@
              xmlns:tfpb="clr-namespace:ElApp.Shared.Controls.Buttons;assembly=ElApp.Shared"
              xmlns:res="clr-namespace:ElApp.Resources"
              xmlns:local="clr-namespace:ElApp.Views.WorkAreaView"
+             xmlns:hc="https://handyorg.github.io/handycontrol"
+             xmlns:range="clr-namespace:ElApp.Extensions"
+             xmlns:converter="clr-namespace:ElApp.Converters"
              mc:Ignorable="d"
              d:DesignHeight="750"
              d:DesignWidth="1790">
+    <UserControl.Resources>
+        <converter:InputNullFloatConverter x:Key="InputNullFloatConverter" />
+        <converter:InputNullFloatSecConverter x:Key="InputNullFloatSecConverter" />
+        <converter:InputNullUshortConverter x:Key="InputNullUshortConverter" />
+    </UserControl.Resources>
 
     <Grid TextElement.FontSize="25"
           TextElement.FontWeight="Bold"
@@ -48,6 +56,7 @@
             <UniformGrid Grid.Column="0"
                          Rows="6"
                          Margin="10,10,80,10">
+                <!-- First Row -->
                 <Grid Margin="0,5">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition />
@@ -87,6 +96,78 @@
                         <TextBlock HorizontalAlignment="Center"
                                    VerticalAlignment="Center"
                                    Text="192.168.80.32" />
+                    </Grid>
+                </Grid>
+
+                <!-- Second Row -->
+                <Grid Margin="0,5">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition />
+                        <ColumnDefinition />
+                    </Grid.ColumnDefinitions>
+
+                    <tfpb:ElStdPushButton Name="OpSidePlateMinusBtn"
+                      Width="250"
+                      Height="71"
+                      HorizontalAlignment="Left"
+                      VerticalAlignment="Center"
+                      Style="{StaticResource ElStdButton}"
+                      PressChangedOnCommand="{Binding OpSidePlateMinusOnCommand}"
+                      PressChangedOffCommand="{Binding OpSidePlateMinusOffCommand}"
+                                          Content="Encoder-1st-Rec"
+                      ExecuteOnPressAndRelease="True"
+                      Margin="24,0,0,0" FontSize="11"/>
+                    <!--<TextBlock Text="NET 1 IP Address: "
+               FontSize="25"
+               HorizontalAlignment="Left"
+               VerticalAlignment="Center"
+               Margin="50,0,0,0" />-->
+                    <Grid Grid.Column="1">
+                        <Rectangle Width="200"
+                   Height="60"
+                   Fill="LightGray"
+                   Stroke="#707070"
+                   StrokeThickness="1"
+                   RadiusX="8"
+                   RadiusY="8" />
+                        <Rectangle Width="200"
+                   Height="60"
+                   Fill="Transparent"
+                   Stroke="#707070"
+                   StrokeThickness="1"
+                   RadiusX="8"
+                   RadiusY="8">
+                            <Rectangle.Effect>
+                                <DropShadowEffect ShadowDepth="0"
+                                  BlurRadius="15"
+                                  Color="Black" />
+                            </Rectangle.Effect>
+                            <Rectangle.Clip>
+                                <RectangleGeometry Rect="0,0,200,60"
+                                   RadiusX="8"
+                                   RadiusY="8" />
+                            </Rectangle.Clip>
+                        </Rectangle>
+                        <TextBox Width="200"
+                                 Height="45"
+                                 BorderThickness="0"
+                                 Background="Transparent"
+                                 hc:BorderElement.CornerRadius="8"
+                                 GotFocus="TextBox_Float_OnGotFocus"
+                                 LostFocus="TextBox_Float_OnLostFocus"
+                                 KeyUp="TextBox_Float_KeyUp"
+                                 HorizontalContentAlignment="Center"
+                                 VerticalContentAlignment="Center"
+                                 Text="{Binding GlueDamHsMoveRange, Converter={StaticResource InputNullFloatConverter}, ConverterParameter=1}"
+                                 range:TextBoxFloatExtensions.FloatRange="True"
+                                 range:TextBoxFloatExtensions.FloatMaximum="10000.0"
+                                 range:TextBoxFloatExtensions.FloatMinimum="1.0" Grid.ColumnSpan="2">
+                        <TextBox.InputBindings>
+                                <KeyBinding Command="{Binding GlueDamHsMoveRangeEnterCommand}"
+                    CommandParameter="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=TextBox}}"
+                    Key="Enter" />
+                            </TextBox.InputBindings>
+                        </TextBox>
                     </Grid>
                 </Grid>
             </UniformGrid>

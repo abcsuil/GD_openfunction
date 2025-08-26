@@ -950,20 +950,24 @@
                           Height="45"
                           Focusable="True"
                           FocusVisualStyle="{x:Null}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="37*"/>
+                            <ColumnDefinition Width="163*"/>
+                        </Grid.ColumnDefinitions>
                         <Rectangle Width="200"
                                    Height="45"
                                    Fill="White"
                                    Stroke="#707070"
                                    StrokeThickness="1"
                                    RadiusX="8"
-                                   RadiusY="8" />
+                                   RadiusY="8" Grid.ColumnSpan="2" />
                         <Rectangle Width="200"
                                    Height="45"
                                    Fill="Transparent"
                                    Stroke="#707070"
                                    StrokeThickness="1"
                                    RadiusX="8"
-                                   RadiusY="8">
+                                   RadiusY="8" Grid.ColumnSpan="2">
                             <Rectangle.Effect>
                                 <DropShadowEffect ShadowDepth="0"
                                                   BlurRadius="15"
@@ -989,7 +993,7 @@
                                  Text="{Binding GlueDamHsMoveRange, Converter={StaticResource InputNullFloatConverter}, ConverterParameter=1}"
                                  range:TextBoxFloatExtensions.FloatRange="True"
                                  range:TextBoxFloatExtensions.FloatMaximum="10000.0"
-                                 range:TextBoxFloatExtensions.FloatMinimum="1.0">
+                                 range:TextBoxFloatExtensions.FloatMinimum="1.0" Grid.ColumnSpan="2">
                             <TextBox.InputBindings>
                                 <KeyBinding Command="{Binding GlueDamHsMoveRangeEnterCommand}"
                                             CommandParameter="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=TextBox}}"
@@ -1014,15 +1018,22 @@
 
                 <Grid Margin="0,5">
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition />
-                        <ColumnDefinition />
+                        <ColumnDefinition Width="300*" />
+                        <ColumnDefinition Width="81*" />
+                        <ColumnDefinition Width="220*"/>
                     </Grid.ColumnDefinitions>
-                    <TextBlock Text=""
-                               FontSize="25"
-                               HorizontalAlignment="Center"
-                               VerticalAlignment="Center" />
-                    <TextBox Grid.Column="1"
-                             Visibility="Hidden" />
+                    <TextBlock d:Text="启用编码器"
+               Text="{Binding Source={x:Static res:ResourceExtension.Instance}, Path=HydraulicMotorSwitch}"
+               FontSize="25"
+               HorizontalAlignment="Left"
+               VerticalAlignment="Center" />
+                    <sliderBtn:ElSliderButton Grid.Column="1"
+                              OnLabel="On"
+                              OffLabel="Off"
+                              Width="200"
+                              FontSize="25"
+                              Style="{StaticResource ElSliderButtonRect}"
+                              IsChecked="{Binding EncoderSwitch}" Height="45" Margin="51,0,50,0" VerticalAlignment="Center" Grid.ColumnSpan="2" />
                 </Grid>
 
                 <Grid Margin="0,5">

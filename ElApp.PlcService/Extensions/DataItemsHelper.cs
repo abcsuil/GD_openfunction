@@ -105,6 +105,17 @@ namespace ElApp.PlcService.Extensions
                 StartByteAdr = 438,
                 Value = new object()
             },
+            //9
+new DataItem()
+{
+    DataType = DataType.DataBlock,
+    VarType = VarType.Byte,
+    DB = 1,
+    Count = 50,
+    StartByteAdr = 3900,
+    Value = new object()
+},
+
         };
 
         public static List<DataItem> dataItems2 = new()

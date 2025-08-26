@@ -12,6 +12,7 @@ namespace ElApp.PlcService
     public partial class S7PlcService : IPlcService
     {
         // Properties
+        public bool EncoderSwitch { get; private set; }
         public bool MechLimitBlock { get; private set; }
 
         public bool SoftLimitBlock { get; private set; }
@@ -48,7 +49,7 @@ namespace ElApp.PlcService
 
 
         // Functions
-        partial void ParamSettingViewRefreshValues(byte[] VDF000_VDF046, byte[] VDF500_VDF524, byte[] VW650_VW652, byte[] VB2200_VW2224, byte[] VB2250, byte[] VDF2300_VDF2304)
+        partial void ParamSettingViewRefreshValues(byte[] VDF000_VDF046, byte[] VDF500_VDF524, byte[] VW650_VW652, byte[] VB2200_VW2224, byte[] VB2250, byte[] VDF2300_VDF2304, byte[] VDF3900)
         {
             MechLimitBlock = Boolean.GetValue(VDF000_VDF046.Skip(16).Take(1).ToArray()[0], 4);
             SoftLimitBlock = Boolean.GetValue(VDF000_VDF046.Skip(17).Take(1).ToArray()[0], 5);
@@ -67,6 +68,7 @@ namespace ElApp.PlcService
             LinerRvsDirection = Boolean.GetValue(VB2250.Skip(0).Take(1).ToArray()[0], 2);
             HydraulicMotorSwitch = Boolean.GetValue(VB2250.Skip(0).Take(1).ToArray()[0], 3);
             GlueDamHsMoveRange = Real.FromByteArray(VDF2300_VDF2304.Skip(0).Take(4).ToArray());
+            EncoderSwitch = Boolean.GetValue(VDF3900.Skip(0).Take(1).ToArray()[0], 1);
         }
 
 
@@ -206,5 +208,14 @@ namespace ElApp.PlcService
                 s7Protocol.WriteToPLC(DataType.DataBlock, 1, 2300, value, -1);
             });
         }
+        
+        public Task WriteEncoderSwitch(bool value)
+        {
+            return Task.Run(() =>
+            {
+                s7Protocol.WriteToPLC(DataType.DataBlock, 1, 3900, value, 0);
+            });
+        }
+
     }
 }
